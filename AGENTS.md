@@ -6,6 +6,14 @@ component reuse, Figma taxonomy matching, Storybook/Changeset requirements)
 and its "Documentation system" section for the full `docs/` index; the
 instruction below applies on top of those.
 
+## Keeping Lumen AI-ready
+
+Lumen ships machine-readable descriptions of itself (`llms.txt`, the
+component registry, and the token map) so agents in product repositories
+apply it correctly. They are generated from source; never edit them by hand.
+See `CLAUDE.md` "Keeping Lumen AI-ready" for which command regenerates each
+file and how `pnpm conformance` checks them.
+
 ## Maintaining the changelog
 
 `docs/changelog.md` is the scope-control document for Figma-to-code

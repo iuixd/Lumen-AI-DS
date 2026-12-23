@@ -9,6 +9,16 @@ enterprise SaaS patterns used across every Lumen product. This is the live, inte
 version of `packages/ui` and `packages/patterns` — every story renders the real component
 from the real package, not a copy.
 
+## AI-ready
+
+Lumen is an **AI-ready design system**: each release ships machine-readable descriptions of
+itself, generated from source and checked in CI, so coding agents and design generators can
+apply it correctly, not just people. Start with [`llms.txt`](./llms.txt). It links the
+component registry (every component's import, props with allowed values, and the tokens it
+uses) and the token map (every token's CSS variable, values, and Tailwind classes). In a
+product repo, agents read the same files from `node_modules/@lumen/ui/llms.txt`, matching the
+installed version. See the root README's "AI-ready design system" section.
+
 ## The one rule
 
 **If a component, token, or pattern already exists here, use it. Do not create a parallel

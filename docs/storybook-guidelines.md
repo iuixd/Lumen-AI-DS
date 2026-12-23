@@ -18,6 +18,15 @@ It should always reflect the latest state of:
 - Examples
 - Enterprise Patterns
 
+### AI-ready index
+
+`packages/storybook/public/llms.txt` is served at the site root
+(`https://iuixd.github.io/Lumen-AI-DS/llms.txt`): the web entry point AI coding
+agents and design generators read to find Lumen's components, rules, component
+registry, and token map. `pnpm registry:build` generates it from the registry,
+with a Storybook link for every component; never edit it by hand. The
+`registry` conformance check fails when it is stale.
+
 ### Governance dashboard
 
 `Governance / Conformance Dashboard` is generated from

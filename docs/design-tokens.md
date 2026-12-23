@@ -196,6 +196,17 @@ Button/Primary/Background/Default
 - Do not include hex values in token names.
 - Do not use ambiguous labels such as `light`, `dark`, `normal`, or `regular` without context.
 
+## Machine-readable token map
+
+Lumen is an AI-ready design system. The tokens build emits
+`packages/tokens/dist/token-map.json` (`@lumen/tokens/token-map.json`): every
+CSS variable with its category, light, dark, and responsive values, and the
+Tailwind classes that apply it. Coding agents and design generators use it to
+pick tokens instead of copying values. It records one rule people also miss:
+core Tailwind numeric spacing keys (`p-4`, `p-16`) keep Tailwind's meaning and
+are not Lumen tokens; use `p-[var(--spacing-16)]` or a listed key. The map is
+generated and committed; CI fails when it is stale.
+
 ---
 
 # 1. Color tokens

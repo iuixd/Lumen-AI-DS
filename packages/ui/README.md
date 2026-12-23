@@ -35,10 +35,10 @@ function Example() {
 Set `data-theme="dark"` on any ancestor element (typically your app's root)
 to switch every component to dark mode — see `packages/tokens/README.md`.
 
-## For AI coding agents and design generators
+## AI-ready: for AI coding agents and design generators
 
-The package ships its own machine-readable description, matching this
-version:
+Lumen is an AI-ready design system. The package ships its own
+machine-readable description, matching this version:
 
 - `llms.txt` (`@lumen/ui/llms.txt`): start here. Rules, links, and every
   component with its Storybook page.

@@ -6,6 +6,13 @@ repository would: `@lumen/tokens` and `@lumen/ui` as pnpm Git dependencies,
 It is the working copy of the root README's "Use Lumen in a product
 application" quick start.
 
+## AI-ready
+
+After `pnpm install`, `node_modules/@lumen/ui/llms.txt` describes the
+installed Lumen version for AI coding agents: rules, every component, and
+links to the component registry and token map. Point your agent at it with
+the snippet in the repository's `docs/claude-code-integration.md`.
+
 ## Use it
 
 Copy this folder **outside** the Lumen repository (inside it, pnpm treats the

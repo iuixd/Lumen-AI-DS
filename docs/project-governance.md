@@ -144,7 +144,11 @@ docs/design-tokens.md
 docs/accessibility.md
 docs/storybook-guidelines.md
 docs/changelog.md
+registry/README.md
 ```
+
+Component changes also change the AI-ready files generated from source (the
+component registry and `llms.txt`); regenerate them with `pnpm registry:build`.
 
 ## Storybook work
 

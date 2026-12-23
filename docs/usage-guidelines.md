@@ -49,6 +49,15 @@ This applies to Claude Code, human engineers, and any other tool generating
 UI for a Lumen product. See `/CLAUDE.md` for the machine-readable version of
 this rule.
 
+## AI coding agents
+
+Lumen is an AI-ready design system. An agent in a product repository reads
+`node_modules/@lumen/ui/llms.txt` first, then looks up each component's
+props in `@lumen/ui/component-registry.json` and each token in
+`@lumen/tokens/token-map.json`. These files match the installed version and
+are generated from source. Add the snippet in `docs/claude-code-integration.md`
+to the product's `CLAUDE.md`, and see the root README's "AI-ready design system" section.
+
 ## Choosing what to reach for
 
 - Need a button, input, badge, avatar, tab, tooltip? → `@lumen/ui` primitive.

@@ -1,11 +1,11 @@
 # Lumen AI Design System
 
-Lumen is the shared design language and implementation system for Lumen products. It provides design tokens, framework-agnostic component specifications, layout primitives, and reusable enterprise application patterns. Lumen is React-only: `@lumen/ui` and `@lumen/patterns` implement the framework-neutral component contracts.
+Lumen is the shared design language and implementation system for Lumen products, and an **AI-ready design system**: every release describes itself in machine-readable files that coding agents and design generators can read and apply, not just people. It provides design tokens, framework-agnostic component specifications, layout primitives, and reusable enterprise application patterns. Lumen is React-only: `@lumen/ui` and `@lumen/patterns` implement the framework-neutral component contracts.
 
 [![CI](https://github.com/iuixd/Lumen-AI-DS/actions/workflows/ci.yml/badge.svg)](https://github.com/iuixd/Lumen-AI-DS/actions/workflows/ci.yml)
 [![Storybook deployment](https://github.com/iuixd/Lumen-AI-DS/actions/workflows/deploy-storybook.yml/badge.svg)](https://github.com/iuixd/Lumen-AI-DS/actions/workflows/deploy-storybook.yml)
 
-[View Storybook](https://iuixd.github.io/Lumen-AI-DS/) · [Usage guide](docs/usage-guidelines.md) · [Figma synchronization](docs/figma-sync.md) · [Contributing](CONTRIBUTING.md) · [Changelog](docs/changelog.md)
+[View Storybook](https://iuixd.github.io/Lumen-AI-DS/) · [AI-ready](#ai-ready-design-system) · [Usage guide](docs/usage-guidelines.md) · [Figma synchronization](docs/figma-sync.md) · [Contributing](CONTRIBUTING.md) · [Changelog](docs/changelog.md)
 
 > **Status:** Component families are Experimental until their documented Stable gates are evidenced. Package versions are independent release coordinates and do not imply component maturity; see the [support matrix](docs/component-support-matrix.md).
 
@@ -19,7 +19,7 @@ Lumen is the shared design language and implementation system for Lumen products
 | Architects                | [Component architecture](docs/component-architecture.md), [project governance](docs/project-governance.md), and [versioning](docs/versioning-and-releases.md) |
 | Accessibility specialists | [Accessibility requirements](docs/accessibility.md) and Storybook accessibility checks                                                                        |
 | Contributors              | [Contributing guide](CONTRIBUTING.md) and [development guidelines](docs/development-guidelines.md)                                                            |
-| AI-assisted teams         | [Claude Code integration](docs/claude-code-integration.md)                                                                                                    |
+| AI-assisted teams         | [AI-ready design system](#ai-ready-design-system) and [Claude Code integration](docs/claude-code-integration.md)                                              |
 
 ## Explore the system
 
@@ -35,6 +35,32 @@ Use Storybook to:
 - inspect usage examples and generated JSX
 - review accessibility guidance
 - browse composed enterprise application patterns
+
+## AI-ready design system
+
+Lumen is built to be read by AI coding agents and design generators as
+reliably as by people. Each release ships machine-readable descriptions of
+itself, generated from source and checked in CI, so an agent applies the
+installed version instead of guessing from examples.
+
+| File                                                                                         | What an agent learns                                                                                                                                                               |
+| -------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `node_modules/@lumen/ui/llms.txt` ([web copy](https://iuixd.github.io/Lumen-AI-DS/llms.txt)) | Where to start: the rules for using Lumen, links to the files below, and every component with its Storybook page.                                                                  |
+| `@lumen/ui/component-registry.json`                                                          | Every component family: its import, each export's props (types with allowed values, defaults, deprecations), the element it renders, and the design tokens its styles use.         |
+| `@lumen/tokens/token-map.json`                                                               | Every design token: its CSS variable, light and dark values, and the Tailwind classes that apply it, including which spacing classes are Lumen tokens and which are core Tailwind. |
+| [Storybook `index.json`](https://iuixd.github.io/Lumen-AI-DS/index.json)                     | Every story, for rendered examples.                                                                                                                                                |
+
+These files are generated, never hand-written: props come from the TypeScript
+source, token dependencies from the compiled styles. `corepack pnpm
+conformance` fails when the registry is stale, a registered export is wrong,
+or a component references a token that does not exist. To point your agents
+at them, copy the [Claude Code snippet](docs/claude-code-integration.md) into
+your product's `CLAUDE.md`. [registry/README.md](registry/README.md) explains
+how each field is produced.
+
+Not yet machine-readable: written usage guidance and examples for most
+components, and automated checks on AI-generated product code. Both are on
+the [roadmap](docs/roadmap.md).
 
 ## What is included
 
@@ -261,13 +287,8 @@ dependency syntax below is pnpm-only), React 18 or later, and Tailwind CSS 3.4
 Next.js applications also need `transpilePackages: ["@lumen/ui",
 "@lumen/patterns"]` in `next.config.js`; that path is not yet covered by CI.
 
-For AI coding agents, Lumen ships machine-readable descriptions of the
-installed version: `node_modules/@lumen/ui/llms.txt` (start here),
-`@lumen/ui/component-registry.json`, and `@lumen/tokens/token-map.json`. The
-same index is published at
-[iuixd.github.io/Lumen-AI-DS/llms.txt](https://iuixd.github.io/Lumen-AI-DS/llms.txt).
-Copy the [Claude Code snippet](docs/claude-code-integration.md) into your
-product's `CLAUDE.md` so agents read them.
+To let AI coding agents in your product use Lumen correctly, see
+[AI-ready design system](#ai-ready-design-system).
 Review the [usage guide](docs/usage-guidelines.md) before extending components.
 
 ## Create a React application
