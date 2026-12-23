@@ -1236,24 +1236,12 @@ Figma/React/WC/Angular mapping. This expansion was never recorded on this
 roadmap page at the time (corrected here during an August 2026
 documentation-accuracy audit; no code changed by that audit).
 
-**New, unreconciled discrepancy found by that same audit**: `@lumen/ui`'s
-`Button` was separately rewritten on a shadcn-sourced base (see
-`docs/shadcn-integration.md`) after the 2026-07-20 Button reconciliation
-below — new variant names (`default|destructive|outline|secondary|ghost|
-link|neutral|neutral-solid`, no `primary`/`accent`), a new size scale (`default|sm|lg|
-icon`, not `sm|md|lg|xl`), no `iconStart`/`iconEnd` props, native `disabled`
-instead of `aria-disabled`. `@lumen/web-components`'s `lumen-button` and
-`@lumen/angular`'s `LumenButtonComponent` still implement the contract from
-the 2026-07-20 reconciliation and have not been migrated — this is exactly
-the failure mode Phase 13 exists to catch, now recurring for the same
-component. **Partial exception, 2026-08-04**: `neutral-solid` was added to
-both packages' `lumen-button` directly, by explicit user request, ahead of
-any full migration decision — they still have no plain `neutral`
-(outline-style) variant at all, so this is one variant grafted onto the old
-contract, not a reconciliation. Full migration is still not scheduled as a
-deliverable below; still needs a decision on whether to migrate the two
-framework packages' Button to match the rest of React's contract, or keep
-them pinned to the pre-shadcn contract deliberately.
+**Resolved by P0.02 on 2026-12-23**: the discrepancy found by that audit is
+now reconciled across React, Web Components, and Angular. The preferred
+contract follows current Figma component set `1174:1349`; all packages share
+the seven preferred variants, sm/md/lg/xl size scale, native disabled
+semantics, and visual treatment. Previously shipped `default`, `accent`,
+`link`, and `icon` values remain compatibility extensions.
 ```
 
 ## Sequencing
@@ -1270,7 +1258,7 @@ This phase depends on Phases 0–8 (governance, foundations, primitive/composite
 - [x] Build the Angular framework package (Button only at the time, proof of concept). Shipped as `@lumen/angular`, standalone components, Angular 20 LTS; grown to 9 components since — see "Status" above and `packages/angular/README.md`, including a documented JIT/Vitest testing constraint that shaped an implementation choice (classic `@Input()` decorators, not signal `input()`).
 - [ ] Build the Vue framework package.
 - [ ] Add a "Framework" column/section to every component specification's Code mapping once more than one framework package exists.
-- [ ] Reconcile the post-2026-07-20 Button contract drift: `@lumen/ui`'s `Button` was rewritten on a shadcn-sourced base with new variant/size names and no `iconStart`/`iconEnd`, but `@lumen/web-components`/`@lumen/angular`'s Button implementations were not updated to match — see the new Status paragraph above and `docs/component-architecture.md` §13's Button row.
+- [x] Reconcile the post-2026-07-20 Button contract drift — completed by P0.02 on 2026-12-23; the preferred contract is conformant across React, Web Components, and Angular, with compatibility extensions documented.
 - [x] Reconcile `docs/component-specifications.md` §5 (Button) and `docs/component-architecture.md` §7 against the real `Button.tsx`/`Button.stories.tsx`/`Button.test.tsx` — done 2026-07-12, see Findings.
 
 ## Findings
@@ -1332,7 +1320,14 @@ requirement that shipped work be discoverable here.
 
 ## Findings
 
-`corepack pnpm <script>` does not unconditionally guarantee the pinned `11.11.0` pnpm version is what actually runs. Corepack maintains its own cached "known good release" per package-manager major line and auto-updates it by default; when that cache has moved ahead of this repository's exact pin, `corepack pnpm` can resolve the newer cached version instead, and pnpm's own corepack-invocation version guard then refuses to proceed rather than silently run the wrong version — reproduced live on 2026-07-17 (`corepack pnpm create:react` failing with "Your current pnpm is v11.12.0"). `corepack install` (fetches/installs the exact pinned version for local project use) did not resolve the reproduced case on its own; disabling Corepack's default auto-update behavior via `COREPACK_DEFAULT_TO_LATEST=0` was also required. See `README.md` Prerequisites, "If `corepack pnpm --version` reports the wrong version," for the documented remediation path.
+P0.04 re-investigated the current Node 22.16.0/pnpm 11.20.0 setup on
+2026-12-23. Corepack selected the correct pnpm; the actual failure was pnpm
+11's default dependency-status preflight spawning a nested bare
+`pnpm install` before scripts when workspace state was stale. Machines with
+Corepack but no global pnpm shim therefore failed before the requested script
+started. The workspace now disables implicit pre-script installs, pins Node,
+verifies both tools, and exercises a Corepack-only clean-machine path on
+Windows and Linux. Installs are explicit and frozen.
 
 ## Exit criteria
 
@@ -1344,7 +1339,7 @@ requirement that shipped work be discoverable here.
 
 ## Objective
 
-Adopt shadcn/ui as a component *source* and behavioral-implementation layer for complex interaction patterns Lumen doesn't yet have hand-built primitives for (command palettes, sheets, dropdown menus, popovers), without shadcn ever becoming a second, competing visual theme. Lumen tokens remain the only source of truth for color, typography, spacing, radius, shadow, motion, and dark mode; shadcn/Radix supply composition, keyboard interaction, and ARIA behavior only.
+Adopt shadcn/ui as a component _source_ and behavioral-implementation layer for complex interaction patterns Lumen doesn't yet have hand-built primitives for (command palettes, sheets, dropdown menus, popovers), without shadcn ever becoming a second, competing visual theme. Lumen tokens remain the only source of truth for color, typography, spacing, radius, shadow, motion, and dark mode; shadcn/Radix supply composition, keyboard interaction, and ARIA behavior only.
 
 ## Status
 
@@ -1389,7 +1384,7 @@ Lumen's `Modal.tsx` already carried a comment anticipating a future Radix depend
 
 ## Objective
 
-The bulk of `@lumen/ui`'s ~1,900 generated icons were sourced from an unrelated older icon library (see `CLAUDE.md`'s "Working with Figma" known-gaps list), not the current Lumen-AI-Design-System file. This phase reconciles the "Custom Icons (lm-)" and "Brand Logos" reference sheets in the *actual* current Figma file against what's already generated, adding only genuine gaps.
+The bulk of `@lumen/ui`'s ~1,900 generated icons were sourced from an unrelated older icon library (see `CLAUDE.md`'s "Working with Figma" known-gaps list), not the current Lumen-AI-Design-System file. This phase reconciles the "Custom Icons (lm-)" and "Brand Logos" reference sheets in the _actual_ current Figma file against what's already generated, adding only genuine gaps.
 
 ## Status
 

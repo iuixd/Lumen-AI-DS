@@ -1,4 +1,4 @@
-import { forwardRef, type ComponentProps } from "react";
+import { forwardRef, type ComponentProps, type ReactNode } from "react";
 
 import { Button as InternalButton, buttonVariants } from "../internal/button";
 
@@ -31,10 +31,22 @@ import { Button as InternalButton, buttonVariants } from "../internal/button";
  * non-forwarding function component fails that silently except for a
  * console warning — found and fixed as part of the SideNav sync.
  */
-export type ButtonProps = ComponentProps<typeof InternalButton>;
-export const Button = forwardRef<HTMLButtonElement, ButtonProps>((props, ref) => (
-  <InternalButton ref={ref} {...props} />
-));
+export interface ButtonProps extends ComponentProps<typeof InternalButton> {
+  /** Framework-neutral leading-icon slot. Plain child icons remain supported. */
+  iconStart?: ReactNode;
+  /** Framework-neutral trailing-icon slot. Plain child icons remain supported. */
+  iconEnd?: ReactNode;
+}
+
+export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
+  ({ iconStart, iconEnd, children, ...props }, ref) => (
+    <InternalButton ref={ref} {...props}>
+      {iconStart}
+      {children}
+      {iconEnd}
+    </InternalButton>
+  )
+);
 Button.displayName = "Button";
 
 export { buttonVariants };

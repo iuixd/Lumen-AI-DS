@@ -1,7 +1,7 @@
 {
   "name": "@lumen/web-components",
   "version": "1.0.0",
-  "description": "Lumen Web Components — framework-agnostic custom elements implementing the same component specifications as @lumen/ui. Ships 9 components (Button, AIButton, SplitButton, FilterChip, ChoiceChip, SegmentedControl, KPICard, Footer, ThemeToggle). See docs/roadmap.md Phase 13 and this package's README for a known Button-contract drift against @lumen/ui.",
+  "description": "Lumen Web Components — framework-agnostic custom elements implementing a supported 9-component subset of the Lumen component registry. Button's preferred contract is conformant; parity evidence for the other eight families remains pending.",
   "license": "Apache-2.0",
   "type": "module",
   "main": "./src/index.ts",

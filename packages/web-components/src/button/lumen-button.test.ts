@@ -26,13 +26,21 @@ describe("lumen-button", () => {
     expect(element.getAttribute("size")).toBe("md");
   });
 
-  it.each(["primary", "accent", "secondary", "outline", "ghost", "destructive", "neutral-solid"])(
-    "reflects variant=%s for styling",
-    async (variant) => {
-      const element = await renderButton(`<lumen-button variant="${variant}">Save</lumen-button>`);
-      expect(element.getAttribute("variant")).toBe(variant);
-    }
-  );
+  it.each([
+    "primary",
+    "default",
+    "accent",
+    "secondary",
+    "outline",
+    "ghost",
+    "link",
+    "destructive",
+    "neutral",
+    "neutral-solid"
+  ])("reflects variant=%s for styling", async (variant) => {
+    const element = await renderButton(`<lumen-button variant="${variant}">Save</lumen-button>`);
+    expect(element.getAttribute("variant")).toBe(variant);
+  });
 
   it("binds the neutral-solid variant's Figma-sourced dark-fill tokens", () => {
     expect(LumenButton.styles.cssText).toContain('[variant="neutral-solid"]');
@@ -40,11 +48,14 @@ describe("lumen-button", () => {
     expect(LumenButton.styles.cssText).toContain("var(--color-button-neutral-solid-hover-bg)");
   });
 
-  it.each(["sm", "md", "lg", "xl"])("reflects size=%s for styling", async (size) => {
-    const element = await renderButton(`<lumen-button size="${size}">Save</lumen-button>`);
-    expect(element.getAttribute("size")).toBe(size);
-    expect(LumenButton.styles.cssText).toContain(`:host([size="${size}"])`);
-  });
+  it.each(["default", "sm", "md", "lg", "xl", "icon"])(
+    "reflects size=%s for styling",
+    async (size) => {
+      const element = await renderButton(`<lumen-button size="${size}">Save</lumen-button>`);
+      expect(element.getAttribute("size")).toBe(size);
+      expect(LumenButton.styles.cssText).toContain(`:host([size="${size}"])`);
+    }
+  );
 
   it("binds the Figma Ghost hover surface role", () => {
     expect(LumenButton.styles.cssText).toContain("var(--color-button-ghost-hover-bg)");
@@ -56,12 +67,12 @@ describe("lumen-button", () => {
     expect(innerButton(element).querySelector('slot[name="icon-end"]')).not.toBeNull();
   });
 
-  it("blocks clicks and exposes aria-disabled when disabled", async () => {
+  it("blocks clicks through the native disabled attribute", async () => {
     const element = await renderButton("<lumen-button disabled>Save</lumen-button>");
     const onClick = vi.fn();
     element.addEventListener("click", onClick);
     innerButton(element).click();
-    expect(innerButton(element).getAttribute("aria-disabled")).toBe("true");
+    expect(innerButton(element).disabled).toBe(true);
     expect(onClick).not.toHaveBeenCalled();
   });
 });
