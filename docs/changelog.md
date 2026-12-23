@@ -172,6 +172,15 @@ Use the following headings for every release:
 
 ### Changed
 
+- Pointed the README's Storybook links at the GitHub Pages address.
+  - Source: direct user request.
+  - Previous: the three README links (header, product-and-delivery table, "Open Lumen Storybook") used `http://srikumar.design/Lumen-AI-DS/`, which now redirects to GitHub Pages.
+  - Current: all three use `https://iuixd.github.io/Lumen-AI-DS/` (HTTPS, no redirect). Older changelog entries keep the address they recorded.
+  - Affects: `README.md`.
+  - Migration: none; the old address still redirects.
+  - Validation: both addresses checked with `curl` (HTTP 200); Prettier and `git diff --check` passed.
+  - Changeset: none; documentation only.
+
 - Rewrote `CodeBlock` (`@lumen/ui` primitive) on Shiki, at direct user request ("install and replace existing code block UI with Shadcn code block ui"), after the previous `prism-react-renderer`-based implementation's single dark-tuned, Figma-evidenced color scheme proved illegible against a light surface.
   - Source: adapted from the `@shadcn-space` third-party registry's `code-block-01` (`https://shadcnspace.com/r/code-block-01.json`) — a community shadcn-CLI-compatible registry, not shadcn's own core `registry:ui` set, which has no code-block component at all (confirmed via a direct 404). Per direct user decision (asked via clarifying question, "Just the core CodeBlock"), only the registry's single-file `CodeBlock` export was adopted — `MultiFileCodeBlock`/`LanguageTabsCodeBlock`/`InstallCommand` and the four package-manager icon components they alone depended on were not brought in.
   - Previous: `prism-react-renderer`-based, one fixed dark theme (`lumenCodeTheme`), only two Prism token types mapped to Lumen tokens (keyword/operator/builtin, string), no filename header, no copy-to-clipboard, no line numbers, no line highlighting, no scrollable/max-height mode.
