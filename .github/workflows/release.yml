@@ -12,6 +12,9 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
+      # Build-provenance attestations for the release tarballs.
+      id-token: write
+      attestations: write
     steps:
       - uses: actions/checkout@v7
         with:
@@ -29,14 +32,34 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
 
-      # No npm publish step: packages are consumed as a git dependency
-      # (see README "Consuming this repo"), not published to a registry.
-      # This just opens/updates a "Version Packages" PR from accumulated
-      # changesets — merging that PR bumps package.json versions and
-      # changelogs, which product repos then pin a commit/tag against.
+      # Opens/updates a "Version Packages" PR from accumulated changesets.
+      # Merging that PR bumps package.json versions and changelogs.
       - name: Create Version Packages PR
+        id: changesets
         uses: changesets/action@v1
         with:
           version: pnpm version-packages
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      # No npm publish: once no changesets are pending (the Version Packages
+      # PR has merged), every package version without a `<dir>-v<version>`
+      # tag is packed and published as a GitHub Release with its tarball,
+      # a SHA-256 checksum, and a build-provenance attestation. See
+      # docs/versioning-and-releases.md "Releasing".
+      - name: Pack unreleased package versions
+        id: pack
+        if: steps.changesets.outputs.hasChangesets == 'false'
+        run: node scripts/release-packages.mjs pack
+
+      - name: Attest build provenance
+        if: steps.changesets.outputs.hasChangesets == 'false' && steps.pack.outputs.count != '0'
+        uses: actions/attest-build-provenance@v3
+        with:
+          subject-path: release/*.tgz
+
+      - name: Publish GitHub Releases
+        if: steps.changesets.outputs.hasChangesets == 'false' && steps.pack.outputs.count != '0'
+        run: node scripts/release-packages.mjs publish
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

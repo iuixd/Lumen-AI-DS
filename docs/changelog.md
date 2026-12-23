@@ -38,6 +38,15 @@ Use the following headings for every release:
 
 ### Added
 
+- Published each package version as a GitHub Release with a tarball, a checksum, and build provenance (P1.02).
+  - Source: direct user-approved enterprise-readiness remediation task; not a Figma-sourced change.
+  - Previous: no version had ever been released. The repository had no version tags, so consumers could only pin a commit SHA or `main`. The docs gave two conflicting tag conventions (`ui-v0.2.0` and `lumen-v1.5.0`) and told a maintainer to tag by hand. No tarball, checksum, or provenance was produced, and no consumer had installed the compiled `dist/` package shape.
+  - Current: after the Version Packages PR merges, `release.yml` runs `scripts/release-packages.mjs`. It packs every package version that has no `<package directory>-v<version>` tag yet, writes SHA-256 checksums and release notes from the package changelog, attests build provenance with `actions/attest-build-provenance`, and publishes one GitHub Release per package (`tokens-v1.1.0`, `ui-v1.1.0`, `patterns-v0.3.0` for the pending versions). Releases start as drafts and are published only once complete. `react-consumer.yml` gains a job that installs the example app from freshly packed tarballs on Ubuntu and Windows. The README quick start recommends release tarball URLs and shows `gh attestation verify`.
+  - Affects: `scripts/release-packages.mjs` (new), `scripts/react-consumer-smoke.mjs` (`--tarballs`), `.github/workflows/{release.yml,react-consumer.yml}`, `.gitignore`, `README.md`, and `docs/{versioning-and-releases,release-process,remediation-tracker}.md`.
+  - Migration: none required; Git-ref installs keep working. To move to releases, replace each `github:iuixd/Lumen-AI-DS#<ref>&path:packages/<name>` dependency with its release tarball URL.
+  - Validation: see `docs/remediation-tracker.md` P1.02.
+  - Changeset: none; no package source changes.
+
 - Made Lumen machine-readable for AI coding agents and design generators (P1.05, Phase 1).
   - Source: direct user-approved enterprise-readiness remediation task; not a Figma-sourced change.
   - Previous: the registry had props, slots, events, and states for 1 of 80 families (Button); token dependencies were empty for 79 and hand-written in a dotted notation for Button; 79 descriptions and guidance entries were placeholders. The registry lived only at the repository root, so an agent in a product repository could not read it or match it to the installed version. Tokens had no machine-readable index linking a CSS variable to its values and Tailwind classes, and nothing explained that core Tailwind numeric spacing keys (`p-4`, `p-16`) are not Lumen tokens. There was no `llms.txt`.

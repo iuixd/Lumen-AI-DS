@@ -32,14 +32,43 @@ git commit -m "feat(ui): add DatePicker"
 
 ## Releasing
 
-There is no npm publish step — `@lumen/*` packages are consumed as a git
-dependency (see root README "Consuming this repo"), not published to a
-registry. CI (`.github/workflows/release.yml`) runs `changeset version` on
-merges to `main` once changesets have accumulated, opening a "Version
-Packages" PR that bumps `package.json` versions and changelogs. A maintainer
-reviews and merges that PR, then tags the resulting commit (e.g.
-`git tag ui-v0.2.0 && git push origin ui-v0.2.0`) so product repos have a
-stable ref to pin.
+There is no npm publish step: the `@lumen` scope is not published to a
+registry. Each released version is a GitHub Release with a tarball instead
+(see root README "Use Lumen in a product application"). CI
+(`.github/workflows/release.yml`) runs `changeset version` on merges to `main`
+once changesets have accumulated, opening a "Version Packages" PR that bumps
+`package.json` versions and changelogs. A maintainer reviews and merges that
+PR; the same workflow then releases it. Nobody tags or uploads by hand.
+
+When no changesets are pending, the workflow runs
+`scripts/release-packages.mjs`:
+
+1. `pack` finds every published package (`tokens`, `ui`, `patterns`) whose
+   tag `<package directory>-v<version>` (for example `ui-v1.1.0`) does not
+   exist yet. It runs `build:packages` and the tarball checks from
+   `pack:check`, then packs each of those packages into `release/` with a
+   SHA-256 checksum file and release notes taken from that version's section
+   of the package `CHANGELOG.md`.
+2. `actions/attest-build-provenance` signs a build-provenance attestation for
+   each tarball.
+3. `publish` creates one release per package, in dependency order (`tokens`,
+   `ui`, `patterns`). Each release starts as a draft, gets its tarball and
+   checksum, and is then published, which creates its tag on the released
+   commit. `@lumen/ui` is marked Latest. A draft left by a failed run is
+   replaced on the next run; a published release is never changed.
+
+Run `node scripts/release-packages.mjs plan` to list what the next release
+would contain, or `pack` to build the tarballs locally in `release/`
+(gitignored) without publishing. `node scripts/react-consumer-smoke.mjs
+--tarballs` installs the example app from freshly packed tarballs; CI runs it
+on Ubuntu and Windows.
+
+Repository settings protect published releases (one-time setup, by a
+repository admin): **Settings → General → Releases → Enable release
+immutability**, so a published release's tag and assets cannot change; and a
+tag ruleset (**Settings → Rules → Rulesets → New ruleset → New tag ruleset**,
+target `*-v*`, restrict deletions and updates) so a release tag cannot be
+deleted or moved.
 
 The `version-packages` script also rebuilds `@lumen/tokens` (its
 `dist/token-map.json` records the package version) and then regenerates
@@ -85,9 +114,10 @@ not yet applied consistently. P1.03 adds them with a Next.js consumer test.
 ## Propagating updates to consuming products
 
 1. A release lands on `main`, the Version Packages PR is merged, and the
-   commit is tagged (see above).
-2. Each product repo bumps its `@lumen/*` git dependency to the new tag —
-   either manually, via a Renovate/Dependabot git-ref rule, or via a
+   release workflow publishes a GitHub Release per changed package (see
+   above).
+2. Each product repo bumps its `@lumen/*` dependency to the new release
+   tarball URL (or Git tag) — either manually, or via a
    scheduled Claude Code task that opens a PR bumping the ref and running the
    product's test suite against it.
 3. Breaking (major) changes must ship with a migration note in the

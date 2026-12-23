@@ -183,20 +183,22 @@ verified on every change by `.github/workflows/react-consumer.yml`, which runs
 the same steps against [`examples/react-vite`](examples/react-vite) on Linux
 and Windows. Copy that folder to start from a working app.
 
-**Requirements:** Node.js 22, pnpm 11 through Corepack (the `&path:` Git
-dependency syntax below is pnpm-only), React 18 or later, and Tailwind CSS 3.4
+**Requirements:** Node.js 22, pnpm 11 through Corepack, React 18 or later, and Tailwind CSS 3.4
 (Tailwind CSS 4 is not supported yet).
 
 1. **Add the dependencies.** Packages are consumed from GitHub, not a package
-   registry, so always list every `@lumen/*` package you use with the same
-   tag or commit. Pin a tag or commit SHA in production rather than `main`.
+   registry. Install a released version from its
+   [GitHub Release](https://github.com/iuixd/Lumen-AI-DS/releases)
+   (recommended), or a Git ref. Use matching releases of every `@lumen/*`
+   package you install, and pin a release or commit SHA in production rather
+   than `main`.
 
    ```jsonc
-   // package.json
+   // package.json — from releases (compiled JavaScript and type declarations)
    {
      "dependencies": {
-       "@lumen/tokens": "github:iuixd/Lumen-AI-DS#<tag-or-commit>&path:packages/tokens",
-       "@lumen/ui": "github:iuixd/Lumen-AI-DS#<tag-or-commit>&path:packages/ui",
+       "@lumen/tokens": "https://github.com/iuixd/Lumen-AI-DS/releases/download/tokens-v<version>/lumen-tokens-<version>.tgz",
+       "@lumen/ui": "https://github.com/iuixd/Lumen-AI-DS/releases/download/ui-v<version>/lumen-ui-<version>.tgz",
        "react": "^18.3.1",
        "react-dom": "^18.3.1"
      },
@@ -212,9 +214,19 @@ dependency syntax below is pnpm-only), React 18 or later, and Tailwind CSS 3.4
    }
    ```
 
-   Add `@lumen/patterns` the same way (`&path:packages/patterns`) if you use
-   composed screens. Do not use `pnpm add @lumen/ui`: the `@lumen` name is not
-   published to the public npm registry.
+   Each release lists its tarball's SHA-256 checksum and carries a GitHub
+   build-provenance attestation. To confirm a downloaded tarball was built by
+   this repository's release workflow, run
+   `gh attestation verify lumen-ui-<version>.tgz --repo iuixd/Lumen-AI-DS`.
+
+   To install a Git ref instead (an unreleased commit, for example), use
+   `"github:iuixd/Lumen-AI-DS#<commit>&path:packages/tokens"` and
+   `&path:packages/ui`; this `&path:` syntax is pnpm-only.
+
+   Add `@lumen/patterns` the same way (`patterns-v<version>`, or
+   `&path:packages/patterns`) if you use composed screens. Do not use
+   `pnpm add @lumen/ui`: the `@lumen` name is not published to the public npm
+   registry.
 
 2. **Allow Vite's build script.** pnpm 11 blocks dependency install scripts
    unless approved. Create `pnpm-workspace.yaml` next to `package.json`:
