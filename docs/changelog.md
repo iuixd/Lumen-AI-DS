@@ -361,6 +361,15 @@ Use the following headings for every release:
 
 ### Fixed
 
+- Fixed the Windows job of the React consumer smoke test (`react-consumer.yml`), failing since P0.07.
+  - Source: CI log for pull request `feat/agent-metadata`; reproduced locally.
+  - Previous: the script created its work folder under `os.tmpdir()`, which on GitHub's Windows runners is the 8.3 short path `C:\Users\RUNNER~1\...`. Vite resolved some files through the long path `C:\Users\runneradmin\...`, so Node loaded React twice and server rendering failed with "Invalid hook call". Run from a short-path folder locally, the build failed instead, with a mixed short/long relative path.
+  - Current: the work folder is canonicalized with `fs.realpathSync.native`, which expands 8.3 names. Not a Lumen package defect: an app at a normal path was never affected.
+  - Affects: `scripts/react-consumer-smoke.mjs`.
+  - Migration: none.
+  - Validation: smoke test passed from a short-path temp folder and from the default one.
+  - Changeset: none; CI tooling only.
+
 - Bumped `deploy-storybook.yml`'s GitHub Pages actions off deprecated Node.js 20 runtimes.
   - Affected: `.github/workflows/deploy-storybook.yml`
   - Source: a post-merge CI run (PR #74) showed the `deploy` job timing out after ~10 minutes (`actions/deploy-pages@v4`'s Pages-publish poll hanging), plus deprecation warnings for `actions/configure-pages@v5`, an internally-pinned `actions/upload-artifact` (inside `upload-pages-artifact@v4`), and `deploy-pages@v4` all being force-run on Node 24 despite targeting Node 20. The timeout was initially assumed transient (the custom domain `srikumar.design/Lumen-AI-DS/` has served successfully before, per an earlier changelog entry) — **recurred on a second, independent run same day**, with the log showing the deployment genuinely stuck at `Current status: deployment_in_progress` before the action gave up and force-cancelled it. A single transient GitHub-side blip wouldn't be expected to repeat identically twice in one day.
