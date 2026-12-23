@@ -1,0 +1,703 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-12-23",
+  "package": {
+    "name": "@lumen/patterns",
+    "version": "0.2.0"
+  },
+  "componentRegistry": {
+    "package": "@lumen/ui",
+    "path": "@lumen/ui/component-registry.json",
+    "version": "1.0.0",
+    "registryVersion": "1.3.0"
+  },
+  "peerDependencies": {
+    "@lumen/tokens": "^1.0.0",
+    "@lumen/ui": "^1.0.0",
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "patterns": [
+    {
+      "id": "crud-list-page",
+      "name": "CrudListPage",
+      "description": "CrudListPage page pattern. Written usage guidance is pending; its props, the components it composes, token dependencies, and Storybook reference below are generated from source.",
+      "guidance": {
+        "status": "pending",
+        "useWhen": [],
+        "avoidWhen": []
+      },
+      "import": "import { CrudListPage } from \"@lumen/patterns\";",
+      "source": "packages/patterns/src/CrudListPage.tsx",
+      "api": [
+        {
+          "export": "CrudListPage",
+          "props": [
+            {
+              "name": "columns",
+              "type": "Column<T>[]",
+              "required": true,
+              "description": ""
+            },
+            {
+              "name": "data",
+              "type": "T[]",
+              "required": true,
+              "description": ""
+            },
+            {
+              "name": "onPageChange",
+              "type": "(page: number) => void",
+              "required": true,
+              "description": ""
+            },
+            {
+              "name": "page",
+              "type": "number",
+              "required": true,
+              "description": ""
+            },
+            {
+              "name": "pageCount",
+              "type": "number",
+              "required": true,
+              "description": ""
+            },
+            {
+              "name": "rowKey",
+              "type": "(row: T) => string",
+              "required": true,
+              "description": ""
+            },
+            {
+              "name": "title",
+              "type": "string",
+              "required": true,
+              "description": ""
+            },
+            {
+              "name": "createLabel",
+              "type": "string",
+              "required": false,
+              "description": "",
+              "default": "\"New\""
+            },
+            {
+              "name": "onCreate",
+              "type": "(() => void)",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "onSearch",
+              "type": "((query: string) => void)",
+              "required": false,
+              "description": ""
+            }
+          ],
+          "inherits": []
+        }
+      ],
+      "composes": {
+        "components": [
+          "badge",
+          "button",
+          "card",
+          "container",
+          "data-table",
+          "empty-state",
+          "input",
+          "pagination",
+          "stack"
+        ],
+        "otherExports": [],
+        "patterns": []
+      },
+      "tokens": {
+        "dependencies": [
+          "--color-text-muted",
+          "--color-text-title",
+          "--font-editorial",
+          "--text-headline-sm-line-height",
+          "--text-headline-sm-size",
+          "--text-headline-sm-weight",
+          "--text-label-lg-line-height",
+          "--text-label-lg-size",
+          "--text-label-lg-weight"
+        ],
+        "aliases": []
+      },
+      "storybook": {
+        "status": "verified",
+        "references": [
+          {
+            "path": "packages/patterns/src/CrudListPage.stories.tsx",
+            "status": "verified"
+          }
+        ],
+        "docsId": "patterns-crudlistpage--docs"
+      }
+    },
+    {
+      "id": "settings-page",
+      "name": "SettingsPage",
+      "description": "SettingsPage page pattern. Written usage guidance is pending; its props, the components it composes, token dependencies, and Storybook reference below are generated from source.",
+      "guidance": {
+        "status": "pending",
+        "useWhen": [],
+        "avoidWhen": []
+      },
+      "import": "import { SettingsPage } from \"@lumen/patterns\";",
+      "source": "packages/patterns/src/SettingsPage.tsx",
+      "api": [
+        {
+          "export": "SettingsPage",
+          "props": [
+            {
+              "name": "sections",
+              "type": "SettingsSection[]",
+              "required": true,
+              "description": ""
+            },
+            {
+              "name": "title",
+              "type": "string",
+              "required": true,
+              "description": ""
+            }
+          ],
+          "inherits": []
+        }
+      ],
+      "composes": {
+        "components": [
+          "card",
+          "container",
+          "stack",
+          "tabs"
+        ],
+        "otherExports": [],
+        "patterns": []
+      },
+      "tokens": {
+        "dependencies": [
+          "--color-text-title",
+          "--font-editorial",
+          "--text-headline-sm-line-height",
+          "--text-headline-sm-size",
+          "--text-headline-sm-weight"
+        ],
+        "aliases": []
+      },
+      "storybook": {
+        "status": "verified",
+        "references": [
+          {
+            "path": "packages/patterns/src/SettingsPage.stories.tsx",
+            "status": "verified"
+          }
+        ],
+        "docsId": "patterns-settingspage--docs"
+      }
+    },
+    {
+      "id": "auth-form",
+      "name": "AuthForm",
+      "description": "AuthForm page pattern. Written usage guidance is pending; its props, the components it composes, token dependencies, and Storybook reference below are generated from source.",
+      "guidance": {
+        "status": "pending",
+        "useWhen": [],
+        "avoidWhen": []
+      },
+      "import": "import { AuthForm } from \"@lumen/patterns\";",
+      "source": "packages/patterns/src/AuthForm.tsx",
+      "api": [
+        {
+          "export": "AuthForm",
+          "props": [
+            {
+              "name": "mode",
+              "type": "\"sign-in\" | \"sign-up\"",
+              "required": false,
+              "description": "",
+              "default": "\"sign-in\""
+            },
+            {
+              "name": "onSubmit",
+              "type": "((e: FormEvent<HTMLFormElement>) => void)",
+              "required": false,
+              "description": ""
+            }
+          ],
+          "inherits": []
+        }
+      ],
+      "composes": {
+        "components": [
+          "button",
+          "card",
+          "form-field",
+          "input",
+          "stack",
+          "text-link"
+        ],
+        "otherExports": [],
+        "patterns": []
+      },
+      "tokens": {
+        "dependencies": [
+          "--color-background-subtle",
+          "--color-text-muted",
+          "--color-text-title",
+          "--text-body-sm-line-height",
+          "--text-body-sm-size",
+          "--text-body-sm-weight",
+          "--text-headline-sm-line-height",
+          "--text-headline-sm-size",
+          "--text-headline-sm-weight"
+        ],
+        "aliases": []
+      },
+      "storybook": {
+        "status": "verified",
+        "references": [
+          {
+            "path": "packages/patterns/src/AuthForm.stories.tsx",
+            "status": "verified"
+          }
+        ],
+        "docsId": "patterns-authform--docs"
+      }
+    },
+    {
+      "id": "dashboard-page",
+      "name": "DashboardPage",
+      "description": "DashboardPage page pattern. Written usage guidance is pending; its props, the components it composes, token dependencies, and Storybook reference below are generated from source.",
+      "guidance": {
+        "status": "pending",
+        "useWhen": [],
+        "avoidWhen": []
+      },
+      "import": "import { DashboardPage } from \"@lumen/patterns\";",
+      "source": "packages/patterns/src/DashboardPage.tsx",
+      "api": [
+        {
+          "export": "DashboardPage",
+          "props": [
+            {
+              "name": "metrics",
+              "type": "MetricCard[]",
+              "required": true,
+              "description": ""
+            },
+            {
+              "name": "title",
+              "type": "string",
+              "required": true,
+              "description": ""
+            },
+            {
+              "name": "actions",
+              "type": "ReactNode",
+              "required": false,
+              "description": "New, optional — see `PageHeader`."
+            },
+            {
+              "name": "breadcrumbs",
+              "type": "PageHeaderBreadcrumb[]",
+              "required": false,
+              "description": "New, optional — see `PageHeader`."
+            },
+            {
+              "name": "children",
+              "type": "ReactNode",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "description",
+              "type": "string",
+              "required": false,
+              "description": "New, optional — see `PageHeader`."
+            }
+          ],
+          "inherits": []
+        }
+      ],
+      "composes": {
+        "components": [
+          "container",
+          "grid",
+          "kpi-card",
+          "page-header",
+          "stack"
+        ],
+        "otherExports": [],
+        "patterns": []
+      },
+      "tokens": {
+        "dependencies": [],
+        "aliases": []
+      },
+      "storybook": {
+        "status": "verified",
+        "references": [
+          {
+            "path": "packages/patterns/src/DashboardPage.stories.tsx",
+            "status": "verified"
+          }
+        ],
+        "docsId": "patterns-dashboardpage--docs"
+      }
+    },
+    {
+      "id": "enterprise-login-page",
+      "name": "EnterpriseLoginPage",
+      "description": "EnterpriseLoginPage page pattern. Written usage guidance is pending; its props, the components it composes, token dependencies, and Storybook reference below are generated from source.",
+      "guidance": {
+        "status": "pending",
+        "useWhen": [],
+        "avoidWhen": []
+      },
+      "import": "import { EnterpriseLoginPage } from \"@lumen/patterns\";",
+      "source": "packages/patterns/src/EnterpriseLoginPage.tsx",
+      "api": [
+        {
+          "export": "EnterpriseLoginPage",
+          "props": [
+            {
+              "name": "complianceBadges",
+              "type": "string[]",
+              "required": false,
+              "description": "e.g. `[\"SOC 2 Type II\", \"ISO 27001\", \"GDPR\", \"HIPAA\"]`. Omit to hide the row.",
+              "default": "[\"SOC 2 Type II\", \"ISO 27001\", \"GDPR\", \"HIPAA\"]"
+            },
+            {
+              "name": "dataResidencyNote",
+              "type": "string",
+              "required": false,
+              "description": "e.g. `\"Data residency: EU (Frankfurt) · Tenant lumen-nw-eu-1\"`. Omit to hide the row."
+            },
+            {
+              "name": "heroDescription",
+              "type": "string",
+              "required": false,
+              "description": "",
+              "default": "\"Contract intelligence, support copilots, and knowledge search — governed, auditable, and running inside your own security perimeter.\""
+            },
+            {
+              "name": "heroTitle",
+              "type": "string",
+              "required": false,
+              "description": "",
+              "default": "\"The intelligence layer for the work your enterprise already does.\""
+            },
+            {
+              "name": "initialScreen",
+              "type": "\"sign-in\" | \"passkey\" | \"mfa\" | \"done\"",
+              "required": false,
+              "description": "Which of the 4 screens to render first. Defaults to `\"sign-in\"` — an entry point for Storybook/tests to preview the other screens directly, not something a real integration needs to set.",
+              "default": "\"sign-in\""
+            },
+            {
+              "name": "lastSignIn",
+              "type": "string",
+              "required": false,
+              "description": "e.g. `\"Last signed in 3 days ago · Bengaluru, IN · Chrome on macOS\"`. Omit to hide."
+            },
+            {
+              "name": "logo",
+              "type": "ReactNode",
+              "required": false,
+              "description": "Rendered in the desktop hero panel and the compact mobile/tablet header. Defaults to `LumenLogo`."
+            },
+            {
+              "name": "onComplete",
+              "type": "(() => void)",
+              "required": false,
+              "description": "Called once the internal state machine reaches the \"Signed in\" screen — whether via passkey or MFA. The natural point for a composing pattern to advance to whatever comes after login."
+            },
+            {
+              "name": "onSsoSignIn",
+              "type": "((provider: EnterpriseLoginSsoProvider) => void)",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "onStartPasskey",
+              "type": "(() => boolean | void | Promise<boolean | void>)",
+              "required": false,
+              "description": "Called when the passkey ceremony should start. Return `false` to fall back to the sign-in screen; anything else is treated as success and advances to \"Signed in\"."
+            },
+            {
+              "name": "onSubmitCredentials",
+              "type": "((email: string, password: string) => void | EnterpriseLoginCredentialResult | Promise<void | EnterpriseLoginCredentialResult>)",
+              "required": false,
+              "description": "Called on email/password submit. Return `{ success: false, error }` to show the inline error and stay on this screen; anything else advances to MFA. Omitted entirely, the form has nothing to submit to."
+            },
+            {
+              "name": "onVerifyMfaCode",
+              "type": "((code: string) => boolean | void | Promise<boolean | void>)",
+              "required": false,
+              "description": "Called once all 6 MFA digits are entered. Return `false` to stay on this screen; anything else advances to \"Signed in\"."
+            },
+            {
+              "name": "orgName",
+              "type": "string",
+              "required": false,
+              "description": "Organization the \"Signed in\" screen hands off to.",
+              "default": "\"your workspace\""
+            },
+            {
+              "name": "recentWorkspaces",
+              "type": "EnterpriseLoginWorkspace[]",
+              "required": false,
+              "description": "",
+              "default": "[]"
+            },
+            {
+              "name": "region",
+              "type": "string",
+              "required": false,
+              "description": "",
+              "default": "\"EU (Frankfurt)\""
+            },
+            {
+              "name": "ssoProviders",
+              "type": "EnterpriseLoginSsoProvider[]",
+              "required": false,
+              "description": "",
+              "default": "[\"microsoft\", \"google\", \"okta\"]"
+            },
+            {
+              "name": "statusHref",
+              "type": "string",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "statusText",
+              "type": "string",
+              "required": false,
+              "description": "Paired with `statusHref` for the hero panel's live-status row. Omit either to hide the row."
+            },
+            {
+              "name": "userName",
+              "type": "string",
+              "required": false,
+              "description": "Name used in \"Welcome back, {name}!\" — camelCase/PascalCase values are split into words for display (e.g. \"JohnDoe\" -> \"John Doe\"); anything else (already space-separated, an email address, etc.) renders as-is.",
+              "default": "\"there\""
+            }
+          ],
+          "inherits": []
+        }
+      ],
+      "composes": {
+        "components": [
+          "button",
+          "checkbox",
+          "input",
+          "lumen-logo",
+          "text-link"
+        ],
+        "otherExports": [
+          "CheckCircleFilledIcon",
+          "ChevronLeftIcon",
+          "EyeIcon",
+          "EyeOffIcon",
+          "FingerprintPatternIcon",
+          "KeyIcon",
+          "LmAisymbolIcon",
+          "ScanQrCodeIcon"
+        ],
+        "patterns": []
+      },
+      "tokens": {
+        "dependencies": [
+          "--color-auth-hero-badge-border",
+          "--color-auth-hero-badge-text",
+          "--color-auth-hero-divider",
+          "--color-auth-hero-status-dot",
+          "--color-auth-hero-text-body",
+          "--color-auth-hero-text-caption",
+          "--color-auth-hero-text-label",
+          "--color-auth-hero-text-title",
+          "--color-background-app",
+          "--color-background-default",
+          "--color-background-subtle",
+          "--color-border-default",
+          "--color-button-secondary-bg",
+          "--color-button-secondary-border",
+          "--color-button-secondary-on-action",
+          "--color-lumen-gray-100",
+          "--color-lumen-gray-200",
+          "--color-lumen-gray-600",
+          "--color-neutral-white",
+          "--color-primary-500",
+          "--color-primary-500-a8",
+          "--color-primary-900",
+          "--color-status-error",
+          "--color-text-body",
+          "--color-text-brand",
+          "--color-text-inverse",
+          "--color-text-muted",
+          "--color-text-primary",
+          "--color-text-secondary",
+          "--color-text-title",
+          "--font-brand",
+          "--font-editorial",
+          "--font-mono",
+          "--radius-button",
+          "--radius-full",
+          "--radius-lg",
+          "--radius-md",
+          "--radius-pill",
+          "--shadow-elevation-sm",
+          "--spacing-10",
+          "--spacing-12",
+          "--spacing-14",
+          "--spacing-16",
+          "--spacing-2",
+          "--spacing-20",
+          "--spacing-24",
+          "--spacing-28",
+          "--spacing-32",
+          "--spacing-34",
+          "--spacing-4",
+          "--spacing-40",
+          "--spacing-56",
+          "--spacing-6",
+          "--spacing-8",
+          "--text-app-caption-line-height",
+          "--text-app-caption-size",
+          "--text-app-caption-weight",
+          "--text-body-md-line-height",
+          "--text-body-md-size",
+          "--text-body-md-weight",
+          "--text-body-sm-line-height",
+          "--text-body-sm-size",
+          "--text-body-sm-weight",
+          "--text-body-xs-line-height",
+          "--text-body-xs-size",
+          "--text-body-xs-weight",
+          "--text-headline-lg-line-height",
+          "--text-headline-lg-size",
+          "--text-headline-lg-weight",
+          "--text-headline-md-line-height",
+          "--text-headline-md-size",
+          "--text-headline-md-weight",
+          "--text-headline-sm-line-height",
+          "--text-headline-sm-size",
+          "--text-headline-sm-weight",
+          "--text-label-md-line-height",
+          "--text-label-md-size",
+          "--text-label-md-weight",
+          "--text-title-md-line-height",
+          "--text-title-md-size",
+          "--text-title-md-weight"
+        ],
+        "aliases": [
+          "--radius"
+        ]
+      },
+      "storybook": {
+        "status": "verified",
+        "references": [
+          {
+            "path": "packages/patterns/src/EnterpriseLoginPage.stories.tsx",
+            "status": "verified"
+          }
+        ],
+        "docsId": "patterns-enterpriseloginpage--docs"
+      }
+    },
+    {
+      "id": "data-extraction-onboarding-page",
+      "name": "DataExtractionOnboardingPage",
+      "description": "DataExtractionOnboardingPage page pattern. Written usage guidance is pending; its props, the components it composes, token dependencies, and Storybook reference below are generated from source.",
+      "guidance": {
+        "status": "pending",
+        "useWhen": [],
+        "avoidWhen": []
+      },
+      "import": "import { DataExtractionOnboardingPage } from \"@lumen/patterns\";",
+      "source": "packages/patterns/src/DataExtractionOnboardingPage.tsx",
+      "api": [
+        {
+          "export": "DataExtractionOnboardingPage",
+          "props": [
+            {
+              "name": "className",
+              "type": "string",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "initialStep",
+              "type": "\"login\" | \"upload\" | \"progress\"",
+              "required": false,
+              "description": "Preview/testing entry point — which step to render first. Defaults to `\"login\"`; a real integration should always start there. `\"progress\"` has no files to show on its own, so it starts at the upload step, same as `\"upload\"`."
+            },
+            {
+              "name": "loginProps",
+              "type": "Omit<EnterpriseLoginPageProps, \"onComplete\" | \"initialScreen\">",
+              "required": false,
+              "description": "Passed straight through to the login screen (everything except `onComplete`/`initialScreen`, which this pattern owns)."
+            },
+            {
+              "name": "onProjectCreated",
+              "type": "((files: File[]) => void | Promise<void>)",
+              "required": false,
+              "description": "Called once every selected file has finished (simulated) uploading and \"Create Project\" is clicked. Given the real `File[]` that were dropped/selected. Rejecting the returned promise surfaces the \"creation failed\" recovery state."
+            }
+          ],
+          "inherits": []
+        }
+      ],
+      "composes": {
+        "components": [
+          "file-upload-flow",
+          "lumen-logo"
+        ],
+        "otherExports": [
+          "cn"
+        ],
+        "patterns": [
+          "EnterpriseLoginPage"
+        ]
+      },
+      "tokens": {
+        "dependencies": [
+          "--color-background-app",
+          "--color-background-default",
+          "--color-border-default",
+          "--color-text-inverse",
+          "--color-text-muted",
+          "--color-text-primary",
+          "--duration-slow",
+          "--easing-enter",
+          "--font-brand",
+          "--radius-full",
+          "--spacing-12",
+          "--spacing-16",
+          "--spacing-32",
+          "--spacing-8",
+          "--text-label-md-line-height",
+          "--text-label-md-size",
+          "--text-label-md-weight"
+        ],
+        "aliases": []
+      },
+      "storybook": {
+        "status": "verified",
+        "references": [
+          {
+            "path": "packages/patterns/src/DataExtractionOnboardingPage.stories.tsx",
+            "status": "verified"
+          }
+        ],
+        "docsId": "patterns-dataextractiononboardingpage--docs"
+      }
+    }
+  ]
+}

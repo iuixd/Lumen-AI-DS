@@ -9,6 +9,7 @@ These links track the `main` branch. In a product repository, read `node_modules
 ## Read before writing UI
 
 - [Component registry](https://raw.githubusercontent.com/iuixd/Lumen-AI-DS/main/packages/ui/component-registry.json): every component family with its import statement, every exported component's props (types with allowed values, defaults, deprecations, library origin), the DOM element it renders, the tokens its styles use, and its Storybook story. Generated from TypeScript source and compiled styles.
+- [Pattern registry](https://raw.githubusercontent.com/iuixd/Lumen-AI-DS/main/packages/patterns/pattern-registry.json): every `@lumen/patterns` page with its import statement, props, the component families (registry ids) and other patterns it composes, the tokens its styles use, and its Storybook story. Ships in `@lumen/patterns`, so it matches the installed patterns version.
 - [Token map](https://raw.githubusercontent.com/iuixd/Lumen-AI-DS/main/packages/tokens/dist/token-map.json): every design token with its CSS variable, light and dark values, and the Tailwind classes that apply it. Read its `usage` notes first.
 - [DTCG tokens](https://raw.githubusercontent.com/iuixd/Lumen-AI-DS/main/packages/tokens/dist/dtcg/lumen.resolver.json): the same tokens in the Design Tokens Community Group (DTCG) 2025.10 format, for design tools and token pipelines. The resolver document selects the light or dark theme and the desktop, tablet, or mobile viewport; each token's `$extensions["com.lumen"].cssVariable` names the CSS variable to use in code.
 - [Storybook](https://iuixd.github.io/Lumen-AI-DS/) and its [story index](https://iuixd.github.io/Lumen-AI-DS/index.json): rendered examples of every component.
@@ -120,9 +121,9 @@ These links track the `main` branch. In a product repository, read `node_modules
 
 ## Patterns (`@lumen/patterns`)
 
-- `CrudListPage`
-- `SettingsPage`
-- `AuthForm`
-- `DashboardPage`
-- `EnterpriseLoginPage`
-- `DataExtractionOnboardingPage`
+- `CrudListPage` (crud-list-page); composes badge, button, card, container, data-table, empty-state, input, pagination, stack — [docs](https://iuixd.github.io/Lumen-AI-DS/?path=/docs/patterns-crudlistpage--docs)
+- `SettingsPage` (settings-page); composes card, container, stack, tabs — [docs](https://iuixd.github.io/Lumen-AI-DS/?path=/docs/patterns-settingspage--docs)
+- `AuthForm` (auth-form); composes button, card, form-field, input, stack, text-link — [docs](https://iuixd.github.io/Lumen-AI-DS/?path=/docs/patterns-authform--docs)
+- `DashboardPage` (dashboard-page); composes container, grid, kpi-card, page-header, stack — [docs](https://iuixd.github.io/Lumen-AI-DS/?path=/docs/patterns-dashboardpage--docs)
+- `EnterpriseLoginPage` (enterprise-login-page); composes button, checkbox, input, lumen-logo, text-link — [docs](https://iuixd.github.io/Lumen-AI-DS/?path=/docs/patterns-enterpriseloginpage--docs)
+- `DataExtractionOnboardingPage` (data-extraction-onboarding-page); composes file-upload-flow, lumen-logo; uses the EnterpriseLoginPage pattern — [docs](https://iuixd.github.io/Lumen-AI-DS/?path=/docs/patterns-dataextractiononboardingpage--docs)

@@ -7,6 +7,7 @@ import * as storiesCheck from "./checks/stories.mjs";
 import * as figmaCheck from "./checks/figma.mjs";
 import * as tokensCheck from "./checks/tokens.mjs";
 import * as dtcgCheck from "./checks/dtcg.mjs";
+import * as patternsCheck from "./checks/patterns.mjs";
 import { loadDtcg } from "./load-dtcg.mjs";
 
 /** Version of the `--json` report shape; bump on any breaking change to it. */
@@ -17,7 +18,8 @@ export const checks = [
   storiesCheck,
   figmaCheck,
   tokensCheck,
-  dtcgCheck
+  dtcgCheck,
+  patternsCheck
 ];
 const levels = ["error", "warning", "unverifiable", "info"];
 
@@ -82,14 +84,26 @@ export function formatReport(report, { verbose = false } = {}) {
 }
 
 export async function main(argv = process.argv.slice(2)) {
-  const { registry, root, serialized, supportMatrix, usage, llms } =
-    await import("../build-component-registry.mjs");
+  const {
+    registry,
+    root,
+    serialized,
+    supportMatrix,
+    usage,
+    llms,
+    patternRegistry,
+    patternSerialized,
+    patternUsage
+  } = await import("../build-component-registry.mjs");
   const context = createRepositoryContext(root, {
     registry,
     serialized,
     supportMatrix,
     tokenUsage: usage,
     llms,
+    patternRegistry,
+    patternSerialized,
+    patternUsage,
     dtcg: await loadDtcg(root)
   });
   const report = runConformance(context);

@@ -140,8 +140,8 @@ Lumen is an AI-ready design system: each release ships machine-readable
 descriptions of itself for coding agents and design generators in product
 repositories. All of them are generated; never edit them by hand.
 
-- `packages/ui/component-registry.json`, `packages/ui/llms.txt`, and
-  `packages/storybook/public/llms.txt` come from
+- `packages/ui/component-registry.json`, `packages/patterns/pattern-registry.json`,
+  `packages/ui/llms.txt`, and `packages/storybook/public/llms.txt` come from
   `registry/components/catalog.json` and the source via
   `pnpm registry:build` (`scripts/build-component-registry.mjs`,
   `scripts/registry/*.mjs`).

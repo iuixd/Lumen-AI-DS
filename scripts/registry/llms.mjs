@@ -29,14 +29,22 @@ export function storyTitle(root, reference) {
   return readFileSync(path, "utf8").match(/\btitle:\s*["'`]([^"'`]+)["'`]/)?.[1] ?? null;
 }
 
-export function renderLlms(root, registry, variant) {
+export function renderLlms(root, registry, variant, patternRegistry) {
   const web = variant === "web";
   const version = (name) => registry.packages.find((item) => item.name === name)?.version;
   const file = (packagePath, repoPath) => (web ? `${RAW}/${repoPath}` : packagePath);
-  const patternsIndex = readFileSync(resolve(root, "packages/patterns/src/index.ts"), "utf8");
-  const patterns = [...patternsIndex.matchAll(/export \* from "\.\/(\w+)"/g)].map(
-    (match) => match[1]
-  );
+  const patternEntry = (pattern) => {
+    const uses = pattern.composes.components.length
+      ? `; composes ${pattern.composes.components.join(", ")}`
+      : "";
+    const patterns = pattern.composes.patterns.length
+      ? `; uses the ${pattern.composes.patterns.join(", ")} pattern`
+      : "";
+    const docs = pattern.storybook.docsId
+      ? ` — [docs](${STORYBOOK}/?path=/docs/${pattern.storybook.docsId})`
+      : "";
+    return `- \`${pattern.name}\` (${pattern.id})${uses}${patterns}${docs}`;
+  };
 
   const entry = (component) => {
     const react = component.implementations.react;
@@ -63,6 +71,7 @@ export function renderLlms(root, registry, variant) {
 ${web ? `These links track the \`main\` branch. In a product repository, read \`node_modules/@lumen/ui/llms.txt\` instead: it matches the version the product installed.\n\n` : ""}## Read before writing UI
 
 - [Component registry](${file("node_modules/@lumen/ui/component-registry.json", "packages/ui/component-registry.json")}): every component family with its import statement, every exported component's props (types with allowed values, defaults, deprecations, library origin), the DOM element it renders, the tokens its styles use, and its Storybook story. Generated from TypeScript source and compiled styles.
+- [Pattern registry](${file("node_modules/@lumen/patterns/pattern-registry.json", "packages/patterns/pattern-registry.json")}): every \`@lumen/patterns\` page with its import statement, props, the component families (registry ids) and other patterns it composes, the tokens its styles use, and its Storybook story. Ships in \`@lumen/patterns\`, so it matches the installed patterns version.
 - [Token map](${file("node_modules/@lumen/tokens/dist/token-map.json", "packages/tokens/dist/token-map.json")}): every design token with its CSS variable, light and dark values, and the Tailwind classes that apply it. Read its \`usage\` notes first.
 - [DTCG tokens](${file("node_modules/@lumen/tokens/dist/dtcg/lumen.resolver.json", "packages/tokens/dist/dtcg/lumen.resolver.json")}): the same tokens in the Design Tokens Community Group (DTCG) 2025.10 format, for design tools and token pipelines. The resolver document selects the light or dark theme and the desktop, tablet, or mobile viewport; each token's \`$extensions["com.lumen"].cssVariable\` names the CSS variable to use in code.
 - [Storybook](${STORYBOOK}/) and its [story index](${STORYBOOK}/index.json): rendered examples of every component.
@@ -84,6 +93,6 @@ ${sections.join("\n\n")}
 
 ## Patterns (\`@lumen/patterns\`)
 
-${patterns.map((name) => `- \`${name}\``).join("\n")}
+${patternRegistry.patterns.map(patternEntry).join("\n")}
 `;
 }

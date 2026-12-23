@@ -196,6 +196,31 @@ try {
       `@lumen/patterns pages server-render (${renderedPages}/${pages.length})`,
       patternProblems
     );
+
+    // The pattern registry shipped in @lumen/patterns describes this install.
+    const patternRegistry = JSON.parse(
+      readFileSync(join(packageDir("@lumen/patterns"), "pattern-registry.json"), "utf8")
+    );
+    const registryProblems = [];
+    const patternsVersion = manifestOf("@lumen/patterns").version;
+    if (patternRegistry.package.version !== patternsVersion)
+      registryProblems.push(
+        `records @lumen/patterns ${patternRegistry.package.version}, installed ${patternsVersion}`
+      );
+    const listed = patternRegistry.patterns.flatMap((pattern) =>
+      pattern.api.map((item) => item.export)
+    );
+    for (const name of pages)
+      if (!listed.includes(name)) registryProblems.push(`${name} is not in the pattern registry`);
+    for (const name of listed)
+      if (!pages.includes(name)) registryProblems.push(`${name} is registered but not exported`);
+    for (const pattern of patternRegistry.patterns)
+      for (const family of pattern.composes.components)
+        if (!families.has(family))
+          registryProblems.push(
+            `${pattern.id}: composes ${family}, not in the installed component registry`
+          );
+    check(`pattern registry matches @lumen/patterns (${listed.length} pages)`, registryProblems);
   }
 } catch (error) {
   check("contract check ran", [String(error.stack ?? error.message)]);

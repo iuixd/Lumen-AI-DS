@@ -33,10 +33,12 @@ React-only, like the rest of Lumen.
 
 ## AI-ready
 
-Patterns are listed in `@lumen/ui/llms.txt`, the entry point AI coding agents
-read before generating UI. Each pattern composes `@lumen/ui` components
-whose props and token dependencies are in `@lumen/ui/component-registry.json`.
-See the root README's "AI-ready design system" section.
+`@lumen/patterns/pattern-registry.json` describes every pattern for AI coding
+agents: its import, props, the `@lumen/ui` component families it composes
+(ids in `@lumen/ui/component-registry.json`), the tokens its styles use, and
+its Storybook page. It is generated from source and matches this package's
+version. Patterns are also listed in `@lumen/ui/llms.txt`, the entry point
+agents read first. See the root README's "AI-ready design system" section.
 
 ## Storybook
 

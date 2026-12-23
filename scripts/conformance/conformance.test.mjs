@@ -2,6 +2,9 @@ import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import {
   llms,
+  patternRegistry,
+  patternSerialized,
+  patternUsage,
   registry,
   root,
   serialized,
@@ -16,6 +19,7 @@ import * as storiesCheck from "./checks/stories.mjs";
 import * as figmaCheck from "./checks/figma.mjs";
 import * as tokensCheck from "./checks/tokens.mjs";
 import * as dtcgCheck from "./checks/dtcg.mjs";
+import * as patternsCheck from "./checks/patterns.mjs";
 import { loadDtcg } from "./load-dtcg.mjs";
 
 const dtcg = await loadDtcg(root);
@@ -29,6 +33,9 @@ const repository = (registryOverride = registry) =>
     supportMatrix,
     tokenUsage: usage,
     llms,
+    patternRegistry,
+    patternSerialized,
+    patternUsage,
     dtcg
   });
 
@@ -322,6 +329,89 @@ describe("dtcg check", () => {
     const variables = dtcgCheck.cssBlocks(repository().read(dtcgCheck.CSS_PATH)).root.size;
     for (const { tokens: set } of dtcg.permutations)
       assert.equal(Object.keys(set).length, variables);
+  });
+});
+
+describe("patterns check", () => {
+  const packages = [
+    { name: "@lumen/ui", version: "1.0.0" },
+    { name: "@lumen/patterns", version: "0.2.0" }
+  ];
+  const pattern = (overrides = {}) => ({
+    id: "page",
+    name: "Page",
+    source: "packages/patterns/src/Page.tsx",
+    api: [{ export: "Page", props: [] }],
+    composes: { components: ["card"], otherExports: [], patterns: [] },
+    ...overrides
+  });
+  const context = (
+    patterns,
+    { files = {}, patternsVersion = "0.2.0", usage = new Map() } = {}
+  ) => ({
+    ...createMemoryContext(
+      {
+        "packages/patterns/src/index.ts": 'export * from "./Page";\nexport * from "./Other";\n',
+        "packages/patterns/src/Page.tsx": "export function Page() { return null; }\n",
+        // Minimal fixtures; the repository suite validates the real schema.
+        [patternsCheck.PATTERN_SCHEMA_PATH]: "{}",
+        ...files
+      },
+      {
+        registry: {
+          schemaVersion: "test",
+          registryVersion: "test",
+          packages,
+          components: [{ id: "card" }]
+        },
+        patternRegistry: {
+          package: { name: "@lumen/patterns", version: patternsVersion },
+          componentRegistry: { version: "1.0.0" },
+          patterns
+        },
+        patternUsage: usage
+      }
+    )
+  });
+
+  it("errors on an unregistered pattern, a missing export, and an unknown family", () => {
+    const messages = errors(
+      patternsCheck.run(
+        context([
+          pattern({
+            api: [{ export: "Missing", props: [] }],
+            composes: { components: ["nope"], otherExports: [], patterns: [] }
+          })
+        ])
+      )
+    );
+    assert.deepEqual(messages, [
+      "packages/patterns/pattern-registry.json is missing; run corepack pnpm registry:build",
+      "Other is exported by @lumen/patterns but not registered",
+      "packages/patterns/src/Page.tsx does not export Missing",
+      "composes nope, which is not a registered component family"
+    ]);
+  });
+
+  it("errors on a version mismatch and an unresolved token, and is unverifiable without data", () => {
+    const usage = new Map([["page", { unresolved: ["--gone"] }]]);
+    const messages = errors(
+      patternsCheck.run(
+        context([pattern()], {
+          files: {
+            "packages/patterns/pattern-registry.json": "{}",
+            "packages/patterns/src/index.ts": 'export * from "./Page";\n'
+          },
+          patternsVersion: "0.1.0",
+          usage
+        })
+      )
+    );
+    assert.deepEqual(messages, [
+      "records @lumen/patterns 0.1.0, package is 0.2.0",
+      "references --gone, which no token or bridge alias defines"
+    ]);
+    assert.equal(patternsCheck.run(memory({}, []))[0].level, "unverifiable");
   });
 });
 
