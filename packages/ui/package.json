@@ -6,14 +6,52 @@
   "type": "module",
   "main": "./src/index.ts",
   "types": "./src/index.ts",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "files": [
+    "dist",
+    "src",
+    "!src/**/*.test.ts",
+    "!src/**/*.test.tsx",
+    "!src/**/*.stories.tsx",
+    "!src/**/*.mdx",
+    "README.md",
+    "CHANGELOG.md",
+    "!src/icons/svg"
+  ],
   "exports": {
-    ".": "./src/index.ts",
-    "./lib/cn": "./src/lib/cn.ts",
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    },
+    "./lib/cn": {
+      "types": "./src/lib/cn.ts",
+      "default": "./src/lib/cn.ts"
+    },
     "./shadcn.css": "./src/styles/shadcn-lumen-bridge.css",
     "./tailwind-preset": "./src/styles/tailwind-preset.cjs",
-    "./fonts.css": "./src/styles/fonts.css"
+    "./fonts.css": "./src/styles/fonts.css",
+    "./package.json": "./package.json"
   },
-  "sideEffects": false,
+  "publishConfig": {
+    "main": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "./lib/cn": {
+        "types": "./dist/lib/cn.d.ts",
+        "default": "./dist/lib/cn.js"
+      },
+      "./shadcn.css": "./dist/styles/shadcn-lumen-bridge.css",
+      "./tailwind-preset": "./dist/styles/tailwind-preset.cjs",
+      "./fonts.css": "./dist/styles/fonts.css",
+      "./package.json": "./package.json"
+    }
+  },
   "peerDependencies": {
     "@lumen/tokens": "^1.0.0",
     "react": ">=18",
@@ -81,6 +119,7 @@
     "vitest": "^2.0.5"
   },
   "scripts": {
+    "build": "node ../../scripts/build-package.mjs --copy assets --copy styles",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "icons:import": "node scripts/icons-import.mjs"

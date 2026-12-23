@@ -54,6 +54,32 @@ just means adding a publish step back into `release.yml` and an
 `NPM_TOKEN`/`GITHUB_TOKEN`-scoped secret; the changesets flow itself doesn't
 change.
 
+## Package builds and packed output
+
+Each shipped package has two shapes:
+
+- **Source shape (Git and workspace installs).** `exports` points at
+  `src/` for `@lumen/ui` and `@lumen/patterns`, so a product installing from
+  Git, or a workspace package, needs no build step. pnpm applies each
+  package's `files` list to Git installs, so tests, stories, MDX docs, and
+  `@lumen/ui`'s `src/icons/svg` sources are not downloaded. `@lumen/tokens`
+  always resolves to its committed `dist/`.
+- **Packed shape (tarballs from `pnpm pack`, and any future registry
+  publish).** `publishConfig` replaces `main`, `types`, and `exports` with
+  `dist/` targets: ESM JavaScript, `.d.ts` declarations, declaration maps,
+  and source maps, one file per source module. `src/` ships alongside so the
+  maps resolve. Git installs ignore `publishConfig`.
+
+| Command                        | What it does                                                                                                                                                                                                                                                                                                        |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `corepack pnpm build:packages` | Builds `tokens` (its generator), then `ui` and `patterns` with `scripts/build-package.mjs` (`tsc -p tsconfig.build.json`, copies runtime CSS, the Tailwind preset, and SVG assets, and makes relative specifiers explicit, such as `./Button.js`).                                                                  |
+| `corepack pnpm pack:check`     | Runs `build:packages`, packs each package, and checks the tarball: no `workspace:` ranges, every entry point present and compiled, no tests or stories, every import, asset, and source-map source present, publint clean, and attw (`esm-only` profile) clean for JavaScript entry points. CI runs it on every PR. |
+
+`sideEffects` is `["**/*.css"]` for `@lumen/tokens` and `@lumen/ui`, so
+bundlers keep CSS imports while tree-shaking JavaScript, and `false` for
+`@lumen/patterns`. The packages are ESM only. `"use client"` directives are
+not yet applied consistently. P1.03 adds them with a Next.js consumer test.
+
 ## Propagating updates to consuming products
 
 1. A release lands on `main`, the Version Packages PR is merged, and the

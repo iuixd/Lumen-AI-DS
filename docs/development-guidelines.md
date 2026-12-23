@@ -240,6 +240,11 @@ tokens.d.ts
 tailwind-theme.ts
 ```
 
+This repo's actual `@lumen/tokens` outputs are `dist/css/variables.css`,
+`dist/tailwind-preset.cjs`, and `dist/index.js` with `dist/index.d.ts`. They
+are committed, and CI fails if they differ from a fresh build. See
+`packages/tokens/README.md`.
+
 ## 6.3 Rules
 
 - Do not hardcode values where a token exists.

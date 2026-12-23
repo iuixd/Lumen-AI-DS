@@ -834,7 +834,7 @@ structure. `packages/tokens/src/` is flat per-domain JSON files (no
 `themes/light.json`/`dark.json` split — light/dark live side by side inside
 each file's own semantic-color entries; no `components/` subfolder), and the
 real generated outputs are `dist/css/variables.css`, `dist/tailwind-
-preset.cjs`, and `dist/index.ts` — see `packages/tokens/README.md` for the
+preset.cjs`, and `dist/index.js` with `dist/index.d.ts` — see `packages/tokens/README.md` for the
 current, authoritative file list and consumption instructions. Likewise, the
 CSS example below uses illustrative `--lumen-*` names; this repo's real
 variables drop that prefix (`--spacing-16`, `--radius-lg`, `--color-button-

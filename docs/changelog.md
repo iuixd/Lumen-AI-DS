@@ -38,6 +38,15 @@ Use the following headings for every release:
 
 ### Added
 
+- Standardized package build output and metadata (P1.01).
+  - Source: direct user-approved enterprise-readiness remediation task; not a Figma-sourced change.
+  - Previous: no package had compiled output, `.d.ts` declarations, or source maps. `@lumen/ui` and `@lumen/patterns` exported raw `.ts`/`.tsx` source, and `@lumen/tokens` exported a TypeScript file from `dist/index.ts`. `@lumen/ui` declared `"sideEffects": false` while exporting CSS, so a bundler could drop `import "@lumen/ui/fonts.css"`. No package had a `types` export condition; `@lumen/ui` and `@lumen/patterns` had no `files` list, and `@lumen/patterns` had no `exports` map.
+  - Current: `corepack pnpm build:packages` compiles `@lumen/ui` and `@lumen/patterns` to `dist/` with `scripts/build-package.mjs` (ESM, declarations, declaration maps, source maps, one file per module, explicit `.js` specifiers), and the tokens generator emits `dist/index.js` and `dist/index.d.ts`. `publishConfig` points packed tarballs at `dist/`; Git and workspace installs keep source exports. `sideEffects` is `["**/*.css"]` for tokens and ui and `false` for patterns. Every package has `files`, `types` conditions, and a `./package.json` export. `corepack pnpm pack:check` packs each package and checks the tarball with custom rules, publint, and attw; CI runs it and also fails if committed `tokens/dist` output is stale.
+  - Affects: `scripts/{build-package,pack-check}.mjs` (new), `packages/{ui,patterns}/tsconfig.build.json` (new), `packages/{tokens,ui,patterns}/package.json`, `packages/tokens/scripts/build.mjs`, `packages/tokens/dist/index.{js,d.ts}` (replace `index.ts`), `packages/ui/src/components/internal/dialog.tsx` (relative import), root `package.json`, `pnpm-lock.yaml`, `.gitignore`, `.github/workflows/ci.yml`, `packages/tokens/README.md`, and `docs/{versioning-and-releases,development-guidelines,design-tokens,remediation-tracker}.md`.
+  - Migration: none for Git or workspace consumers. Deep imports of `@lumen/tokens/dist/index.ts` were never exported and do not resolve.
+  - Validation: see `docs/remediation-tracker.md` P1.01.
+  - Changeset: `.changeset/package-build-output.md` (patch for `@lumen/tokens`, `@lumen/ui`, `@lumen/patterns`).
+
 - Made Lumen installable and correctly styled in an external React product app (P0.07).
   - Source: direct user-approved enterprise-readiness remediation task; not a Figma-sourced change.
   - Previous: an app outside the monorepo could not install `@lumen/ui` or `@lumen/patterns` as Git dependencies (`ERR_PNPM_WORKSPACE_PKG_NOT_FOUND`, because both declared internal `workspace:*` dependencies). The README told consumers to `pnpm add @lumen/...`, but the `@lumen` scope is not published. The `create-app` starter built, but its CSS had no shadcn bridge, so `.bg-card`, `.text-card-foreground`, and `--card` were missing and `Card` rendered unstyled. The starter also used `Badge tone="brand"`, which is not a public value. No check exercised an install from outside the repository.
