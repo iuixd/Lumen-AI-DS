@@ -585,10 +585,11 @@ Example:
 - Record every published version in release notes.
 - Tag the release consistently.
 
-Example Git tag:
+Example Git tag (one per package, `<package directory>-v<version>`, created
+by the release workflow):
 
 ```text
-lumen-v1.5.0
+ui-v1.5.0
 ```
 
 ---

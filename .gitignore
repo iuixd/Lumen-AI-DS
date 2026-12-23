@@ -20,3 +20,6 @@ packages/create-app/dist/
 # workspace consumers use src/; see docs/versioning-and-releases.md.
 packages/ui/dist/
 packages/patterns/dist/
+
+# Release tarballs, checksums, and notes from `scripts/release-packages.mjs pack`.
+release/

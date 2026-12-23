@@ -8,15 +8,19 @@
 // quick start.
 //
 // Usage:
-//   node scripts/react-consumer-smoke.mjs [--source <spec>] [--keep]
+//   node scripts/react-consumer-smoke.mjs [--source <spec> | --tarballs] [--keep]
 //
 // --source defaults to this checkout's committed HEAD as
 // `git+file:///<repo>#<sha>` (uncommitted changes are NOT included). CI passes
 // `github:<owner>/<repo>#<sha>` to exercise the real GitHub download path.
+// --tarballs (P1.02) instead builds and packs this checkout's packages, as a
+// GitHub Release does, and installs the example from those .tgz files, so the
+// compiled dist/ package shape is tested as a consumer would install it.
 import { spawnSync } from "node:child_process";
 import {
   appendFileSync,
   cpSync,
+  existsSync,
   mkdtempSync,
   readdirSync,
   readFileSync,
@@ -59,7 +63,10 @@ function defaultSource() {
   return `git+file:///${root.replaceAll("\\", "/").replace(/^\//, "")}#${sha}`;
 }
 
-const source = option("--source") ?? process.env.LUMEN_SOURCE ?? defaultSource();
+const tarballs = args.includes("--tarballs");
+const source = tarballs
+  ? "packed tarballs of this checkout"
+  : (option("--source") ?? process.env.LUMEN_SOURCE ?? defaultSource());
 // Windows can report the temp folder by its 8.3 short name (C:\Users\RUNNER~1
 // on GitHub runners). Vite then resolves some files through the long name, and
 // Node loads React twice ("Invalid hook call"). Use the canonical long path.
@@ -103,13 +110,44 @@ try {
       recursive: true,
       filter: (path) => !/[\\/](node_modules|dist)([\\/]|$)/.test(path)
     });
+    writeFileSync(join(workDir, "render-check.mjs"), renderCheck);
+  });
+
+  if (tarballs)
+    await step("build and pack", () => run("corepack", ["pnpm", "build:packages"], root));
+
+  await step("point at Lumen", () => {
     const manifestPath = join(workDir, "package.json");
     const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
-    for (const name of Object.keys(manifest.dependencies))
-      if (name.startsWith("@lumen/"))
-        manifest.dependencies[name] = `${source}&path:packages/${name.slice("@lumen/".length)}`;
+    const packDir = join(workDir, "lumen-tarballs");
+    for (const name of Object.keys(manifest.dependencies)) {
+      if (!name.startsWith("@lumen/")) continue;
+      const dir = name.slice("@lumen/".length);
+      if (!tarballs) {
+        manifest.dependencies[name] = `${source}&path:packages/${dir}`;
+        continue;
+      }
+      const before = new Set(existsSync(packDir) ? readdirSync(packDir) : []);
+      run(
+        "corepack",
+        ["pnpm", "pack", "--pack-destination", packDir],
+        join(root, "packages", dir),
+        {
+          capture: true
+        }
+      );
+      const tarball = readdirSync(packDir).find(
+        (file) => file.endsWith(".tgz") && !before.has(file)
+      );
+      manifest.dependencies[name] = `file:./lumen-tarballs/${tarball}`;
+    }
     writeFileSync(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`);
-    writeFileSync(join(workDir, "render-check.mjs"), renderCheck);
+    console.log(
+      Object.entries(manifest.dependencies)
+        .filter(([name]) => name.startsWith("@lumen/"))
+        .map(([name, spec]) => `  ${name}: ${spec}`)
+        .join("\n")
+    );
   });
 
   await step("install", () => run("corepack", ["pnpm", "install"], workDir));
@@ -130,6 +168,14 @@ try {
     ["rendered labelled input", html.includes('aria-label="Your name"')],
     ["rendered submit button", html.includes('type="submit"')],
     ["Card class in markup", html.includes("bg-card")],
+    ...(tarballs
+      ? [
+          [
+            "installed compiled dist/",
+            existsSync(join(workDir, "node_modules/@lumen/ui/dist/index.js"))
+          ]
+        ]
+      : []),
     [
       "fonts stylesheet imported first",
       /^\s*@import\s*(?:url\()?["']?https:\/\/fonts\.googleapis\.com/.test(css)
