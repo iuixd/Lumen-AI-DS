@@ -6,6 +6,27 @@ on:
     branches: [main]
 
 jobs:
+  corepack-smoke:
+    name: Corepack smoke (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .node-version
+
+      # Deliberately do not use pnpm/action-setup here. This proves a clean
+      # machine needs only Node/Corepack and the repository packageManager pin.
+      - run: corepack pnpm --version
+      - run: corepack pnpm install --frozen-lockfile
+      - run: corepack pnpm toolchain:verify
+      - run: corepack pnpm registry:validate
+      - run: corepack pnpm typecheck
+
   build-and-test:
     runs-on: ubuntu-latest
     steps:
@@ -17,11 +38,12 @@ jobs:
 
       - uses: actions/setup-node@v6
         with:
-          node-version: 22
+          node-version-file: .node-version
           cache: "pnpm"
 
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
+      - run: pnpm registry:validate
       - run: pnpm typecheck
       - run: pnpm test
       - run: pnpm lint
