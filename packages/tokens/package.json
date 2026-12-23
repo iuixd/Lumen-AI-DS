@@ -4,19 +4,31 @@
   "description": "Lumen design tokens — single source of truth for color, typography, spacing, radius, and elevation. Generated from the Lumen AI Design System Figma library.",
   "license": "Apache-2.0",
   "type": "module",
-  "main": "./dist/index.ts",
-  "types": "./dist/index.ts",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "sideEffects": [
+    "**/*.css"
+  ],
   "files": [
     "dist",
-    "src"
+    "src",
+    "README.md",
+    "CHANGELOG.md"
   ],
   "exports": {
-    ".": "./dist/index.ts",
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
     "./css": "./dist/css/variables.css",
-    "./tailwind-preset": "./dist/tailwind-preset.cjs"
+    "./tailwind-preset": "./dist/tailwind-preset.cjs",
+    "./package.json": "./package.json"
   },
   "scripts": {
     "build": "node scripts/build.mjs",
     "clean": "rm -rf dist"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.4"
   }
 }

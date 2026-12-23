@@ -43,9 +43,13 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
+      # tokens/dist is committed; a stale copy would ship old token values.
+      - name: Confirm committed token output is current
+        run: git diff --exit-code -- packages/tokens/dist
       - run: pnpm conformance
       - run: pnpm conformance:test
       - run: pnpm typecheck
       - run: pnpm test
       - run: pnpm lint
       - run: pnpm build-storybook
+      - run: pnpm pack:check

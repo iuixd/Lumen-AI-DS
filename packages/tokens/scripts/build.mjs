@@ -1,7 +1,8 @@
 // Builds CSS variables, a Tailwind preset, and typed JS/TS exports from the
 // JSON token sources in src/. This is the single build step that keeps
 // design.tokens -> code in sync. Run via `pnpm --filter @lumen/tokens build`.
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, rmSync } from "node:fs";
+import ts from "typescript";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 
@@ -469,6 +470,41 @@ export type IconButtonToken = Exclude<keyof typeof iconButton, "_comment">;
 export type SizeToken = Exclude<keyof typeof size, "_comment">;
 export type OpacityToken = Exclude<keyof typeof opacity, "_comment">;
 `;
-writeFileSync(path.join(distDir, "index.ts"), indexTs);
+// Ship compiled JavaScript plus declarations rather than a .ts file, so any
+// resolver (Node, bundlers, TypeScript's node16/bundler modes) can load it.
+const emitted = compileIndex(indexTs);
+writeFileSync(path.join(distDir, "index.js"), emitted["index.js"]);
+writeFileSync(path.join(distDir, "index.d.ts"), emitted["index.d.ts"]);
+rmSync(path.join(distDir, "index.ts"), { force: true });
 
 console.log("tokens build complete ->", distDir);
+
+/** Compile the generated index module in memory to `index.js` + `index.d.ts`. */
+function compileIndex(source) {
+  const options = {
+    target: ts.ScriptTarget.ES2020,
+    module: ts.ModuleKind.ESNext,
+    lib: ["lib.es2020.d.ts"],
+    strict: true,
+    declaration: true,
+    skipLibCheck: true,
+    newLine: ts.NewLineKind.LineFeed,
+  };
+  const fileName = "index.ts";
+  const host = ts.createCompilerHost(options);
+  const getSourceFile = host.getSourceFile;
+  host.getSourceFile = (name, languageVersion, ...rest) =>
+    name === fileName
+      ? ts.createSourceFile(name, source, languageVersion)
+      : getSourceFile.call(host, name, languageVersion, ...rest);
+  const output = {};
+  host.writeFile = (name, text) => {
+    output[path.basename(name)] = text;
+  };
+  const program = ts.createProgram([fileName], options, host);
+  const diagnostics = [...ts.getPreEmitDiagnostics(program), ...program.emit().diagnostics];
+  if (diagnostics.length > 0) {
+    throw new Error(ts.formatDiagnostics(diagnostics, { getCanonicalFileName: (f) => f, getCurrentDirectory: () => "", getNewLine: () => "\n" }));
+  }
+  return output;
+}
