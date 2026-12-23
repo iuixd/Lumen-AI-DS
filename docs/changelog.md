@@ -361,6 +361,15 @@ Use the following headings for every release:
 
 ### Fixed
 
+- Fixed the Version Packages release pull request failing CI's token-output check.
+  - Source: CI on pull request #79 (`changeset-release/main`), "Confirm committed token output is current".
+  - Previous: `version-packages` ran `changeset version` and `registry:build` but not the tokens build, so after a version bump `packages/tokens/dist/token-map.json` (added in P1.05) still recorded the old `@lumen/tokens` version.
+  - Current: `version-packages` runs `changeset version`, then the tokens build, then `registry:build`.
+  - Affects: root `package.json`, `docs/versioning-and-releases.md`.
+  - Migration: none.
+  - Validation: `version-packages` run on a scratch clone of `main`; the committed-token-output check and conformance passed afterwards.
+  - Changeset: none; release tooling only.
+
 - Fixed the Windows job of the React consumer smoke test (`react-consumer.yml`), failing since P0.07.
   - Source: CI log for pull request `feat/agent-metadata`; reproduced locally.
   - Previous: the script created its work folder under `os.tmpdir()`, which on GitHub's Windows runners is the 8.3 short path `C:\Users\RUNNER~1\...`. Vite resolved some files through the long path `C:\Users\runneradmin\...`, so Node loaded React twice and server rendering failed with "Invalid hook call". Run from a short-path folder locally, the build failed instead, with a mixed short/long relative path.
