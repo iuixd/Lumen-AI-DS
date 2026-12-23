@@ -18,6 +18,7 @@
     "test": "corepack pnpm --filter \"./packages/**\" --if-present run test",
     "storybook": "corepack pnpm --filter @lumen/storybook storybook",
     "build-storybook": "corepack pnpm --filter @lumen/storybook build-storybook",
+    "test:a11y": "corepack pnpm --filter @lumen/storybook test:a11y",
     "registry:build": "node scripts/build-component-registry.mjs --write",
     "registry:validate": "node scripts/validate-component-registry.mjs",
     "conformance": "node scripts/conformance/run.mjs",

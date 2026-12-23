@@ -148,7 +148,7 @@ Before merging changes:
 
 ✓ No console errors
 
-✓ Accessibility tests pass
+✓ Accessibility tests pass (`pnpm test:a11y`, light and dark; see docs/accessibility.md §21)
 
 ✓ Dark mode verified
 
