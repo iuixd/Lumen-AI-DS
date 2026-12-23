@@ -3,7 +3,7 @@
 This file governs how Claude Code (or any AI coding agent) should work
 **inside this repository**. If you are building a product on top of this
 design system, see `docs/claude-code-integration.md` for the snippet to add
-to *your product repo's* CLAUDE.md instead.
+to _your product repo's_ CLAUDE.md instead.
 
 ## Living documentation policy
 
@@ -44,26 +44,18 @@ packages:
 - `@lumen/web-components` — framework-agnostic custom elements built with
   Lit, implementing the same component specifications as `@lumen/ui`. Ships
   9 components (Button, AIButton, SplitButton, FilterChip, ChoiceChip,
-  SegmentedControl, KPICard, Footer, ThemeToggle) — see
-  `packages/web-components/README.md`. **Known drift, not yet reconciled**:
-  `@lumen/ui`'s `Button` was later rewritten on a shadcn-sourced base with a
-  different variant/size contract (`default|destructive|outline|secondary|
-  ghost|link|neutral|neutral-solid`, no dedicated icon-slot props); this
-  package's `lumen-button` still implements the original contract
-  (`primary|accent|secondary|outline|ghost|destructive`, `icon-start`/
-  `icon-end`) and has not been migrated — except `neutral-solid`, added to
-  both `lumen-button`s directly on 2026-08-04 by explicit request, ahead of
-  the rest of the migration. Do not assume the two are prop-for-prop
-  identical without checking both source files first.
+  SegmentedControl, KPICard, Footer, ThemeToggle). P0.02 reconciled Button's
+  preferred contract; parity evidence for the other eight implementations
+  remains pending in the component registry.
 - `@lumen/angular` — Angular standalone components targeting Angular 20 LTS
   (not the latest major — see the package README for the TypeScript-version
   reason), implementing the same component specifications. Ships the same 9
   components as `@lumen/web-components` (same names/behavior contract) — see
   `packages/angular/README.md`, including a documented Vitest/JIT testing
   constraint that shaped an implementation choice (classic `@Input()`
-  decorators, not signal `input()`). Its `LumenButtonComponent` has the same
-  pre-shadcn-rewrite contract drift against `@lumen/ui`'s `Button` described
-  above.
+  decorators, not signal `input()`). P0.02 reconciled its standard Button
+  contract with React and Web Components while preserving framework-native
+  icon composition.
 
 `packages/storybook` is the live showcase of `@lumen/tokens`, `@lumen/ui`,
 and `@lumen/patterns` — one page per component with controls and
@@ -71,6 +63,10 @@ auto-generated usage code, plus MDX pages for the patterns.
 `@lumen/web-components` and `@lumen/angular` are not yet covered (see
 `docs/roadmap.md` Phase 13).
 Run it with `pnpm storybook`. See "Component checklist" below.
+
+`docs/component-support-matrix.md` is generated from the registry and is the
+human-readable source for package versions, component maturity, framework
+coverage, Storybook coverage, and accessibility evidence status.
 
 A seventh package, `@lumen/create-app` (`packages/create-app`), is private
 and never published — it's a CLI scaffolder (`pnpm create:react`) that
@@ -94,25 +90,25 @@ style.md` §31 and `docs/figma-sync.md` §23 point at that same protocol
 rather than repeating it. This table is the fast index so you don't have to
 open every file to find the right one:
 
-| File | Answers |
-|---|---|
-| `docs/project-governance.md` | **Start here for how to operate**, not just what's true: the authority order when docs conflict, which files to read for a given task type (§4), and when to recommend-and-confirm vs. implement directly (§5). |
-| `docs/changelog.md` | Its `[Unreleased]` section is the scope gate — implement only what's listed there; report anything else as out of scope instead of doing it silently. |
-| `docs/figma-source.md` | Which Figma file/node is canonical, and the source-of-truth hierarchy (Figma → tokens → code → Storybook). |
-| `docs/figma-sync.md` | Step-by-step procedure for turning an approved Figma delta into a code change. |
-| `docs/design-tokens.md` | Token architecture, naming, and layering (primitive → semantic → component). |
-| `docs/component-architecture.md` | Component hierarchy, API standards, and state model. |
-| `docs/component-specifications.md` | Required specification structure per component. |
-| `docs/accessibility.md` | Accessibility requirements per component. |
-| `docs/storybook-guidelines.md` | What Storybook must document and how. |
-| `docs/development-guidelines.md` | How Lumen must be developed and maintained in code. |
-| `docs/quality-checklist.md` | Release gate — run before merging, publishing Storybook, or marking a component Stable. |
-| `docs/design-review.md` | How to run a design review. |
-| `docs/release-process.md` | How a change moves from Figma to a released package and published Storybook. |
-| `docs/github-workflow.md` | How a change moves through GitHub — branches, PRs, required gates. |
-| `docs/roadmap.md` | Where the system is headed; check before proposing new scope. |
-| `docs/documentation-style.md` | Writing, structure, and terminology rules — follow it whenever you edit any doc in this table. |
-| `docs/versioning-and-releases.md` | Concrete Changesets commands and this repo's actual (no-publish, git-dependency) release mechanics — the implementation detail underneath `release-process.md`'s process. |
+| File                               | Answers                                                                                                                                                                                                         |
+| ---------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `docs/project-governance.md`       | **Start here for how to operate**, not just what's true: the authority order when docs conflict, which files to read for a given task type (§4), and when to recommend-and-confirm vs. implement directly (§5). |
+| `docs/changelog.md`                | Its `[Unreleased]` section is the scope gate — implement only what's listed there; report anything else as out of scope instead of doing it silently.                                                           |
+| `docs/figma-source.md`             | Which Figma file/node is canonical, and the source-of-truth hierarchy (Figma → tokens → code → Storybook).                                                                                                      |
+| `docs/figma-sync.md`               | Step-by-step procedure for turning an approved Figma delta into a code change.                                                                                                                                  |
+| `docs/design-tokens.md`            | Token architecture, naming, and layering (primitive → semantic → component).                                                                                                                                    |
+| `docs/component-architecture.md`   | Component hierarchy, API standards, and state model.                                                                                                                                                            |
+| `docs/component-specifications.md` | Required specification structure per component.                                                                                                                                                                 |
+| `docs/accessibility.md`            | Accessibility requirements per component.                                                                                                                                                                       |
+| `docs/storybook-guidelines.md`     | What Storybook must document and how.                                                                                                                                                                           |
+| `docs/development-guidelines.md`   | How Lumen must be developed and maintained in code.                                                                                                                                                             |
+| `docs/quality-checklist.md`        | Release gate — run before merging, publishing Storybook, or marking a component Stable.                                                                                                                         |
+| `docs/design-review.md`            | How to run a design review.                                                                                                                                                                                     |
+| `docs/release-process.md`          | How a change moves from Figma to a released package and published Storybook.                                                                                                                                    |
+| `docs/github-workflow.md`          | How a change moves through GitHub — branches, PRs, required gates.                                                                                                                                              |
+| `docs/roadmap.md`                  | Where the system is headed; check before proposing new scope.                                                                                                                                                   |
+| `docs/documentation-style.md`      | Writing, structure, and terminology rules — follow it whenever you edit any doc in this table.                                                                                                                  |
+| `docs/versioning-and-releases.md`  | Concrete Changesets commands and this repo's actual (no-publish, git-dependency) release mechanics — the implementation detail underneath `release-process.md`'s process.                                       |
 
 Minimum required behavior when synchronizing a Figma change:
 
@@ -152,7 +148,7 @@ Minimum required behavior when synchronizing a Figma change:
 5. **Don't publish silently.** Version bumps happen through the Changesets
    flow, not by hand-editing `package.json` versions. `docs/release-process.md`
    is the authoritative release process (gates, roles, channels); `docs/
-   versioning-and-releases.md` has this repo's actual commands and mechanics.
+versioning-and-releases.md` has this repo's actual commands and mechanics.
 
 ## Working with Figma
 
@@ -169,8 +165,8 @@ are tracked in `docs/figma-sync.md` — read it before closing any of them.
 packages/tokens/         design tokens (source of truth: src/*.json)
 packages/ui/             React components (primitives, composite, layout) + colocated *.stories.tsx
 packages/patterns/       composed enterprise screen patterns + colocated *.stories.tsx / *.mdx
-packages/web-components/ Lit custom elements — 9 components, see package README for React-Button-parity drift
-packages/angular/        Angular standalone components — 9 components, see package README for React-Button-parity drift
+packages/web-components/ Lit custom elements — 9 components
+packages/angular/        Angular standalone components — 9 components
 packages/storybook/      the showcase app — Storybook config only, no component source, React only
 docs/               governance system: figma sync, tokens, components,
                     accessibility, Storybook, release process, doc style —

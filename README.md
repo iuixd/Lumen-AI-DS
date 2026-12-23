@@ -1,13 +1,13 @@
 # Lumen AI Design System
 
-Lumen is the shared design language and implementation system for Lumen products. It provides design tokens, framework-agnostic component specifications, layout primitives, and reusable enterprise application patterns. React is Lumen's current framework package — see [Architecture](#architecture) below — with Angular, Vue, and Web Components planned as peers, not replacements.
+Lumen is the shared design language and implementation system for Lumen products. It provides design tokens, framework-agnostic component specifications, layout primitives, and reusable enterprise application patterns. React is the reference implementation; Angular and Web Components ship a supported nine-component subset, while Vue is not implemented.
 
 [![CI](https://github.com/iuixd/Lumen-AI-DS/actions/workflows/ci.yml/badge.svg)](https://github.com/iuixd/Lumen-AI-DS/actions/workflows/ci.yml)
 [![Storybook deployment](https://github.com/iuixd/Lumen-AI-DS/actions/workflows/deploy-storybook.yml/badge.svg)](https://github.com/iuixd/Lumen-AI-DS/actions/workflows/deploy-storybook.yml)
 
 [View Storybook](http://srikumar.design/Lumen-AI-DS/) · [Usage guide](docs/usage-guidelines.md) · [Figma synchronization](docs/figma-sync.md) · [Contributing](CONTRIBUTING.md) · [Changelog](docs/changelog.md)
 
-> **Status:** Early development (`0.1.x`). APIs and the Git-based consumption model may change before packages reach Stable status.
+> **Status:** Component families are Experimental until their documented Stable gates are evidenced. Package versions are independent release coordinates and do not imply component maturity; see the [support matrix](docs/component-support-matrix.md).
 
 ## Start here
 
@@ -38,17 +38,21 @@ Use Storybook to:
 
 ## What is included
 
-| Package                 | Contents                                                                                                                                                                                               | Current delivery model                          |
-| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------- |
-| `@lumen/tokens`         | Color, typography, spacing, radius, motion, and a partial shadow/elevation tier. Generated CSS variables, a Tailwind preset, and typed TypeScript exports.                                             | Built output consumed from this repository      |
-| `@lumen/ui`             | React, TypeScript, and Tailwind primitives, composite components, and layout primitives. Lumen's React framework package — see [Architecture](#architecture).                                          | TypeScript source consumed from this repository |
-| `@lumen/patterns`       | Composed enterprise screens built from `@lumen/ui`, including CRUD, settings, authentication, dashboard, enterprise-login, and data-extraction-onboarding patterns.                                    | TypeScript source consumed from this repository |
-| `@lumen/web-components` | Framework-agnostic custom elements built with Lit — 9 components (Button, AIButton, SplitButton, FilterChip, ChoiceChip, SegmentedControl, KPICard, Footer, ThemeToggle).                              | TypeScript source consumed from this repository |
-| `@lumen/angular`        | Angular standalone components targeting Angular 20 LTS — the same 9 components as `@lumen/web-components`.                                                                                             | TypeScript source consumed from this repository |
+| Package                 | Contents                                                                                                                                                                                                       | Current delivery model                          |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
+| `@lumen/tokens`         | Color, typography, spacing, radius, motion, and a partial shadow/elevation tier. Generated CSS variables, a Tailwind preset, and typed TypeScript exports.                                                     | Built output consumed from this repository      |
+| `@lumen/ui`             | React, TypeScript, and Tailwind primitives, composite components, and layout primitives. Lumen's React framework package — see [Architecture](#architecture).                                                  | TypeScript source consumed from this repository |
+| `@lumen/patterns`       | Composed enterprise screens built from `@lumen/ui`, including CRUD, settings, authentication, dashboard, enterprise-login, and data-extraction-onboarding patterns.                                            | TypeScript source consumed from this repository |
+| `@lumen/web-components` | Framework-agnostic custom elements built with Lit — 9 components (Button, AIButton, SplitButton, FilterChip, ChoiceChip, SegmentedControl, KPICard, Footer, ThemeToggle).                                      | TypeScript source consumed from this repository |
+| `@lumen/angular`        | Angular standalone components targeting Angular 20 LTS — the same 9 components as `@lumen/web-components`.                                                                                                     | TypeScript source consumed from this repository |
 | `@lumen/create-app`     | Private CLI scaffolder (`pnpm create:react`) generating a React + Vite app under `apps/<name>`, wired to the packages above via `workspace:*` — see [Create a React application](#create-a-react-application). | Private; never published                        |
-| `@lumen/storybook`      | Interactive component and pattern documentation with controls, usage code, themes, and accessibility tooling. React components only — `@lumen/web-components` and `@lumen/angular` aren't covered yet. | Private; deployed as static documentation       |
+| `@lumen/storybook`      | Interactive component and pattern documentation with controls, usage code, themes, and accessibility tooling. React components only — `@lumen/web-components` and `@lumen/angular` aren't covered yet.         | Private; deployed as static documentation       |
 
-`@lumen/web-components`'s and `@lumen/angular`'s Button implementations currently lag `@lumen/ui`'s: React's `Button` was rewritten on a shadcn-sourced base with a different variant/size contract after the other two packages' Button was last synced — see each package's README for the specifics before assuming prop-for-prop parity.
+The generated [component support matrix](docs/component-support-matrix.md)
+is the current source for package versions, framework coverage, maturity, and
+evidence status. P0.02 reconciled Button's preferred contract across React,
+Angular, and Web Components; the remaining eight shared component families
+are implemented with parity evidence still pending.
 
 Lumen's shadow/elevation token tier is partial — real, Figma-sourced component shadows (button, menu, toast) plus one generic `elevation.sm` step exist, but a full generic elevation scale doesn't yet. See [Figma synchronization](docs/figma-sync.md) for verified sources and provisional areas.
 
@@ -75,13 +79,13 @@ Product applications
 Tokens + framework packages → Storybook (React only; Web Components and Angular not yet covered)
 ```
 
-`@lumen/ui` and `@lumen/patterns` are Lumen's reference implementation, not the definition of a Lumen component — `docs/component-specifications.md` is. The final standard Button contract is synchronized across React, Web Components, and Angular from Figma node `1027:3733`; see [docs/component-specifications.md](docs/component-specifications.md) §5 and [docs/figma-sync.md](docs/figma-sync.md). See [docs/component-architecture.md](docs/component-architecture.md) §0 for the full layer diagram and rationale.
+`@lumen/ui` and `@lumen/patterns` are Lumen's reference implementation, not the definition of a Lumen component — `docs/component-specifications.md` is. The standard Button contract is synchronized across React, Web Components, and Angular from the current Figma component set `1174:1349`; see [docs/component-specifications.md](docs/component-specifications.md) §5 and [docs/figma-sync.md](docs/figma-sync.md). See [docs/component-architecture.md](docs/component-architecture.md) §0 for the full layer diagram and rationale.
 
 The canonical design foundation is **Lumen AI Design System**, page **Design Tokens**. Source identifiers and the authority hierarchy are maintained in [docs/figma-source.md](docs/figma-source.md).
 
 ## Prerequisites
 
-- Node.js 22
+- Node.js 22.16.0 (pinned in `.node-version`)
 - pnpm 11.20.0, selected through Corepack
 - React 18 or later when consuming `@lumen/ui` or `@lumen/patterns`
 
@@ -91,7 +95,7 @@ Confirm the repository package-manager version:
 corepack pnpm --version
 ```
 
-The result must be `11.20.0`. Avoid using a globally installed incompatible pnpm version.
+The result must be `11.20.0`. A global `pnpm` installation is neither required nor recommended.
 
 This pin is checked weekly by Renovate (`renovate.json`, scoped only to the
 `packageManager` field — it never touches `dependencies`/`devDependencies`)
@@ -99,53 +103,21 @@ and proposed as a PR when a new stable pnpm release has been out for a few
 days; it's never bumped automatically without CI passing and a human
 merging.
 
-Every root script that runs a nested `pnpm --filter`/`pnpm dlx` command (including
-`create:react`) invokes that nested call through `corepack` explicitly, so it resolves
-the pinned `11.20.0` regardless of what pnpm install, if any, is also on `PATH` —
-running any root script as `corepack pnpm <script>` is always safe.
+Dependency installation is explicit: `verifyDepsBeforeRun: false` prevents
+`pnpm run` and `pnpm exec` from silently launching an install when workspace
+state is stale. Run the frozen install below after cloning or changing
+dependencies, then use root scripts through Corepack. Root scripts that invoke
+pnpm recursively also route through Corepack.
 
-### If `corepack pnpm --version` reports the wrong version
+### Verify the toolchain
 
-Corepack auto-updates its own cached "known good" release for a package-manager major
-line by default. If that cache has moved ahead of this repository's exact pin, `corepack
-pnpm` can resolve the newer cached version instead of `11.20.0`, and pnpm refuses to
-continue with an error like:
-
-```text
-This project is configured to use 11.20.0 of pnpm. Your current pnpm is v11.21.0.
-Corepack invoked pnpm with this version, and pnpm does not switch versions when
-running under corepack.
+```bash
+corepack pnpm toolchain:verify
 ```
 
-This is a local Corepack resolution issue, not a problem with the repository's
-configuration. Try the following, in order, re-running `corepack pnpm --version` after
-each until it reports `11.20.0`:
-
-1. Fetch and install the exact pinned version for local use:
-
-   ```bash
-   corepack install
-   ```
-
-2. If that alone doesn't change what `corepack pnpm --version` reports, Corepack's
-   default "always prefer the latest known release" behavior may be overriding the
-   project pin. Disable it for the invocation:
-
-   ```powershell
-   # PowerShell
-   $env:COREPACK_DEFAULT_TO_LATEST = "0"
-   corepack pnpm --version
-   ```
-
-   ```bash
-   # bash/zsh
-   COREPACK_DEFAULT_TO_LATEST=0 corepack pnpm --version
-   ```
-
-If neither step resolves it, this is environment-specific rather than a known,
-documented failure mode — open an issue with the output of `corepack --version`,
-`corepack pnpm --version`, and (on Windows) `Get-Command pnpm -All` so the root cause
-can be tracked down for that environment.
+If verification fails, use the Node version from `.node-version`, confirm
+Corepack is available, and rerun `corepack pnpm install --frozen-lockfile`.
+Do not work around the failure by installing an unpinned global pnpm.
 
 ## Quick start
 
@@ -277,7 +249,7 @@ Before changing tokens or components:
 
 ## Accessibility and quality
 
-Lumen targets the WCAG 2.1 AA baseline documented in [docs/accessibility.md](docs/accessibility.md). Components must be keyboard-operable, screen-reader compatible, token-driven, and represented in Storybook.
+Lumen targets WCAG 2.2 Level AA as documented in [docs/accessibility.md](docs/accessibility.md). This is a design and engineering target, not a blanket conformance claim: component-specific automated and manual evidence remains pending unless the registry explicitly marks it verified.
 
 Pull requests are expected to pass:
 

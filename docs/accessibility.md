@@ -26,6 +26,19 @@ docs/changelog.md
 
 Lumen targets **WCAG 2.2 Level AA** as the minimum conformance level for production components and patterns.
 
+This target is not a blanket certification. Registry evidence statuses are
+interpreted as follows:
+
+- `pending`: requirements are known, but component-specific evidence has not
+  been established.
+- `documented`: the accessibility contract is recorded; conformance is not
+  yet verified.
+- `verified`: applicable automated and manual evidence has been executed and
+  linked from the registry.
+
+Package version, source presence, unit tests, and Storybook presence do not by
+themselves establish WCAG conformance.
+
 Some products, clients, or jurisdictions may require stricter compliance. Where requirements differ, use the stricter applicable standard.
 
 Accessibility is part of the component contract. It must be addressed in:
@@ -178,13 +191,13 @@ Color/Focus/Ring
 
 Use these minimum contrast targets:
 
-| Use | Minimum contrast |
-|---|---:|
-| Normal text | 4.5:1 |
-| Large text | 3:1 |
-| Essential UI boundaries and graphical objects | 3:1 |
-| Focus indicator against adjacent colors | 3:1 |
-| Disabled content | No fixed WCAG contrast minimum, but it must remain perceivable and understandable |
+| Use                                           |                                                                  Minimum contrast |
+| --------------------------------------------- | --------------------------------------------------------------------------------: |
+| Normal text                                   |                                                                             4.5:1 |
+| Large text                                    |                                                                               3:1 |
+| Essential UI boundaries and graphical objects |                                                                               3:1 |
+| Focus indicator against adjacent colors       |                                                                               3:1 |
+| Disabled content                              | No fixed WCAG contrast minimum, but it must remain perceivable and understandable |
 
 Large text means at least:
 
@@ -1154,6 +1167,7 @@ Do not infer semantics from visual appearance alone.
 Run type checks, unit tests, accessibility tests, Storybook build, and available visual-regression checks.
 
 Report:
+
 1. files changed
 2. accessibility behavior changed
 3. tests completed
