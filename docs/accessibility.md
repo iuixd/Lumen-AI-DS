@@ -39,6 +39,12 @@ interpreted as follows:
 Package version, source presence, unit tests, and Storybook presence do not by
 themselves establish WCAG conformance.
 
+Each component's conformance evidence (the registry's `conformance` field) is
+generated from the automated Storybook scan and from manual test records, and
+published in `docs/accessibility-conformance.md`. It is `verified` only when
+the scan is clean and keyboard, NVDA, and VoiceOver runs all pass. How to run
+and record the manual tests: `docs/accessibility-testing.md`.
+
 Some products, clients, or jurisdictions may require stricter compliance. Where requirements differ, use the stricter applicable standard.
 
 Accessibility is part of the component contract. It must be addressed in:
@@ -1028,6 +1034,9 @@ VoiceOver + Safari
 ```
 
 Use additional combinations when product requirements demand them.
+
+The step-by-step protocol, and how to record results as conformance evidence,
+is in `docs/accessibility-testing.md`.
 
 ## Visual
 

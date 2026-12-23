@@ -107,7 +107,7 @@ export function ConformanceDashboard() {
           <MetricCard
             title="Overall conformance"
             value={`${summary.conformance.verified ?? 0} verified`}
-            detail={`${summary.conformance.pending ?? 0} pending`}
+            detail={`${summary.conformance.documented ?? 0} documented; ${summary.conformance.pending ?? 0} pending`}
           />
           <MetricCard
             title="React implementation"

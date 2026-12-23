@@ -14,6 +14,7 @@ These links track the `main` branch. In a product repository, read `node_modules
 - [DTCG tokens](https://raw.githubusercontent.com/iuixd/Lumen-AI-DS/main/packages/tokens/dist/dtcg/lumen.resolver.json): the same tokens in the Design Tokens Community Group (DTCG) 2025.10 format, for design tools and token pipelines. The resolver document selects the light or dark theme and the desktop, tablet, or mobile viewport; each token's `$extensions["com.lumen"].cssVariable` names the CSS variable to use in code.
 - [Storybook](https://iuixd.github.io/Lumen-AI-DS/) and its [story index](https://iuixd.github.io/Lumen-AI-DS/index.json): rendered examples of every component.
 - [Setup](https://github.com/iuixd/Lumen-AI-DS#use-lumen-in-a-product-application): installing Lumen in a React app.
+- [Accessibility conformance](https://github.com/iuixd/Lumen-AI-DS/blob/main/docs/accessibility-conformance.md): each component's known automated accessibility violations and manual test results (tracks `main`). The registry's `conformance` field gives each component's status for the installed version. Do not describe a component as accessible or WCAG-conformant unless its status is `verified`.
 
 ## Rules
 
