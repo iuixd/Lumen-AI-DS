@@ -24,6 +24,7 @@ Deliberate engineering decision vs. value pulled directly from Figma (if any):
 - [ ] Passes the accessibility baseline in `docs/accessibility.md`
 - [ ] Exported from the package's `src/index.ts`
 - [ ] Added to the relevant `docs/` page if it introduces a new pattern
+- [ ] AI-ready files regenerated (`pnpm registry:build`) so the component registry and `llms.txt` describe the change
 - [ ] Changeset added (`pnpm changeset`)
 
 ## Verification
@@ -34,3 +35,4 @@ Deliberate engineering decision vs. value pulled directly from Figma (if any):
 - [ ] `pnpm typecheck`
 - [ ] `pnpm test`
 - [ ] `pnpm lint`
+- [ ] `pnpm conformance`

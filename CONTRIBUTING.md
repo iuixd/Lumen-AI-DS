@@ -25,6 +25,10 @@
 - [ ] Storybook story with controls for every variant/prop, `tags: ["autodocs"]`
       (colocated as `Component.stories.tsx`; see existing stories for the pattern —
       patterns in `packages/patterns` also get a paired `Component.mdx` doc page)
+- [ ] AI-ready files regenerated (`pnpm build`, then `pnpm registry:build`)
+      and `pnpm conformance` passing, so the component registry, `llms.txt`,
+      and token map describe the change (see `CLAUDE.md` "Keeping Lumen
+      AI-ready")
 - [ ] Changeset added (`pnpm changeset`)
 
 ## Local development

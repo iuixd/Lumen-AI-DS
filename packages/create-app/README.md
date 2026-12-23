@@ -55,6 +55,14 @@ Any flag omitted falls back to its interactive prompt.
   own `README.md.template` (the README a scaffolded app receives — not a
   README for this package itself).
 
+## AI-ready apps
+
+A generated app depends on `@lumen/ui` and `@lumen/tokens`, so AI coding
+agents working in it can read `node_modules/@lumen/ui/llms.txt`, the
+component registry, and the token map for the exact Lumen version in use.
+Add the snippet from `docs/claude-code-integration.md` to the app's
+`CLAUDE.md` so agents read them.
+
 ## Not published
 
 This package is `private: true` and never published to a registry — it

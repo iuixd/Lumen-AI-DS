@@ -114,9 +114,12 @@ Commit and publish
 5. Preserve existing APIs unless a breaking change is approved.
 6. Run validation, including `corepack pnpm conformance` whenever the
    registry, React exports, stories, or Figma mappings change.
-7. Review the local Storybook.
-8. Document unresolved differences.
-9. Commit only after the implementation matches approved Figma changes.
+7. Keep Lumen AI-ready: after changing props, styles, exports, or tokens, run
+   `corepack pnpm build` and `corepack pnpm registry:build` so the component
+   registry, both `llms.txt` files, and the token map describe the change.
+8. Review the local Storybook.
+9. Document unresolved differences.
+10. Commit only after the implementation matches approved Figma changes.
 
 ---
 

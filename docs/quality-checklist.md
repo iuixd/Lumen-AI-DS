@@ -359,6 +359,18 @@ Verify that the following categories exist or are explicitly tracked as pending:
 - [ ] Dark mode is supported.
 - [ ] RTL behavior is considered where applicable.
 
+## AI-ready metadata
+
+- [ ] `corepack pnpm conformance` passes: the component registry and both
+      `llms.txt` files are current, export names are real, and no component
+      references an undefined token.
+- [ ] The component's props are readable from source: an exported props
+      type, literal-union variants, and defaults in the signature or cva
+      `defaultVariants`.
+- [ ] Deprecated props carry a `@deprecated` JSDoc tag, so the registry marks
+      them.
+- [ ] `packages/tokens/dist/token-map.json` is rebuilt after any token change.
+
 ---
 
 # 13. Accessibility quality

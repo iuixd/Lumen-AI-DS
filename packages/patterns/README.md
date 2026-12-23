@@ -24,6 +24,13 @@ import { DashboardPage } from "@lumen/patterns";
 
 React-only, like the rest of Lumen.
 
+## AI-ready
+
+Patterns are listed in `@lumen/ui/llms.txt`, the entry point AI coding agents
+read before generating UI. Each pattern composes `@lumen/ui` components
+whose props and token dependencies are in `@lumen/ui/component-registry.json`.
+See the root README's "AI-ready design system" section.
+
 ## Storybook
 
 `pnpm storybook` from the repo root includes MDX pages and stories for

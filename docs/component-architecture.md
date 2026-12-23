@@ -116,6 +116,16 @@ A Figma change should update only the affected component, token, story, test, an
 
 Never regenerate the entire design system for an incremental change.
 
+## 1.7 Machine-readable by default
+
+Lumen is an AI-ready design system. Every public component must be describable
+from source: a typed props interface, literal-union variants, defaults in the
+signature or cva `defaultVariants`, and token-only styling. The registry build
+then publishes each component's import, props, rendered element, and token
+dependencies to coding agents and design generators (see §20 and
+`registry/README.md`). A component an agent cannot read correctly is not
+finished.
+
 ---
 
 # 2. Component hierarchy

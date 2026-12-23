@@ -190,6 +190,15 @@ Use the following headings for every release:
 
 ### Changed
 
+- Highlighted Lumen as an AI-ready design system across the documentation.
+  - Source: direct user request, before P1.02.
+  - Previous: the P1.05 machine-readable files (`llms.txt`, component registry, token map) were described only in the root README's setup section, the `@lumen/ui` and tokens READMEs, `registry/README.md`, and the Claude Code snippet. `CLAUDE.md`, `AGENTS.md`, the Storybook landing page, and the governance docs did not mention them, and contributor checklists did not ask for them to be regenerated.
+  - Current: one definition ("each release ships machine-readable descriptions of itself, generated from source and checked in CI") is used everywhere. The root README has an "AI-ready design system" section, a header link, and a "Start here" row; the Storybook introduction links `llms.txt`. `CLAUDE.md` and `AGENTS.md` explain how to keep the generated files current; `CONTRIBUTING.md` and the pull request template add regeneration and `pnpm conformance` items. Governance docs add: architecture principle 1.7 (machine-readable by default), a token-map section, a development-sequence step, a quality-checklist group, roadmap outcome 2.7 with current status, a component-work reading-list entry, a Storybook `llms.txt` section, and the "AI-ready design system" term. Every mention states what is not machine-readable yet.
+  - Affects: `README.md`, `CLAUDE.md`, `AGENTS.md`, `CONTRIBUTING.md`, `.github/PULL_REQUEST_TEMPLATE.md`, `packages/{ui,tokens,patterns,create-app}/README.md`, `examples/react-vite/README.md`, `packages/storybook/src/Introduction.mdx`, and `docs/{claude-code-integration,usage-guidelines,component-architecture,design-tokens,development-guidelines,quality-checklist,roadmap,project-governance,documentation-style,storybook-guidelines}.md`.
+  - Migration: none.
+  - Validation: Prettier on files that were formatted before, `git diff --check`, conformance, and Storybook build.
+  - Changeset: none; documentation only.
+
 - Pointed the README's Storybook links at the GitHub Pages address.
   - Source: direct user request.
   - Previous: the three README links (header, product-and-delivery table, "Open Lumen Storybook") used `http://srikumar.design/Lumen-AI-DS/`, which now redirects to GitHub Pages.

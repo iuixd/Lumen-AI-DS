@@ -6,6 +6,11 @@ product repo's own `CLAUDE.md` (create one if it doesn't exist). This is
 what makes Claude Code reuse Lumen components/tokens automatically instead
 of generating new ones for every screen.
 
+Lumen is an AI-ready design system: each release ships `llms.txt`, a
+component registry, and a token map in `node_modules`, generated from source
+for the installed version. Rule 0 of the snippet below points Claude Code at
+those files. See the root README's "AI-ready design system" section.
+
 ## 1. Add the dependency
 
 Follow the root README's "Use Lumen in a product application" quick start:

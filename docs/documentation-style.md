@@ -195,6 +195,8 @@ Need:
 - prohibited actions
 - validation commands
 - expected output format
+- a pointer to the generated machine-readable file (component registry, token
+  map, `llms.txt`) instead of a hand-maintained list that can drift
 
 Write so that each audience can locate its relevant section quickly.
 
@@ -338,6 +340,7 @@ Use the following terms consistently.
 | JavaScript           | Javascript                                                           |
 | Figma Dev Mode       | dev mode                                                             |
 | Code Connect         | code connect                                                         |
+| AI-ready             | AI-native, AI-powered for Lumen's machine-readable metadata          |
 
 ## User interface terms
 

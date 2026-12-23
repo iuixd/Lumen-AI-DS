@@ -134,6 +134,25 @@ Minimum required behavior when synchronizing a Figma change:
    is the authoritative release process (gates, roles, channels); `docs/
 versioning-and-releases.md` has this repo's actual commands and mechanics.
 
+## Keeping Lumen AI-ready
+
+Lumen is an AI-ready design system: each release ships machine-readable
+descriptions of itself for coding agents and design generators in product
+repositories. All of them are generated; never edit them by hand.
+
+- `packages/ui/component-registry.json`, `packages/ui/llms.txt`, and
+  `packages/storybook/public/llms.txt` come from
+  `registry/components/catalog.json` and the source via
+  `pnpm registry:build` (`scripts/build-component-registry.mjs`,
+  `scripts/registry/*.mjs`).
+- `packages/tokens/dist/token-map.json` comes from the tokens build.
+- After changing a component's props, styles, exports, or a token, rebuild
+  (`pnpm build`, then `pnpm registry:build`) and run `pnpm conformance`. It
+  fails on a stale registry, a wrong export name, or a reference to a token
+  that does not exist.
+
+`registry/README.md` explains how each generated field is produced.
+
 ## Working with Figma
 
 Start with `docs/figma-source.md` (canonical file/node and authority order),
@@ -150,6 +169,7 @@ packages/tokens/         design tokens (source of truth: src/*.json)
 packages/ui/             React components (primitives, composite, layout) + colocated *.stories.tsx
 packages/patterns/       composed enterprise screen patterns + colocated *.stories.tsx / *.mdx
 packages/storybook/      the showcase app — Storybook config only, no component source
+registry/                component catalog + schema; generates the AI-ready registry and llms.txt
 docs/               governance system: figma sync, tokens, components,
                     accessibility, Storybook, release process, doc style —
                     see "Documentation system" above for the full index
