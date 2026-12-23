@@ -13,7 +13,8 @@ const meta = {
       }
     }
   },
-  args: { value: 40 }
+  // A progress bar needs an accessible name; products label it for what is loading.
+  args: { value: 40, "aria-label": "Upload progress" }
 } satisfies Meta<typeof Progress>;
 
 export default meta;

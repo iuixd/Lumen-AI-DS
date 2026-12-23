@@ -52,4 +52,18 @@ jobs:
       - run: pnpm test
       - run: pnpm lint
       - run: pnpm build-storybook
+      # Automated accessibility scan (P1.06): axe-core on every story, light and
+      # dark, against packages/storybook/a11y-baseline.json. A new violation, or
+      # a fixed one still listed in the baseline, fails the job.
+      - name: Install Chromium for the accessibility scan
+        run: pnpm --filter @lumen/storybook exec playwright install --with-deps chromium
+      - run: pnpm test:a11y
+      - name: Upload accessibility results
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: a11y-results
+          path: |
+            packages/storybook/a11y-results/*.json
+          if-no-files-found: warn
       - run: pnpm pack:check

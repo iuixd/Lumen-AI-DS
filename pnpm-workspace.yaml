@@ -3,4 +3,5 @@ packages:
   - "apps/*"
 verifyDepsBeforeRun: false
 allowBuilds:
+  '@swc/core': false
   esbuild: true

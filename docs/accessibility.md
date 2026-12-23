@@ -975,6 +975,35 @@ Run:
 - focus tests
 - Storybook accessibility scans
 
+### Storybook accessibility scan in CI
+
+`pnpm test:a11y` (after `pnpm build-storybook`) runs axe-core on every story
+through `@storybook/test-runner`, in the light theme and again in the dark
+theme. It checks the WCAG 2.0, 2.1, and 2.2 Level A and AA rules
+(`wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa`, `wcag22aa`). CI runs it in the
+`build-and-test` job and uploads each story's results as the `a11y-results`
+artifact.
+
+Known violations are listed in `packages/storybook/a11y-baseline.json`,
+keyed by story, theme, and rule. The check fails when:
+
+- a story has a violation the baseline does not list;
+- a listed violation no longer occurs (remove it with
+  `pnpm test:a11y -- --update`, so a fix cannot regress unnoticed);
+- a story fails to render.
+
+Rules for the baseline:
+
+- Fix a new violation instead of adding it. Run `--update` only to record a
+  fix, or a violation accepted in review with a reason in the PR.
+- Never edit the baseline by hand; it is generated.
+- To switch a rule off for one story, set
+  `parameters.a11y.config.rules: [{ id, enabled: false }]` with a comment
+  giving the reason. `parameters.a11y.disable` skips the story entirely and
+  needs the same justification.
+- A passing scan is automated evidence only. It does not move a registry
+  accessibility status to `verified`, which also needs manual testing.
+
 ## Manual keyboard
 
 Verify:

@@ -38,6 +38,15 @@ Use the following headings for every release:
 
 ### Added
 
+- Added an automated accessibility scan of every Storybook story to CI, in light and dark themes, gated by a baseline of known violations (P1.06).
+  - Source: direct user-approved enterprise-readiness remediation task; user decisions on 2026-12-23: `@storybook/test-runner` with axe, both themes, and a baseline. Not a Figma-sourced change.
+  - Previous: `@storybook/addon-a11y` showed axe results only when someone opened its panel, and `eslint-plugin-jsx-a11y` checked source but not rendered output. Nothing ran axe in CI, so a story could gain an accessibility violation without failing any check.
+  - Current: `pnpm test:a11y` serves the built Storybook and runs `@storybook/test-runner` 0.22 with `axe-playwright`. `.storybook/test-runner.ts` checks WCAG 2.0/2.1/2.2 A and AA rules on each of the 291 stories, in the light theme and again with `data-theme="dark"`. Transitions and animations, including Web Animations API ones, are finished before each scan and the pointer is parked off the story, so results are the same on every run. `scripts/a11y.mjs` compares the results with `packages/storybook/a11y-baseline.json` (159 known violations in 112 stories: color contrast 25 light and 90 dark, link-only-by-color 14, scrollable region not focusable 10, focusable content inside `aria-hidden` 8, missing required ARIA children 6, unnamed slider thumb 6). It fails on a new violation, on a listed violation that no longer occurs, or on a story that fails to render. CI runs it in `build-and-test` and uploads per-story results as the `a11y-results` artifact. The Progress, InputOTP, and Select stories now give their controls an accessible name, which cleared naming violations from 9 stories (18 story and theme results).
+  - Affects: `packages/storybook/{.storybook/test-runner.ts (new),scripts/a11y.mjs (new),a11y-baseline.json (new),package.json}`, `packages/ui/src/components/{progress/Progress,input-otp/InputOTP,select/Select}.stories.tsx`, `.github/workflows/ci.yml`, root `package.json`, `pnpm-workspace.yaml` (`@swc/core` build script not allowed), `pnpm-lock.yaml`, `.gitignore`, and `docs/{accessibility,storybook-guidelines,quality-checklist,remediation-tracker}.md`.
+  - Migration: none. Contributors run `pnpm build-storybook` and then `pnpm test:a11y`; the first run needs `pnpm --filter @lumen/storybook exec playwright install chromium`.
+  - Validation: see `docs/remediation-tracker.md` P1.06.
+  - Changeset: none; story files are not published and `@lumen/storybook` is private.
+
 - Added a generated pattern registry for AI coding agents (P1.05).
   - Source: direct user-approved enterprise-readiness remediation task; not a Figma-sourced change.
   - Previous: the 6 `@lumen/patterns` pages appeared in `llms.txt` by name only. Agents had no record of their props, import, Storybook page, or the `@lumen/ui` components they compose, and `@lumen/patterns` shipped no machine-readable file.
