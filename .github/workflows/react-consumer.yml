@@ -8,8 +8,10 @@ on:
     paths:
       - "packages/tokens/**"
       - "packages/ui/**"
+      - "packages/patterns/**"
       - "examples/react-vite/**"
       - "scripts/react-consumer-smoke.mjs"
+      - "scripts/consumer-contract/**"
       - "scripts/build-package.mjs"
       - "packages/*/tsconfig.build.json"
       - ".github/workflows/react-consumer.yml"
@@ -18,8 +20,10 @@ on:
     paths:
       - "packages/tokens/**"
       - "packages/ui/**"
+      - "packages/patterns/**"
       - "examples/react-vite/**"
       - "scripts/react-consumer-smoke.mjs"
+      - "scripts/consumer-contract/**"
       - "scripts/build-package.mjs"
       - "packages/*/tsconfig.build.json"
       - ".github/workflows/react-consumer.yml"

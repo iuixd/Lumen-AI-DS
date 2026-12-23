@@ -224,9 +224,10 @@ and Windows. Copy that folder to start from a working app.
    `&path:packages/ui`; this `&path:` syntax is pnpm-only.
 
    Add `@lumen/patterns` the same way (`patterns-v<version>`, or
-   `&path:packages/patterns`) if you use composed screens. Do not use
-   `pnpm add @lumen/ui`: the `@lumen` name is not published to the public npm
-   registry.
+   `&path:packages/patterns`) if you use composed screens. To use `Form`, also
+   add `react-hook-form` (in the range `@lumen/ui` depends on) for `useForm`.
+   Do not use `pnpm add @lumen/ui`: the `@lumen` name is not published to the
+   public npm registry.
 
 2. **Allow Vite's build script.** pnpm 11 blocks dependency install scripts
    unless approved. Create `pnpm-workspace.yaml` next to `package.json`:
@@ -254,6 +255,10 @@ and Windows. Copy that folder to start from a working app.
      ]
    };
    ```
+
+   If you use `@lumen/patterns`, add
+   `"./node_modules/@lumen/patterns/src/**/*.{ts,tsx}"` and the matching
+   `test`/`stories` exclusion too, or pattern styles are missing.
 
 4. **Import Lumen styles in your CSS entry**, in this order, before the
    Tailwind directives. Import them here, not from JavaScript: the bridge

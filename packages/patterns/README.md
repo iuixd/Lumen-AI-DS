@@ -16,7 +16,14 @@ the required loading/empty/error states for any list or detail screen.
 Set up `@lumen/ui` first by following the root README's "Use Lumen in a
 product application" quick start, then add `@lumen/patterns` as a Git
 dependency at the same tag or commit (`&path:packages/patterns`).
-`@lumen/ui` and `@lumen/tokens` are peer dependencies.
+`@lumen/ui` and `@lumen/tokens` are peer dependencies. Add the patterns source
+to your Tailwind `content`, as you did for `@lumen/ui`, so pattern classes are
+generated:
+
+```js
+("./node_modules/@lumen/patterns/src/**/*.{ts,tsx}",
+  "!./node_modules/@lumen/patterns/src/**/*.{test,stories}.{ts,tsx}");
+```
 
 ```tsx
 import { DashboardPage } from "@lumen/patterns";

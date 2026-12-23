@@ -13,6 +13,7 @@
   "dependencies": {
     "@lumen/tokens": "github:iuixd/Lumen-AI-DS#main&path:packages/tokens",
     "@lumen/ui": "github:iuixd/Lumen-AI-DS#main&path:packages/ui",
+    "@lumen/patterns": "github:iuixd/Lumen-AI-DS#main&path:packages/patterns",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"
   },
