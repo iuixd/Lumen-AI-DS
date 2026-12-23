@@ -7,9 +7,8 @@ it: the real commands, this repo's no-publish/git-dependency distribution
 model, and its tag-naming convention — detail the process doc doesn't cover.
 
 This repo uses [Changesets](https://github.com/changesets/changesets) so that
-the five shipped packages — `@lumen/tokens`, `@lumen/ui`,
-`@lumen/patterns`, `@lumen/web-components`, and `@lumen/angular` — can be
-versioned independently but released together when they change together.
+the three shipped packages — `@lumen/tokens`, `@lumen/ui`, and
+`@lumen/patterns` — can be versioned independently but released together when they change together.
 `@lumen/storybook` and `@lumen/create-app` are private packages. The generated
 `docs/component-support-matrix.md` records current versions directly from
 package manifests.

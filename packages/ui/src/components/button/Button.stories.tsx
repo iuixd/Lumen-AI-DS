@@ -9,7 +9,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Framework-neutral Button contract shared by React, Angular, and Web Components. Prefer `primary`/`secondary`/`outline`/`ghost`/`destructive`/`neutral`/`neutral-solid` and `sm`/`md`/`lg`/`xl`; `default`, `accent`, `link`, and `icon` remain compatibility extensions. The live Figma component set is node `1174:1349` (seven styles, four states, `md` only)."
+          "Framework-neutral Button contract, implemented in React. Prefer `primary`/`secondary`/`outline`/`ghost`/`destructive`/`neutral`/`neutral-solid` and `sm`/`md`/`lg`/`xl`; `default`, `accent`, `link`, and `icon` remain compatibility extensions. The live Figma component set is node `1174:1349` (seven styles, four states, `md` only)."
       }
     }
   },

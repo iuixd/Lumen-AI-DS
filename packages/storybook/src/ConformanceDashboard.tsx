@@ -20,16 +20,13 @@ import {
   summarizeRegistry,
   type ComponentRegistry,
   type DashboardFilters,
-  type EvidenceStatus,
-  type ParityStatus
+  type EvidenceStatus
 } from "./conformance-dashboard";
 
 const registry = registryJson as ComponentRegistry;
 const summary = summarizeRegistry(registry);
 
 const label: Record<string, string> = {
-  webComponent: "Web Components",
-  "not-implemented": "Not implemented",
   "needs-attention": "Needs attention"
 };
 
@@ -37,14 +34,13 @@ function humanize(value: string) {
   return label[value] ?? `${value.charAt(0).toUpperCase()}${value.slice(1)}`;
 }
 
-function statusTone(status: EvidenceStatus | ParityStatus | string) {
-  if (status === "verified" || status === "conformant") return "success" as const;
-  if (status === "divergent") return "error" as const;
+function statusTone(status: EvidenceStatus | string) {
+  if (status === "verified") return "success" as const;
   if (status === "pending") return "warning" as const;
   return "gray" as const;
 }
 
-function Status({ value }: { value: EvidenceStatus | ParityStatus | string }) {
+function Status({ value }: { value: EvidenceStatus | string }) {
   return <Badge status={statusTone(value)}>{humanize(value)}</Badge>;
 }
 
@@ -65,7 +61,6 @@ function MetricCard({ title, value, detail }: { title: string; value: string; de
 const initialFilters: DashboardFilters = {
   query: "",
   lifecycle: "all",
-  framework: "all",
   evidence: "all"
 };
 
@@ -86,8 +81,8 @@ export function ConformanceDashboard() {
         </div>
         <h1 className="text-heading-2xl">Maturity and conformance</h1>
         <p className="max-w-[var(--container-3xl)] text-body-md text-[var(--color-text-secondary)]">
-          A registry-derived view of implementation coverage and available evidence. Presence does
-          not imply parity, accessibility conformance, or production readiness.
+          A registry-derived view of React implementation coverage and available evidence. Presence
+          does not imply accessibility conformance or production readiness.
         </p>
       </header>
 
@@ -116,18 +111,8 @@ export function ConformanceDashboard() {
           />
           <MetricCard
             title="React implementation"
-            value={`${summary.frameworks.react.implemented} of ${summary.total}`}
-            detail={`${summary.frameworks.react.conformant} marked conformant`}
-          />
-          <MetricCard
-            title="Angular implementation"
-            value={`${summary.frameworks.angular.implemented} of ${summary.total}`}
-            detail={`${summary.frameworks.angular.conformant} marked conformant`}
-          />
-          <MetricCard
-            title="Web Component implementation"
-            value={`${summary.frameworks.webComponent.implemented} of ${summary.total}`}
-            detail={`${summary.frameworks.webComponent.conformant} marked conformant`}
+            value={`${summary.reactImplemented} of ${summary.total}`}
+            detail="Lumen's only framework; source resolved from the registry"
           />
           <MetricCard
             title="Storybook evidence"
@@ -154,7 +139,7 @@ export function ConformanceDashboard() {
             Showing {components.length} of {summary.total} component families.
           </p>
         </div>
-        <div className="grid gap-[var(--spacing-12)] tablet:grid-cols-2 desktop:grid-cols-4">
+        <div className="grid gap-[var(--spacing-12)] tablet:grid-cols-3">
           <label
             htmlFor="conformance-search"
             className="flex flex-col gap-[var(--spacing-6)] text-label-md"
@@ -175,12 +160,6 @@ export function ConformanceDashboard() {
             onChange={(value) => setFilter("lifecycle", value as DashboardFilters["lifecycle"])}
           />
           <Filter
-            label="Framework"
-            value={filters.framework}
-            options={["all", "react", "angular", "webComponent"]}
-            onChange={(value) => setFilter("framework", value as DashboardFilters["framework"])}
-          />
-          <Filter
             label="Evidence"
             value={filters.evidence}
             options={["all", "needs-attention", "pending", "documented", "verified"]}
@@ -194,9 +173,6 @@ export function ConformanceDashboard() {
                 <TableHead className="text-foreground">Component</TableHead>
                 <TableHead className="text-foreground">Lifecycle</TableHead>
                 <TableHead className="text-foreground">Accessibility</TableHead>
-                <TableHead className="text-foreground">React</TableHead>
-                <TableHead className="text-foreground">Angular</TableHead>
-                <TableHead className="text-foreground">Web Components</TableHead>
                 <TableHead className="text-foreground">Storybook</TableHead>
                 <TableHead className="text-foreground">Tests</TableHead>
                 <TableHead className="text-foreground">Conformance</TableHead>
@@ -218,15 +194,6 @@ export function ConformanceDashboard() {
                     <Status value={component.accessibility.status} />
                   </TableCell>
                   <TableCell>
-                    <Status value={component.implementations.react.parity} />
-                  </TableCell>
-                  <TableCell>
-                    <Status value={component.implementations.angular.parity} />
-                  </TableCell>
-                  <TableCell>
-                    <Status value={component.implementations.webComponent.parity} />
-                  </TableCell>
-                  <TableCell>
                     <Status value={component.storybook.status} />
                   </TableCell>
                   <TableCell>
@@ -239,7 +206,7 @@ export function ConformanceDashboard() {
               ))}
               {components.length === 0 && (
                 <TableRow>
-                  <TableCell colSpan={9} className="text-center">
+                  <TableCell colSpan={6} className="text-center">
                     No component families match these filters.
                   </TableCell>
                 </TableRow>
@@ -265,12 +232,6 @@ export function ConformanceDashboard() {
           </Definition>
           <Definition term="Verified">
             The registry references executed evidence for this dimension.
-          </Definition>
-          <Definition term="Conformant">
-            The framework implementation matches the reviewed shared contract.
-          </Definition>
-          <Definition term="Not implemented">
-            The framework package does not ship this component family.
           </Definition>
         </dl>
       </section>

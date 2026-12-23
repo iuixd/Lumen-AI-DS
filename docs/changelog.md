@@ -305,6 +305,15 @@ Use the following headings for every release:
 
 ### Removed
 
+- Removed `@lumen/angular` and `@lumen/web-components`; Lumen is now React-only (SD.01).
+  - Source: direct user decision after confirming no product consumes either package; not a Figma-sourced change.
+  - Previous: two nine-component proof-of-concept packages (Lit custom elements and Angular 20 standalone components) duplicated every Figma sync for Button, AIButton, SplitButton, FilterChip, ChoiceChip, SegmentedControl, KPICard, Footer, and ThemeToggle, carried their own dependency and Angular upgrade cycle, and had parity proven only for Button. P0.06 found Button's native `type` (submit/reset) was never implemented in either.
+  - Current: `@lumen/ui` and `@lumen/patterns` are the only framework packages. Registry inventory 1.2.0 keeps the framework-neutral `angular`/`webComponent` fields, now `not-implemented`, so a framework can be added on demonstrated product demand (P3.07). The support matrix, Storybook dashboard, current-state documentation, and the `lumen-figma-sync` project skill describe a React-only system. Dated history in this changelog, token comments, and sync records is retained. No design token was removed or changed: every token is Figma-sourced and consumed by React through the Tailwind preset.
+  - Affects: `packages/{angular,web-components}/**` (deleted), `pnpm-lock.yaml` (11 packages removed), `.changeset/button-contract-reconciliation.md`, `scripts/build-component-registry.mjs`, `registry/**`, `docs/component-support-matrix.md`, `packages/storybook/src/{ConformanceDashboard.tsx,conformance-dashboard.ts,conformance-dashboard.test.mjs}`, `CLAUDE.md`, `README.md`, package READMEs, `.claude/skills/lumen-figma-sync/SKILL.md`, and `docs/{component-architecture,component-specifications,figma-sync,figma-source,design-tokens,roadmap,versioning-and-releases,remediation-tracker}.md`.
+  - Migration: none for product teams (no consumers). Anyone pinned to an earlier commit keeps working; the removed source is in git history at `79c49fd`.
+  - Validation: see `docs/remediation-tracker.md` SD.01.
+  - Changeset: none for the removed packages (Changesets cannot express package removal); the pending Button changeset now bumps `@lumen/ui` only.
+
 ### Fixed
 
 - Bumped `deploy-storybook.yml`'s GitHub Pages actions off deprecated Node.js 20 runtimes.

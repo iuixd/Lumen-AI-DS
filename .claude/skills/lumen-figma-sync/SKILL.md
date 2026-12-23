@@ -1,12 +1,13 @@
 ---
 name: lumen-figma-sync
-description: Use when the user asks to sync, synchronize, or propagate the Lumen AI Design System from Figma into code across React, Web Components, Angular, and Storybook, then commit and push. Triggers on phrases like "sync figma", "sync the design system", "figma to code", "pull the latest from figma", "update storybook from figma", "propagate this figma change to all frameworks", or a figma.com/design/GJBYRm6ySR7XIECFcHMgy2 URL. Runs the full read-audit-report-confirm-implement-validate-commit-push sequence in strict framework order (React, then Web Components, then Angular, then Storybook), gated by two explicit user confirmations.
+description: Use when the user asks to sync, synchronize, or propagate the Lumen AI Design System from Figma into code across React and Storybook, then commit and push. Triggers on phrases like "sync figma", "sync the design system", "figma to code", "pull the latest from figma", "update storybook from figma", "propagate this figma change to code", or a figma.com/design/GJBYRm6ySR7XIECFcHMgy2 URL. Runs the full read-audit-report-confirm-implement-validate-commit-push sequence in strict order (React, then Storybook), gated by two explicit user confirmations.
 ---
 
 # Lumen Figma-to-Code Synchronization
 
-This skill runs a full cross-framework Figma sync for the Lumen AI Design
-System. It is an orchestration wrapper around protocols that already live in
+This skill runs a full Figma sync for the Lumen AI Design
+System. Lumen is React-only: `@lumen/web-components` and `@lumen/angular`
+were removed on 2026-12-23. It is an orchestration wrapper around protocols that already live in
 `docs/` — it does not replace them. Read the underlying docs in full before
 acting; this file only sequences them and pins the two confirmation gates.
 
@@ -59,13 +60,11 @@ Read, in this order, before forming any recommendation:
    section/component-level nodes, not a bare canvas root, or `get_variable_defs`
    will return nothing.
 3. Compare the Figma delta against the current repository: token source
-   (`packages/tokens/src/*.json`), `@lumen/ui` component source, then
-   `@lumen/web-components` and `@lumen/angular` (both currently Button-only
-   proofs of concept — see their package READMEs), then Storybook stories.
+   (`packages/tokens/src/*.json`), `@lumen/ui` (and `@lumen/patterns`)
+   component source, then Storybook stories.
 4. Produce a synchronization and impact report using the exact template in
-   `docs/figma-sync.md` §11 ("## Sync impact"), extended with a
-   framework-by-framework breakdown (React / Web Components / Angular /
-   Storybook) since this run touches all four.
+   `docs/figma-sync.md` §11 ("## Sync impact"), with a React / Storybook
+   breakdown.
 5. Present the recommendation and trade-offs.
 6. **Stop. Wait for the user's explicit confirmation before changing any
    file.** Offer Proceed / Modify / Skip / Cancel per
@@ -82,42 +81,29 @@ variant, not the whole system).
    was explicitly approved.
 8. **Validate React**: `pnpm --filter @lumen/ui typecheck`,
    `pnpm --filter @lumen/ui test`, `pnpm lint`, `pnpm build`.
-9. **Update Web Components** (`@lumen/web-components`, Lit) to the same
-   contract — same variant/state/token mapping, not a reinterpretation.
-10. **Validate Web Components**: `pnpm --filter @lumen/web-components typecheck`,
-    `pnpm --filter @lumen/web-components test`.
-11. **Update Angular** (`@lumen/angular`). Respect the package's documented
-    Vitest/JIT constraint (classic `@Input()` decorators, not signal
-    `input()` — see `packages/angular/README.md`) unless the user has
-    approved changing that constraint.
-12. **Validate Angular**: `pnpm --filter @lumen/angular typecheck`,
-    `pnpm --filter @lumen/angular test`.
-13. **Update Storybook**: stories/controls/examples for every affected
-    component across all three frameworks, token references, accessibility
+9. **Update Storybook**: stories/controls/examples for every affected
+    component, token references, accessibility
     notes, and change history. Do not reset the customized Storybook theme,
     navigation, or Docs layout (`docs/figma-sync.md` §14).
-14. **Cross-framework parity review**: confirm React, Web Components, and
-    Angular expose equivalent variants/states/tokens for the synced
-    component(s), per `docs/figma-sync.md` §13's sync matrix. Record any
-    intentional per-framework difference explicitly — don't let it pass
-    silently.
-15. **Pre-publish quality report**: run the `docs/quality-checklist.md` §22
+10. **Registry validation**: run `corepack pnpm registry:validate` and resolve every
+    error; record any new warning in the sync report.
+11. **Pre-publish quality report**: run the `docs/quality-checklist.md` §22
     Claude Code quality protocol (or as much of it as available tooling
     supports) — lint, typecheck, unit tests, accessibility checks,
     production build (`pnpm build`), Storybook build
     (`pnpm build-storybook`), visual-regression if configured. Report pass/
     fail per area, using `docs/figma-sync.md` §22's sync record template.
-16. **Stop. Wait for final confirmation before touching git.** This gate is
+12. **Stop. Wait for final confirmation before touching git.** This gate is
     separate from step 6 — passing validation is not itself authorization to
     commit or push.
 
 ### Phase C — Release (only after the second confirmation)
 
-17. **Commit** approved changes following `docs/github-workflow.md` §5
+13. **Commit** approved changes following `docs/github-workflow.md` §5
     commit conventions (one change, one purpose per §2).
-18. **Push** to GitHub. Never force-push. Never push without this explicit
-    step having been separately confirmed, even if step 16 was approved.
-19. **Report status**: CI checks triggered (`docs/github-workflow.md` §11),
+14. **Push** to GitHub. Never force-push. Never push without this explicit
+    step having been separately confirmed, even if step 12 was approved.
+15. **Report status**: CI checks triggered (`docs/github-workflow.md` §11),
     Storybook deployment status, and update the sync manifest
     (`docs/figma-sync.md` §18) and `docs/changelog.md` with the sync record
     and resulting status (`Synced` / `Partially Synced` / `Blocked`).
@@ -128,12 +114,11 @@ variant, not the whole system).
   names — `docs/figma-sync.md` §10 "Do not infer."
 - Never silently expand scope beyond `docs/changelog.md` `[Unreleased]`;
   report out-of-scope findings instead of fixing them inline.
-- Never skip a framework or reorder the sequence (React → Web Components →
-  Angular → Storybook → commit → push) even if a later framework looks
-  trivial — parity drift between frameworks is the primary failure mode this
-  skill exists to prevent.
+- Never skip a stage or reorder the sequence (React → Storybook →
+  registry validation → commit → push), even if a later stage looks trivial.
+- Don't add or port to another framework during a sync. Framework packages
+  are added only on demonstrated product demand (`docs/roadmap.md`).
 - Never publish packages, deploy Storybook, or release without a separate,
   explicit instruction beyond the two confirmations above.
-- If Figma evidence is incomplete for any framework, leave the existing
-  implementation unchanged there and report it as unresolved rather than
-  guessing.
+- If Figma evidence is incomplete, leave the existing implementation
+  unchanged and report it as unresolved rather than guessing.

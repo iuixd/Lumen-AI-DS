@@ -25,11 +25,10 @@ It should always reflect the latest state of:
 validation and the supported-component matrix. It must not maintain a parallel
 list of components or readiness claims.
 
-The dashboard distinguishes implementation presence, framework parity,
-documented contracts, and verified evidence. A `pending` value is unknown
-evidence, not a passing result. Package versions and story or test file presence
-must never be presented as proof of maturity, accessibility conformance, or
-cross-framework parity.
+The dashboard distinguishes React implementation presence, documented
+contracts, and verified evidence. A `pending` value is unknown evidence, not a
+passing result. Package versions and story or test file presence must never be
+presented as proof of maturity or accessibility conformance.
 
 When the registry contract changes, update the dashboard's typed projection and
 aggregation tests in the same change. Validate the dashboard in light and dark

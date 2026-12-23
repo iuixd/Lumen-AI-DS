@@ -10,19 +10,16 @@ describe("conformance dashboard data", () => {
     assert.equal(summary.total, 80);
     assert.equal(summary.lifecycle.experimental, 80);
     assert.deepEqual(summary.accessibility, { pending: 79, documented: 1 });
-    assert.equal(summary.frameworks.react.implemented, 80);
-    assert.equal(summary.frameworks.angular.implemented, 9);
-    assert.equal(summary.frameworks.webComponent.implemented, 9);
+    assert.equal(summary.reactImplemented, 80);
     assert.deepEqual(summary.storybook, { verified: 79, pending: 1 });
     assert.deepEqual(summary.tests, { verified: 73, pending: 7 });
     assert.deepEqual(summary.conformance, { pending: 80 });
   });
 
-  it("combines query, framework, lifecycle, and evidence filters", () => {
+  it("combines query, lifecycle, and evidence filters", () => {
     const results = filterComponents(registry.components, {
       query: "button",
       lifecycle: "experimental",
-      framework: "angular",
       evidence: "documented"
     });
 

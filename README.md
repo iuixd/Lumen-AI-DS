@@ -1,6 +1,6 @@
 # Lumen AI Design System
 
-Lumen is the shared design language and implementation system for Lumen products. It provides design tokens, framework-agnostic component specifications, layout primitives, and reusable enterprise application patterns. React is the reference implementation; Angular and Web Components ship a supported nine-component subset, while Vue is not implemented.
+Lumen is the shared design language and implementation system for Lumen products. It provides design tokens, framework-agnostic component specifications, layout primitives, and reusable enterprise application patterns. Lumen is React-only: `@lumen/ui` and `@lumen/patterns` implement the framework-neutral component contracts.
 
 [![CI](https://github.com/iuixd/Lumen-AI-DS/actions/workflows/ci.yml/badge.svg)](https://github.com/iuixd/Lumen-AI-DS/actions/workflows/ci.yml)
 [![Storybook deployment](https://github.com/iuixd/Lumen-AI-DS/actions/workflows/deploy-storybook.yml/badge.svg)](https://github.com/iuixd/Lumen-AI-DS/actions/workflows/deploy-storybook.yml)
@@ -38,27 +38,25 @@ Use Storybook to:
 
 ## What is included
 
-| Package                 | Contents                                                                                                                                                                                                       | Current delivery model                          |
-| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
-| `@lumen/tokens`         | Color, typography, spacing, radius, motion, and a partial shadow/elevation tier. Generated CSS variables, a Tailwind preset, and typed TypeScript exports.                                                     | Built output consumed from this repository      |
-| `@lumen/ui`             | React, TypeScript, and Tailwind primitives, composite components, and layout primitives. Lumen's React framework package — see [Architecture](#architecture).                                                  | TypeScript source consumed from this repository |
-| `@lumen/patterns`       | Composed enterprise screens built from `@lumen/ui`, including CRUD, settings, authentication, dashboard, enterprise-login, and data-extraction-onboarding patterns.                                            | TypeScript source consumed from this repository |
-| `@lumen/web-components` | Framework-agnostic custom elements built with Lit — 9 components (Button, AIButton, SplitButton, FilterChip, ChoiceChip, SegmentedControl, KPICard, Footer, ThemeToggle).                                      | TypeScript source consumed from this repository |
-| `@lumen/angular`        | Angular standalone components targeting Angular 20 LTS — the same 9 components as `@lumen/web-components`.                                                                                                     | TypeScript source consumed from this repository |
-| `@lumen/create-app`     | Private CLI scaffolder (`pnpm create:react`) generating a React + Vite app under `apps/<name>`, wired to the packages above via `workspace:*` — see [Create a React application](#create-a-react-application). | Private; never published                        |
-| `@lumen/storybook`      | Interactive component and pattern documentation with controls, usage code, themes, and accessibility tooling. React components only — `@lumen/web-components` and `@lumen/angular` aren't covered yet.         | Private; deployed as static documentation       |
+| Package             | Contents                                                                                                                                                                                                       | Current delivery model                          |
+| ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
+| `@lumen/tokens`     | Color, typography, spacing, radius, motion, and a partial shadow/elevation tier. Generated CSS variables, a Tailwind preset, and typed TypeScript exports.                                                     | Built output consumed from this repository      |
+| `@lumen/ui`         | React, TypeScript, and Tailwind primitives, composite components, and layout primitives. Lumen's React framework package — see [Architecture](#architecture).                                                  | TypeScript source consumed from this repository |
+| `@lumen/patterns`   | Composed enterprise screens built from `@lumen/ui`, including CRUD, settings, authentication, dashboard, enterprise-login, and data-extraction-onboarding patterns.                                            | TypeScript source consumed from this repository |
+| `@lumen/create-app` | Private CLI scaffolder (`pnpm create:react`) generating a React + Vite app under `apps/<name>`, wired to the packages above via `workspace:*` — see [Create a React application](#create-a-react-application). | Private; never published                        |
+| `@lumen/storybook`  | Interactive component and pattern documentation with controls, usage code, themes, and accessibility tooling.                                                                                                  | Private; deployed as static documentation       |
 
 The generated [component support matrix](docs/component-support-matrix.md)
-is the current source for package versions, framework coverage, maturity, and
-evidence status. P0.02 reconciled Button's preferred contract across React,
-Angular, and Web Components; the remaining eight shared component families
-are implemented with parity evidence still pending.
+is the current source for package versions, maturity, and evidence status.
+Angular and Web Components packages were removed on 2026-12-23 because no
+product consumed them; see [docs/roadmap.md](docs/roadmap.md) for how another
+framework would be added on demand.
 
 Lumen's shadow/elevation token tier is partial — real, Figma-sourced component shadows (button, menu, toast) plus one generic `elevation.sm` step exist, but a full generic elevation scale doesn't yet. See [Figma synchronization](docs/figma-sync.md) for verified sources and provisional areas.
 
 ## Architecture
 
-Lumen is a framework-agnostic design-system core with separate framework packages, so it does not treat any one framework's components as the source of truth:
+Lumen keeps a framework-neutral design-system core with React as its only framework package, so React components implement the contract rather than define it:
 
 ```text
 Approved Figma source
@@ -68,18 +66,14 @@ Approved Figma source
 Framework-agnostic foundations
   and component specifications   (docs/component-specifications.md —
         ↓                          the component contract itself)
-Framework packages
-   ├── React           → @lumen/ui, @lumen/patterns      (reference implementation)
-   ├── Web Components  → @lumen/web-components            (Lit custom elements)
-   ├── Angular         → @lumen/angular                    (standalone components, Angular 20 LTS)
-   └── Vue             → not yet built
+React implementation             → @lumen/ui, @lumen/patterns
         ↓
 Product applications
 
-Tokens + framework packages → Storybook (React only; Web Components and Angular not yet covered)
+Tokens + React packages → Storybook
 ```
 
-`@lumen/ui` and `@lumen/patterns` are Lumen's reference implementation, not the definition of a Lumen component — `docs/component-specifications.md` is. The standard Button contract is synchronized across React, Web Components, and Angular from the current Figma component set `1174:1349`; see [docs/component-specifications.md](docs/component-specifications.md) §5 and [docs/figma-sync.md](docs/figma-sync.md). See [docs/component-architecture.md](docs/component-architecture.md) §0 for the full layer diagram and rationale.
+`@lumen/ui` and `@lumen/patterns` are Lumen's reference implementation, not the definition of a Lumen component — `docs/component-specifications.md` is. The standard Button contract is synchronized from the current Figma component set `1174:1349`; see [docs/component-specifications.md](docs/component-specifications.md) §5 and [docs/figma-sync.md](docs/figma-sync.md). See [docs/component-architecture.md](docs/component-architecture.md) §0 for the full layer diagram and rationale.
 
 The canonical design foundation is **Lumen AI Design System**, page **Design Tokens**. Source identifiers and the authority hierarchy are maintained in [docs/figma-source.md](docs/figma-source.md).
 

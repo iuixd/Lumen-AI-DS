@@ -23,9 +23,7 @@ import "@lumen/ui/shadcn.css";
 import { DashboardPage } from "@lumen/patterns";
 ```
 
-React-only — `@lumen/web-components`/`@lumen/angular` have no
-pattern-package equivalent (both are component libraries, not composed
-screens).
+React-only, like the rest of Lumen.
 
 ## Storybook
 

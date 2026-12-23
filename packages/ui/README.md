@@ -70,10 +70,6 @@ Resizable.
 — `default | destructive | outline | secondary | ghost | link | neutral |
 neutral-solid` variants, `default | sm | lg | icon` sizes, icons passed as
 plain children (no `iconStart`/`iconEnd` props), native `disabled`.
-`@lumen/web-components` and `@lumen/angular` have not yet been migrated to
-match this contract (though both did pick up `neutral-solid` on 2026-08-04,
-by direct request, ahead of the rest of the migration); see their READMEs
-before assuming prop-for-parity elsewhere.
 
 ### Composite (`src/composite/`)
 
@@ -92,15 +88,12 @@ resolving utility every component in this package uses internally; reach
 for it instead of plain string concatenation when composing your own
 classes with a component's `className` prop.
 
-## Cross-framework parity
+## Framework support
 
-`@lumen/web-components` and `@lumen/angular` implement the same component
-specifications as a growing subset of this package (9 components as of this
-writing — see `docs/component-architecture.md` §13 for the full mapping).
-Most of this package's surface (everything shadcn-sourced, plus most
-primitives/composite/layout components) has no non-React equivalent yet —
-check the mapping table before assuming a given component is available
-outside React.
+This is Lumen's only framework package. `@lumen/web-components` and
+`@lumen/angular` were removed on 2026-12-23 because no product consumed them.
+Component contracts in `registry/` stay framework-neutral so another
+framework can be added when a product needs one.
 
 ## Storybook
 

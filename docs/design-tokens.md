@@ -1018,8 +1018,8 @@ Semantic Tokens
         ↓
 Component Tokens
         ↓
-Framework Packages     (React today; Angular, Vue, and Web Components as they
-        ↓                ship — see `docs/component-architecture.md` §0)
+React Packages         (the only framework — see `docs/component-architecture.md` §0)
+        ↓
 Storybook
         ↓
 Applications
