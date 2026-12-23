@@ -112,7 +112,8 @@ Commit and publish
 3. Inspect the current code before editing.
 4. Update only affected files.
 5. Preserve existing APIs unless a breaking change is approved.
-6. Run validation.
+6. Run validation, including `corepack pnpm conformance` whenever the
+   registry, React exports, stories, or Figma mappings change.
 7. Review the local Storybook.
 8. Document unresolved differences.
 9. Commit only after the implementation matches approved Figma changes.

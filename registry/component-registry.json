@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.1.0",
-  "registryVersion": "1.2.0",
+  "registryVersion": "1.2.1",
   "generatedAt": "2026-12-23",
   "packages": [
     {
@@ -267,7 +267,7 @@
       "implementations": {
         "react": {
           "package": "@lumen/ui",
-          "export": "AI capabilities",
+          "export": "aiCapabilities",
           "source": "packages/ui/src/primitives/ai-capabilities.ts",
           "parity": "conformant",
           "notes": "Lumen's only framework implementation."
@@ -5573,7 +5573,7 @@
       "implementations": {
         "react": {
           "package": "@lumen/ui",
-          "export": "Resizable",
+          "export": "ResizablePanelGroup",
           "source": "packages/ui/src/components/resizable/Resizable.tsx",
           "parity": "conformant",
           "notes": "Lumen's only framework implementation."
@@ -7127,7 +7127,7 @@
       "implementations": {
         "react": {
           "package": "@lumen/ui",
-          "export": "Toast",
+          "export": "ToastProvider",
           "source": "packages/ui/src/composite/Toast.tsx",
           "parity": "conformant",
           "notes": "Lumen's only framework implementation."

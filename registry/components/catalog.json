@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.1.0",
-  "registryVersion": "1.2.0",
+  "registryVersion": "1.2.1",
   "components": [
     { "id": "ai-button", "name": "AIButton", "kind": "primitive", "module": "primitives/AIButton" },
     {
@@ -19,7 +19,8 @@
       "id": "ai-capabilities",
       "name": "AI capabilities",
       "kind": "primitive",
-      "module": "primitives/ai-capabilities"
+      "module": "primitives/ai-capabilities",
+      "export": "aiCapabilities"
     },
     { "id": "text-link", "name": "TextLink", "kind": "primitive", "module": "primitives/TextLink" },
     { "id": "badge", "name": "Badge", "kind": "primitive", "module": "primitives/Badge" },
@@ -325,7 +326,8 @@
       "id": "resizable",
       "name": "Resizable",
       "kind": "component",
-      "module": "components/resizable/Resizable"
+      "module": "components/resizable/Resizable",
+      "export": "ResizablePanelGroup"
     },
     {
       "id": "input-group",
@@ -365,7 +367,13 @@
       "module": "composite/ContentState",
       "figmaNodes": ["1174:1355"]
     },
-    { "id": "toast", "name": "Toast", "kind": "composite", "module": "composite/Toast" },
+    {
+      "id": "toast",
+      "name": "Toast",
+      "kind": "composite",
+      "module": "composite/Toast",
+      "export": "ToastProvider"
+    },
     {
       "id": "split-button",
       "name": "SplitButton",

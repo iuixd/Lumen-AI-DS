@@ -29,7 +29,7 @@ function implementation(component, framework) {
     );
     return {
       package: "@lumen/ui",
-      export: component.name,
+      export: component.export ?? component.name,
       source: source && asRepoPath(source),
       parity: "conformant",
       notes: "Lumen's only framework implementation."

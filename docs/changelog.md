@@ -38,6 +38,15 @@ Use the following headings for every release:
 
 ### Added
 
+- Added the unified static conformance command (P0.06).
+  - Source: direct user-approved enterprise-readiness remediation task; not a Figma-sourced change.
+  - Previous: `pnpm registry:validate` checked schema, file integrity, React public-module coverage, and generated-output freshness, but took registered export names and story targets on trust and did not check Figma mapping provenance.
+  - Current: `corepack pnpm conformance` runs four static checks — `registry` (all previous rules, unchanged), `exports` (every registered React export name is a value its source declares), `stories` (registered CSF stories have a unique static title in an allowed section and target the registered source), and `figma` (canonical file key from `docs/figma-source.md`, node-ID form, status consistency, shared-node warnings). Findings are `error`, `warning`, `unverifiable`, or `info`; `--json` emits a versioned report (`reportVersion` 1.0.0) for CI and AI agents. `registry:validate` is a backward-compatible alias. The first run found three registry records whose React export was a display name rather than a real export (`ai-capabilities`, `resizable`, `toast`); the catalog now records `aiCapabilities`, `ResizablePanelGroup`, and `ToastProvider`, and registry inventory moves to 1.2.1. No framework parity check is included because Lumen is React-only (SD.01).
+  - Affects: `scripts/conformance/**` (new), `scripts/validate-component-registry.mjs`, `scripts/build-component-registry.mjs`, `registry/components/catalog.json`, `registry/component-registry.json`, `docs/component-support-matrix.md`, root `package.json`, `.github/workflows/ci.yml`, `registry/README.md`, `.claude/skills/lumen-figma-sync/SKILL.md`, and `docs/{component-architecture,development-guidelines,quality-checklist,remediation-tracker}.md`.
+  - Migration: none. Registry consumers see corrected React `export` values for three families.
+  - Validation: see `docs/remediation-tracker.md` P0.06.
+  - Changeset: none; repository tooling and metadata only.
+
 - Added the registry-driven Storybook maturity and conformance dashboard (P0.05).
   - Source: direct user-approved enterprise-readiness remediation task; not a Figma-sourced visual change.
   - Previous: registry maturity, accessibility, framework parity, Storybook, test, and conformance evidence was available only in generated JSON and Markdown, with no aggregate view in the live implementation reference.

@@ -85,7 +85,7 @@ variant, not the whole system).
     component, token references, accessibility
     notes, and change history. Do not reset the customized Storybook theme,
     navigation, or Docs layout (`docs/figma-sync.md` §14).
-10. **Registry validation**: run `corepack pnpm registry:validate` and resolve every
+10. **Conformance**: run `corepack pnpm conformance` and resolve every
     error; record any new warning in the sync report.
 11. **Pre-publish quality report**: run the `docs/quality-checklist.md` §22
     Claude Code quality protocol (or as much of it as available tooling
@@ -115,7 +115,7 @@ variant, not the whole system).
 - Never silently expand scope beyond `docs/changelog.md` `[Unreleased]`;
   report out-of-scope findings instead of fixing them inline.
 - Never skip a stage or reorder the sequence (React → Storybook →
-  registry validation → commit → push), even if a later stage looks trivial.
+  conformance → commit → push), even if a later stage looks trivial.
 - Don't add or port to another framework during a sync. Framework packages
   are added only on demonstrated product demand (`docs/roadmap.md`).
 - Never publish packages, deploy Storybook, or release without a separate,

@@ -1414,6 +1414,11 @@ resolve the cited evidence; `documented` means an authoritative repository
 source records it; `pending` means it has not been established. Implementation
 presence alone does not establish accessibility or framework conformance.
 
+`corepack pnpm conformance` is the single static gate for the registry. It
+checks schema and generated-output integrity, React export names, Storybook
+story targets, and offline Figma mapping provenance. See `registry/README.md`
+for finding levels and the `--json` report.
+
 The supplied Figma node documents the Lumen foundation sections:
 
 - Colors

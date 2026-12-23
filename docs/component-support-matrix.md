@@ -20,7 +20,7 @@ This matrix is generated from the versioned component registry. Package versions
 | --- | --- | --- | --- | --- |
 | Accordion | experimental | `Accordion` | verified | pending |
 | AIButton | experimental | `AIButton` | verified | pending |
-| AI capabilities | experimental | `AI capabilities` | pending | pending |
+| AI capabilities | experimental | `aiCapabilities` | pending | pending |
 | AIPanel | experimental | `AIPanel` | verified | pending |
 | AIResponseCard | experimental | `AIResponseCard` | verified | pending |
 | Alert | experimental | `Alert` | verified | pending |
@@ -77,7 +77,7 @@ This matrix is generated from the versioned component registry. Package versions
 | Progress | experimental | `Progress` | verified | pending |
 | Radio | experimental | `Radio` | verified | pending |
 | RadioGroup | experimental | `RadioGroup` | verified | pending |
-| Resizable | experimental | `Resizable` | verified | pending |
+| Resizable | experimental | `ResizablePanelGroup` | verified | pending |
 | ScrollArea | experimental | `ScrollArea` | verified | pending |
 | SegmentedControl | experimental | `SegmentedControl` | verified | pending |
 | Select | experimental | `Select` | verified | pending |
@@ -94,7 +94,7 @@ This matrix is generated from the versioned component registry. Package versions
 | TextLink | experimental | `TextLink` | verified | pending |
 | Textarea | experimental | `Textarea` | verified | pending |
 | ThemeToggle | experimental | `ThemeToggle` | verified | pending |
-| Toast | experimental | `Toast` | verified | pending |
+| Toast | experimental | `ToastProvider` | verified | pending |
 | Toggle | experimental | `Toggle` | verified | pending |
 | ToggleGroup | experimental | `ToggleGroup` | verified | pending |
 | Tooltip | experimental | `Tooltip` | verified | pending |

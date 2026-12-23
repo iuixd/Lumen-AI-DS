@@ -10,13 +10,37 @@ records, not independent contracts.
 - `component-registry.json` is the deterministic resolved bundle consumed by
   documentation, automation, and AI agents. Do not edit it directly.
 
-Run `corepack pnpm registry:validate` before committing. After changing the
-catalog, run `corepack pnpm registry:build`, then validate again.
+Run `corepack pnpm conformance` before committing. After changing the
+catalog, run `corepack pnpm registry:build`, then run conformance again.
+`corepack pnpm registry:validate` is a backward-compatible alias for the same
+suite.
 
-`pending` is intentional: it means evidence has not been established. File
-presence never implies accessibility or cross-framework conformance.
-`documented` means a component-specific contract exists; it is not a claim of
-verified WCAG conformance. `verified` is reserved for executed evidence.
+## Conformance checks
+
+`scripts/conformance/run.mjs` runs four static checks. None of them build
+packages, start Storybook, or call Figma.
+
+| Check      | Fails when                                                                                                                                                       |
+| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `registry` | The schema, ID uniqueness, referenced files, lifecycle rules, package manifests, React public modules, or generated outputs disagree with the registry.          |
+| `exports`  | A registered React export name is not a value its source module declares.                                                                                        |
+| `stories`  | A registered CSF story has no static title, reuses a title, sits outside Primitives, Composite, Layout, or AI Components, or targets a component from elsewhere. |
+| `figma`    | A mapping uses a file key other than `docs/figma-source.md`'s, a malformed node ID, or a status that contradicts its nodes.                                      |
+
+Findings have four levels: `error` fails the command; `warning` needs review
+but does not fail; `unverifiable` means the evidence needed to decide does not
+exist yet (for example, a family with no Figma mapping); `info` records
+context only. Add `--verbose` to list unverifiable and info findings, or
+`--json` for a machine-readable report (`reportVersion` `1.0.0`) on stdout.
+`corepack pnpm conformance:test` runs the checks' own fixture tests.
+
+Use `export` in a catalog record when the React export name differs from the
+display `name`.
+
+Lumen is React-only, so there is no cross-framework parity check. The
+registry's `angular` and `webComponent` implementation fields stay in the
+schema as `not-implemented`; if a framework is added on product demand, add a
+parity check alongside it.
 
 ## Versioning
 

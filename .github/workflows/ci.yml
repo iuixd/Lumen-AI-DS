@@ -24,7 +24,7 @@ jobs:
       - run: corepack pnpm --version
       - run: corepack pnpm install --frozen-lockfile
       - run: corepack pnpm toolchain:verify
-      - run: corepack pnpm registry:validate
+      - run: corepack pnpm conformance
       - run: corepack pnpm typecheck
 
   build-and-test:
@@ -43,7 +43,8 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
-      - run: pnpm registry:validate
+      - run: pnpm conformance
+      - run: pnpm conformance:test
       - run: pnpm typecheck
       - run: pnpm test
       - run: pnpm lint
