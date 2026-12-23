@@ -5,7 +5,7 @@ export const id = "registry";
 export const title = "Registry schema, integrity, and generated outputs";
 
 const schemaPath = "registry/schema/component-registry.v1.schema.json";
-const registryPath = "registry/component-registry.json";
+const registryPath = "packages/ui/component-registry.json";
 const matrixPath = "docs/component-support-matrix.md";
 
 /** The pre-P0.06 `registry:validate` rules, unchanged in meaning. */
@@ -74,8 +74,11 @@ export function run(context) {
 
   for (const [path, expected] of [
     [registryPath, context.serialized],
-    [matrixPath, context.supportMatrix]
+    [matrixPath, context.supportMatrix],
+    ["packages/ui/llms.txt", context.llms?.package],
+    ["packages/storybook/public/llms.txt", context.llms?.web]
   ]) {
+    if (expected === undefined) continue; // fixture contexts without generated llms.txt
     if (!context.exists(path)) error(`${path} is missing; run pnpm registry:build`);
     else if (context.read(path) !== expected) error(`${path} is stale; run pnpm registry:build`);
   }

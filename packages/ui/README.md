@@ -35,6 +35,22 @@ function Example() {
 Set `data-theme="dark"` on any ancestor element (typically your app's root)
 to switch every component to dark mode — see `packages/tokens/README.md`.
 
+## For AI coding agents and design generators
+
+The package ships its own machine-readable description, matching this
+version:
+
+- `llms.txt` (`@lumen/ui/llms.txt`): start here. Rules, links, and every
+  component with its Storybook page.
+- `component-registry.json` (`@lumen/ui/component-registry.json`): every
+  component family with its import statement, each export's props (types
+  with allowed values, defaults, deprecations, library origin), the DOM
+  element it renders, and the design tokens its styles use. Generated from
+  TypeScript source and compiled styles; see `registry/README.md` in the
+  repository.
+- `@lumen/tokens/token-map.json`: every token's CSS variable, values, and
+  Tailwind classes.
+
 ## What's in this package
 
 `src/index.ts` is the only supported import path (`@lumen/ui`) — internal

@@ -41,7 +41,7 @@ It does not expose the complete component inventory or all component-set propert
 
 ## Machine-readable contract relationship
 
-`registry/component-registry.json` is the canonical structured inventory for
+`packages/ui/component-registry.json` is the canonical structured inventory for
 automation and AI consumers. This document supplies the richer human-readable
 component rationale and detailed specifications. When the two disagree, record
 the discrepancy and resolve it through the governed remediation workflow; do

@@ -52,13 +52,21 @@ Add `"node"` to `compilerOptions.types` and install `@types/node`.
 This product is built on the Lumen AI Design System (`@lumen/tokens`,
 `@lumen/ui`, `@lumen/patterns`). When generating or editing any UI:
 
+0. First read `node_modules/@lumen/ui/llms.txt`. Before using a component,
+   look it up in `node_modules/@lumen/ui/component-registry.json` and pass
+   only the props listed for that export, with the listed values; skip
+   props marked `"deprecated": true`. Look up tokens in
+   `node_modules/@lumen/tokens/dist/token-map.json`. These files match the
+   installed version.
 1. Do not create a new button, input, card, modal, table, badge, avatar,
    tab, tooltip, or form field component. Import it from `@lumen/ui`.
 2. Do not hardcode colors, font sizes, spacing, radii, or shadows. Use
    `@lumen/ui` components (which already consume tokens) or, for custom
    layout, the semantic CSS variables / Tailwind classes exposed by
    `@lumen/tokens` (e.g. `bg-[var(--color-background-default)]`,
-   `text-title-md`, `p-4`).
+   `text-title-md`, `p-[var(--spacing-16)]`). Spacing classes are mixed:
+   core Tailwind keys such as `p-4` or `p-16` keep Tailwind's 4px-per-unit
+   meaning and are not Lumen tokens; the token map lists the Lumen ones.
 3. For a full screen (a list of records, a settings page, an auth flow, a
    metrics dashboard), start from the matching pattern in `@lumen/patterns`
    and adapt its props — don't rebuild the page shape from scratch.

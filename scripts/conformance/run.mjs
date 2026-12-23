@@ -5,10 +5,11 @@ import * as registryCheck from "./checks/registry.mjs";
 import * as exportsCheck from "./checks/exports.mjs";
 import * as storiesCheck from "./checks/stories.mjs";
 import * as figmaCheck from "./checks/figma.mjs";
+import * as tokensCheck from "./checks/tokens.mjs";
 
 /** Version of the `--json` report shape; bump on any breaking change to it. */
 export const reportVersion = "1.0.0";
-export const checks = [registryCheck, exportsCheck, storiesCheck, figmaCheck];
+export const checks = [registryCheck, exportsCheck, storiesCheck, figmaCheck, tokensCheck];
 const levels = ["error", "warning", "unverifiable", "info"];
 
 const count = (findings) =>
@@ -72,9 +73,15 @@ export function formatReport(report, { verbose = false } = {}) {
 }
 
 export async function main(argv = process.argv.slice(2)) {
-  const { registry, root, serialized, supportMatrix } =
+  const { registry, root, serialized, supportMatrix, usage, llms } =
     await import("../build-component-registry.mjs");
-  const context = createRepositoryContext(root, { registry, serialized, supportMatrix });
+  const context = createRepositoryContext(root, {
+    registry,
+    serialized,
+    supportMatrix,
+    tokenUsage: usage,
+    llms
+  });
   const report = runConformance(context);
   if (argv.includes("--json")) process.stdout.write(`${JSON.stringify(report, null, 2)}\n`);
   else

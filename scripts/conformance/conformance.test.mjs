@@ -1,17 +1,31 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { registry, root, serialized, supportMatrix } from "../build-component-registry.mjs";
+import {
+  llms,
+  registry,
+  root,
+  serialized,
+  supportMatrix,
+  usage
+} from "../build-component-registry.mjs";
 import { createMemoryContext, createRepositoryContext } from "./context.mjs";
 import { checks, formatReport, runConformance } from "./run.mjs";
 import * as registryCheck from "./checks/registry.mjs";
 import * as exportsCheck from "./checks/exports.mjs";
 import * as storiesCheck from "./checks/stories.mjs";
 import * as figmaCheck from "./checks/figma.mjs";
+import * as tokensCheck from "./checks/tokens.mjs";
 
 const errors = (findings) =>
   findings.filter((item) => item.level === "error").map((item) => item.message);
 const repository = (registryOverride = registry) =>
-  createRepositoryContext(root, { registry: registryOverride, serialized, supportMatrix });
+  createRepositoryContext(root, {
+    registry: registryOverride,
+    serialized,
+    supportMatrix,
+    tokenUsage: usage,
+    llms
+  });
 
 const implementation = (overrides = {}) => ({
   package: "@lumen/x",
@@ -199,5 +213,64 @@ describe("figma check", () => {
     assert.ok(
       findings.some((item) => item.level === "warning" && item.message.includes("shared by"))
     );
+  });
+});
+
+describe("tokens check", () => {
+  const withUsage = (entries) => ({ ...memory({}, []), tokenUsage: new Map(entries) });
+
+  it("errors on a reference no token or alias defines", () => {
+    const messages = errors(
+      tokensCheck.run(
+        withUsage([["widget", { dependencies: [], aliases: [], unresolved: ["--missing"] }]])
+      )
+    );
+    assert.deepEqual(messages, ["references --missing, which no token or bridge alias defines"]);
+  });
+
+  it("passes when every reference resolves, and is unverifiable without data", () => {
+    assert.deepEqual(
+      tokensCheck.run(
+        withUsage([["widget", { dependencies: ["--a"], aliases: [], unresolved: [] }]])
+      ),
+      []
+    );
+    assert.equal(tokensCheck.run(memory({}, []))[0].level, "unverifiable");
+  });
+});
+
+describe("generated registry facts", () => {
+  const record = (id) => registry.components.find((item) => item.id === id);
+  const api = (id, name) =>
+    record(id).implementations.react.api.find((item) => item.export === name);
+  const prop = (id, name, propName) => api(id, name).props.find((item) => item.name === propName);
+
+  it("spells out literal unions, defaults, and deprecations from source", () => {
+    assert.match(prop("badge", "Badge", "status").type, /"light-blue"/);
+    assert.equal(prop("badge", "Badge", "status").default, '"default"');
+    assert.equal(prop("badge", "Badge", "tone").deprecated, true);
+    assert.equal(prop("button", "Button", "size").default, '"md"');
+    assert.equal(api("button", "Button").element, "HTMLButtonElement");
+  });
+
+  it("records library-declared props with their origin", () => {
+    assert.equal(prop("dialog", "Dialog", "onOpenChange").origin, "@radix-ui/react-dialog");
+  });
+
+  it("keeps an authored contract and generates every other family", () => {
+    assert.equal(record("button").propsSource, "contract");
+    assert.equal(record("badge").propsSource, "react-source");
+    assert.equal(
+      registry.components.filter((item) => item.propsSource === "none").length <= 1,
+      true
+    );
+  });
+
+  it("derives token dependencies from compiled styles, resolving shadcn aliases", () => {
+    const card = record("card").tokens;
+    assert.ok(card.aliases.includes("--card"));
+    assert.ok(card.dependencies.includes("--color-background-raised"));
+    assert.ok(record("stack").tokens.dependencies.includes("--spacing-*"));
+    assert.ok(record("button").tokens.dependencies.includes("--color-button-primary-bg"));
   });
 });

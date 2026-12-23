@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import registry from "../../../registry/component-registry.json" with { type: "json" };
+import registry from "../../ui/component-registry.json" with { type: "json" };
 import { filterComponents, summarizeRegistry } from "./conformance-dashboard.ts";
 
 describe("conformance dashboard data", () => {

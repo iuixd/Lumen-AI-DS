@@ -21,7 +21,7 @@ It should always reflect the latest state of:
 ### Governance dashboard
 
 `Governance / Conformance Dashboard` is generated from
-`registry/component-registry.json`, the same deterministic bundle used by
+`packages/ui/component-registry.json`, the same deterministic bundle used by
 validation and the supported-component matrix. It must not maintain a parallel
 list of components or readiness claims.
 
