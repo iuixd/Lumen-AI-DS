@@ -16,91 +16,91 @@ This matrix is generated from the versioned component registry. Package versions
 
 ## Component coverage
 
-| Component | Maturity | React export | Storybook | Accessibility evidence |
-| --- | --- | --- | --- | --- |
-| Accordion | experimental | `Accordion` | verified | pending |
-| AIButton | experimental | `AIButton` | verified | pending |
-| AI capabilities | experimental | `aiCapabilities` | pending | pending |
-| AIPanel | experimental | `AIPanel` | verified | pending |
-| AIResponseCard | experimental | `AIResponseCard` | verified | pending |
-| Alert | experimental | `Alert` | verified | pending |
-| AppShell | experimental | `AppShell` | verified | pending |
-| AspectRatio | experimental | `AspectRatio` | verified | pending |
-| Avatar | experimental | `Avatar` | verified | pending |
-| Badge | experimental | `Badge` | verified | pending |
-| Breadcrumb | experimental | `Breadcrumb` | verified | pending |
-| Button | experimental | `Button` | verified | documented |
-| ButtonGroup | experimental | `ButtonGroup` | verified | pending |
-| Calendar | experimental | `Calendar` | verified | pending |
-| Card | experimental | `Card` | verified | pending |
-| Carousel | experimental | `Carousel` | verified | pending |
-| Chart | experimental | `Chart` | verified | pending |
-| Checkbox | experimental | `Checkbox` | verified | pending |
-| ChoiceChip | experimental | `ChoiceChip` | verified | pending |
-| CodeBlock | experimental | `CodeBlock` | verified | pending |
-| Collapsible | experimental | `Collapsible` | verified | pending |
-| Command | experimental | `Command` | verified | pending |
-| Container | experimental | `Container` | verified | pending |
-| ContentState | experimental | `ContentState` | verified | pending |
-| ContextMenu | experimental | `ContextMenu` | verified | pending |
-| DataTable | experimental | `DataTable` | verified | pending |
-| Dialog | experimental | `Dialog` | verified | pending |
-| Drawer | experimental | `Drawer` | verified | pending |
-| DropdownMenu | experimental | `DropdownMenu` | verified | pending |
-| EmptyState | experimental | `EmptyState` | verified | pending |
-| FileDropOverlay | experimental | `FileDropOverlay` | verified | pending |
-| FileUploadDropzone | experimental | `FileUploadDropzone` | verified | pending |
-| FileUploadFlow | experimental | `FileUploadFlow` | verified | pending |
-| FileUploadProgressList | experimental | `FileUploadProgressList` | verified | pending |
-| FilterChip | experimental | `FilterChip` | verified | pending |
-| Footer | experimental | `Footer` | verified | pending |
-| Form | experimental | `Form` | verified | pending |
-| FormField | experimental | `FormField` | verified | pending |
-| Grid | experimental | `Grid` | verified | pending |
-| HoverCard | experimental | `HoverCard` | verified | pending |
-| Icon | experimental | `Icon` | verified | pending |
-| IconButton | experimental | `IconButton` | verified | pending |
-| Input | experimental | `Input` | verified | pending |
-| InputGroup | experimental | `InputGroup` | verified | pending |
-| InputOTP | experimental | `InputOTP` | verified | pending |
-| Item | experimental | `Item` | verified | pending |
-| Kbd | experimental | `Kbd` | verified | pending |
-| KPICard | experimental | `KPICard` | verified | pending |
-| Label | experimental | `Label` | verified | pending |
-| LumenLogo | experimental | `LumenLogo` | verified | pending |
-| Menubar | experimental | `Menubar` | verified | pending |
-| Modal | experimental | `Modal` | verified | pending |
-| NavigationMenu | experimental | `NavigationMenu` | verified | pending |
-| PageHeader | experimental | `PageHeader` | verified | pending |
-| Pagination | experimental | `Pagination` | verified | pending |
-| Popover | experimental | `Popover` | verified | pending |
-| Progress | experimental | `Progress` | verified | pending |
-| Radio | experimental | `Radio` | verified | pending |
-| RadioGroup | experimental | `RadioGroup` | verified | pending |
-| Resizable | experimental | `ResizablePanelGroup` | verified | pending |
-| ScrollArea | experimental | `ScrollArea` | verified | pending |
-| SegmentedControl | experimental | `SegmentedControl` | verified | pending |
-| Select | experimental | `Select` | verified | pending |
-| Separator | experimental | `Separator` | verified | pending |
-| Sheet | experimental | `Sheet` | verified | pending |
-| SideNav | experimental | `SideNav` | verified | pending |
-| Skeleton | experimental | `Skeleton` | verified | pending |
-| Slider | experimental | `Slider` | verified | pending |
-| SplitButton | experimental | `SplitButton` | verified | pending |
-| Stack | experimental | `Stack` | verified | pending |
-| Switch | experimental | `Switch` | verified | pending |
-| Table | experimental | `Table` | verified | pending |
-| Tabs | experimental | `Tabs` | verified | pending |
-| TextLink | experimental | `TextLink` | verified | pending |
-| Textarea | experimental | `Textarea` | verified | pending |
-| ThemeToggle | experimental | `ThemeToggle` | verified | pending |
-| Toast | experimental | `ToastProvider` | verified | pending |
-| Toggle | experimental | `Toggle` | verified | pending |
-| ToggleGroup | experimental | `ToggleGroup` | verified | pending |
-| Tooltip | experimental | `Tooltip` | verified | pending |
+| Component | Maturity | React export | Storybook | Accessibility evidence | Conformance evidence |
+| --- | --- | --- | --- | --- | --- |
+| Accordion | experimental | `Accordion` | verified | pending | documented |
+| AIButton | experimental | `AIButton` | verified | pending | documented |
+| AI capabilities | experimental | `aiCapabilities` | pending | pending | pending |
+| AIPanel | experimental | `AIPanel` | verified | pending | documented |
+| AIResponseCard | experimental | `AIResponseCard` | verified | pending | documented |
+| Alert | experimental | `Alert` | verified | pending | documented |
+| AppShell | experimental | `AppShell` | verified | pending | documented |
+| AspectRatio | experimental | `AspectRatio` | verified | pending | documented |
+| Avatar | experimental | `Avatar` | verified | pending | documented |
+| Badge | experimental | `Badge` | verified | pending | documented |
+| Breadcrumb | experimental | `Breadcrumb` | verified | pending | documented |
+| Button | experimental | `Button` | verified | documented | documented |
+| ButtonGroup | experimental | `ButtonGroup` | verified | pending | documented |
+| Calendar | experimental | `Calendar` | verified | pending | documented |
+| Card | experimental | `Card` | verified | pending | documented |
+| Carousel | experimental | `Carousel` | verified | pending | documented |
+| Chart | experimental | `Chart` | verified | pending | documented |
+| Checkbox | experimental | `Checkbox` | verified | pending | documented |
+| ChoiceChip | experimental | `ChoiceChip` | verified | pending | documented |
+| CodeBlock | experimental | `CodeBlock` | verified | pending | documented |
+| Collapsible | experimental | `Collapsible` | verified | pending | documented |
+| Command | experimental | `Command` | verified | pending | documented |
+| Container | experimental | `Container` | verified | pending | documented |
+| ContentState | experimental | `ContentState` | verified | pending | documented |
+| ContextMenu | experimental | `ContextMenu` | verified | pending | documented |
+| DataTable | experimental | `DataTable` | verified | pending | documented |
+| Dialog | experimental | `Dialog` | verified | pending | documented |
+| Drawer | experimental | `Drawer` | verified | pending | documented |
+| DropdownMenu | experimental | `DropdownMenu` | verified | pending | documented |
+| EmptyState | experimental | `EmptyState` | verified | pending | documented |
+| FileDropOverlay | experimental | `FileDropOverlay` | verified | pending | documented |
+| FileUploadDropzone | experimental | `FileUploadDropzone` | verified | pending | documented |
+| FileUploadFlow | experimental | `FileUploadFlow` | verified | pending | documented |
+| FileUploadProgressList | experimental | `FileUploadProgressList` | verified | pending | documented |
+| FilterChip | experimental | `FilterChip` | verified | pending | documented |
+| Footer | experimental | `Footer` | verified | pending | documented |
+| Form | experimental | `Form` | verified | pending | documented |
+| FormField | experimental | `FormField` | verified | pending | documented |
+| Grid | experimental | `Grid` | verified | pending | documented |
+| HoverCard | experimental | `HoverCard` | verified | pending | documented |
+| Icon | experimental | `Icon` | verified | pending | documented |
+| IconButton | experimental | `IconButton` | verified | pending | documented |
+| Input | experimental | `Input` | verified | pending | documented |
+| InputGroup | experimental | `InputGroup` | verified | pending | documented |
+| InputOTP | experimental | `InputOTP` | verified | pending | documented |
+| Item | experimental | `Item` | verified | pending | documented |
+| Kbd | experimental | `Kbd` | verified | pending | documented |
+| KPICard | experimental | `KPICard` | verified | pending | documented |
+| Label | experimental | `Label` | verified | pending | documented |
+| LumenLogo | experimental | `LumenLogo` | verified | pending | documented |
+| Menubar | experimental | `Menubar` | verified | pending | documented |
+| Modal | experimental | `Modal` | verified | pending | documented |
+| NavigationMenu | experimental | `NavigationMenu` | verified | pending | documented |
+| PageHeader | experimental | `PageHeader` | verified | pending | documented |
+| Pagination | experimental | `Pagination` | verified | pending | documented |
+| Popover | experimental | `Popover` | verified | pending | documented |
+| Progress | experimental | `Progress` | verified | pending | documented |
+| Radio | experimental | `Radio` | verified | pending | documented |
+| RadioGroup | experimental | `RadioGroup` | verified | pending | documented |
+| Resizable | experimental | `ResizablePanelGroup` | verified | pending | documented |
+| ScrollArea | experimental | `ScrollArea` | verified | pending | documented |
+| SegmentedControl | experimental | `SegmentedControl` | verified | pending | documented |
+| Select | experimental | `Select` | verified | pending | documented |
+| Separator | experimental | `Separator` | verified | pending | documented |
+| Sheet | experimental | `Sheet` | verified | pending | documented |
+| SideNav | experimental | `SideNav` | verified | pending | documented |
+| Skeleton | experimental | `Skeleton` | verified | pending | documented |
+| Slider | experimental | `Slider` | verified | pending | documented |
+| SplitButton | experimental | `SplitButton` | verified | pending | documented |
+| Stack | experimental | `Stack` | verified | pending | documented |
+| Switch | experimental | `Switch` | verified | pending | documented |
+| Table | experimental | `Table` | verified | pending | documented |
+| Tabs | experimental | `Tabs` | verified | pending | documented |
+| TextLink | experimental | `TextLink` | verified | pending | documented |
+| Textarea | experimental | `Textarea` | verified | pending | documented |
+| ThemeToggle | experimental | `ThemeToggle` | verified | pending | documented |
+| Toast | experimental | `ToastProvider` | verified | pending | documented |
+| Toggle | experimental | `Toggle` | verified | pending | documented |
+| ToggleGroup | experimental | `ToggleGroup` | verified | pending | documented |
+| Tooltip | experimental | `Tooltip` | verified | pending | documented |
 
 ## Interpretation
 
-- Lumen targets WCAG 2.2 AA. No component is claimed as verified conformant until component-specific automated and manual evidence exists.
+- Lumen targets WCAG 2.2 AA. No component is claimed as verified conformant until component-specific automated and manual evidence exists. Conformance evidence and how it is decided: `docs/accessibility-conformance.md`.
 - All component families remain Experimental until every Stable gate in `docs/component-specifications.md` is satisfied.
 - Lumen is React-only: `@lumen/ui` implements all 80 registered families. Registry contracts stay framework-neutral so another framework can be added when a product needs one (see `docs/roadmap.md`).

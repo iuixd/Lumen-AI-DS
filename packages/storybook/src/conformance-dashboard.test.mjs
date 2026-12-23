@@ -13,7 +13,9 @@ describe("conformance dashboard data", () => {
     assert.equal(summary.reactImplemented, 80);
     assert.deepEqual(summary.storybook, { verified: 79, pending: 1 });
     assert.deepEqual(summary.tests, { verified: 73, pending: 7 });
-    assert.deepEqual(summary.conformance, { pending: 80 });
+    // P1.07: conformance evidence comes from the automated scan baseline and
+    // manual test records; ai-capabilities has no story, so nothing is scanned.
+    assert.deepEqual(summary.conformance, { documented: 79, pending: 1 });
   });
 
   it("combines query, lifecycle, and evidence filters", () => {
@@ -25,7 +27,7 @@ describe("conformance dashboard data", () => {
 
     assert.deepEqual(
       results.map(({ id }) => id),
-      ["button"]
+      ["ai-button", "button", "button-group", "icon-button", "split-button"]
     );
   });
 });

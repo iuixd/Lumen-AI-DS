@@ -147,6 +147,12 @@ repositories. All of them are generated; never edit them by hand.
   `scripts/registry/*.mjs`).
 - `packages/tokens/dist/token-map.json` and the DTCG export in
   `packages/tokens/dist/dtcg/` come from the tokens build.
+- `docs/accessibility-conformance.md` and each component's `conformance`
+  evidence come from `pnpm registry:build`, using the axe baseline
+  (`packages/storybook/a11y-baseline.json`) and the manual test records in
+  `registry/accessibility/`. Those records are the one hand-written input:
+  only people who ran the tests write them (`docs/accessibility-testing.md`).
+  Never create or edit a manual test record for a test that was not run.
 - After changing a component's props, styles, exports, or a token, rebuild
   (`pnpm build`, then `pnpm registry:build`) and run `pnpm conformance`. It
   fails on a stale registry, a wrong export name, a reference to a token

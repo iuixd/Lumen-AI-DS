@@ -1,6 +1,10 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import {
+  accessibility,
+  accessibilityReport,
   llms,
   patternRegistry,
   patternSerialized,
@@ -20,6 +24,13 @@ import * as figmaCheck from "./checks/figma.mjs";
 import * as tokensCheck from "./checks/tokens.mjs";
 import * as dtcgCheck from "./checks/dtcg.mjs";
 import * as patternsCheck from "./checks/patterns.mjs";
+import * as accessibilityCheck from "./checks/accessibility.mjs";
+import {
+  EVIDENCE_SCHEMA_PATH,
+  REPORT_PATH,
+  manualStatus,
+  protocol
+} from "../registry/accessibility.mjs";
 import { loadDtcg } from "./load-dtcg.mjs";
 
 const dtcg = await loadDtcg(root);
@@ -36,6 +47,8 @@ const repository = (registryOverride = registry) =>
     patternRegistry,
     patternSerialized,
     patternUsage,
+    accessibility,
+    accessibilityReport,
     dtcg
   });
 
@@ -448,5 +461,133 @@ describe("generated registry facts", () => {
     assert.ok(card.dependencies.includes("--color-background-raised"));
     assert.ok(record("stack").tokens.dependencies.includes("--spacing-*"));
     assert.ok(record("button").tokens.dependencies.includes("--color-button-primary-bg"));
+  });
+});
+
+describe("accessibility evidence", () => {
+  const checksFor = (category, result = "pass") =>
+    protocol.checks
+      .filter((check) => check.category === category)
+      .map((check) => ({ id: check.id, result }));
+  const run = (assistiveTechnology, browser, overrides = {}) => ({
+    date: "2026-12-01",
+    tester: "Test team",
+    protocolVersion: protocol.version,
+    uiVersion: "1.1.0",
+    environment: {
+      assistiveTechnology,
+      ...(assistiveTechnology === "keyboard" ? {} : { assistiveTechnologyVersion: "1" }),
+      browser,
+      browserVersion: "1",
+      os: "Test OS"
+    },
+    checks: checksFor(assistiveTechnology === "keyboard" ? "keyboard" : "screen-reader"),
+    ...overrides
+  });
+  const complete = () => [
+    run("keyboard", "chrome"),
+    run("nvda", "firefox"),
+    run("voiceover", "safari")
+  ];
+
+  it("verifies only when the latest run of every required combination passes", () => {
+    assert.equal(manualStatus({ runs: complete() }).status, "verified");
+    assert.equal(manualStatus({ runs: complete().slice(0, 2) }).status, "documented");
+    assert.equal(manualStatus(null).status, "pending");
+    // VoiceOver in Chrome is not the required combination.
+    const wrongBrowser = [...complete().slice(0, 2), run("voiceover", "chrome")];
+    assert.equal(manualStatus({ runs: wrongBrowser }).status, "documented");
+    // A newer failing run replaces an older pass.
+    const regressed = [
+      ...complete(),
+      run("nvda", "chrome", {
+        date: "2026-12-02",
+        checks: [
+          ...checksFor("screen-reader").slice(1),
+          { id: "sr-role", result: "fail", notes: "x" }
+        ]
+      })
+    ];
+    const status = manualStatus({ runs: regressed });
+    assert.equal(status.status, "documented");
+    assert.equal(status.combinations.find((item) => item.id === "nvda").result, "fail");
+    // A run missing a check is incomplete, not a pass.
+    const partial = [
+      complete()[0],
+      run("nvda", "chrome", { checks: checksFor("screen-reader").slice(1) }),
+      complete()[2]
+    ];
+    assert.equal(manualStatus({ runs: partial }).combinations[1].result, "incomplete");
+    // Runs of another protocol version do not count.
+    const old = complete().map((item) => ({ ...item, protocolVersion: "0.9" }));
+    assert.equal(manualStatus({ runs: old }).status, "documented");
+  });
+
+  const context = (records, { report = "report", generated = "report" } = {}) =>
+    createMemoryContext(
+      {
+        [EVIDENCE_SCHEMA_PATH]: readFileSync(resolve(root, EVIDENCE_SCHEMA_PATH), "utf8"),
+        "registry/components/catalog.json": JSON.stringify({ components: [{ id: "button" }] }),
+        [REPORT_PATH]: report
+      },
+      {
+        accessibility: {
+          records: new Map(Object.entries(records)),
+          perComponent: new Map()
+        },
+        accessibilityReport: generated
+      }
+    );
+  const record = (runs, component = "button") => ({
+    path: `registry/accessibility/${component}.json`,
+    record: { component, runs }
+  });
+
+  it("accepts a valid record and a current report", () => {
+    assert.deepEqual(errors(accessibilityCheck.run(context({ button: record(complete()) }))), []);
+  });
+
+  it("rejects records that break the schema or the protocol", () => {
+    const found = errors(
+      accessibilityCheck.run(
+        context({
+          button: record([
+            run("keyboard", "chrome", { date: "2026-02-30" }),
+            run("nvda", "chrome", {
+              date: "2999-01-01",
+              checks: [
+                { id: "sr-role", result: "pass" },
+                { id: "sr-role", result: "pass" },
+                { id: "kbd-reach", result: "pass" },
+                { id: "sr-made-up", result: "pass" },
+                { id: "sr-name", result: "not-applicable" }
+              ]
+            })
+          ]),
+          widget: record([], "button")
+        })
+      )
+    );
+    const expected = [
+      "runs[0]: 2026-02-30 is not a real date",
+      "runs[1]: 2999-01-01 is in the future",
+      "runs[1]: check sr-role is recorded twice",
+      "runs[1]: kbd-reach is a keyboard check, not part of a nvda run",
+      "runs[1]: unknown check sr-made-up",
+      "schema: /runs/1/checks/4 must have required property 'notes'",
+      'component "button" does not match the file name',
+      'no component "widget" in the catalog'
+    ];
+    for (const message of expected)
+      assert.ok(
+        found.some((item) => item.includes(message)),
+        `missing: ${message}\n${found.join("\n")}`
+      );
+  });
+
+  it("fails when the published report is stale", () => {
+    assert.deepEqual(errors(accessibilityCheck.run(context({}, { report: "old" }))), [
+      `${REPORT_PATH} is stale; run pnpm registry:build`
+    ]);
   });
 });

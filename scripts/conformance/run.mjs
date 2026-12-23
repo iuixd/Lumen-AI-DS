@@ -8,6 +8,7 @@ import * as figmaCheck from "./checks/figma.mjs";
 import * as tokensCheck from "./checks/tokens.mjs";
 import * as dtcgCheck from "./checks/dtcg.mjs";
 import * as patternsCheck from "./checks/patterns.mjs";
+import * as accessibilityCheck from "./checks/accessibility.mjs";
 import { loadDtcg } from "./load-dtcg.mjs";
 
 /** Version of the `--json` report shape; bump on any breaking change to it. */
@@ -19,7 +20,8 @@ export const checks = [
   figmaCheck,
   tokensCheck,
   dtcgCheck,
-  patternsCheck
+  patternsCheck,
+  accessibilityCheck
 ];
 const levels = ["error", "warning", "unverifiable", "info"];
 
@@ -62,10 +64,11 @@ export function formatReport(report, { verbose = false } = {}) {
     `Lumen conformance — registry ${report.registryVersion}, schema ${report.schemaVersion}, ${report.components} component families`,
     ""
   ];
+  const width = Math.max(9, ...report.checks.map((result) => result.id.length));
   for (const result of report.checks) {
     const { error, warning, unverifiable } = result.counts;
     lines.push(
-      `${result.status === "pass" ? "PASS" : "FAIL"}  ${result.id.padEnd(9)} ${result.title} — ${error} errors, ${warning} warnings, ${unverifiable} unverifiable`
+      `${result.status === "pass" ? "PASS" : "FAIL"}  ${result.id.padEnd(width)} ${result.title} — ${error} errors, ${warning} warnings, ${unverifiable} unverifiable`
     );
     for (const item of result.findings) {
       if (!verbose && (item.level === "unverifiable" || item.level === "info")) continue;
@@ -93,7 +96,9 @@ export async function main(argv = process.argv.slice(2)) {
     llms,
     patternRegistry,
     patternSerialized,
-    patternUsage
+    patternUsage,
+    accessibility,
+    accessibilityReport
   } = await import("../build-component-registry.mjs");
   const context = createRepositoryContext(root, {
     registry,
@@ -104,6 +109,8 @@ export async function main(argv = process.argv.slice(2)) {
     patternRegistry,
     patternSerialized,
     patternUsage,
+    accessibility,
+    accessibilityReport,
     dtcg: await loadDtcg(root)
   });
   const report = runConformance(context);

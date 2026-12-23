@@ -7,6 +7,7 @@ import { extractReactApi } from "./registry/react-api.mjs";
 import { createTokenUsage } from "./registry/token-usage.mjs";
 import { renderLlms } from "./registry/llms.mjs";
 import { buildPatternRegistry, patternRegistryPath } from "./registry/patterns.mjs";
+import { buildAccessibilityEvidence, REPORT_PATH } from "./registry/accessibility.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const catalogPath = resolve(root, "registry/components/catalog.json");
@@ -133,6 +134,7 @@ function resolveComponent(component) {
     },
     storybook: { status: story ? "verified" : "pending", references: evidence(story) },
     tests: { status: test ? "verified" : "pending", references: evidence(test) },
+    // Filled from the automated baseline and manual test records below.
     conformance: { status: "pending", references: [] },
     versioning: { introduced: null, deprecated: null, replacement: null, migration: null }
   };
@@ -185,6 +187,13 @@ function tokenAliases() {
     }))
     .sort((a, b) => a.cssVariable.localeCompare(b.cssVariable));
 }
+// Accessibility conformance evidence and its published report (P1.07; see
+// scripts/registry/accessibility.mjs).
+const accessibility = buildAccessibilityEvidence(root, registry.components);
+for (const component of registry.components)
+  component.conformance = accessibility.perComponent.get(component.id).conformance;
+const accessibilityReport = accessibility.report;
+
 const serialized = `${JSON.stringify(registry, null, 2)}\n`;
 
 // Ships in @lumen/patterns (see scripts/registry/patterns.mjs).
@@ -209,18 +218,18 @@ ${registry.packages.map((item) => `| \`${item.name}\` | \`${item.version}\` | ${
 
 ## Component coverage
 
-| Component | Maturity | React export | Storybook | Accessibility evidence |
-| --- | --- | --- | --- | --- |
+| Component | Maturity | React export | Storybook | Accessibility evidence | Conformance evidence |
+| --- | --- | --- | --- | --- | --- |
 ${registry.components
   .map(
     (item) =>
-      `| ${item.name} | ${item.lifecycle} | \`${item.implementations.react.export}\` | ${item.storybook.status} | ${item.accessibility.status} |`
+      `| ${item.name} | ${item.lifecycle} | \`${item.implementations.react.export}\` | ${item.storybook.status} | ${item.accessibility.status} | ${item.conformance.status} |`
   )
   .join("\n")}
 
 ## Interpretation
 
-- Lumen targets WCAG 2.2 AA. No component is claimed as verified conformant until component-specific automated and manual evidence exists.
+- Lumen targets WCAG 2.2 AA. No component is claimed as verified conformant until component-specific automated and manual evidence exists. Conformance evidence and how it is decided: \`docs/accessibility-conformance.md\`.
 - All component families remain Experimental until every Stable gate in \`docs/component-specifications.md\` is satisfied.
 - Lumen is React-only: \`@lumen/ui\` implements all ${registry.components.length} registered families. Registry contracts stay framework-neutral so another framework can be added when a product needs one (see \`docs/roadmap.md\`).
 `;
@@ -237,10 +246,13 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
     writeFileSync(matrixOutputPath, supportMatrix);
     writeFileSync(llmsPackagePath, llms.package);
     writeFileSync(llmsWebPath, llms.web);
+    writeFileSync(resolve(root, REPORT_PATH), accessibilityReport);
   } else process.stdout.write(serialized);
 }
 
 export {
+  accessibility,
+  accessibilityReport,
   llms,
   matrixOutputPath,
   outputPath,
