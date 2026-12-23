@@ -1,0 +1,14 @@
+/*
+ * Web fonts for the families named by @lumen/tokens' typography tokens
+ * (`--font-interface`/`--font-sans`/`--font-brand`: Instrument Sans;
+ * `--font-editorial`: Source Serif Pro). Family selection stays token-owned;
+ * this file only supplies the glyphs. Import it once in an application entry
+ * (`import "@lumen/ui/fonts.css"`); without it, text silently renders in the
+ * tokens' system fallbacks.
+ *
+ * Same families and weights Storybook loads in
+ * packages/storybook/.storybook/tailwind.css. `--font-mono` (Space Mono) is not
+ * loaded here or in Storybook yet; it falls back to the system monospace font.
+ */
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Source+Serif+Pro:wght@400;600;700&display=swap");

@@ -9,17 +9,19 @@
   "exports": {
     ".": "./src/index.ts",
     "./lib/cn": "./src/lib/cn.ts",
-    "./shadcn.css": "./src/styles/shadcn-lumen-bridge.css"
+    "./shadcn.css": "./src/styles/shadcn-lumen-bridge.css",
+    "./tailwind-preset": "./src/styles/tailwind-preset.cjs",
+    "./fonts.css": "./src/styles/fonts.css"
   },
   "sideEffects": false,
   "peerDependencies": {
+    "@lumen/tokens": "^1.0.0",
     "react": ">=18",
     "react-dom": ">=18"
   },
   "dependencies": {
     "@base-ui/react": "^1.6.0",
     "@hookform/resolvers": "^5.4.0",
-    "@lumen/tokens": "workspace:*",
     "@radix-ui/react-accordion": "^1.2.17",
     "@radix-ui/react-aspect-ratio": "^1.1.12",
     "@radix-ui/react-avatar": "^1.2.3",
@@ -62,6 +64,7 @@
     "zod": "^4.4.3"
   },
   "devDependencies": {
+    "@lumen/tokens": "workspace:*",
     "@storybook/react": "^8.3.5",
     "@testing-library/jest-dom": "^6.5.0",
     "@testing-library/react": "^16.0.1",

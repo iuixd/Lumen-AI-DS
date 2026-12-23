@@ -10,7 +10,7 @@ export function App() {
         <Card>
           <CardHeader>
             <CardTitle>Build your AI SaaS product</CardTitle>
-            <Badge tone="brand">AI Workspace</Badge>
+            <Badge status="light-blue">AI Workspace</Badge>
           </CardHeader>
           <CardContent>
             <Stack gap={16}>

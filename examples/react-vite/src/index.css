@@ -1,0 +1,10 @@
+/* Lumen styles, in order: web fonts, token variables, the shadcn bridge
+   (its `@layer base` must share a stylesheet with `@tailwind base`), then
+   Tailwind's layers. */
+@import "@lumen/ui/fonts.css";
+@import "@lumen/tokens/css";
+@import "@lumen/ui/shadcn.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;

@@ -152,36 +152,115 @@ Open `http://localhost:6006/?path=/docs/introduction--docs`.
 
 ## Use Lumen in a product application
 
-Packages are currently consumed as Git dependencies rather than published to a package registry. Pin product applications to an approved tag or commit SHA instead of tracking `main` in production. See [versioning and releases](docs/versioning-and-releases.md) for the current release mechanics.
+This quick start takes a new React + Vite app to a styled Lumen screen. It is
+verified on every change by `.github/workflows/react-consumer.yml`, which runs
+the same steps against [`examples/react-vite`](examples/react-vite) on Linux
+and Windows. Copy that folder to start from a working app.
 
-```jsonc
-// product-app/package.json
-{
-  "dependencies": {
-    "@lumen/tokens": "github:iuixd/Lumen-AI-DS#<tag-or-commit>&path:packages/tokens",
-    "@lumen/ui": "github:iuixd/Lumen-AI-DS#<tag-or-commit>&path:packages/ui",
-    "@lumen/patterns": "github:iuixd/Lumen-AI-DS#<tag-or-commit>&path:packages/patterns"
-  }
-}
-```
+**Requirements:** Node.js 22, pnpm 11 through Corepack (the `&path:` Git
+dependency syntax below is pnpm-only), React 18 or later, and Tailwind CSS 3.4
+(Tailwind CSS 4 is not supported yet).
 
-`@lumen/ui` and `@lumen/patterns` currently ship as TypeScript source. Configure the product bundler to transpile them as workspace code. For example, a Next.js application should include:
+1. **Add the dependencies.** Packages are consumed from GitHub, not a package
+   registry, so always list every `@lumen/*` package you use with the same
+   tag or commit. Pin a tag or commit SHA in production rather than `main`.
 
-```js
-const nextConfig = {
-  transpilePackages: ["@lumen/ui", "@lumen/patterns"]
-};
-```
+   ```jsonc
+   // package.json
+   {
+     "dependencies": {
+       "@lumen/tokens": "github:iuixd/Lumen-AI-DS#<tag-or-commit>&path:packages/tokens",
+       "@lumen/ui": "github:iuixd/Lumen-AI-DS#<tag-or-commit>&path:packages/ui",
+       "react": "^18.3.1",
+       "react-dom": "^18.3.1"
+     },
+     "devDependencies": {
+       "@types/node": "^20.14.15",
+       "@vitejs/plugin-react": "^4.3.1",
+       "autoprefixer": "^10.4.20",
+       "postcss": "^8.4.47",
+       "tailwindcss": "^3.4.13",
+       "typescript": "^5.5.4",
+       "vite": "^5.4.8"
+     }
+   }
+   ```
 
-Import public components, patterns, and token CSS:
+   Add `@lumen/patterns` the same way (`&path:packages/patterns`) if you use
+   composed screens. Do not use `pnpm add @lumen/ui`: the `@lumen` name is not
+   published to the public npm registry.
 
-```tsx
-import { Button, Card, DataTable } from "@lumen/ui";
-import { CrudListPage } from "@lumen/patterns";
-import "@lumen/tokens/css";
-```
+2. **Allow Vite's build script.** pnpm 11 blocks dependency install scripts
+   unless approved. Create `pnpm-workspace.yaml` next to `package.json`:
 
-Review the [usage guide](docs/usage-guidelines.md) before integrating themes or extending components.
+   ```yaml
+   allowBuilds:
+     esbuild: true
+   ```
+
+   Then run `corepack pnpm install`.
+
+3. **Configure Tailwind.** `@lumen/ui/tailwind-preset` provides every theme
+   key Lumen components use. `@lumen/ui` ships TypeScript source, so Tailwind
+   must scan it:
+
+   ```js
+   // tailwind.config.cjs (with the usual postcss.config.cjs for tailwindcss + autoprefixer)
+   module.exports = {
+     presets: [require("@lumen/ui/tailwind-preset")],
+     content: [
+       "./index.html",
+       "./src/**/*.{ts,tsx}",
+       "./node_modules/@lumen/ui/src/**/*.{ts,tsx}",
+       "!./node_modules/@lumen/ui/src/**/*.{test,stories}.{ts,tsx}"
+     ]
+   };
+   ```
+
+4. **Import Lumen styles in your CSS entry**, in this order, before the
+   Tailwind directives. Import them here, not from JavaScript: the bridge
+   stylesheet must share a file with `@tailwind base`.
+
+   ```css
+   /* src/index.css, imported once from src/main.tsx */
+   @import "@lumen/ui/fonts.css";
+   @import "@lumen/tokens/css";
+   @import "@lumen/ui/shadcn.css";
+
+   @tailwind base;
+   @tailwind components;
+   @tailwind utilities;
+   ```
+
+5. **Add `"node"` to `compilerOptions.types`** in `tsconfig.json` (alongside
+   `"vite/client"`). `@lumen/ui`'s source references `process.env` for
+   development warnings, so type-checking needs `@types/node`.
+
+6. **Render a component.**
+
+   ```tsx
+   import { Button, Card, CardContent, CardHeader, CardTitle } from "@lumen/ui";
+
+   export function App() {
+     return (
+       <Card>
+         <CardHeader>
+           <CardTitle>Your first Lumen screen</CardTitle>
+         </CardHeader>
+         <CardContent>
+           <Button>Get started</Button>
+         </CardContent>
+       </Card>
+     );
+   }
+   ```
+
+   Run `corepack pnpm vite`. Set `data-theme="dark"` on a root element to switch
+   themes.
+
+Next.js applications also need `transpilePackages: ["@lumen/ui",
+"@lumen/patterns"]` in `next.config.js`; that path is not yet covered by CI.
+Review the [usage guide](docs/usage-guidelines.md) before extending components.
 
 ## Create a React application
 
