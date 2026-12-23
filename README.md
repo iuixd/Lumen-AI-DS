@@ -341,6 +341,9 @@ corepack pnpm dev
 - It uses local `workspace:*` dependencies, linked via pnpm symlinks, not copied.
 - Changes to any package under `packages/` (tokens, ui, patterns) are available in the generated
   app immediately — no build or reinstall step.
+- A working demo shell: a sign-in screen, then an AI workspace with mocked responses
+  (`src/mock-ai.ts`), so the app runs with no backend or API key. With `@lumen/patterns` the
+  sign-in is `EnterpriseLoginPage`; without it, a form built from `@lumen/ui`.
 - Installation is always managed from the repository root, even when prompted from inside the
   generated app's directory.
 - This setup is intended for developing the product and the design system together, side by side,

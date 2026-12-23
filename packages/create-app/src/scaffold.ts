@@ -101,9 +101,26 @@ const TEMPLATE_FILES = [
   { from: "tsconfig.node.json.template", to: "tsconfig.node.json" }
 ];
 
+/**
+ * Files that differ by mode live under `variants/<name>/` in the template and are copied
+ * into the app's `src/`: the sign-in screen uses @lumen/patterns' EnterpriseLoginPage when
+ * patterns are included, and a @lumen/ui-only form otherwise, so a `--no-patterns` app
+ * never imports a package it does not depend on.
+ */
+const VARIANTS_DIR = "variants";
+
+export function variantName(options: ScaffoldOptions): "patterns" | "ui" {
+  return options.includePatterns ? "patterns" : "ui";
+}
+
 export async function scaffoldApp(options: ScaffoldOptions, paths: ResolvedPaths): Promise<void> {
   await mkdir(paths.targetDir, { recursive: true });
-  await cp(paths.templateDir, paths.targetDir, { recursive: true });
+  const variantsRoot = path.join(paths.templateDir, VARIANTS_DIR);
+  await cp(paths.templateDir, paths.targetDir, {
+    recursive: true,
+    filter: (source) => path.relative(variantsRoot, source).startsWith("..")
+  });
+  await cp(path.join(variantsRoot, variantName(options)), path.join(paths.targetDir, "src"), { recursive: true });
 
   const packageJson = buildPackageJson(options);
   await writeFile(path.join(paths.targetDir, "package.json"), `${JSON.stringify(packageJson, null, 2)}\n`, "utf8");
@@ -114,7 +131,10 @@ export async function scaffoldApp(options: ScaffoldOptions, paths: ResolvedPaths
   const vars: Record<string, string> = {
     PROJECT_NAME: options.projectName,
     PATTERNS_DEPENDENCY_NOTE: options.includePatterns ? ", and `@lumen/patterns`" : "",
-    PATTERNS_PACKAGE_LINE: options.includePatterns ? "\n- `@lumen/patterns` → `../../packages/patterns`" : ""
+    PATTERNS_PACKAGE_LINE: options.includePatterns ? "\n- `@lumen/patterns` → `../../packages/patterns`" : "",
+    SIGN_IN_NOTE: options.includePatterns
+      ? "Uses `EnterpriseLoginPage` from `@lumen/patterns`. Any email and password work, any 6-digit code passes verification, and passkey or SSO sign-in succeeds after a short delay."
+      : "A sign-in form built from `@lumen/ui` (`Card`, `FormField`, `Input`, `Button`). Any email and password work."
   };
 
   for (const { from, to } of TEMPLATE_FILES) {
