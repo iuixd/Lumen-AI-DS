@@ -22,6 +22,7 @@
     },
     "./css": "./dist/css/variables.css",
     "./tailwind-preset": "./dist/tailwind-preset.cjs",
+    "./token-map.json": "./dist/token-map.json",
     "./package.json": "./package.json"
   },
   "scripts": {

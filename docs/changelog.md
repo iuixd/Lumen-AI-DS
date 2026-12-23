@@ -38,6 +38,15 @@ Use the following headings for every release:
 
 ### Added
 
+- Made Lumen machine-readable for AI coding agents and design generators (P1.05, Phase 1).
+  - Source: direct user-approved enterprise-readiness remediation task; not a Figma-sourced change.
+  - Previous: the registry had props, slots, events, and states for 1 of 80 families (Button); token dependencies were empty for 79 and hand-written in a dotted notation for Button; 79 descriptions and guidance entries were placeholders. The registry lived only at the repository root, so an agent in a product repository could not read it or match it to the installed version. Tokens had no machine-readable index linking a CSS variable to its values and Tailwind classes, and nothing explained that core Tailwind numeric spacing keys (`p-4`, `p-16`) are not Lumen tokens. There was no `llms.txt`.
+  - Current: the registry build generates each family's React API from TypeScript source (`scripts/registry/react-api.mjs`: 256 component exports, props with literal values, defaults, deprecations, library origin, rendered element, inherited prop groups) and its token dependencies from compiled styles (`scripts/registry/token-usage.mjs`, with shadcn bridge aliases resolved). Props now cover 79 of 80 families (`ai-capabilities` is a data constant), and token dependencies cover all 80. Button keeps its authored contract; the build fails if a contract prop is not accepted by the React export. The registry moves to `packages/ui/component-registry.json` and ships in `@lumen/ui` with `llms.txt`; a web `llms.txt` is served from the Storybook site root. The tokens build emits `token-map.json` (1,070 tokens, 877 with Tailwind classes, exact arbitrary forms for spacing tokens without one). A new `tokens` conformance check fails on a reference to an undefined CSS variable. Schema 1.2.0 adds the new fields (additive); registry inventory 1.3.0. Generic placeholder descriptions now say that written guidance is pending and the rest of the record is generated.
+  - Affects: `scripts/registry/{react-api,token-usage,llms}.mjs` (new), `scripts/build-component-registry.mjs`, `scripts/conformance/{run.mjs,conformance.test.mjs,checks/registry.mjs,checks/tokens.mjs (new)}`, `registry/{components/catalog.json,schema/component-registry.v1.schema.json,README.md}`, `registry/component-registry.json` (moved to `packages/ui/component-registry.json`), `packages/ui/{llms.txt (new),package.json,README.md}`, `packages/storybook/public/llms.txt` (new), `packages/storybook/src/{ConformanceDashboard.tsx,conformance-dashboard.test.mjs}`, `packages/tokens/{scripts/build.mjs,dist/token-map.json (new),package.json,README.md}`, root `package.json`, `pnpm-lock.yaml`, `README.md`, and `docs/{claude-code-integration,component-architecture,component-specifications,storybook-guidelines,versioning-and-releases,remediation-tracker}.md`.
+  - Migration: tooling that read `registry/component-registry.json` reads `packages/ui/component-registry.json`. Product repositories should update their `CLAUDE.md` from `docs/claude-code-integration.md` (new rule 0). The snippet's `p-4` example was replaced by `p-[var(--spacing-16)]`.
+  - Validation: see `docs/remediation-tracker.md` P1.05.
+  - Changeset: `.changeset/agent-readable-metadata.md` (`@lumen/ui` minor, `@lumen/tokens` minor).
+
 - Standardized package build output and metadata (P1.01).
   - Source: direct user-approved enterprise-readiness remediation task; not a Figma-sourced change.
   - Previous: no package had compiled output, `.d.ts` declarations, or source maps. `@lumen/ui` and `@lumen/patterns` exported raw `.ts`/`.tsx` source, and `@lumen/tokens` exported a TypeScript file from `dist/index.ts`. `@lumen/ui` declared `"sideEffects": false` while exporting CSS, so a bundler could drop `import "@lumen/ui/fonts.css"`. No package had a `types` export condition; `@lumen/ui` and `@lumen/patterns` had no `files` list, and `@lumen/patterns` had no `exports` map.
@@ -351,6 +360,15 @@ Use the following headings for every release:
   - Changeset: none for the removed packages (Changesets cannot express package removal); the pending Button changeset now bumps `@lumen/ui` only.
 
 ### Fixed
+
+- Fixed the Windows job of the React consumer smoke test (`react-consumer.yml`), failing since P0.07.
+  - Source: CI log for pull request `feat/agent-metadata`; reproduced locally.
+  - Previous: the script created its work folder under `os.tmpdir()`, which on GitHub's Windows runners is the 8.3 short path `C:\Users\RUNNER~1\...`. Vite resolved some files through the long path `C:\Users\runneradmin\...`, so Node loaded React twice and server rendering failed with "Invalid hook call". Run from a short-path folder locally, the build failed instead, with a mixed short/long relative path.
+  - Current: the work folder is canonicalized with `fs.realpathSync.native`, which expands 8.3 names. Not a Lumen package defect: an app at a normal path was never affected.
+  - Affects: `scripts/react-consumer-smoke.mjs`.
+  - Migration: none.
+  - Validation: smoke test passed from a short-path temp folder and from the default one.
+  - Changeset: none; CI tooling only.
 
 - Bumped `deploy-storybook.yml`'s GitHub Pages actions off deprecated Node.js 20 runtimes.
   - Affected: `.github/workflows/deploy-storybook.yml`

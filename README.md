@@ -260,6 +260,14 @@ dependency syntax below is pnpm-only), React 18 or later, and Tailwind CSS 3.4
 
 Next.js applications also need `transpilePackages: ["@lumen/ui",
 "@lumen/patterns"]` in `next.config.js`; that path is not yet covered by CI.
+
+For AI coding agents, Lumen ships machine-readable descriptions of the
+installed version: `node_modules/@lumen/ui/llms.txt` (start here),
+`@lumen/ui/component-registry.json`, and `@lumen/tokens/token-map.json`. The
+same index is published at
+[iuixd.github.io/Lumen-AI-DS/llms.txt](https://iuixd.github.io/Lumen-AI-DS/llms.txt).
+Copy the [Claude Code snippet](docs/claude-code-integration.md) into your
+product's `CLAUDE.md` so agents read them.
 Review the [usage guide](docs/usage-guidelines.md) before extending components.
 
 ## Create a React application

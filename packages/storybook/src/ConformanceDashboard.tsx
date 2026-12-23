@@ -14,7 +14,7 @@ import {
   TableHeader,
   TableRow
 } from "@lumen/ui";
-import registryJson from "../../../registry/component-registry.json";
+import registryJson from "../../ui/component-registry.json";
 import {
   filterComponents,
   summarizeRegistry,

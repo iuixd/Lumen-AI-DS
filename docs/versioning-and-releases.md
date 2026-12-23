@@ -42,7 +42,7 @@ reviews and merges that PR, then tags the resulting commit (e.g.
 stable ref to pin.
 
 The `version-packages` script also regenerates
-`registry/component-registry.json` and `docs/component-support-matrix.md`
+`packages/ui/component-registry.json` and `docs/component-support-matrix.md`
 after Changesets updates package versions. Keep that generation in the script:
 CI validates both generated files against the package manifests on every PR.
 

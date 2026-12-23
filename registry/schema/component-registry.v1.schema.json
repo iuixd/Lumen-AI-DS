@@ -5,11 +5,16 @@
   "type": "object",
   "required": ["schemaVersion", "registryVersion", "generatedAt", "packages", "components"],
   "properties": {
-    "schemaVersion": { "const": "1.1.0" },
+    "schemaVersion": { "const": "1.2.0" },
     "registryVersion": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
     "generatedAt": { "type": "string", "format": "date" },
     "packages": { "type": "array", "items": { "$ref": "#/$defs/package" } },
-    "components": { "type": "array", "items": { "$ref": "#/$defs/component" } }
+    "components": { "type": "array", "items": { "$ref": "#/$defs/component" } },
+    "tokenAliases": {
+      "description": "shadcn bridge variables (packages/ui/src/styles/shadcn-lumen-bridge.css) and the Lumen tokens each forwards to.",
+      "type": "array",
+      "items": { "$ref": "#/$defs/tokenAlias" }
+    }
   },
   "additionalProperties": false,
   "$defs": {
@@ -59,7 +64,54 @@
         "export": { "type": "string" },
         "source": { "type": ["string", "null"] },
         "parity": { "$ref": "#/$defs/parity" },
-        "notes": { "type": "string" }
+        "notes": { "type": "string" },
+        "import": {
+          "description": "Import statement for the family's exports.",
+          "type": "string"
+        },
+        "api": {
+          "description": "Every component the module exports, generated from TypeScript source.",
+          "type": "array",
+          "items": { "$ref": "#/$defs/apiExport" }
+        }
+      },
+      "additionalProperties": false
+    },
+    "apiExport": {
+      "type": "object",
+      "required": ["export", "props", "inherits"],
+      "properties": {
+        "export": { "type": "string" },
+        "element": {
+          "description": "DOM element the component renders, when its props extend one.",
+          "type": "string"
+        },
+        "props": { "type": "array", "items": { "$ref": "#/$defs/member" } },
+        "inherits": {
+          "description": "Native or React prop groups accepted but not listed one by one.",
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      },
+      "additionalProperties": false
+    },
+    "tailwindClass": {
+      "type": "object",
+      "required": ["theme", "key", "classes"],
+      "properties": {
+        "theme": { "type": "string" },
+        "key": { "type": "string" },
+        "classes": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": false
+    },
+    "tokenAlias": {
+      "type": "object",
+      "required": ["cssVariable", "resolvesTo", "tailwind"],
+      "properties": {
+        "cssVariable": { "type": "string", "pattern": "^--[\\w-]+$" },
+        "resolvesTo": { "type": "array", "items": { "type": "string" } },
+        "tailwind": { "type": "array", "items": { "$ref": "#/$defs/tailwindClass" } }
       },
       "additionalProperties": false
     },
@@ -96,6 +148,10 @@
         "description": { "type": "string" },
         "guidance": { "$ref": "#/$defs/guidance" },
         "anatomy": { "type": "array", "items": { "type": "string" } },
+        "propsSource": {
+          "description": "contract: authored framework-neutral contract; react-source: generated from the primary React export.",
+          "enum": ["contract", "react-source", "none"]
+        },
         "props": { "type": "array", "items": { "$ref": "#/$defs/member" } },
         "slots": { "type": "array", "items": { "$ref": "#/$defs/member" } },
         "events": { "type": "array", "items": { "$ref": "#/$defs/member" } },
@@ -106,7 +162,12 @@
           "required": ["status", "dependencies"],
           "properties": {
             "status": { "$ref": "#/$defs/evidenceStatus" },
-            "dependencies": { "type": "array", "items": { "type": "string" } }
+            "dependencies": { "type": "array", "items": { "type": "string" } },
+            "aliases": {
+              "description": "shadcn bridge variables the family uses; see tokenAliases.",
+              "type": "array",
+              "items": { "type": "string" }
+            }
           },
           "additionalProperties": false
         },
@@ -144,7 +205,13 @@
         "name": { "type": "string" },
         "type": { "type": "string" },
         "required": { "type": "boolean" },
-        "description": { "type": "string" }
+        "description": { "type": "string" },
+        "default": { "description": "Default value as written in source.", "type": "string" },
+        "deprecated": { "type": "boolean" },
+        "origin": {
+          "description": "Package that declares the prop when it is not @lumen/ui, such as @radix-ui/react-dialog.",
+          "type": "string"
+        }
       },
       "additionalProperties": false
     },

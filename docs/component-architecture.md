@@ -1403,7 +1403,7 @@ Component-specific changes.
 
 ## Machine-readable component registry
 
-The canonical structured inventory is `registry/component-registry.json`,
+The canonical structured inventory is `packages/ui/component-registry.json`,
 generated from `registry/components/catalog.json` and validated against
 `registry/schema/component-registry.v1.schema.json`. This document remains the
 human-readable architecture and rationale; it must not become a second

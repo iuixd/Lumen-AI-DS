@@ -20,6 +20,7 @@ import {
   mkdtempSync,
   readdirSync,
   readFileSync,
+  realpathSync,
   rmSync,
   writeFileSync
 } from "node:fs";
@@ -59,7 +60,10 @@ function defaultSource() {
 }
 
 const source = option("--source") ?? process.env.LUMEN_SOURCE ?? defaultSource();
-const workDir = mkdtempSync(join(tmpdir(), "lumen-consumer-"));
+// Windows can report the temp folder by its 8.3 short name (C:\Users\RUNNER~1
+// on GitHub runners). Vite then resolves some files through the long name, and
+// Node loads React twice ("Invalid hook call"). Use the canonical long path.
+const workDir = realpathSync.native(mkdtempSync(join(tmpdir(), "lumen-consumer-")));
 const timings = [];
 const failures = [];
 

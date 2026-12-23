@@ -476,6 +476,7 @@ const emitted = compileIndex(indexTs);
 writeFileSync(path.join(distDir, "index.js"), emitted["index.js"]);
 writeFileSync(path.join(distDir, "index.d.ts"), emitted["index.d.ts"]);
 rmSync(path.join(distDir, "index.ts"), { force: true });
+writeFileSync(path.join(distDir, "token-map.json"), `${JSON.stringify(buildTokenMap(css, preset), null, 2)}\n`);
 
 console.log("tokens build complete ->", distDir);
 
@@ -507,4 +508,123 @@ function compileIndex(source) {
     throw new Error(ts.formatDiagnostics(diagnostics, { getCanonicalFileName: (f) => f, getCurrentDirectory: () => "", getNewLine: () => "\n" }));
   }
   return output;
+}
+
+/**
+ * Machine-readable index for coding agents and design tools: every CSS
+ * variable with its category, light/dark/responsive values (raw and fully
+ * resolved), and the Tailwind classes the preset generates for it. Derived
+ * from the outputs above, so it can never disagree with them.
+ */
+function buildTokenMap(cssText, presetSource) {
+  const presetModule = { exports: {} };
+  new Function("module", "exports", presetSource)(presetModule, presetModule.exports);
+  const extend = presetModule.exports.theme?.extend ?? {};
+
+  const tokens = new Map();
+  const stack = [];
+  for (const line of cssText.split("\n")) {
+    const header = line.match(/^\s*([^{}]+?)\s*\{\s*$/);
+    if (header) {
+      stack.push(header[1]);
+      continue;
+    }
+    if (/^\s*\}\s*$/.test(line)) {
+      stack.pop();
+      continue;
+    }
+    const declaration = line.match(/^\s*(--[\w-]+):\s*(.+?);\s*$/);
+    if (!declaration) continue;
+    const [, name, value] = declaration;
+    const token = tokens.get(name) ?? { cssVariable: name, category: categoryOf(name), values: {} };
+    const media = stack.find((entry) => entry.startsWith("@media"));
+    if (stack.includes('[data-theme="dark"]')) token.values.dark = value;
+    else if (media) (token.values.responsive ??= {})[media.replace(/^@media\s*/, "")] = value;
+    else token.values.light = value;
+    tokens.set(name, token);
+  }
+
+  const resolveValue = (value, mode, seen = new Set()) =>
+    value.replace(/var\((--[\w-]+)\)/g, (match, name) => {
+      const target = tokens.get(name);
+      const next = target && (target.values[mode] ?? target.values.light);
+      if (!next || seen.has(name)) return match;
+      return resolveValue(next, mode, new Set([...seen, name]));
+    });
+  for (const token of tokens.values()) {
+    const resolved = {};
+    for (const mode of ["light", "dark"]) {
+      const raw = token.values[mode];
+      if (raw && raw.includes("var(")) resolved[mode] = resolveValue(raw, mode);
+    }
+    if (Object.keys(resolved).length > 0) token.resolved = resolved;
+  }
+
+  const UTILITIES = {
+    colors: ["bg", "text", "border"],
+    spacing: ["p", "m", "gap", "w", "h"],
+    borderRadius: ["rounded"],
+    fontSize: ["text"],
+    fontFamily: ["font"]
+  };
+  const visit = (section, keyPath, value) => {
+    if (typeof value === "string") {
+      for (const [, name] of value.matchAll(/var\((--[\w-]+)\)/g)) {
+        const token = tokens.get(name);
+        if (!token) continue;
+        const key = keyPath.filter((part) => part !== "DEFAULT").join("-");
+        const classes = (UTILITIES[section] ?? []).map((prefix) => (key ? `${prefix}-${key}` : prefix));
+        (token.tailwind ??= []).push({ theme: section, key, classes });
+      }
+    } else if (Array.isArray(value)) {
+      for (const item of value) visit(section, keyPath, item);
+    } else if (value && typeof value === "object") {
+      for (const [key, inner] of Object.entries(value)) {
+        // fontSize entries are [size, { lineHeight, fontWeight }]: one class, several variables.
+        visit(section, section === "fontSize" && keyPath.length > 0 ? keyPath : [...keyPath, key], inner);
+      }
+    }
+  };
+  for (const [section, value] of Object.entries(extend)) if (UTILITIES[section]) visit(section, [], value);
+
+  // Tokens without a theme class are still usable exactly through an
+  // arbitrary value. Spacing needs this most: see `usage` below.
+  const ARBITRARY = { color: "bg", spacing: "p", radius: "rounded", shadow: "shadow" };
+  for (const token of tokens.values()) {
+    const prefix = ARBITRARY[token.category];
+    if (prefix && !token.tailwind) token.tailwindArbitrary = `${prefix}-[var(${token.cssVariable})]`;
+  }
+
+  return {
+    package: "@lumen/tokens",
+    version: JSON.parse(readFileSync(path.join(root, "package.json"), "utf8")).version,
+    generatedBy: "packages/tokens/scripts/build.mjs",
+    usage: [
+      "Use a Lumen component before styling by hand; use these tokens only for custom layout.",
+      "In Tailwind, use a listed class (bg-*, text-*, border-* for colors; p-*, m-*, gap-*, w-*, h-* for spacing). The same theme key works with any utility of that kind, such as ring-* or px-*.",
+      "Spacing classes are mixed. Numeric keys that core Tailwind defines (p-4, gap-2, h-8, p-16, ...) keep Tailwind's meaning of 4px per unit, so p-16 is 64px, not --spacing-16. Only the keys listed here (p-13, gap-30, p-layout-md, ...) are Lumen tokens. For any other Lumen spacing token, write its tailwindArbitrary form, such as p-[var(--spacing-16)].",
+      "A token without a tailwind entry has a tailwindArbitrary example where one applies.",
+      "Outside Tailwind, use var(<cssVariable>). Never copy a resolved value: themes and breakpoints change it.",
+      "Dark mode applies under [data-theme=\"dark\"]; values.dark lists the override."
+    ],
+    tokens: [...tokens.values()].sort((a, b) => a.cssVariable.localeCompare(b.cssVariable))
+  };
+}
+
+function categoryOf(name) {
+  const prefixes = [
+    ["--color-", "color"],
+    ["--spacing-", "spacing"],
+    ["--radius-", "radius"],
+    ["--text-", "typography"],
+    ["--font-", "font-family"],
+    ["--shadow-", "shadow"],
+    ["--opacity-", "opacity"],
+    ["--motion-", "motion"],
+    ["--duration-", "motion"],
+    ["--easing-", "motion"],
+    ["--breakpoint-", "breakpoint"],
+    ["--gradient-", "gradient"]
+  ];
+  return prefixes.find(([prefix]) => name.startsWith(prefix))?.[1] ?? name.slice(2).split("-")[0];
 }

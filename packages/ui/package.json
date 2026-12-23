@@ -16,6 +16,8 @@
     "!src/**/*.test.tsx",
     "!src/**/*.stories.tsx",
     "!src/**/*.mdx",
+    "component-registry.json",
+    "llms.txt",
     "README.md",
     "CHANGELOG.md",
     "!src/icons/svg"
@@ -32,6 +34,8 @@
     "./shadcn.css": "./src/styles/shadcn-lumen-bridge.css",
     "./tailwind-preset": "./src/styles/tailwind-preset.cjs",
     "./fonts.css": "./src/styles/fonts.css",
+    "./component-registry.json": "./component-registry.json",
+    "./llms.txt": "./llms.txt",
     "./package.json": "./package.json"
   },
   "publishConfig": {
@@ -49,6 +53,8 @@
       "./shadcn.css": "./dist/styles/shadcn-lumen-bridge.css",
       "./tailwind-preset": "./dist/styles/tailwind-preset.cjs",
       "./fonts.css": "./dist/styles/fonts.css",
+      "./component-registry.json": "./component-registry.json",
+      "./llms.txt": "./llms.txt",
       "./package.json": "./package.json"
     }
   },
