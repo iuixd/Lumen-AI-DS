@@ -53,6 +53,15 @@ The workflow must:
 
 # 2. Repository principles
 
+## Reproducible toolchain
+
+CI and local development use `.node-version` plus the exact pnpm
+`packageManager` pin. The main CI job may use `pnpm/action-setup`, but the
+separate Windows/Linux Corepack smoke job deliberately does not: it proves a
+fresh machine can install and validate using only Node, Corepack, and the
+repository configuration. Dependency installation must be explicit and
+frozen before scripts run.
+
 ## One change, one purpose
 
 A pull request should address one coherent design-system change.
@@ -1005,6 +1014,7 @@ Read:
 Apply only the changes listed under `[Unreleased]`.
 
 Before editing, report:
+
 1. current branch and working-tree status
 2. affected packages
 3. affected tokens and components
@@ -1014,6 +1024,7 @@ Before editing, report:
 7. release impact
 
 Preserve:
+
 - unrelated files
 - public APIs
 - required branch protections
@@ -1021,6 +1032,7 @@ Preserve:
 - accessibility behavior
 
 Do not:
+
 - regenerate the full design system
 - refactor unrelated workflows
 - modify generated files manually
@@ -1034,6 +1046,7 @@ unless explicitly instructed.
 Run the available lint, type-check, tests, accessibility checks, build, Storybook build, and token validation.
 
 Return:
+
 1. files changed
 2. validation results
 3. unresolved issues

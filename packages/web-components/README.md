@@ -11,12 +11,9 @@ since grown into a real 9-component package: `<lumen-button>`,
 and `<lumen-theme-toggle>` — see `docs/component-architecture.md` §13 for
 the full Figma/React/Web-Components/Angular mapping.
 
-**Known drift, unreconciled**: `@lumen/ui`'s `Button` was later rewritten on
-a shadcn-sourced base with a different variant/size contract (see
-"History" below) — `<lumen-button>` here still implements the earlier,
-reconciled-as-of-2026-07-20 contract documented in the property table below,
-not React's current one. Don't assume the two match without checking
-`packages/ui/src/components/internal/button.tsx` directly.
+P0.02 reconciled `<lumen-button>` with the React and Angular Button contract.
+Framework-native slot syntax differs, while preferred variants, sizes,
+defaults, disabled behavior, and visual tokens align.
 
 ## Why Web Components first
 
@@ -61,16 +58,13 @@ inherit through the shadow DOM boundary, so no extra wiring is needed.
 
 ### `<lumen-button>`
 
-| Property (attribute) | Type                                                                | Default   | Notes                                                   |
-| -------------------- | ------------------------------------------------------------------- | --------- | ------------------------------------------------------- |
-| `variant`            | `primary \| accent \| secondary \| outline \| ghost \| destructive \| neutral-solid` | `primary` | Final Figma collection; use semantic links for navigation. `neutral-solid` added 2026-08-04 (Figma `Style=Neutral Solid`) — this package has no plain `neutral` (outline-style) variant, a documented asymmetry, see `docs/figma-sync.md`'s Button row. |
-| `size`               | `sm \| md \| lg \| xl`                                              | `md`      | 30px, 34px, 38px, and 42px from Figma node `1034:4459`. |
-| `disabled`           | boolean                                                             | `false`   |                                                         |
+| Property (attribute) | Type                                                                                  | Default   | Notes                                                                                                 |
+| -------------------- | ------------------------------------------------------------------------------------- | --------- | ----------------------------------------------------------------------------------------------------- |
+| `variant`            | `primary \| secondary \| outline \| ghost \| destructive \| neutral \| neutral-solid` | `primary` | Preferred contract from Figma set `1174:1349`. Compatibility extensions: `default`, `accent`, `link`. |
+| `size`               | `sm \| md \| lg \| xl`                                                                | `md`      | 30px, 34px, 38px, and 42px. Compatibility extensions: `default` (alias of `md`) and `icon`.           |
+| `disabled`           | boolean                                                                               | `false`   | Applies native button disabled semantics.                                                             |
 
-`disabled` sets `aria-disabled` and prevents the click from reaching
-listeners, matching `@lumen/ui`'s `Button` — native `disabled` is
-intentionally not used, for the same keyboard-reachability reason documented
-on the React component.
+`disabled` is forwarded to the native shadow-DOM `<button>`.
 
 ### `<lumen-split-button>`
 
@@ -119,13 +113,13 @@ check icon only when `selected`.
 
 Mirrors `AIButton.tsx` (`packages/ui/src/primitives/AIButton.tsx`).
 
-| Property (attribute) | Type                                          | Default   | Notes                                                                                                                                 |
-| -------------------- | --------------------------------------------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| Property (attribute) | Type                                                      | Default   | Notes                                                    |
+| -------------------- | --------------------------------------------------------- | --------- | -------------------------------------------------------- |
 | `variant`            | `primary \| secondary \| ghost \| outline \| destructive` | `primary` | Canonical One AI Button treatments from node `760:1965`. |
-| `size`               | `sm \| md \| lg \| xl`                        | `md`      | Exact 30/34/38/42px Figma size scale. |
-| `icon-only`          | boolean                                       | `false`   | Requires `aria-label` or `aria-labelledby`.                                                                                           |
-| `loading`            | boolean                                       | `false`   |                                                                                                                                       |
-| `disabled`           | boolean                                       | `false`   |                                                                                                                                       |
+| `size`               | `sm \| md \| lg \| xl`                                    | `md`      | Exact 30/34/38/42px Figma size scale.                    |
+| `icon-only`          | boolean                                                   | `false`   | Requires `aria-label` or `aria-labelledby`.              |
+| `loading`            | boolean                                                   | `false`   |                                                          |
+| `disabled`           | boolean                                                   | `false`   |                                                          |
 
 A leading icon is always rendered — default slot content (`<span
 slot="icon">`) is a sparkle glyph; override it for capability-specific
@@ -141,46 +135,46 @@ Mirrors `SegmentedControl.tsx`/`SegmentedControlOption`
 (`role="radiogroup"`/`role="radio"`), distinct from a group of joined
 `<lumen-button>`s.
 
-| Element | Property (attribute) | Type | Default | Notes |
-| --- | --- | --- | --- | --- |
-| `<lumen-segmented-control>` | `value` | string | `""` | Currently-selected option's value. |
-| | `size` | `sm \| md \| lg` | `md` | 28/36/48px. |
-| | `disabled` | boolean | `false` | Disables every option. |
-| `<lumen-segmented-control-option>` | `value` | string | `""` | Required — matched against the parent's `value`. |
-| | `size` | `sm \| md \| lg` | `md` | Should match the parent's `size`. |
-| | `selected` | boolean | `false` | Reflects whether this option is the active one. |
-| | `disabled` | boolean | `false` | Disables just this option. |
+| Element                            | Property (attribute) | Type             | Default | Notes                                            |
+| ---------------------------------- | -------------------- | ---------------- | ------- | ------------------------------------------------ |
+| `<lumen-segmented-control>`        | `value`              | string           | `""`    | Currently-selected option's value.               |
+|                                    | `size`               | `sm \| md \| lg` | `md`    | 28/36/48px.                                      |
+|                                    | `disabled`           | boolean          | `false` | Disables every option.                           |
+| `<lumen-segmented-control-option>` | `value`              | string           | `""`    | Required — matched against the parent's `value`. |
+|                                    | `size`               | `sm \| md \| lg` | `md`    | Should match the parent's `size`.                |
+|                                    | `selected`           | boolean          | `false` | Reflects whether this option is the active one.  |
+|                                    | `disabled`           | boolean          | `false` | Disables just this option.                       |
 
 ### `<lumen-kpi-card>`
 
 Mirrors `KPICard.tsx` (`packages/ui/src/primitives/KPICard.tsx`).
 
-| Property (attribute) | Type | Default | Notes |
-| --- | --- | --- | --- |
-| `label` | string | `""` | The metric's name. |
-| `value` | string | `""` | The metric's current value, preformatted (e.g. `"$42.1k"`). |
-| `delta` | string | `undefined` | Optional preformatted change indicator (e.g. `"+12%"`). |
-| `delta-tone` | `success \| warning \| error` (property `deltaTone`) | `"success"` | Color of the delta text. |
+| Property (attribute) | Type                                                 | Default     | Notes                                                       |
+| -------------------- | ---------------------------------------------------- | ----------- | ----------------------------------------------------------- |
+| `label`              | string                                               | `""`        | The metric's name.                                          |
+| `value`              | string                                               | `""`        | The metric's current value, preformatted (e.g. `"$42.1k"`). |
+| `delta`              | string                                               | `undefined` | Optional preformatted change indicator (e.g. `"+12%"`).     |
+| `delta-tone`         | `success \| warning \| error` (property `deltaTone`) | `"success"` | Color of the delta text.                                    |
 
 ### `<lumen-footer>`
 
 Mirrors `Footer.tsx` (`packages/ui/src/layout/Footer.tsx`).
 
-| Property (attribute) | Type | Default | Notes |
-| --- | --- | --- | --- |
-| `version` | string | `undefined` | Optional version/build label. |
-| `status-label` | string | `undefined` | Optional status text (e.g. `"All systems operational"`). |
-| `status-tone` | `success \| warning \| error` | `"success"` | Color of the status indicator dot/text. |
+| Property (attribute) | Type                          | Default     | Notes                                                    |
+| -------------------- | ----------------------------- | ----------- | -------------------------------------------------------- |
+| `version`            | string                        | `undefined` | Optional version/build label.                            |
+| `status-label`       | string                        | `undefined` | Optional status text (e.g. `"All systems operational"`). |
+| `status-tone`        | `success \| warning \| error` | `"success"` | Color of the status indicator dot/text.                  |
 
 ### `<lumen-theme-toggle>`
 
 Mirrors `ThemeToggle.tsx` (`packages/ui/src/primitives/ThemeToggle.tsx`).
 
-| Property (attribute) | Type | Default | Notes |
-| --- | --- | --- | --- |
-| `checked` | boolean | `false` | Reflects the current theme (checked = dark). Toggling fires a bubbling `lumen-change` `CustomEvent<{ checked: boolean }>` but does **not** set `data-theme` itself — the host page must listen for that event and apply it (see `packages/tokens/README.md`'s theming section). |
-| `aria-label` | string \| null | `null` | Overrides the default accessible name. |
-| `disabled` | boolean | `false` | |
+| Property (attribute) | Type           | Default | Notes                                                                                                                                                                                                                                                                           |
+| -------------------- | -------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `checked`            | boolean        | `false` | Reflects the current theme (checked = dark). Toggling fires a bubbling `lumen-change` `CustomEvent<{ checked: boolean }>` but does **not** set `data-theme` itself — the host page must listen for that event and apply it (see `packages/tokens/README.md`'s theming section). |
+| `aria-label`         | string \| null | `null`  | Overrides the default accessible name.                                                                                                                                                                                                                                          |
+| `disabled`           | boolean        | `false` |                                                                                                                                                                                                                                                                                 |
 
 ## History: the spec discrepancy this package surfaced
 

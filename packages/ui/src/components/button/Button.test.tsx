@@ -21,6 +21,43 @@ describe("Button", () => {
     expect(screen.getByRole("button", { name: "Click me" })).toBeDisabled();
   });
 
+  it("supports preferred primary/md values and legacy default aliases", () => {
+    const { rerender } = render(
+      <Button variant="primary" size="md">
+        Save
+      </Button>
+    );
+    expect(screen.getByRole("button", { name: "Save" })).toHaveClass(
+      "h-[var(--spacing-34)]",
+      "bg-[var(--color-button-primary-bg)]"
+    );
+    rerender(
+      <Button variant="default" size="default">
+        Save
+      </Button>
+    );
+    expect(screen.getByRole("button", { name: "Save" })).toHaveClass(
+      "h-[var(--spacing-34)]",
+      "bg-[var(--color-button-primary-bg)]"
+    );
+  });
+
+  it("renders the framework-neutral leading and trailing icon slots", () => {
+    render(
+      <Button iconStart={<span data-testid="start" />} iconEnd={<span data-testid="end" />}>
+        Save
+      </Button>
+    );
+    const button = screen.getByRole("button", { name: "Save" });
+    expect(button.firstElementChild).toBe(screen.getByTestId("start"));
+    expect(button.lastElementChild).toBe(screen.getByTestId("end"));
+  });
+
+  it.each(["sm", "md", "lg", "xl"] as const)("supports preferred size=%s", (size) => {
+    render(<Button size={size}>{size}</Button>);
+    expect(screen.getByRole("button", { name: size })).toBeInTheDocument();
+  });
+
   it("binds neutral's corrected hover treatment (dark fill + white text, not a light tint)", () => {
     render(<Button variant="neutral">Neutral</Button>);
     expect(screen.getByRole("button", { name: "Neutral" })).toHaveClass(

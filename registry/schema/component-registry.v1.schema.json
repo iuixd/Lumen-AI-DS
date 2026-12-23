@@ -1,0 +1,196 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lumen.example/schemas/component-registry.v1.schema.json",
+  "title": "Lumen component registry v1",
+  "type": "object",
+  "required": ["schemaVersion", "registryVersion", "generatedAt", "packages", "components"],
+  "properties": {
+    "schemaVersion": { "const": "1.1.0" },
+    "registryVersion": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "generatedAt": { "type": "string", "format": "date" },
+    "packages": { "type": "array", "items": { "$ref": "#/$defs/package" } },
+    "components": { "type": "array", "items": { "$ref": "#/$defs/component" } }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "status": { "enum": ["draft", "experimental", "beta", "stable", "deprecated", "removed"] },
+    "package": {
+      "type": "object",
+      "required": ["name", "version", "private", "role", "support"],
+      "properties": {
+        "name": { "type": "string", "pattern": "^@lumen/[a-z0-9-]+$" },
+        "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+        "private": { "type": "boolean" },
+        "role": {
+          "enum": [
+            "foundations",
+            "react",
+            "patterns",
+            "angular",
+            "web-components",
+            "documentation",
+            "tooling"
+          ]
+        },
+        "support": { "enum": ["shipped", "internal"] }
+      },
+      "additionalProperties": false
+    },
+    "evidenceStatus": {
+      "enum": ["verified", "documented", "pending", "blocked", "not-applicable"]
+    },
+    "parity": {
+      "enum": ["conformant", "partial", "divergent", "not-implemented", "not-applicable", "pending"]
+    },
+    "reference": {
+      "type": "object",
+      "required": ["path", "status"],
+      "properties": {
+        "path": { "type": "string", "minLength": 1 },
+        "status": { "$ref": "#/$defs/evidenceStatus" }
+      },
+      "additionalProperties": false
+    },
+    "implementation": {
+      "type": "object",
+      "required": ["package", "export", "source", "parity"],
+      "properties": {
+        "package": { "type": "string" },
+        "export": { "type": "string" },
+        "source": { "type": ["string", "null"] },
+        "parity": { "$ref": "#/$defs/parity" },
+        "notes": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "component": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "kind",
+        "lifecycle",
+        "contractVersion",
+        "description",
+        "guidance",
+        "anatomy",
+        "props",
+        "slots",
+        "events",
+        "states",
+        "figma",
+        "tokens",
+        "accessibility",
+        "implementations",
+        "storybook",
+        "tests",
+        "conformance",
+        "versioning"
+      ],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+        "name": { "type": "string", "minLength": 1 },
+        "kind": { "enum": ["primitive", "component", "composite", "layout", "pattern"] },
+        "lifecycle": { "$ref": "#/$defs/status" },
+        "contractVersion": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+        "description": { "type": "string" },
+        "guidance": { "$ref": "#/$defs/guidance" },
+        "anatomy": { "type": "array", "items": { "type": "string" } },
+        "props": { "type": "array", "items": { "$ref": "#/$defs/member" } },
+        "slots": { "type": "array", "items": { "$ref": "#/$defs/member" } },
+        "events": { "type": "array", "items": { "$ref": "#/$defs/member" } },
+        "states": { "type": "array", "items": { "type": "string" } },
+        "figma": { "$ref": "#/$defs/figma" },
+        "tokens": {
+          "type": "object",
+          "required": ["status", "dependencies"],
+          "properties": {
+            "status": { "$ref": "#/$defs/evidenceStatus" },
+            "dependencies": { "type": "array", "items": { "type": "string" } }
+          },
+          "additionalProperties": false
+        },
+        "accessibility": { "$ref": "#/$defs/accessibility" },
+        "implementations": {
+          "type": "object",
+          "required": ["react", "angular", "webComponent"],
+          "properties": {
+            "react": { "$ref": "#/$defs/implementation" },
+            "angular": { "$ref": "#/$defs/implementation" },
+            "webComponent": { "$ref": "#/$defs/implementation" }
+          },
+          "additionalProperties": false
+        },
+        "storybook": { "$ref": "#/$defs/evidenceCollection" },
+        "tests": { "$ref": "#/$defs/evidenceCollection" },
+        "conformance": { "$ref": "#/$defs/evidenceCollection" },
+        "versioning": { "$ref": "#/$defs/versioning" }
+      },
+      "additionalProperties": false
+    },
+    "guidance": {
+      "type": "object",
+      "required": ["useWhen", "avoidWhen"],
+      "properties": {
+        "useWhen": { "type": "array", "items": { "type": "string" } },
+        "avoidWhen": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": false
+    },
+    "member": {
+      "type": "object",
+      "required": ["name", "type", "required", "description"],
+      "properties": {
+        "name": { "type": "string" },
+        "type": { "type": "string" },
+        "required": { "type": "boolean" },
+        "description": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "figma": {
+      "type": "object",
+      "required": ["status", "fileKey", "nodes"],
+      "properties": {
+        "status": { "$ref": "#/$defs/evidenceStatus" },
+        "fileKey": { "type": ["string", "null"] },
+        "nodes": { "type": "array", "items": { "type": "string", "pattern": "^[0-9]+:[0-9]+$" } }
+      },
+      "additionalProperties": false
+    },
+    "accessibility": {
+      "type": "object",
+      "required": ["status", "semantics", "keyboard", "focus", "naming", "announcements", "wcag"],
+      "properties": {
+        "status": { "$ref": "#/$defs/evidenceStatus" },
+        "semantics": { "type": "array", "items": { "type": "string" } },
+        "keyboard": { "type": "array", "items": { "type": "string" } },
+        "focus": { "type": "array", "items": { "type": "string" } },
+        "naming": { "type": "array", "items": { "type": "string" } },
+        "announcements": { "type": "array", "items": { "type": "string" } },
+        "wcag": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": false
+    },
+    "evidenceCollection": {
+      "type": "object",
+      "required": ["status", "references"],
+      "properties": {
+        "status": { "$ref": "#/$defs/evidenceStatus" },
+        "references": { "type": "array", "items": { "$ref": "#/$defs/reference" } }
+      },
+      "additionalProperties": false
+    },
+    "versioning": {
+      "type": "object",
+      "required": ["introduced", "deprecated", "replacement", "migration"],
+      "properties": {
+        "introduced": { "type": ["string", "null"] },
+        "deprecated": { "type": ["string", "null"] },
+        "replacement": { "type": ["string", "null"] },
+        "migration": { "type": ["string", "null"] }
+      },
+      "additionalProperties": false
+    }
+  }
+}

@@ -27,6 +27,7 @@ const preview: Preview = {
         method: "alphabetical",
         order: [
           "Introduction",
+          "Governance",
           "Foundations",
           "Primitives",
           "AI Components",

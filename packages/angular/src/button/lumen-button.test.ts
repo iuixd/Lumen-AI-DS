@@ -49,15 +49,23 @@ describe("LumenButtonComponent", () => {
     expect(host.querySelector("[iconEnd]")).not.toBeNull();
   });
 
-  it.each(["primary", "accent", "secondary", "outline", "ghost", "destructive", "neutral-solid"] as const)(
-    "reflects variant=%s for styling",
-    (variant) => {
-      const fixture = createHost({ variant });
-      expect(fixture.nativeElement.querySelector("lumen-button").getAttribute("variant")).toBe(
-        variant
-      );
-    }
-  );
+  it.each([
+    "primary",
+    "default",
+    "accent",
+    "secondary",
+    "outline",
+    "ghost",
+    "link",
+    "destructive",
+    "neutral",
+    "neutral-solid"
+  ] as const)("reflects variant=%s for styling", (variant) => {
+    const fixture = createHost({ variant });
+    expect(fixture.nativeElement.querySelector("lumen-button").getAttribute("variant")).toBe(
+      variant
+    );
+  });
 
   it("binds the neutral-solid variant's Figma-sourced dark-fill tokens", () => {
     const styles = (LumenButtonComponent as unknown as { ɵcmp: { styles: string[] } }).ɵcmp.styles;
@@ -67,10 +75,13 @@ describe("LumenButtonComponent", () => {
     expect(css).toContain("var(--color-button-neutral-solid-hover-bg)");
   });
 
-  it.each(["sm", "md", "lg", "xl"] as const)("reflects size=%s for styling", (size) => {
-    const fixture = createHost({ size });
-    expect(fixture.nativeElement.querySelector("lumen-button").getAttribute("size")).toBe(size);
-  });
+  it.each(["default", "sm", "md", "lg", "xl", "icon"] as const)(
+    "reflects size=%s for styling",
+    (size) => {
+      const fixture = createHost({ size });
+      expect(fixture.nativeElement.querySelector("lumen-button").getAttribute("size")).toBe(size);
+    }
+  );
 
   it("binds the Figma Ghost hover surface role", () => {
     const styles = (LumenButtonComponent as unknown as { ɵcmp: { styles: string[] } }).ɵcmp.styles;
@@ -83,13 +94,13 @@ describe("LumenButtonComponent", () => {
     expect(fixture.componentInstance.clicked).toBe(1);
   });
 
-  it("blocks activation and exposes aria-disabled when disabled", () => {
+  it("blocks activation through the native disabled attribute", () => {
     const fixture = createHost({ disabled: true });
     const button = fixture.nativeElement.querySelector("button")!;
     const listener = vi.fn();
     fixture.nativeElement.querySelector("lumen-button").addEventListener("click", listener);
     button.click();
-    expect(button.getAttribute("aria-disabled")).toBe("true");
+    expect(button.disabled).toBe(true);
     expect(fixture.componentInstance.clicked).toBe(0);
     expect(listener).not.toHaveBeenCalled();
   });

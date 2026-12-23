@@ -76,6 +76,15 @@ When sources conflict:
 
 # 3. Required development workflow
 
+## Reproducible toolchain
+
+Use Node `22.16.0` from `.node-version` and the exact pnpm version in
+`package.json#packageManager`. A global pnpm executable is not required.
+Install explicitly with `corepack pnpm install --frozen-lockfile`, then run
+`corepack pnpm toolchain:verify`. The workspace disables pnpm's implicit
+pre-script installs so validation commands cannot silently mutate dependency
+state.
+
 For every change:
 
 ```text

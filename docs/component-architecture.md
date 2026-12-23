@@ -52,12 +52,9 @@ Framework Packages
 of concept and have since grown to 9 components each (Button, AIButton,
 SplitButton, FilterChip, ChoiceChip, SegmentedControl, KPICard, Footer,
 ThemeToggle — see §13's mapping table for the per-component Figma/React/WC/
-Angular breakdown). **Known drift**: `@lumen/ui`'s `Button` was later
-rewritten on a shadcn-sourced base with a different variant/size contract;
-the Web Components and Angular `lumen-button`/`LumenButtonComponent` still
-implement the pre-rewrite contract and have not been migrated — see §13's
-Button row for the specifics before assuming the three are prop-for-prop
-identical.
+Angular breakdown). P0.02 reconciled the standard Button contract across all
+three packages. Framework-native icon composition differs, but preferred
+variant names, sizes, defaults, disabled semantics, and visual tokens align.
 
 The shared layers (tokens through component specifications) define the design language and the component contract once. Each framework package implements that same contract using framework-native APIs and idioms — a `variant` or `loading` property means the same thing everywhere, but a React package exposes it as a typed prop, an Angular package as an `@Input()`, and a Web Components package as an HTML attribute.
 
@@ -680,19 +677,19 @@ Button is a foundational primitive and must remain tightly governed. This
 section is kept in sync with the full specification in
 `docs/component-specifications.md` §5 — that document is authoritative for
 behavior, content, accessibility, and Storybook detail; this section covers
-architecture-level contract shape only. Synchronized against the final
-Lumen-AI-Design-System Button collection at node `1027:3733` and its size
-reference at node `1034:4459`.
+architecture-level contract shape only. Synchronized against the current
+Lumen-AI-Design-System Button component set at node `1174:1349`.
 
 ## 7.1 Supported variants
 
 ```text
 Primary
-Accent
 Secondary
 Outline
 Ghost
-Destructive
+Danger (`destructive` in code)
+Neutral Outline (`neutral` in code)
+Neutral Solid (`neutral-solid` in code)
 ```
 
 ## 7.2 Supported sizes
@@ -717,6 +714,11 @@ iconEnd
 children
 type
 ```
+
+React exposes `iconStart`/`iconEnd`; Web Components use `icon-start` and
+`icon-end` slots, and Angular uses matching content-projection selectors.
+The compatibility values `default`, `accent`, `link`, and size `icon` remain
+available without changing the preferred contract above.
 
 ## 7.4 Anatomy
 
@@ -991,6 +993,11 @@ Examples:
 
 # 13. Figma-to-code mapping
 
+The generated `docs/component-support-matrix.md` is the current inventory of
+package versions, framework implementations, maturity, Storybook coverage,
+and evidence status. The mappings below retain detailed architectural and
+historical context.
+
 Each published Figma component should map to one component-specification entry, which in turn maps to one implementation per shipped framework package.
 
 Recommended mapping record — one row per framework package that ships the component:
@@ -1031,7 +1038,13 @@ Source: packages/angular/src/button/lumen-button.ts
 Storybook: not covered — see packages/angular/README.md
 ```
 
-Figma and code variant names should match unless a documented platform constraint requires an explicit mapping. All three rows above matched each other, the real shipped behavior, and `docs/component-specifications.md` §5 as of the 2026-07-12 reconciliation recorded in `docs/roadmap.md` Phase 13 Findings — **but no longer do**. `@lumen/ui`'s `Button` was subsequently rewritten on a shadcn-sourced base (see `docs/shadcn-integration.md`) with a different variant/size contract: `default | destructive | outline | secondary | ghost | link | neutral | neutral-solid` (no `primary`/`accent`), sizes `default | sm | lg | icon` (not `sm | md | lg | xl`), no dedicated `iconStart`/`iconEnd` props (icons pass as plain children), and native `disabled` (not `aria-disabled`). The Web Components and Angular rows above still implement the pre-rewrite contract (`primary | accent | secondary | outline | ghost | destructive`, plus `neutral-solid` grafted on 2026-08-04 by explicit request — see `docs/roadmap.md` Phase 13 — `sm | md | lg | xl`, `icon-start`/`icon-end` slot props, `aria-disabled`) and have not otherwise been migrated — this is a real, tracked drift, not a mapping error. `docs/component-specifications.md` §5 itself was never updated after the React rewrite either, so it still describes the pre-rewrite contract that Web Components/Angular match, not React's current one. Do not treat any single one of these three as "the" contract until this is reconciled — see `docs/roadmap.md` Phase 13 for tracking.
+P0.02 reconciled these three rows against Figma component set `1174:1349`.
+All packages now share the preferred seven variants, sm/md/lg/xl scale with
+`md` default, native disabled semantics, radius, border, and focus treatment.
+React props, Web Component slots, and Angular projection selectors remain
+framework-native representations of the same leading/trailing icon anatomy.
+Previously shipped `default`, `accent`, `link`, and `icon` values remain
+documented compatibility extensions rather than preferred variants.
 
 As of 2026-07-14, `SplitButton`, `FilterChip`, `ChoiceChip`, and `AIButton`
 also ship as three-row (React/Web Components/Angular) mappings, same
@@ -1171,6 +1184,11 @@ page-level, no Web Components/Angular equivalent expected.
 # 14. Component maturity model
 
 Each component should carry a maturity status.
+
+The registry is authoritative for current labels. Package semantic versions
+are independent release coordinates and do not promote component maturity.
+Until the Stable criteria below are evidenced, the registered component
+families remain Experimental.
 
 ```text
 Draft
@@ -1441,6 +1459,19 @@ Component-specific changes.
 ---
 
 # 20. Current source coverage
+
+## Machine-readable component registry
+
+The canonical structured inventory is `registry/component-registry.json`,
+generated from `registry/components/catalog.json` and validated against
+`registry/schema/component-registry.v1.schema.json`. This document remains the
+human-readable architecture and rationale; it must not become a second
+machine-readable inventory.
+
+Registry evidence uses explicit states. `verified` means an automated check can
+resolve the cited evidence; `documented` means an authoritative repository
+source records it; `pending` means it has not been established. Implementation
+presence alone does not establish accessibility or framework conformance.
 
 The supplied Figma node documents the Lumen foundation sections:
 

@@ -18,6 +18,23 @@ It should always reflect the latest state of:
 - Examples
 - Enterprise Patterns
 
+### Governance dashboard
+
+`Governance / Conformance Dashboard` is generated from
+`registry/component-registry.json`, the same deterministic bundle used by
+validation and the supported-component matrix. It must not maintain a parallel
+list of components or readiness claims.
+
+The dashboard distinguishes implementation presence, framework parity,
+documented contracts, and verified evidence. A `pending` value is unknown
+evidence, not a passing result. Package versions and story or test file presence
+must never be presented as proof of maturity, accessibility conformance, or
+cross-framework parity.
+
+When the registry contract changes, update the dashboard's typed projection and
+aggregation tests in the same change. Validate the dashboard in light and dark
+themes and at desktop and mobile viewport widths.
+
 ---
 
 ## Source of Truth Hierarchy
@@ -25,15 +42,15 @@ It should always reflect the latest state of:
 Lumen uses the following order of authority:
 
 Published Figma Library
-        ↓
+↓
 Approved Figma Variables
-        ↓
+↓
 Design Token Export
-        ↓
+↓
 Lumen Storybook
-        ↓
+↓
 Production Components
-        ↓
+↓
 Application Implementations
 
 Storybook represents the verified implementation of the approved Figma library.

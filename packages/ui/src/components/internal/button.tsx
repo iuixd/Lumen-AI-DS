@@ -1,8 +1,8 @@
-import * as React from "react"
-import { Slot } from "@radix-ui/react-slot"
-import { cva, type VariantProps } from "class-variance-authority"
+import * as React from "react";
+import { Slot } from "@radix-ui/react-slot";
+import { cva, type VariantProps } from "class-variance-authority";
 
-import { cn } from "../../lib/cn"
+import { cn } from "../../lib/cn";
 
 /**
  * shadcn/ui's own generated Button — adapted here. Source for the public
@@ -134,6 +134,10 @@ const buttonVariants = cva(
       variant: {
         default:
           "bg-[var(--color-button-primary-bg)] text-[var(--color-button-primary-on-action)] hover:bg-[var(--color-button-primary-hover-bg)]",
+        primary:
+          "bg-[var(--color-button-primary-bg)] text-[var(--color-button-primary-on-action)] hover:bg-[var(--color-button-primary-hover-bg)]",
+        accent:
+          "bg-[var(--color-button-accent-bg)] text-[var(--color-button-accent-on-action)] hover:bg-[var(--color-button-accent-hover-bg)] hover:text-[var(--color-button-accent-hover-on-action)]",
         destructive:
           "bg-[var(--color-button-destructive-bg)] text-[var(--color-button-destructive-on-action)] hover:bg-[var(--color-button-destructive-hover-bg)]",
         outline:
@@ -150,30 +154,33 @@ const buttonVariants = cva(
       },
       size: {
         default: "h-[var(--spacing-34)] px-4 py-2",
-        sm: "h-8 px-3 text-label-sm",
-        lg: "h-10 px-8",
+        sm: "h-[var(--spacing-30)] gap-[var(--spacing-6)] px-[var(--spacing-14)] text-standard-button-sm [&_svg]:size-[var(--spacing-12)]",
+        md: "h-[var(--spacing-34)] px-[var(--spacing-16)] text-standard-button-md [&_svg]:size-[var(--spacing-14)]",
+        lg: "h-[var(--spacing-38)] px-[var(--spacing-16)] text-standard-button-lg [&_svg]:size-[var(--spacing-16)]",
+        xl: "h-[var(--spacing-42)] px-[var(--spacing-16)] text-standard-button-xl [&_svg]:size-[var(--spacing-18)]",
         icon: "h-9 w-9"
       }
     },
     defaultVariants: {
       variant: "default",
-      size: "default"
+      size: "md"
     }
   }
-)
+);
 
 export interface ButtonProps
-  extends React.ButtonHTMLAttributes<HTMLButtonElement>,
-    VariantProps<typeof buttonVariants> {
-  asChild?: boolean
+  extends React.ButtonHTMLAttributes<HTMLButtonElement>, VariantProps<typeof buttonVariants> {
+  asChild?: boolean;
 }
 
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   ({ className, variant, size, asChild = false, ...props }, ref) => {
-    const Comp = asChild ? Slot : "button"
-    return <Comp className={cn(buttonVariants({ variant, size, className }))} ref={ref} {...props} />
+    const Comp = asChild ? Slot : "button";
+    return (
+      <Comp className={cn(buttonVariants({ variant, size, className }))} ref={ref} {...props} />
+    );
   }
-)
-Button.displayName = "Button"
+);
+Button.displayName = "Button";
 
-export { Button, buttonVariants }
+export { Button, buttonVariants };
