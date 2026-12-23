@@ -60,7 +60,8 @@ When no changesets are pending, the workflow runs
 Run `node scripts/release-packages.mjs plan` to list what the next release
 would contain, or `pack` to build the tarballs locally in `release/`
 (gitignored) without publishing. `node scripts/react-consumer-smoke.mjs
---tarballs` installs the example app from freshly packed tarballs; CI runs it
+--tarballs` installs the example app from freshly packed tarballs and runs
+the consumer contract (`scripts/consumer-contract/`) against them; CI runs it
 on Ubuntu and Windows.
 
 Repository settings protect published releases (one-time setup, by a

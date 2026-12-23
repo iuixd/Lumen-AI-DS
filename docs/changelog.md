@@ -38,6 +38,15 @@ Use the following headings for every release:
 
 ### Added
 
+- Added a consumer contract test for React + Vite apps (P1.03).
+  - Source: direct user-approved enterprise-readiness remediation task; scope set to React with Vite only by user decision on 2026-12-23. Not a Figma-sourced change.
+  - Previous: the consumer smoke test imported 8 of the 256 component exports the registry lists and never installed `@lumen/patterns`. Nothing checked an installed package against the registry it ships, the package entry points, or the installed type declarations. The patterns README did not say to add the patterns source to Tailwind `content`, so a consumer app built without pattern styles.
+  - Current: `scripts/react-consumer-smoke.mjs` runs `scripts/consumer-contract/contract-check.mjs` inside the consumer app, from Git source and from packed tarballs. It checks that all 15 package entry points resolve and load, that the shipped registry lists the installed versions, that each of its 257 exports exists, and that all 79 component families and 6 pattern pages server-render. `tsc` checks a generated file that names every registry export against the installed declarations. `scripts/consumer-contract/fixtures.tsx` holds 54 component and 6 pattern fixtures; a family needs one when it has several exports (each must be used as an element) or required root props. The example app now depends on `@lumen/patterns` and scans its source for Tailwind classes.
+  - Affects: `scripts/consumer-contract/{contract-check.mjs,fixtures.tsx}` (new), `scripts/react-consumer-smoke.mjs`, `.github/workflows/react-consumer.yml`, `examples/react-vite/{package.json,tailwind.config.cjs,README.md}`, `packages/patterns/README.md`, `README.md`, and `docs/{versioning-and-releases,remediation-tracker}.md`.
+  - Migration: apps using `@lumen/patterns` add `./node_modules/@lumen/patterns/src/**/*.{ts,tsx}` (and its `test`/`stories` exclusion) to Tailwind `content`. Apps using `Form` install `react-hook-form` themselves.
+  - Validation: see `docs/remediation-tracker.md` P1.03.
+  - Changeset: none; no package source changes.
+
 - Published each package version as a GitHub Release with a tarball, a checksum, and build provenance (P1.02).
   - Source: direct user-approved enterprise-readiness remediation task; not a Figma-sourced change.
   - Previous: no version had ever been released. The repository had no version tags, so consumers could only pin a commit SHA or `main`. The docs gave two conflicting tag conventions (`ui-v0.2.0` and `lumen-v1.5.0`) and told a maintainer to tag by hand. No tarball, checksum, or provenance was produced, and no consumer had installed the compiled `dist/` package shape.
