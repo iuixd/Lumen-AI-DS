@@ -39,6 +39,15 @@ It does not expose the complete component inventory or all component-set propert
 
 # 1. Specification authority
 
+## Machine-readable contract relationship
+
+`registry/component-registry.json` is the canonical structured inventory for
+automation and AI consumers. This document supplies the richer human-readable
+component rationale and detailed specifications. When the two disagree, record
+the discrepancy and resolve it through the governed remediation workflow; do
+not silently copy one over the other. Registry records may explicitly mark
+fields `pending` while specification evidence is being normalized.
+
 Use the following authority order:
 
 ```text
@@ -332,44 +341,12 @@ Exact color values, aliases, modes, font families, font weights, letter spacing,
 
 ## Status
 
-Final specification, synchronized across React, Web Components, Angular,
-and Storybook from Lumen-AI-Design-System variant/state node `1027:3733`/`1174:1349`
-and size node `1034:4459`. The size collection was synchronized on 2026-07-23.
-The final contract supersedes the previous Raised/Tertiary variants,
-Pressed/Loading/status states, Pill, or Icon-only modifiers.
-
-**Naming note:** React's live `Button` is the shadcn-adapted component (see
-`docs/shadcn-integration.md` §7.8) and names these variants
-`default`/`destructive`/`outline`/`secondary`/`ghost`/`link` rather than
-`Primary`/`Destructive`/`Outline`/`Secondary`/`Ghost`/(no Link) below —
-this section still describes the Figma-side variant/color contract, which
-the live component's `--color-button-*` tokens implement under those
-different names; it was not rewritten to match React's exact prop values.
-`Accent` remains declared in Figma with no built visual states in either
-mode, same as before. React also added a `neutral` variant (2026-07-31, for
-Figma's own `Style=Neutral Outline`) with no equivalent in this list, and a
-`neutral-solid` variant (2026-08-04, for Figma's `Style=Neutral Solid` — a
-second, previously-undocumented style distinct from `neutral`, a permanent
-dark fill rather than an outline). `neutral-solid` was also added to Web
-Components' and Angular's `lumen-button`, which have no plain `neutral` at
-all (a deliberate, documented asymmetry — see `docs/figma-sync.md`'s Button
-row). `neutral`'s hover state was corrected the same day: it previously
-lightened, Figma's real Hover is a solid dark fill with white text.
-
-**"Synchronized across React, Web Components, Angular" is now stale** (added
-during an August 2026 doc-accuracy audit — not corrected in place above to
-preserve the historical sync record). It held as of the 2026-07-12
-reconciliation this Status line describes, but React's `Button` was
-subsequently rewritten on the shadcn base referenced in the naming note
-above, which changed more than variant names: sizes are now `default | sm |
-lg | icon` (not `sm | md | lg | xl`), there are no dedicated
-`iconStart`/`iconEnd` props (icons pass as plain children), and disabled
-uses the native `disabled` attribute (not `aria-disabled`). Web Components'
-`lumen-button` and Angular's `LumenButtonComponent` still implement the
-pre-rewrite contract this section describes — they have not been migrated,
-so this section is currently a better match for **them** than for React's
-live component. See `docs/component-architecture.md` §13's Button row for
-the full breakdown and `docs/roadmap.md` Phase 13 for tracking.
+Reconciled in P0.02 across React, Web Components, Angular, Storybook, and the
+component registry against the current canonical Figma component set
+`1174:1349`. The set contains seven styles and four visual states at `md`.
+The sm/lg/xl geometry remains the established Lumen size scale. Compatibility
+values retained from shipped APIs are explicitly documented below rather
+than treated as the preferred contract.
 
 ## Purpose
 
@@ -412,11 +389,12 @@ Button
 
 ```text
 Primary
-Accent
 Secondary
 Outline
 Ghost
-Destructive
+Danger (`destructive` in code)
+Neutral Outline (`neutral` in code)
+Neutral Solid (`neutral-solid` in code)
 ```
 
 ### Primary
@@ -435,12 +413,6 @@ Use for a transparent, brand-colored bordered action.
 
 Use for a lower-emphasis action without a visible boundary at rest.
 
-### Accent
-
-Use for an emphasized action whose application-context treatment is distinct
-from Primary. The current Figma collection uses the crimson primary surface
-in both themes, with mode-specific hover roles.
-
 ### Destructive
 
 Use for destructive or irreversible actions. Significant consequences still
@@ -448,12 +420,12 @@ require confirmation.
 
 ## Sizes
 
-| Size | Height | Inline padding | Gap | Icon | Label                                              |
-| ---- | -----: | -------------: | --: | ---: | -------------------------------------------------- |
-| `sm` |   30px |           14px | 6px | 12px | Instrument Sans Medium 12px, 0.12px letter spacing |
-| `md` |   34px |           16px | 8px | 14px | Instrument Sans Medium 14px, 0.14px letter spacing |
-| `lg` |   38px |           16px | 8px | 16px | Instrument Sans Medium 16px, 0.16px letter spacing |
-| `xl` |   42px |           16px | 8px | 18px | Instrument Sans Medium 18px, 0.18px letter spacing |
+| Size | Height | Inline padding | Gap | Icon | Label                                             |
+| ---- | -----: | -------------: | --: | ---: | ------------------------------------------------- |
+| `sm` |   30px |           14px | 6px | 12px | Instrument Sans Semibold 12px/18px, zero tracking |
+| `md` |   34px |           16px | 8px | 14px | Instrument Sans Semibold 14px/22px, zero tracking |
+| `lg` |   38px |           16px | 8px | 16px | Instrument Sans Semibold 18px/28px, zero tracking |
+| `xl` |   42px |           16px | 8px | 18px | Instrument Sans Semibold 18px/28px, zero tracking |
 
 `md` is the default. All variants use a 10px radius (corrected 2026-07-29
 from the previously documented 8px — Figma's own bound `radius/xl`
@@ -504,18 +476,24 @@ Trailing icon
 Property contract (framework-neutral — every framework package exposes these, named and typed identically in spirit):
 
 ```text
-variant   enum: primary | accent | secondary | outline | ghost | destructive
+variant   enum: primary | secondary | outline | ghost | destructive | neutral | neutral-solid
 size      enum: sm | md | lg | xl (default: md)
 disabled  boolean
 iconStart renderable content (icon)
 iconEnd   renderable content (icon)
 ```
 
-Reference implementation — React (`@lumen/ui`, `packages/ui/src/primitives/Button.tsx`):
+Compatibility extensions are `default` (alias of `primary`), `accent`, and
+`link`; size `default` aliases `md`, and `icon` preserves the square legacy
+control. Icon composition is expressed through React props, named Web
+Component slots, and Angular projection selectors.
+
+Reference implementation — React (`@lumen/ui`, `packages/ui/src/components/button/Button.tsx`):
 
 ```ts
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: "primary" | "accent" | "secondary" | "outline" | "ghost" | "destructive";
+  variant?:
+    "primary" | "secondary" | "outline" | "ghost" | "destructive" | "neutral" | "neutral-solid";
   size?: "sm" | "md" | "lg" | "xl";
   iconStart?: React.ReactNode;
   iconEnd?: React.ReactNode;
@@ -557,7 +535,7 @@ Button/Focus/Ring/Color
 ```
 
 Runtime roles use the generated `--color-button-*` semantic variables. Every
-role has light and dark values sourced from node `1027:3733`.
+role has light and dark values sourced from component set `1174:1349`.
 
 ## Accessibility
 
@@ -601,7 +579,7 @@ The React Storybook implements all four required stories.
 > intent the component serves; the Variants/Sizes lists and the
 > `variant="danger"` example below predate any real evidence and don't
 > match the shipped API — §54's `default | destructive | outline |
-> secondary | ghost | link` variant set (reusing `Button`'s own live token
+secondary | ghost | link` variant set (reusing `Button`'s own live token
 > family) replaces `Primary | Secondary | Ghost | Danger | AI` below.
 
 ## Purpose
@@ -1091,7 +1069,7 @@ nodes `1737:4152`/`1737:4154`) for the sync record. What actually ships:
   `Dialog` matching Figma's canonical "Modal" component — `open`/
   `onOpenChange`/`title`/`description`/`actions` props, not a variant
   system. This is the only variant Figma has authored (no separate `Alert
-  Dialog` component or style exists in Figma to source one from —
+Dialog` component or style exists in Figma to source one from —
   destructive confirmations, e.g. `DataExtractionOnboardingPage`'s "Remove
   file?", just use a `Button variant="destructive"` inside `actions`, not a
   structurally distinct dialog type).
@@ -2516,7 +2494,9 @@ behavior.
 
 ## Status
 
-Stable specification, corrected against the canonical light/dark variants on 2026-07-22.
+Experimental. The specification and implementations are documented and
+tested, but component-specific accessibility conformance evidence required by
+the Stable gate remains pending.
 
 ## Figma source
 
@@ -3184,7 +3164,7 @@ Baseline specification, added 2026-07-28.
 
 ## Purpose
 
-The full-region state a content area shows *instead of* its content:
+The full-region state a content area shows _instead of_ its content:
 nothing to show yet, still loading, or failed to load.
 
 ## When to use
@@ -3549,9 +3529,9 @@ pause/resume.
 
 ## Code mapping
 
-| Framework | Export                    | Source                                  |
-| --------- | ------------------------- | ---------------------------------------- |
-| React     | `ToastProvider`/`useToast` | `packages/ui/src/composite/Toast.tsx`    |
+| Framework | Export                     | Source                                |
+| --------- | -------------------------- | ------------------------------------- |
+| React     | `ToastProvider`/`useToast` | `packages/ui/src/composite/Toast.tsx` |
 
 ## Known differences from Figma
 
@@ -3580,7 +3560,7 @@ Recorded rather than silently closed — see `docs/figma-sync.md`:
   `status.info`, since no existing consumer was repointed.
 - **Drop shadow bypasses Tailwind's `shadow-[...]` arbitrary-value
   utility.** `shadow-[var(--shadow-toast-default)]` compiles to a shadow
-  *color* hint (`--tw-shadow-color`), not the full shadow value, so nothing
+  _color_ hint (`--tw-shadow-color`), not the full shadow value, so nothing
   renders — a pre-existing, repo-wide Tailwind parsing issue also present
   in `Card`/`Popover`/`DropdownMenu`/`Command`/etc.'s identical
   `shadow-[var(--shadow-menu-default)]`/`shadow-[var(--shadow-elevation-sm)]`
@@ -3716,8 +3696,10 @@ Plus every native `<button>` attribute (`onClick`, `type`, `aria-label`,
 ## Reference implementation (React)
 
 ```ts
-export interface IconButtonProps
-  extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, "children"> {
+export interface IconButtonProps extends Omit<
+  React.ButtonHTMLAttributes<HTMLButtonElement>,
+  "children"
+> {
   icon: React.ReactNode;
   variant?:
     | "default"
@@ -3793,9 +3775,9 @@ the native `type="button"` default.
 
 ## Code mapping
 
-| Framework | Export       | Source                                       |
-| --------- | ------------ | --------------------------------------------- |
-| React     | `IconButton` | `packages/ui/src/primitives/IconButton.tsx`  |
+| Framework | Export       | Source                                      |
+| --------- | ------------ | ------------------------------------------- |
+| React     | `IconButton` | `packages/ui/src/primitives/IconButton.tsx` |
 
 ## Known differences from Figma
 
@@ -3976,7 +3958,7 @@ hardcoded to the one evidenced SQL example; the `sql` default.
 
 ## Code mapping
 
-| Framework | Export      | Source                                    |
+| Framework | Export      | Source                                     |
 | --------- | ----------- | ------------------------------------------ |
 | React     | `CodeBlock` | `packages/ui/src/primitives/CodeBlock.tsx` |
 
@@ -4111,7 +4093,7 @@ Source: `packages/ui/src/composite/AIResponseCard.tsx`.
   primitive (Radix) — real keyboard-accessible expand/collapse, not a
   static visual, per direct user request.
 - The expand control's label is computed: `{multiPartLabel} · {N} more
-  section{s}`, singular/plural handled automatically.
+section{s}`, singular/plural handled automatically.
 - The expand control itself is omitted entirely when only one section
   exists — nothing to expand.
 - **Copy** is fully functional, not a bare passthrough (2026-07-29, direct
@@ -4227,9 +4209,9 @@ itself (`aria-busy`/`disabled`) for the duration of an async
 
 ## Code mapping
 
-| Framework | Export           | Source                                          |
-| --------- | ---------------- | ------------------------------------------------ |
-| React     | `AIResponseCard` | `packages/ui/src/composite/AIResponseCard.tsx`   |
+| Framework | Export           | Source                                         |
+| --------- | ---------------- | ---------------------------------------------- |
+| React     | `AIResponseCard` | `packages/ui/src/composite/AIResponseCard.tsx` |
 
 ## Known differences from Figma
 
@@ -4393,7 +4375,7 @@ Source: `packages/ui/src/layout/SideNav.tsx`.
 - One persistent component, not two swapped trees: the outer `<aside>`'s
   width transitions between `--spacing-224` and `--spacing-64`
   (`transition-[width] duration-[var(--duration-moderate)]
-  ease-[var(--easing-standard)]`) — a real CSS animation. It relies on the
+ease-[var(--easing-standard)]`) — a real CSS animation. It relies on the
   parent row's `items-stretch` for height (no explicit `height`/`h-full` on
   the `<aside>` itself — an explicit `h-full` was tried and reverted after
   it broke the stretch, since `height: 100%` needs a CSS-definite parent
@@ -4606,8 +4588,7 @@ Plus any other native `<img>` attribute except `src`/`alt` (fixed).
 ## Reference implementation (React)
 
 ```ts
-export interface LumenLogoProps
-  extends Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "alt"> {
+export interface LumenLogoProps extends Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "alt"> {
   title?: string;
 }
 ```
@@ -4858,11 +4839,11 @@ individual option.
 
 ## Code mapping
 
-| Framework | Export | Source |
-| --- | --- | --- |
-| React | `SegmentedControl`, `SegmentedControlOption` | `packages/ui/src/primitives/SegmentedControl.tsx` |
-| Web Components | `lumen-segmented-control`, `lumen-segmented-control-option` | `packages/web-components/src/segmented-control/lumen-segmented-control.ts`, `lumen-segmented-control-option.ts` |
-| Angular | `LumenSegmentedControlComponent`, `LumenSegmentedControlOptionComponent` (selectors `lumen-segmented-control`, `lumen-segmented-control-option`) | `packages/angular/src/segmented-control/lumen-segmented-control.ts`, `lumen-segmented-control-option.ts` |
+| Framework      | Export                                                                                                                                           | Source                                                                                                          |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------- |
+| React          | `SegmentedControl`, `SegmentedControlOption`                                                                                                     | `packages/ui/src/primitives/SegmentedControl.tsx`                                                               |
+| Web Components | `lumen-segmented-control`, `lumen-segmented-control-option`                                                                                      | `packages/web-components/src/segmented-control/lumen-segmented-control.ts`, `lumen-segmented-control-option.ts` |
+| Angular        | `LumenSegmentedControlComponent`, `LumenSegmentedControlOptionComponent` (selectors `lumen-segmented-control`, `lumen-segmented-control-option`) | `packages/angular/src/segmented-control/lumen-segmented-control.ts`, `lumen-segmented-control-option.ts`        |
 
 Storybook coverage for the Web Components/Angular rows: not covered, same
 open decision noted in each package's README as every other component they

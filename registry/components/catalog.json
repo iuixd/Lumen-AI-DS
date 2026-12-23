@@ -1,0 +1,428 @@
+{
+  "schemaVersion": "1.1.0",
+  "registryVersion": "1.1.0",
+  "components": [
+    { "id": "ai-button", "name": "AIButton", "kind": "primitive", "module": "primitives/AIButton" },
+    {
+      "id": "icon-button",
+      "name": "IconButton",
+      "kind": "primitive",
+      "module": "primitives/IconButton"
+    },
+    {
+      "id": "code-block",
+      "name": "CodeBlock",
+      "kind": "primitive",
+      "module": "primitives/CodeBlock"
+    },
+    {
+      "id": "ai-capabilities",
+      "name": "AI capabilities",
+      "kind": "primitive",
+      "module": "primitives/ai-capabilities"
+    },
+    { "id": "text-link", "name": "TextLink", "kind": "primitive", "module": "primitives/TextLink" },
+    { "id": "badge", "name": "Badge", "kind": "primitive", "module": "primitives/Badge" },
+    {
+      "id": "filter-chip",
+      "name": "FilterChip",
+      "kind": "primitive",
+      "module": "primitives/FilterChip"
+    },
+    {
+      "id": "choice-chip",
+      "name": "ChoiceChip",
+      "kind": "primitive",
+      "module": "primitives/ChoiceChip"
+    },
+    {
+      "id": "segmented-control",
+      "name": "SegmentedControl",
+      "kind": "primitive",
+      "module": "primitives/SegmentedControl"
+    },
+    { "id": "radio", "name": "Radio", "kind": "primitive", "module": "primitives/Radio" },
+    { "id": "icon", "name": "Icon", "kind": "primitive", "module": "primitives/Icon" },
+    {
+      "id": "theme-toggle",
+      "name": "ThemeToggle",
+      "kind": "primitive",
+      "module": "primitives/ThemeToggle"
+    },
+    { "id": "kpi-card", "name": "KPICard", "kind": "primitive", "module": "primitives/KPICard" },
+    {
+      "id": "lumen-logo",
+      "name": "LumenLogo",
+      "kind": "primitive",
+      "module": "primitives/LumenLogo"
+    },
+    {
+      "id": "command",
+      "name": "Command",
+      "kind": "component",
+      "module": "components/command/Command"
+    },
+    {
+      "id": "accordion",
+      "name": "Accordion",
+      "kind": "component",
+      "module": "components/accordion/Accordion"
+    },
+    { "id": "alert", "name": "Alert", "kind": "component", "module": "components/alert/Alert" },
+    {
+      "id": "separator",
+      "name": "Separator",
+      "kind": "component",
+      "module": "components/separator/Separator"
+    },
+    {
+      "id": "skeleton",
+      "name": "Skeleton",
+      "kind": "component",
+      "module": "components/skeleton/Skeleton"
+    },
+    {
+      "id": "progress",
+      "name": "Progress",
+      "kind": "component",
+      "module": "components/progress/Progress"
+    },
+    {
+      "id": "aspect-ratio",
+      "name": "AspectRatio",
+      "kind": "component",
+      "module": "components/aspect-ratio/AspectRatio"
+    },
+    { "id": "kbd", "name": "Kbd", "kind": "component", "module": "components/kbd/Kbd" },
+    {
+      "id": "popover",
+      "name": "Popover",
+      "kind": "component",
+      "module": "components/popover/Popover"
+    },
+    {
+      "id": "dropdown-menu",
+      "name": "DropdownMenu",
+      "kind": "component",
+      "module": "components/dropdown-menu/DropdownMenu"
+    },
+    { "id": "sheet", "name": "Sheet", "kind": "component", "module": "components/sheet/Sheet" },
+    {
+      "id": "scroll-area",
+      "name": "ScrollArea",
+      "kind": "component",
+      "module": "components/scroll-area/ScrollArea"
+    },
+    {
+      "id": "hover-card",
+      "name": "HoverCard",
+      "kind": "component",
+      "module": "components/hover-card/HoverCard"
+    },
+    { "id": "slider", "name": "Slider", "kind": "component", "module": "components/slider/Slider" },
+    {
+      "id": "textarea",
+      "name": "Textarea",
+      "kind": "component",
+      "module": "components/textarea/Textarea"
+    },
+    { "id": "toggle", "name": "Toggle", "kind": "component", "module": "components/toggle/Toggle" },
+    {
+      "id": "input-otp",
+      "name": "InputOTP",
+      "kind": "component",
+      "module": "components/input-otp/InputOTP"
+    },
+    {
+      "id": "context-menu",
+      "name": "ContextMenu",
+      "kind": "component",
+      "module": "components/context-menu/ContextMenu"
+    },
+    {
+      "id": "breadcrumb",
+      "name": "Breadcrumb",
+      "kind": "component",
+      "module": "components/breadcrumb/Breadcrumb"
+    },
+    { "id": "drawer", "name": "Drawer", "kind": "component", "module": "components/drawer/Drawer" },
+    {
+      "id": "carousel",
+      "name": "Carousel",
+      "kind": "component",
+      "module": "components/carousel/Carousel"
+    },
+    { "id": "item", "name": "Item", "kind": "component", "module": "components/item/Item" },
+    {
+      "id": "collapsible",
+      "name": "Collapsible",
+      "kind": "component",
+      "module": "components/collapsible/Collapsible"
+    },
+    { "id": "label", "name": "Label", "kind": "component", "module": "components/label/Label" },
+    {
+      "id": "toggle-group",
+      "name": "ToggleGroup",
+      "kind": "component",
+      "module": "components/toggle-group/ToggleGroup"
+    },
+    {
+      "id": "navigation-menu",
+      "name": "NavigationMenu",
+      "kind": "component",
+      "module": "components/navigation-menu/NavigationMenu"
+    },
+    { "id": "form", "name": "Form", "kind": "component", "module": "components/form/Form" },
+    {
+      "id": "button",
+      "name": "Button",
+      "kind": "component",
+      "module": "components/button/Button",
+      "contractVersion": "1.1.0",
+      "description": "Triggers an immediate action with a shared contract across React, Angular, and Web Components.",
+      "guidance": {
+        "useWhen": ["The user initiates an immediate action in the current context."],
+        "avoidWhen": [
+          "Use a semantic link for navigation and a switch for persistent on/off state."
+        ]
+      },
+      "anatomy": ["container", "icon-start", "label", "icon-end", "focus-ring"],
+      "props": [
+        {
+          "name": "variant",
+          "type": "primary | secondary | outline | ghost | destructive | neutral | neutral-solid | default | accent | link",
+          "required": false,
+          "description": "Visual treatment. default is a deprecated alias of primary; accent and link are compatibility extensions."
+        },
+        {
+          "name": "size",
+          "type": "sm | md | lg | xl | default | icon",
+          "required": false,
+          "description": "Size treatment. md is preferred default; default and icon are compatibility extensions."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "description": "Uses the native button disabled state."
+        },
+        {
+          "name": "type",
+          "type": "button | submit | reset",
+          "required": false,
+          "description": "Native button type."
+        }
+      ],
+      "slots": [
+        {
+          "name": "iconStart",
+          "type": "renderable",
+          "required": false,
+          "description": "Leading icon content; icon-start in Web Components and iconStart projection in Angular."
+        },
+        {
+          "name": "label",
+          "type": "renderable",
+          "required": true,
+          "description": "Visible action label or an accessible name for icon-only usage."
+        },
+        {
+          "name": "iconEnd",
+          "type": "renderable",
+          "required": false,
+          "description": "Trailing icon content; icon-end in Web Components and iconEnd projection in Angular."
+        }
+      ],
+      "events": [
+        {
+          "name": "click",
+          "type": "activation event",
+          "required": false,
+          "description": "Native activation event; suppressed by native disabled behavior."
+        }
+      ],
+      "states": ["default", "hover", "focused", "disabled"],
+      "figmaNodes": ["1174:1349"],
+      "tokenDependencies": [
+        "color.button.*",
+        "radius.button",
+        "spacing.30",
+        "spacing.34",
+        "spacing.38",
+        "spacing.42",
+        "typography.standard-button-*"
+      ],
+      "accessibility": {
+        "status": "documented",
+        "semantics": ["Use a native button element for actions."],
+        "keyboard": ["Enter and Space activate an enabled button through native semantics."],
+        "focus": ["A token-backed focus-visible ring remains visible."],
+        "naming": ["Provide visible label text or an accessible name for icon-only usage."],
+        "announcements": [],
+        "wcag": [
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
+        ]
+      },
+      "crossFramework": "conformant"
+    },
+    { "id": "card", "name": "Card", "kind": "component", "module": "components/card/Card" },
+    { "id": "tabs", "name": "Tabs", "kind": "component", "module": "components/tabs/Tabs" },
+    { "id": "input", "name": "Input", "kind": "component", "module": "components/input/Input" },
+    {
+      "id": "pagination",
+      "name": "Pagination",
+      "kind": "component",
+      "module": "components/pagination/Pagination"
+    },
+    {
+      "id": "dialog",
+      "name": "Dialog",
+      "kind": "component",
+      "module": "components/dialog/Dialog",
+      "figmaNodes": ["1737:4152"]
+    },
+    {
+      "id": "radio-group",
+      "name": "RadioGroup",
+      "kind": "component",
+      "module": "components/radio-group/RadioGroup"
+    },
+    { "id": "table", "name": "Table", "kind": "component", "module": "components/table/Table" },
+    {
+      "id": "calendar",
+      "name": "Calendar",
+      "kind": "component",
+      "module": "components/calendar/Calendar"
+    },
+    { "id": "chart", "name": "Chart", "kind": "component", "module": "components/chart/Chart" },
+    { "id": "avatar", "name": "Avatar", "kind": "component", "module": "components/avatar/Avatar" },
+    {
+      "id": "tooltip",
+      "name": "Tooltip",
+      "kind": "component",
+      "module": "components/tooltip/Tooltip"
+    },
+    { "id": "select", "name": "Select", "kind": "component", "module": "components/select/Select" },
+    { "id": "switch", "name": "Switch", "kind": "component", "module": "components/switch/Switch" },
+    {
+      "id": "checkbox",
+      "name": "Checkbox",
+      "kind": "component",
+      "module": "components/checkbox/Checkbox"
+    },
+    {
+      "id": "button-group",
+      "name": "ButtonGroup",
+      "kind": "component",
+      "module": "components/button-group/ButtonGroup"
+    },
+    {
+      "id": "menubar",
+      "name": "Menubar",
+      "kind": "component",
+      "module": "components/menubar/Menubar"
+    },
+    {
+      "id": "resizable",
+      "name": "Resizable",
+      "kind": "component",
+      "module": "components/resizable/Resizable"
+    },
+    {
+      "id": "input-group",
+      "name": "InputGroup",
+      "kind": "component",
+      "module": "components/input-group/InputGroup"
+    },
+    {
+      "id": "modal",
+      "name": "Modal",
+      "kind": "composite",
+      "module": "composite/Modal",
+      "figmaNodes": ["1737:4152"]
+    },
+    {
+      "id": "data-table",
+      "name": "DataTable",
+      "kind": "composite",
+      "module": "composite/DataTable"
+    },
+    {
+      "id": "form-field",
+      "name": "FormField",
+      "kind": "composite",
+      "module": "composite/FormField"
+    },
+    {
+      "id": "empty-state",
+      "name": "EmptyState",
+      "kind": "composite",
+      "module": "composite/EmptyState"
+    },
+    {
+      "id": "content-state",
+      "name": "ContentState",
+      "kind": "composite",
+      "module": "composite/ContentState",
+      "figmaNodes": ["1174:1355"]
+    },
+    { "id": "toast", "name": "Toast", "kind": "composite", "module": "composite/Toast" },
+    {
+      "id": "split-button",
+      "name": "SplitButton",
+      "kind": "composite",
+      "module": "composite/SplitButton"
+    },
+    {
+      "id": "page-header",
+      "name": "PageHeader",
+      "kind": "composite",
+      "module": "composite/PageHeader"
+    },
+    {
+      "id": "ai-panel",
+      "name": "AIPanel",
+      "kind": "composite",
+      "module": "composite/AIPanel",
+      "figmaNodes": ["1079:3141"]
+    },
+    {
+      "id": "ai-response-card",
+      "name": "AIResponseCard",
+      "kind": "composite",
+      "module": "composite/AIResponseCard"
+    },
+    {
+      "id": "file-upload-dropzone",
+      "name": "FileUploadDropzone",
+      "kind": "composite",
+      "module": "composite/FileUploadDropzone",
+      "figmaNodes": ["1874:591"]
+    },
+    {
+      "id": "file-drop-overlay",
+      "name": "FileDropOverlay",
+      "kind": "composite",
+      "module": "composite/FileDropOverlay",
+      "figmaNodes": ["1565:3375"]
+    },
+    {
+      "id": "file-upload-flow",
+      "name": "FileUploadFlow",
+      "kind": "composite",
+      "module": "composite/FileUploadFlow"
+    },
+    {
+      "id": "file-upload-progress-list",
+      "name": "FileUploadProgressList",
+      "kind": "composite",
+      "module": "composite/FileUploadProgressList"
+    },
+    { "id": "container", "name": "Container", "kind": "layout", "module": "layout/Container" },
+    { "id": "stack", "name": "Stack", "kind": "layout", "module": "layout/Stack" },
+    { "id": "grid", "name": "Grid", "kind": "layout", "module": "layout/Grid" },
+    { "id": "side-nav", "name": "SideNav", "kind": "layout", "module": "layout/SideNav" },
+    { "id": "app-shell", "name": "AppShell", "kind": "layout", "module": "layout/AppShell" },
+    { "id": "footer", "name": "Footer", "kind": "layout", "module": "layout/Footer" }
+  ]
+}
