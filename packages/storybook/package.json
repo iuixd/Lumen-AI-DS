@@ -31,6 +31,7 @@
     "@storybook/theming": "^8.3.5",
     "@storybook/manager-api": "^8.3.5",
     "@storybook/test-runner": "^0.22.1",
+    "playwright": "1.66.1",
     "axe-playwright": "^2.2.2",
     "vite": "^5.4.8",
     "@vitejs/plugin-react": "^4.3.1",

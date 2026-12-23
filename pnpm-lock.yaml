@@ -178,6 +178,9 @@ importers:
       axe-playwright:
         specifier: ^2.2.2
         version: 2.2.2(playwright@1.66.1)
+      playwright:
+        specifier: 1.66.1
+        version: 1.66.1
       postcss:
         specifier: ^8.4.47
         version: 8.5.16
