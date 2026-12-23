@@ -207,6 +207,39 @@ core Tailwind numeric spacing keys (`p-4`, `p-16`) keep Tailwind's meaning and
 are not Lumen tokens; use `p-[var(--spacing-16)]` or a listed key. The map is
 generated and committed; CI fails when it is stale.
 
+## DTCG export
+
+The tokens build also writes the token set in the Design Tokens Community
+Group (DTCG) Format Module 2025.10, for design tools and token pipelines, in
+`packages/tokens/dist/dtcg/` (`@lumen/tokens/dtcg/*`):
+
+- `lumen.resolver.json`: a DTCG Resolver Module 2025.10 document. Its `theme`
+  modifier (`light`, `dark`) matches `[data-theme]`, and its `viewport`
+  modifier (`desktop`, `tablet`, `mobile`) matches the responsive
+  breakpoints. Start here.
+- `base.tokens.json`: every token that does not change with the theme.
+- `theme-light.tokens.json`, `theme-dark.tokens.json`: semantic colors, as
+  aliases of the color primitives, such as `{color.neutral.white}`.
+- `viewport-*.tokens.json`: responsive typography overrides.
+
+Token paths follow the CSS variable names (`--color-background-default` is
+`color.background.default`), and every token records its CSS variable in
+`$extensions["com.lumen"].cssVariable`. Values carry DTCG types and units:
+sRGB color objects, `px` dimensions, `ms` durations, cubic Béziers, and
+shadow objects. Two cases are not exact in DTCG:
+
+- DTCG gradients have no angle and limit stops to 0–1, so
+  `gradient.upload-header` keeps its exact CSS in `$extensions`.
+- The primitive `badge.default-bg` shares its CSS variable with the semantic
+  `badge.default-bg`. As in the CSS, the semantic token wins, so the export
+  has no separate primitive; the light theme writes its value directly.
+
+The JSON in `packages/tokens/src/` stays the source of truth; the export is
+generated from it and committed. The `dtcg` conformance check parses the
+export with `@terrazzo/parser`, an independent DTCG 2025.10 validator, and
+checks that every theme and viewport resolves to exactly the values in
+`@lumen/tokens/css`.
+
 ---
 
 # 1. Color tokens

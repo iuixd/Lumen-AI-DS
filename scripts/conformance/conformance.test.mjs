@@ -15,6 +15,10 @@ import * as exportsCheck from "./checks/exports.mjs";
 import * as storiesCheck from "./checks/stories.mjs";
 import * as figmaCheck from "./checks/figma.mjs";
 import * as tokensCheck from "./checks/tokens.mjs";
+import * as dtcgCheck from "./checks/dtcg.mjs";
+import { loadDtcg } from "./load-dtcg.mjs";
+
+const dtcg = await loadDtcg(root);
 
 const errors = (findings) =>
   findings.filter((item) => item.level === "error").map((item) => item.message);
@@ -24,7 +28,8 @@ const repository = (registryOverride = registry) =>
     serialized,
     supportMatrix,
     tokenUsage: usage,
-    llms
+    llms,
+    dtcg
   });
 
 const implementation = (overrides = {}) => ({
@@ -236,6 +241,87 @@ describe("tokens check", () => {
       []
     );
     assert.equal(tokensCheck.run(memory({}, []))[0].level, "unverifiable");
+  });
+});
+
+describe("dtcg check", () => {
+  const css = [
+    ":root {",
+    "  --breakpoint-tablet: 768px;",
+    "  --breakpoint-desktop: 1024px;",
+    "  --color-bg: #FFFFFF;",
+    "  --text-h1-size: 60px;",
+    "}",
+    "",
+    '[data-theme="dark"] {',
+    "  --color-bg: #262626;",
+    "}",
+    "",
+    "@media (max-width: 767px) {",
+    "  :root {",
+    "  --text-h1-size: 48px;",
+    "  }",
+    "}"
+  ].join("\n");
+  const color = (hex) => ({
+    colorSpace: "srgb",
+    components: [1, 3, 5].map((index) => parseInt(hex.slice(index, index + 2), 16) / 255),
+    hex
+  });
+  const tokens = (bg, size) => ({
+    "breakpoint.tablet": {
+      type: "dimension",
+      value: { value: 768, unit: "px" },
+      extensions: { cssVariable: "--breakpoint-tablet" }
+    },
+    "breakpoint.desktop": {
+      type: "dimension",
+      value: { value: 1024, unit: "px" },
+      extensions: { cssVariable: "--breakpoint-desktop" }
+    },
+    "color.bg": { type: "color", value: color(bg), extensions: { cssVariable: "--color-bg" } },
+    "text.h1.size": {
+      type: "dimension",
+      value: { value: size, unit: "px" },
+      extensions: { cssVariable: "--text-h1-size" }
+    }
+  });
+  const context = (permutations, extra = {}) => ({
+    ...memory({ [dtcgCheck.CSS_PATH]: css }, []),
+    dtcg: { warnings: [], permutations, ...extra }
+  });
+
+  it("passes when every combination matches the CSS", () => {
+    const permutations = [
+      { input: { theme: "light", viewport: "desktop" }, tokens: tokens("#ffffff", 60) },
+      { input: { theme: "dark", viewport: "mobile" }, tokens: tokens("#262626", 48) }
+    ];
+    assert.deepEqual(errors(dtcgCheck.run(context(permutations))), []);
+  });
+
+  it("errors on a value that differs, a missing token, and a parser rejection", () => {
+    const wrong = tokens("#ffffff", 60);
+    delete wrong["breakpoint.desktop"];
+    const messages = errors(
+      dtcgCheck.run(context([{ input: { theme: "dark", viewport: "desktop" }, tokens: wrong }]))
+    );
+    assert.deepEqual(messages, [
+      "theme=dark, viewport=desktop: color.bg (--color-bg) is #ffffff in DTCG but #262626 in CSS",
+      "theme=dark, viewport=desktop: --breakpoint-desktop has no DTCG token"
+    ]);
+    assert.match(
+      errors(dtcgCheck.run(context([], { error: "bad" })))[0],
+      /rejected the export: bad/
+    );
+    assert.equal(dtcgCheck.run(memory({}, []))[0].level, "unverifiable");
+  });
+
+  it("loads the committed export: six combinations, one token per CSS variable", () => {
+    assert.equal(dtcg.error, undefined);
+    assert.equal(dtcg.permutations.length, 6);
+    const variables = dtcgCheck.cssBlocks(repository().read(dtcgCheck.CSS_PATH)).root.size;
+    for (const { tokens: set } of dtcg.permutations)
+      assert.equal(Object.keys(set).length, variables);
   });
 });
 

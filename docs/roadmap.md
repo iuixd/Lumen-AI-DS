@@ -85,9 +85,9 @@ Changes are versioned, reviewed, tested, documented, and released incrementally.
 Coding agents and design generators apply Lumen correctly from what each
 release ships, not from guesses. Status on 2026-12-23: generated component
 registry (props for 79 of 80 families, token dependencies for all 80),
-`llms.txt`, and token map shipped in the packages (P1.05 Phase 1). Open:
-written usage guidance and examples per component (P2.06), a DTCG token export
-(P1.04), and checks on AI-generated product code (P2.07). See
+`llms.txt`, token map, and DTCG 2025.10 token export shipped in the packages
+(P1.05 Phase 1, P1.04). Open: written usage guidance and examples per
+component (P2.06), and checks on AI-generated product code (P2.07). See
 `docs/remediation-tracker.md`.
 
 ---

@@ -5,6 +5,7 @@ import { readFileSync, writeFileSync, mkdirSync, rmSync } from "node:fs";
 import ts from "typescript";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
+import { buildDtcg } from "./dtcg.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, "..");
@@ -477,6 +478,31 @@ writeFileSync(path.join(distDir, "index.js"), emitted["index.js"]);
 writeFileSync(path.join(distDir, "index.d.ts"), emitted["index.d.ts"]);
 rmSync(path.join(distDir, "index.ts"), { force: true });
 writeFileSync(path.join(distDir, "token-map.json"), `${JSON.stringify(buildTokenMap(css, preset), null, 2)}\n`);
+
+// ---- DTCG 2025.10 export (see scripts/dtcg.mjs) ----
+const dtcgDir = path.join(distDir, "dtcg");
+rmSync(dtcgDir, { recursive: true, force: true });
+mkdirSync(dtcgDir, { recursive: true });
+const dtcgFiles = buildDtcg({
+  colorPrimitives,
+  semanticColor,
+  typography,
+  spacing,
+  radius,
+  shadow,
+  divider,
+  gradient,
+  breakpoint,
+  input,
+  motion,
+  contentState,
+  toast,
+  iconButton,
+  size,
+  opacity
+});
+for (const [file, document] of Object.entries(dtcgFiles))
+  writeFileSync(path.join(dtcgDir, file), `${JSON.stringify(document, null, 2)}\n`);
 
 console.log("tokens build complete ->", distDir);
 

@@ -48,12 +48,14 @@ installed version instead of guessing from examples.
 | `node_modules/@lumen/ui/llms.txt` ([web copy](https://iuixd.github.io/Lumen-AI-DS/llms.txt)) | Where to start: the rules for using Lumen, links to the files below, and every component with its Storybook page.                                                                  |
 | `@lumen/ui/component-registry.json`                                                          | Every component family: its import, each export's props (types with allowed values, defaults, deprecations), the element it renders, and the design tokens its styles use.         |
 | `@lumen/tokens/token-map.json`                                                               | Every design token: its CSS variable, light and dark values, and the Tailwind classes that apply it, including which spacing classes are Lumen tokens and which are core Tailwind. |
+| `@lumen/tokens/dtcg/lumen.resolver.json`                                                     | The same tokens in the DTCG 2025.10 format, for design tools and token pipelines, with light and dark themes and desktop, tablet, and mobile viewports.                            |
 | [Storybook `index.json`](https://iuixd.github.io/Lumen-AI-DS/index.json)                     | Every story, for rendered examples.                                                                                                                                                |
 
 These files are generated, never hand-written: props come from the TypeScript
 source, token dependencies from the compiled styles. `corepack pnpm
 conformance` fails when the registry is stale, a registered export is wrong,
-or a component references a token that does not exist. To point your agents
+a component references a token that does not exist, or the DTCG export
+disagrees with the CSS. To point your agents
 at them, copy the [Claude Code snippet](docs/claude-code-integration.md) into
 your product's `CLAUDE.md`. [registry/README.md](registry/README.md) explains
 how each field is produced.

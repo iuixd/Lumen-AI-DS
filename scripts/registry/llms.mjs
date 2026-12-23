@@ -64,6 +64,7 @@ ${web ? `These links track the \`main\` branch. In a product repository, read \`
 
 - [Component registry](${file("node_modules/@lumen/ui/component-registry.json", "packages/ui/component-registry.json")}): every component family with its import statement, every exported component's props (types with allowed values, defaults, deprecations, library origin), the DOM element it renders, the tokens its styles use, and its Storybook story. Generated from TypeScript source and compiled styles.
 - [Token map](${file("node_modules/@lumen/tokens/dist/token-map.json", "packages/tokens/dist/token-map.json")}): every design token with its CSS variable, light and dark values, and the Tailwind classes that apply it. Read its \`usage\` notes first.
+- [DTCG tokens](${file("node_modules/@lumen/tokens/dist/dtcg/lumen.resolver.json", "packages/tokens/dist/dtcg/lumen.resolver.json")}): the same tokens in the Design Tokens Community Group (DTCG) 2025.10 format, for design tools and token pipelines. The resolver document selects the light or dark theme and the desktop, tablet, or mobile viewport; each token's \`$extensions["com.lumen"].cssVariable\` names the CSS variable to use in code.
 - [Storybook](${STORYBOOK}/) and its [story index](${STORYBOOK}/index.json): rendered examples of every component.
 - [Setup](https://github.com/iuixd/Lumen-AI-DS#use-lumen-in-a-product-application): installing Lumen in a React app.
 

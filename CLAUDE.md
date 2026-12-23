@@ -145,11 +145,12 @@ repositories. All of them are generated; never edit them by hand.
   `registry/components/catalog.json` and the source via
   `pnpm registry:build` (`scripts/build-component-registry.mjs`,
   `scripts/registry/*.mjs`).
-- `packages/tokens/dist/token-map.json` comes from the tokens build.
+- `packages/tokens/dist/token-map.json` and the DTCG export in
+  `packages/tokens/dist/dtcg/` come from the tokens build.
 - After changing a component's props, styles, exports, or a token, rebuild
   (`pnpm build`, then `pnpm registry:build`) and run `pnpm conformance`. It
-  fails on a stale registry, a wrong export name, or a reference to a token
-  that does not exist.
+  fails on a stale registry, a wrong export name, a reference to a token
+  that does not exist, or a DTCG export that disagrees with the CSS.
 
 `registry/README.md` explains how each generated field is produced.
 
