@@ -9,6 +9,13 @@ root [README.md](../../README.md#create-a-react-application) for the full
 walkthrough (what you get, non-interactive/CI usage) — this file covers the
 package itself.
 
+The template in `templates/react-vite/` is a demo shell: a sign-in screen
+leads to an AI workspace backed by a local mock (`src/mock-ai.ts`). Files
+that depend on the patterns choice live in `templates/react-vite/variants/`:
+`variants/patterns/` (sign-in on `EnterpriseLoginPage`) or `variants/ui/`
+(sign-in from `@lumen/ui` only) is copied into the app's `src/`, so an app
+generated with `--no-patterns` never imports `@lumen/patterns`.
+
 ## Running it
 
 From the repo root, not from inside this package:

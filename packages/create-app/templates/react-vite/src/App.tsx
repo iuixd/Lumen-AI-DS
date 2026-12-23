@@ -1,38 +1,15 @@
 import { useState } from "react";
-import { Badge, Button, Card, CardHeader, CardTitle, CardContent, Container, Input, Stack } from "@lumen/ui";
+import type { DemoUser } from "./mock-ai";
+import { SignInScreen } from "./SignInScreen";
+import { Workspace } from "./Workspace";
 
+/**
+ * Demo shell: a sign-in screen, then an AI workspace backed by the local mock
+ * in src/mock-ai.ts. No backend is involved; signing out returns to sign-in.
+ */
 export function App() {
-  const [prompt, setPrompt] = useState("");
+  const [user, setUser] = useState<DemoUser | null>(null);
 
-  return (
-    <main className="min-h-screen bg-[var(--color-background-default)] py-16">
-      <Container size="md">
-        <Card>
-          <CardHeader>
-            <CardTitle>Build your AI SaaS product</CardTitle>
-            <Badge status="light-blue">AI Workspace</Badge>
-          </CardHeader>
-          <CardContent>
-            <Stack gap={16}>
-              <p className="text-body-md text-[var(--color-text-muted)]">
-                This starter is wired to the local Lumen AI Design System via pnpm workspace
-                dependencies — edit any package under <code>packages/</code> and see it update here.
-              </p>
-              <Stack direction="row" gap={8} align="center">
-                <Input
-                  value={prompt}
-                  onChange={(event) => setPrompt(event.target.value)}
-                  placeholder="Ask the AI to draft a customer onboarding flow…"
-                  aria-label="AI prompt"
-                />
-                <Button onClick={() => setPrompt("")}>
-                  Generate
-                </Button>
-              </Stack>
-            </Stack>
-          </CardContent>
-        </Card>
-      </Container>
-    </main>
-  );
+  if (!user) return <SignInScreen onSignedIn={setUser} />;
+  return <Workspace user={user} onSignOut={() => setUser(null)} />;
 }
