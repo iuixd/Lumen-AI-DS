@@ -3,7 +3,7 @@
 Design tokens generated from the Lumen-AI-Design-System Figma file — the
 single source of truth for color, typography, spacing, radius, motion, and a
 growing set of other categories (see below). Every other Lumen package
-(`@lumen/ui`, `@lumen/patterns`, `@lumen/web-components`, `@lumen/angular`)
+(`@lumen/ui`, `@lumen/patterns`, and the private `@lumen/storybook`)
 consumes these tokens rather than hardcoding any value.
 
 ## Consuming this package

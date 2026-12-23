@@ -888,8 +888,7 @@ Page templates
 Automated releases
 Adoption analytics
 Advanced AI governance patterns
-First additional framework package (Web Components proof of concept)
-Angular and Vue framework packages
+Additional framework packages, only on demonstrated product demand (P3.07)
 ```
 
 ---
@@ -1214,12 +1213,15 @@ Do not mark roadmap deliverables complete without evidence.
 
 ## Objective
 
-Support React, Angular, Vue, and future frameworks without treating any single framework's components as the source of truth. Lumen is structured as a framework-agnostic design-system core (tokens, framework-agnostic foundations, component specifications) with separate framework packages implementing that shared contract — see `docs/component-architecture.md` §0 for the full layer diagram.
+**Closed 2026-12-23: Lumen is React-only.** `@lumen/web-components` and `@lumen/angular` were removed because no product consumed them; the framework-neutral contract work below is kept so a framework can be added later on demonstrated product demand (`docs/remediation-tracker.md`, P3.07). The original objective was to support React, Angular, Vue, and future frameworks without treating any single framework's components as the source of truth. Lumen is structured as a framework-agnostic design-system core (tokens, framework-agnostic foundations, component specifications) with separate framework packages implementing that shared contract — see `docs/component-architecture.md` §0 for the full layer diagram.
 
 ## Status
 
 ```text
-In progress — Web Components proof of concept shipped (Button only) 2026-07-12.
+Closed 2026-12-23 — Web Components and Angular packages removed (no product
+consumer). The history below is retained as a record.
+
+Web Components proof of concept shipped (Button only) 2026-07-12.
 Docs/implementation discrepancy reconciled the same day (see Findings below).
 Angular proof of concept (Button only) shipped 2026-07-12 as @lumen/angular,
 targeting Angular 20 LTS (not latest 22 — see package README for the
@@ -1256,9 +1258,9 @@ This phase depends on Phases 0–8 (governance, foundations, primitive/composite
 - [ ] Decide Storybook strategy for multiple frameworks (separate Storybook instance per framework package vs. one canonical live-example framework with contract-only docs for the rest). Deliberately deferred — out of scope for a one-component proof of concept.
 - [ ] Update `docs/versioning-and-releases.md` so each framework package versions against a shared contract version rather than independently.
 - [x] Build the Angular framework package (Button only at the time, proof of concept). Shipped as `@lumen/angular`, standalone components, Angular 20 LTS; grown to 9 components since — see "Status" above and `packages/angular/README.md`, including a documented JIT/Vitest testing constraint that shaped an implementation choice (classic `@Input()` decorators, not signal `input()`).
-- [ ] Build the Vue framework package.
+- [ ] Build the Vue framework package — deferred until a product needs it.
 - [ ] Add a "Framework" column/section to every component specification's Code mapping once more than one framework package exists.
-- [x] Reconcile the post-2026-07-20 Button contract drift — completed by P0.02 on 2026-12-23; the preferred contract is conformant across React, Web Components, and Angular, with compatibility extensions documented.
+- [x] Reconcile the post-2026-07-20 Button contract drift — completed by P0.02 on 2026-12-23; the preferred contract was conformant across React, Web Components, and Angular, with compatibility extensions documented. Both non-React packages were removed on 2026-12-23.
 - [x] Reconcile `docs/component-specifications.md` §5 (Button) and `docs/component-architecture.md` §7 against the real `Button.tsx`/`Button.stories.tsx`/`Button.test.tsx` — done 2026-07-12, see Findings.
 
 ## Findings
@@ -1288,7 +1290,7 @@ Building `@lumen/angular` surfaced a separate, tooling-level finding (not a spec
 - [ ] Storybook (or its documented equivalent) covers every shipped framework package — deferred, see Deliverables
 - [ ] release process versions framework packages against the shared contract without silent drift — not yet addressed
 
-The Vue framework package may now be started against an accurate Button specification. Apply the same real-source verification (Figma node + actual component/test/story files, not assumed prior docs) to each additional component before or as it's ported to a new framework — the Button discrepancy is exactly the failure mode this phase exists to catch early. Also check Vue's Vitest testing story for an equivalent JIT/compiler gap before assuming the Angular package's approach transfers directly.
+If a product later needs another framework, it can be started against an accurate Button specification. Apply the same real-source verification (Figma node + actual component/test/story files, not assumed prior docs) to each additional component before or as it's ported to a new framework — the Button discrepancy is exactly the failure mode this phase exists to catch early. Also check Vue's Vitest testing story for an equivalent JIT/compiler gap before assuming the Angular package's approach transfers directly.
 
 ---
 

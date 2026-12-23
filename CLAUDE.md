@@ -21,8 +21,8 @@ confirm vs. implement directly) — read it rather than re-deriving it here.
 The single source of truth for Lumen's design tokens, UI components, layout
 primitives, and enterprise patterns. Tokens are derived from the
 `Lumen-AI-Design-System` Figma file (page "Design Tokens"); see `docs/figma-sync.md`
-for exactly which nodes and what's still provisional. Published as six
-packages:
+for exactly which nodes and what's still provisional. Lumen is React-only.
+Published as four packages:
 
 - `@lumen/tokens` — color, typography, spacing, radius, and a partial
   shadow/elevation set (Figma-sourced component shadows — button, menu,
@@ -34,34 +34,18 @@ packages:
   Lumen's React framework package — see `docs/component-architecture.md`
   §0: the design tokens, framework-agnostic foundations, and component
   specifications above it are the actual source of truth for the component
-  contract, not this package. `@lumen/web-components` and `@lumen/angular`
-  implement the same contract for their frameworks; adding them does not
-  make `@lumen/ui` any less canonical for React consumers. Vue is the only
-  planned framework package not yet built.
+  contract, not this package. `@lumen/ui` is Lumen's only framework
+  package: `@lumen/web-components` and `@lumen/angular` were removed on
+  2026-12-23 because no product consumed them. Keep contracts
+  framework-neutral so another framework can be added when a product needs
+  one (`docs/roadmap.md`, P3.07) — don't add one speculatively.
 - `@lumen/patterns` — composed enterprise-SaaS screen patterns (CRUD list,
   settings, auth, dashboard, enterprise login, data-extraction onboarding)
   built entirely from `@lumen/ui`.
-- `@lumen/web-components` — framework-agnostic custom elements built with
-  Lit, implementing the same component specifications as `@lumen/ui`. Ships
-  9 components (Button, AIButton, SplitButton, FilterChip, ChoiceChip,
-  SegmentedControl, KPICard, Footer, ThemeToggle). P0.02 reconciled Button's
-  preferred contract; parity evidence for the other eight implementations
-  remains pending in the component registry.
-- `@lumen/angular` — Angular standalone components targeting Angular 20 LTS
-  (not the latest major — see the package README for the TypeScript-version
-  reason), implementing the same component specifications. Ships the same 9
-  components as `@lumen/web-components` (same names/behavior contract) — see
-  `packages/angular/README.md`, including a documented Vitest/JIT testing
-  constraint that shaped an implementation choice (classic `@Input()`
-  decorators, not signal `input()`). P0.02 reconciled its standard Button
-  contract with React and Web Components while preserving framework-native
-  icon composition.
 
 `packages/storybook` is the live showcase of `@lumen/tokens`, `@lumen/ui`,
 and `@lumen/patterns` — one page per component with controls and
 auto-generated usage code, plus MDX pages for the patterns.
-`@lumen/web-components` and `@lumen/angular` are not yet covered (see
-`docs/roadmap.md` Phase 13).
 Run it with `pnpm storybook`. See "Component checklist" below.
 
 `docs/component-support-matrix.md` is generated from the registry and is the
@@ -165,9 +149,7 @@ are tracked in `docs/figma-sync.md` — read it before closing any of them.
 packages/tokens/         design tokens (source of truth: src/*.json)
 packages/ui/             React components (primitives, composite, layout) + colocated *.stories.tsx
 packages/patterns/       composed enterprise screen patterns + colocated *.stories.tsx / *.mdx
-packages/web-components/ Lit custom elements — 9 components
-packages/angular/        Angular standalone components — 9 components
-packages/storybook/      the showcase app — Storybook config only, no component source, React only
+packages/storybook/      the showcase app — Storybook config only, no component source
 docs/               governance system: figma sync, tokens, components,
                     accessibility, Storybook, release process, doc style —
                     see "Documentation system" above for the full index

@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.1.0",
-  "registryVersion": "1.1.0",
+  "registryVersion": "1.2.1",
   "components": [
     { "id": "ai-button", "name": "AIButton", "kind": "primitive", "module": "primitives/AIButton" },
     {
@@ -19,7 +19,8 @@
       "id": "ai-capabilities",
       "name": "AI capabilities",
       "kind": "primitive",
-      "module": "primitives/ai-capabilities"
+      "module": "primitives/ai-capabilities",
+      "export": "aiCapabilities"
     },
     { "id": "text-link", "name": "TextLink", "kind": "primitive", "module": "primitives/TextLink" },
     { "id": "badge", "name": "Badge", "kind": "primitive", "module": "primitives/Badge" },
@@ -179,7 +180,7 @@
       "kind": "component",
       "module": "components/button/Button",
       "contractVersion": "1.1.0",
-      "description": "Triggers an immediate action with a shared contract across React, Angular, and Web Components.",
+      "description": "Triggers an immediate action using the framework-neutral Button contract.",
       "guidance": {
         "useWhen": ["The user initiates an immediate action in the current context."],
         "avoidWhen": [
@@ -218,7 +219,7 @@
           "name": "iconStart",
           "type": "renderable",
           "required": false,
-          "description": "Leading icon content; icon-start in Web Components and iconStart projection in Angular."
+          "description": "Leading icon content (the iconStart prop in React)."
         },
         {
           "name": "label",
@@ -230,7 +231,7 @@
           "name": "iconEnd",
           "type": "renderable",
           "required": false,
-          "description": "Trailing icon content; icon-end in Web Components and iconEnd projection in Angular."
+          "description": "Trailing icon content (the iconEnd prop in React)."
         }
       ],
       "events": [
@@ -262,8 +263,7 @@
         "wcag": [
           "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
         ]
-      },
-      "crossFramework": "conformant"
+      }
     },
     { "id": "card", "name": "Card", "kind": "component", "module": "components/card/Card" },
     { "id": "tabs", "name": "Tabs", "kind": "component", "module": "components/tabs/Tabs" },
@@ -326,7 +326,8 @@
       "id": "resizable",
       "name": "Resizable",
       "kind": "component",
-      "module": "components/resizable/Resizable"
+      "module": "components/resizable/Resizable",
+      "export": "ResizablePanelGroup"
     },
     {
       "id": "input-group",
@@ -366,7 +367,13 @@
       "module": "composite/ContentState",
       "figmaNodes": ["1174:1355"]
     },
-    { "id": "toast", "name": "Toast", "kind": "composite", "module": "composite/Toast" },
+    {
+      "id": "toast",
+      "name": "Toast",
+      "kind": "composite",
+      "module": "composite/Toast",
+      "export": "ToastProvider"
+    },
     {
       "id": "split-button",
       "name": "SplitButton",

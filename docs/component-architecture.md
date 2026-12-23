@@ -29,7 +29,7 @@ It exists to ensure that:
 
 # 0. Architecture layers
 
-Lumen is structured as a framework-agnostic design-system core with separate framework packages, so it can support React today and Angular, Vue, or Web Components later without re-deriving the design language per framework.
+Lumen is structured as a framework-neutral design-system core with React as its only framework package. The core stays framework-neutral so another framework could be added later, on demonstrated product demand (`docs/roadmap.md`, P3.07), without re-deriving the design language.
 
 ```text
 Figma Variables
@@ -41,29 +41,21 @@ Framework-Agnostic Foundations   (layout, motion, density, and interaction rules
 Component Specifications   (docs/component-specifications.md — anatomy, variants,
     ↓                        sizes, states, behavior, accessibility, and token
     ↓                        dependencies, expressed independent of any framework)
-Framework Packages
-    ├── React            (@lumen/ui, @lumen/patterns — reference implementation)
-    ├── Web Components     (@lumen/web-components — 9 components, see §13 mapping table)
-    ├── Angular           (@lumen/angular — same 9 components, Angular 20 LTS)
-    └── Vue                (not yet built)
+React Implementation       (@lumen/ui, @lumen/patterns — the only framework package)
 ```
 
-`@lumen/web-components` and `@lumen/angular` started as Button-only proofs
-of concept and have since grown to 9 components each (Button, AIButton,
-SplitButton, FilterChip, ChoiceChip, SegmentedControl, KPICard, Footer,
-ThemeToggle — see §13's mapping table for the per-component Figma/React/WC/
-Angular breakdown). P0.02 reconciled the standard Button contract across all
-three packages. Framework-native icon composition differs, but preferred
-variant names, sizes, defaults, disabled semantics, and visual tokens align.
+`@lumen/web-components` and `@lumen/angular` shipped nine-component proofs of
+concept from 2026-07-12 until 2026-12-23, when both were removed because no
+product consumed them. Their history remains in git and `docs/changelog.md`.
 
-The shared layers (tokens through component specifications) define the design language and the component contract once. Each framework package implements that same contract using framework-native APIs and idioms — a `variant` or `loading` property means the same thing everywhere, but a React package exposes it as a typed prop, an Angular package as an `@Input()`, and a Web Components package as an HTML attribute.
+The shared layers (tokens through component specifications) define the design language and the component contract once. `@lumen/ui` implements that contract with React idioms — a `variant` or `loading` property is a typed prop. A future framework package would implement the same contract with its own idioms rather than redefine it.
 
 Consequences for how this repo is read and changed:
 
 - **Figma remains the design source of truth** (§1.1 below) — that does not change.
 - **No framework package is the source of truth for the component contract.** `docs/component-specifications.md` is. A framework package that drifts from the spec is a bug in that package, not a redefinition of the contract.
 - Sections of this document and `docs/component-specifications.md` written in React-specific terms (prop interfaces, JSX examples) describe Lumen's current React reference implementation of the contract, not the contract itself. They are labeled as such.
-- Adding a new framework package means implementing the existing contract, not inventing a new one. It does not require changes to `docs/component-specifications.md` unless the contract itself is incomplete or ambiguous for that framework.
+- Adding a framework package (only on demonstrated product demand) means implementing the existing contract, not inventing a new one. It does not require changes to `docs/component-specifications.md` unless the contract itself is incomplete or ambiguous for that framework.
 
 ---
 
@@ -443,10 +435,6 @@ packages/
 │
 ├── patterns/            # React composed enterprise patterns (current)
 │
-├── web-components/       # Lit — 9 components (see §13 mapping table)
-├── angular/                # standalone components, Angular 20 LTS — same 9 components
-├── vue/                     # future — implements the same component specs
-│
 └── storybook/
     ├── stories/
     ├── docs/
@@ -528,7 +516,7 @@ DataGrid
 AIActionButton
 ```
 
-Each framework package maps that canonical name to its own idiom:
+React uses the canonical name directly. A future framework package would map it to its own idiom, for example:
 
 ```text
 React               PascalCase component      Button
@@ -715,9 +703,7 @@ children
 type
 ```
 
-React exposes `iconStart`/`iconEnd`; Web Components use `icon-start` and
-`icon-end` slots, and Angular uses matching content-projection selectors.
-The compatibility values `default`, `accent`, `link`, and size `icon` remain
+React exposes the icon slots as `iconStart`/`iconEnd` props. The compatibility values `default`, `accent`, `link`, and size `icon` remain
 available without changing the preferred contract above.
 
 ## 7.4 Anatomy
@@ -733,9 +719,8 @@ Button
 
 ## 7.5 Suggested API
 
-The properties listed in §7.3 form the framework-neutral contract. React,
-Web Components, and Angular expose the same final contract through each
-framework's idioms.
+The properties listed in §7.3 form the framework-neutral contract; React
+exposes it as typed props.
 
 ```tsx
 <Button variant="primary" size="md" iconStart={<PlusIcon />} disabled={false}>
@@ -994,19 +979,20 @@ Examples:
 # 13. Figma-to-code mapping
 
 The generated `docs/component-support-matrix.md` is the current inventory of
-package versions, framework implementations, maturity, Storybook coverage,
-and evidence status. The mappings below retain detailed architectural and
-historical context.
+package versions, React implementations, maturity, Storybook coverage, and
+evidence status. The mappings below retain detailed architectural and
+historical context. Rows for `@lumen/web-components` and `@lumen/angular`
+were removed with those packages on 2026-12-23; see git history for them.
 
-Each published Figma component should map to one component-specification entry, which in turn maps to one implementation per shipped framework package.
+Each published Figma component should map to one component-specification entry, which in turn maps to its React implementation.
 
-Recommended mapping record — one row per framework package that ships the component:
+Recommended mapping record:
 
 | Field             | Description                                                 |
 | ----------------- | ----------------------------------------------------------- |
 | Figma component   | Published component or component-set name                   |
 | Node ID           | Stable Figma node identifier                                |
-| Framework         | React, Angular, Vue, Web Components, ...                    |
+| Framework         | React (the only framework package)                          |
 | Code component    | Export name or custom-element tag in that framework package |
 | Source            | Repository path                                             |
 | Storybook         | Story path                                                  |
@@ -1015,7 +1001,7 @@ Recommended mapping record — one row per framework package that ships the comp
 
 Use Figma Code Connect for approved production mappings.
 
-Example — three framework packages now ship Button, so it gets three rows, not one replaced by the others:
+Example:
 
 ```text
 Figma: Button
@@ -1024,96 +1010,55 @@ Code: Button
 Source: packages/ui/src/components/button/Button.tsx (public wrapper) /
         packages/ui/src/components/internal/button.tsx (shadcn-sourced implementation)
 Storybook: Components/Primitives/Button
-
-Figma: Button
-Framework: Web Components
-Code: lumen-button (custom element)
-Source: packages/web-components/src/button/lumen-button.ts
-Storybook: not covered — see packages/web-components/README.md
-
-Figma: Button
-Framework: Angular
-Code: LumenButtonComponent (selector: lumen-button)
-Source: packages/angular/src/button/lumen-button.ts
-Storybook: not covered — see packages/angular/README.md
 ```
 
-P0.02 reconciled these three rows against Figma component set `1174:1349`.
-All packages now share the preferred seven variants, sm/md/lg/xl scale with
-`md` default, native disabled semantics, radius, border, and focus treatment.
-React props, Web Component slots, and Angular projection selectors remain
-framework-native representations of the same leading/trailing icon anatomy.
-Previously shipped `default`, `accent`, `link`, and `icon` values remain
+P0.02 reconciled Button against Figma component set `1174:1349`: the
+preferred seven variants, sm/md/lg/xl scale with `md` default, native
+disabled semantics, radius, border, and focus treatment. Previously shipped `default`, `accent`, `link`, and `icon` values remain
 documented compatibility extensions rather than preferred variants.
 
 As of 2026-07-14, `SplitButton`, `FilterChip`, `ChoiceChip`, and `AIButton`
-also ship as three-row (React/Web Components/Angular) mappings, same
-pattern as Button:
+were mapped the same way as Button:
 
 ```text
 Figma: Split Button          Node: 555:300
 React: SplitButton                    packages/ui/src/composite/SplitButton.tsx
-Web Components: lumen-split-button    packages/web-components/src/split-button/lumen-split-button.ts
-Angular: LumenSplitButtonComponent    packages/angular/src/split-button/lumen-split-button.ts
 
 Figma: Filter Chip            Node: 581:409
 React: FilterChip                     packages/ui/src/primitives/FilterChip.tsx
-Web Components: lumen-filter-chip     packages/web-components/src/filter-chip/lumen-filter-chip.ts
-Angular: LumenFilterChipComponent     packages/angular/src/filter-chip/lumen-filter-chip.ts
 
 Figma: Choice Chip            Node: 581:485
 React: ChoiceChip                     packages/ui/src/primitives/ChoiceChip.tsx
-Web Components: lumen-choice-chip     packages/web-components/src/choice-chip/lumen-choice-chip.ts
-Angular: LumenChoiceChipComponent     packages/angular/src/choice-chip/lumen-choice-chip.ts
 
 Figma: AI Button              Node: 760:1965
 React: AIButton                       packages/ui/src/primitives/AIButton.tsx
-Web Components: lumen-ai-button       packages/web-components/src/ai-button/lumen-ai-button.ts
-Angular: LumenAIButtonComponent       packages/angular/src/ai-button/lumen-ai-button.ts
 ```
-
-Storybook coverage for all three Web Components/Angular rows above remains
-"not covered" (same open decision noted in each package's README).
 
 As of 2026-07-20, sourced from the "appshell-desktop-closed-light"
 reference screen (node `1197:1652`), `KPICard`, `Theme Toggle`, and
-`Footer` ship as three-row (React/Web Components/Angular) mappings, same
-pattern as Button. `Page Header` remains React-only — page/composite-level,
-no Web Components/Angular equivalent expected:
+`Footer` were mapped the same way as Button, along with `Page Header`:
 
 ```text
 Figma: KPICard                 Node: 1197:1652 (1102:6521-23)
 React: KPICard                         packages/ui/src/primitives/KPICard.tsx
-Web Components: lumen-kpi-card         packages/web-components/src/kpi-card/lumen-kpi-card.ts
-Angular: LumenKPICardComponent         packages/angular/src/kpi-card/lumen-kpi-card.ts
 
 Figma: Theme Toggle             Node: 1197:1652 (Header instance)
 React: ThemeToggle                     packages/ui/src/primitives/ThemeToggle.tsx
-Web Components: lumen-theme-toggle     packages/web-components/src/theme-toggle/lumen-theme-toggle.ts
-Angular: LumenThemeToggleComponent     packages/angular/src/theme-toggle/lumen-theme-toggle.ts
 
 Figma: Footer                   Node: 1197:1652 (1102:6529)
 React: Footer                          packages/ui/src/layout/Footer.tsx
-Web Components: lumen-footer           packages/web-components/src/footer/lumen-footer.ts
-Angular: LumenFooterComponent          packages/angular/src/footer/lumen-footer.ts
 ```
 
-`SegmentedControl` also ships as a three-row mapping (React/Web Components/
-Angular) but had never been added to this table — a documentation gap found
-during an August 2026 doc-accuracy audit, not a missing implementation:
+`SegmentedControl` had never been added to this table — a documentation gap
+found during an August 2026 doc-accuracy audit, not a missing implementation:
 
 ```text
 Figma: Segmented Control Group   Node: 958:5058 ("AI ButtonGroup Component Library" section)
 React: SegmentedControl                        packages/ui/src/primitives/SegmentedControl.tsx
-Web Components: lumen-segmented-control        packages/web-components/src/segmented-control/lumen-segmented-control.ts
-Angular: LumenSegmentedControlComponent        packages/angular/src/segmented-control/lumen-segmented-control.ts
 
 Figma: Page Header               Node: 1197:1652 (1102:6519)
 React: PageHeader                      packages/ui/src/composite/PageHeader.tsx
 ```
-
-Storybook coverage for the Web Components/Angular rows above remains "not
-covered" (same open decision noted in each package's README).
 
 `AppShell` gained an additive `variant="rail"` (the sourced 64px collapsed
 NavigationRail) alongside the unchanged default `"sidebar"`; `Avatar`
@@ -1142,11 +1087,10 @@ composition (`1127:4196`) instances surfaced a real, larger gap:
   predated this repo's Figma-sync discipline.
 - `AIPanel` (new composite, `packages/ui/src/composite/AIPanel.tsx`) — see
   `docs/component-specifications.md` §51. Entirely new; no prior
-  implementation in any framework package.
+  implementation.
 - `Button` gained an `accent` variant (near-black, `neutral.800`) — see
-  `docs/component-specifications.md` §5 "Accent" — mirrored to
-  `@lumen/web-components`/`@lumen/angular` the same day, keeping Button's
-  three-framework parity intact.
+  `docs/component-specifications.md` §5 "Accent" (mirrored to the since-
+  removed Web Components and Angular packages the same day).
 - `PageHeader`'s and `Footer`'s inline/breadcrumb link colors were corrected
   from `text.secondary`/`text.muted` (gray, sourced from the non-canonical
   example instance) to the new `text.link-subtle` (blue) token, sourced
@@ -1175,9 +1119,6 @@ manifest for the full sync record.
 Figma: AI Panel                Node: 1007:3700 (1079:3141)
 React: AIPanel                         packages/ui/src/composite/AIPanel.tsx
 ```
-
-`AIPanel` is React-only, same reasoning as `PageHeader` — composite/
-page-level, no Web Components/Angular equivalent expected.
 
 ---
 
@@ -1472,6 +1413,11 @@ Registry evidence uses explicit states. `verified` means an automated check can
 resolve the cited evidence; `documented` means an authoritative repository
 source records it; `pending` means it has not been established. Implementation
 presence alone does not establish accessibility or framework conformance.
+
+`corepack pnpm conformance` is the single static gate for the registry. It
+checks schema and generated-output integrity, React export names, Storybook
+story targets, and offline Figma mapping provenance. See `registry/README.md`
+for finding levels and the `--json` report.
 
 The supplied Figma node documents the Lumen foundation sections:
 

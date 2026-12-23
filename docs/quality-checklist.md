@@ -340,6 +340,7 @@ Verify that the following categories exist or are explicitly tracked as pending:
 - [ ] Arbitrary visual overrides are not exposed.
 - [ ] Deprecated props include migration guidance.
 - [ ] Package exports are intentional.
+- [ ] `corepack pnpm conformance` reports zero errors; new warnings are reviewed and recorded.
 
 ## Implementation
 

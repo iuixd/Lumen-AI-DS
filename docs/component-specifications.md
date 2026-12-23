@@ -59,9 +59,9 @@ Component token definitions
     ↓
 This specification                       (framework-neutral contract)
     ↓
-Framework package implementation          (React today; Angular, Vue, and
-    ↓                                       Web Components are future peers,
-    ↓                                       not replacements)
+React implementation                      (the only framework package; another
+    ↓                                       framework would be a peer, not a
+    ↓                                       replacement)
 Storybook and tests
 ```
 
@@ -341,8 +341,8 @@ Exact color values, aliases, modes, font families, font weights, letter spacing,
 
 ## Status
 
-Reconciled in P0.02 across React, Web Components, Angular, Storybook, and the
-component registry against the current canonical Figma component set
+Reconciled in P0.02 across React, Storybook, and the component registry
+(plus the Web Components and Angular packages, since removed) against the current canonical Figma component set
 `1174:1349`. The set contains seven styles and four visual states at `md`.
 The sm/lg/xl geometry remains the established Lumen size scale. Compatibility
 values retained from shipped APIs are explicitly documented below rather
@@ -485,8 +485,8 @@ iconEnd   renderable content (icon)
 
 Compatibility extensions are `default` (alias of `primary`), `accent`, and
 `link`; size `default` aliases `md`, and `icon` preserves the square legacy
-control. Icon composition is expressed through React props, named Web
-Component slots, and Angular projection selectors.
+control. Icon composition is expressed through the `iconStart`/`iconEnd`
+React props.
 
 Reference implementation — React (`@lumen/ui`, `packages/ui/src/components/button/Button.tsx`):
 
@@ -2197,9 +2197,6 @@ behavior.
   `xs/sm/md/lg`, behavioral-only `destructive`, and
   `AIButtonComponentLibrary.mdx`
 - React source: `packages/ui/src/primitives/AIButton.tsx`
-- Web Components source:
-  `packages/web-components/src/ai-button/lumen-ai-button.ts`
-- Angular source: `packages/angular/src/ai-button/lumen-ai-button.ts`
 
 ## Status
 
@@ -2460,11 +2457,6 @@ behavior.
   composition — it has no interaction behavior beyond the individual
   `AIButton`s themselves, so promoting it to a real pattern was deferred
   pending a concrete consumer need.
-- `capability` is React-only — `@lumen/web-components`'s `<lumen-ai-button>`
-  and `@lumen/angular`'s `LumenAIButtonComponent` don't yet have an
-  equivalent property/input; parity is a tracked follow-up, matching this
-  repo's established pattern of shipping a React change first and bringing
-  the other two frameworks to parity in a separate PR.
 - `capability`'s icon-per-action mapping is an editorial choice, not
   literally specified in Figma — the Capability Catalog frame (node
   `860:9109`) uses the default `lm-aisymbol` glyph on every instance with
@@ -2579,10 +2571,6 @@ spacing.{4,16,20}
   (`bg/status-success` #E5F9EC) is close to but not an exact match for the
   existing `status.success-subtle` token (green.50, #E6F7E6) — observed,
   not acted on pending direct re-verification.
-- Cross-framework parity: `@lumen/web-components`'s `<lumen-kpi-card>` and
-  `@lumen/angular`'s `LumenKPICardComponent` ship the same contract
-  (2026-07-20) — no Storybook coverage for those two yet, see each
-  package's README.
 
 ## Reference implementation (React)
 
@@ -2694,12 +2682,6 @@ the track continues to bind `toggle-track` directly at runtime.
 - Figma publishes Light and Dark visual modes but no separate disabled or
   pressed visual. Native disabled semantics and the shared focus ring remain
   the framework-neutral behavior for those states.
-- Cross-framework parity: `@lumen/web-components`'s `<lumen-theme-toggle>`
-  fires a bubbling, composed `lumen-change` `CustomEvent` (a native
-  `change` on the internal `<input>` can't cross the shadow boundary);
-  `@lumen/angular`'s `LumenThemeToggleComponent` exposes a `checkedChange`
-  `EventEmitter` for `[(checked)]` two-way binding — both complete as of
-  2026-07-20, no Storybook coverage for either yet.
 
 ## Reference implementation (React)
 
@@ -2821,10 +2803,6 @@ spacing.{6,8,10,16,20,24,32}
   `headline-md` (24px/32 — exact match); breadcrumbs round to `label-md`
   (12px/18, weight 600 — Figma specs 12px/16, weight 400); description
   rounds to `body-xs` (12px/20 — Figma specs 13px/20).
-- React only — no cross-framework equivalent; this and `Footer`/`AppShell`
-  `rail` variant/`DashboardPage` are page/layout-level, not expected to
-  need Web Components/Angular parity the way primitives do (`@lumen/patterns`
-  is React-only per `CLAUDE.md`).
 
 ## Reference implementation (React)
 
@@ -2940,13 +2918,6 @@ spacing.{6,10,16,24}
 - The link list (Privacy/Terms/Security in the sourced instance) is
   generalized as a `links` prop since those are page-specific, not a fixed
   Lumen contract.
-- Cross-framework parity: `@lumen/web-components`'s `<lumen-footer>`
-  (2026-07-20) projects the link row through a default `<slot>` styled via
-  `::slotted(a)`; `@lumen/angular`'s `LumenFooterComponent` projects the
-  same content via `<ng-content>` but leaves it unstyled by default — no
-  non-deprecated `::slotted` equivalent exists under Angular's emulated
-  view encapsulation, so the consumer applies its own link styling. No
-  Storybook coverage for either yet.
 
 ## Reference implementation (React)
 
@@ -3099,9 +3070,6 @@ color.app-shell.button-secondary-bg / -border / -text
 
 ## Known limitations
 
-- React only — no `@lumen/web-components`/`@lumen/angular` equivalent;
-  not expected, this is a composite/layout-level piece like `PageHeader`,
-  not a primitive.
 - Screen-reader behavior for the live region is not independently verified.
 
 ## Reference implementation (React)
@@ -3293,9 +3261,6 @@ Recorded rather than silently closed — see `docs/figma-sync.md`:
 
 ## Known limitations
 
-- React only. `@lumen/web-components` and `@lumen/angular` ship neither
-  `EmptyState` nor `Skeleton`, so parity would require porting the
-  dependency chain first — an explicit deferral, not undetected drift.
 - Screen-reader announcement behavior is covered structurally by unit
   tests, not verified with a real screen reader.
 - No visual-regression coverage; the repo has no such tooling configured.
@@ -3570,9 +3535,6 @@ Recorded rather than silently closed — see `docs/figma-sync.md`:
 
 ## Known limitations
 
-- React only. `@lumen/web-components` and `@lumen/angular` are
-  Button-only proofs of concept; no Toast equivalent exists there — an
-  explicit deferral, not drift.
 - No visual-regression coverage; the repo has no such tooling configured.
 - Not verified with a real screen reader.
 
@@ -3799,8 +3761,6 @@ the native `type="button"` default.
 
 ## Known limitations
 
-- React only. No `@lumen/web-components`/`@lumen/angular` equivalent —
-  `IconButton` isn't among either package's 9 shipped components.
 - `sm`/`lg`/`xl` icon-glyph sizes are permanent inference-by-consistency
   with Button's own icon-size ladder — no dedicated multi-size Figma
   component exists to source them from, confirmed 2026-08-04 (see "Known
@@ -3966,7 +3926,6 @@ hardcoded to the one evidenced SQL example; the `sql` default.
 
 - Only 2 Prism token-type colors are Figma-evidenced; all others use the
   plain text color, not an invented palette.
-- React only. No `@lumen/web-components`/`@lumen/angular` equivalent.
 - No visual-regression coverage; the repo has no such tooling configured.
 
 ## Change history
@@ -4232,8 +4191,6 @@ Recorded rather than silently closed — see `docs/figma-sync.md`:
 
 ## Known limitations
 
-- React only. No `@lumen/web-components`/`@lumen/angular` equivalent —
-  composite/page-level, same reasoning as `AIPanel`/`PageHeader`.
 - No visual-regression coverage; the repo has no such tooling configured.
 - Not verified with a real screen reader.
 - Long table cell content and very long code lines are not tested against
@@ -4502,9 +4459,6 @@ single `<SideNav>` instance.
 
 ## Known limitations
 
-- No cross-framework equivalent — `@lumen/web-components`/`@lumen/angular`
-  have no `AppShell`/navigation component yet (both Button-only proofs of
-  concept).
 - No persisted collapse state across reloads — `expanded` is fully
   controlled by the consumer (e.g. `AppShell`'s `variant` prop);
   persistence, if wanted, is the consumer's responsibility.
@@ -4657,10 +4611,7 @@ Header.
 
 ## Known limitations
 
-- No cross-framework equivalent — `@lumen/web-components`/`@lumen/angular`
-  have no header/brand-mark component (neither package has an `AppShell`/
-  `SideNav`-equivalent host for one yet, unlike their other 9 shipped
-  components).
+- None recorded.
 
 ## Change history
 
@@ -4676,8 +4627,9 @@ Header.
 ## Status
 
 Baseline specification, added August 2026 during a documentation-accuracy
-audit — the component had shipped in all three frameworks since 2026-07-16
-without ever being added here.
+audit — the component had shipped since 2026-07-16 (in React, and in the
+since-removed Web Components and Angular packages) without ever being added
+here.
 
 ## Figma source
 
@@ -4839,15 +4791,9 @@ individual option.
 
 ## Code mapping
 
-| Framework      | Export                                                                                                                                           | Source                                                                                                          |
-| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------- |
-| React          | `SegmentedControl`, `SegmentedControlOption`                                                                                                     | `packages/ui/src/primitives/SegmentedControl.tsx`                                                               |
-| Web Components | `lumen-segmented-control`, `lumen-segmented-control-option`                                                                                      | `packages/web-components/src/segmented-control/lumen-segmented-control.ts`, `lumen-segmented-control-option.ts` |
-| Angular        | `LumenSegmentedControlComponent`, `LumenSegmentedControlOptionComponent` (selectors `lumen-segmented-control`, `lumen-segmented-control-option`) | `packages/angular/src/segmented-control/lumen-segmented-control.ts`, `lumen-segmented-control-option.ts`        |
-
-Storybook coverage for the Web Components/Angular rows: not covered, same
-open decision noted in each package's README as every other component they
-ship.
+| Framework | Export                                       | Source                                            |
+| --------- | -------------------------------------------- | ------------------------------------------------- |
+| React     | `SegmentedControl`, `SegmentedControlOption` | `packages/ui/src/primitives/SegmentedControl.tsx` |
 
 ## Known limitations
 

@@ -50,8 +50,8 @@ Exported machine-readable token files
     ↓
 Repository documentation
     ↓
-Framework packages (React today; Angular, Vue, and Web Components as they
-    ↓                ship — see `docs/component-architecture.md` §0) and Storybook
+React packages (the only framework — see `docs/component-architecture.md` §0)
+    ↓                and Storybook
 ```
 
 When sources conflict:
