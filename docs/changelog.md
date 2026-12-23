@@ -38,6 +38,15 @@ Use the following headings for every release:
 
 ### Added
 
+- Added a generated pattern registry for AI coding agents (P1.05).
+  - Source: direct user-approved enterprise-readiness remediation task; not a Figma-sourced change.
+  - Previous: the 6 `@lumen/patterns` pages appeared in `llms.txt` by name only. Agents had no record of their props, import, Storybook page, or the `@lumen/ui` components they compose, and `@lumen/patterns` shipped no machine-readable file.
+  - Current: `corepack pnpm registry:build` writes `packages/patterns/pattern-registry.json` (schema `registry/schema/pattern-registry.v1.schema.json`) with `scripts/registry/patterns.mjs`. For each pattern it records the import, props from TypeScript, composed component families (registry ids), other `@lumen/ui` imports and patterns, token dependencies, and the Storybook docs id; guidance stays `pending` (P2.06). `@lumen/patterns` ships and exports it. `scripts/registry/react-api.mjs` takes a `packageDir` option so it can read packages other than `@lumen/ui`. Both `llms.txt` files link the registry and list each pattern's composed families and docs page. A new `patterns` conformance check validates the file and its links, and the consumer contract checks the installed registry against the installed package.
+  - Affects: `scripts/registry/{patterns.mjs (new),react-api.mjs,llms.mjs}`, `scripts/build-component-registry.mjs`, `registry/{schema/pattern-registry.v1.schema.json (new),README.md}`, `packages/patterns/{pattern-registry.json (new),package.json,README.md}`, `packages/ui/llms.txt`, `packages/storybook/public/llms.txt`, `scripts/conformance/{checks/patterns.mjs (new),run.mjs,conformance.test.mjs}`, `scripts/consumer-contract/contract-check.mjs`, `README.md`, `CLAUDE.md`, and `docs/{claude-code-integration,remediation-tracker}.md`.
+  - Migration: none. Product repositories can update their `CLAUDE.md` from `docs/claude-code-integration.md` (rule 0 now points to the pattern registry).
+  - Validation: see `docs/remediation-tracker.md` P1.05.
+  - Changeset: `.changeset/pattern-registry.md` (`@lumen/patterns` minor, `@lumen/ui` patch).
+
 - Exported the design tokens in the DTCG 2025.10 format, validated against the CSS (P1.04).
   - Source: direct user-approved enterprise-readiness remediation task; not a Figma-sourced change. The token source in `packages/tokens/src/` is unchanged.
   - Previous: tokens shipped as CSS variables, a Tailwind preset, JavaScript, and `token-map.json`, in no standard interchange format. The source JSON is not DTCG: it uses `value` without types, implicit units added by the build, and bare-path references such as `"neutral.white"`. Nothing validated tokens against the DTCG specification.
@@ -396,6 +405,14 @@ Use the following headings for every release:
   - Changeset: none for the removed packages (Changesets cannot express package removal); the pending Button changeset now bumps `@lumen/ui` only.
 
 ### Fixed
+
+- Fixed `EnterpriseLoginPage` icon circles that rendered without a background.
+  - Source: found by the new `patterns` conformance check (P1.05); not a Figma-sourced change.
+  - Affected: the passkey and done screens' icon circles referenced `--color-primary-500-a10`, a primitive renamed to `500-a8` on 2026-08-02; `FileUploadDropzone` was updated then, `EnterpriseLoginPage` was not, so the background was unset.
+  - Fix: both now use `--color-primary-500-a8`, the same fix `FileUploadDropzone` received.
+  - Affects: `packages/patterns/src/EnterpriseLoginPage.tsx`.
+  - Migration: none.
+  - Changeset: `.changeset/pattern-registry.md` (`@lumen/patterns`).
 
 - Fixed the Version Packages release pull request failing CI's token-output check.
   - Source: CI on pull request #79 (`changeset-release/main`), "Confirm committed token output is current".

@@ -27,6 +27,29 @@ adds facts read from source, so they cannot drift from the code:
 | `tokens.dependencies`, `tokens.aliases` | `scripts/registry/token-usage.mjs` compiles the family's files (with comments removed) using Lumen's Tailwind preset and collects every CSS variable in the output and source. shadcn bridge variables such as `--card` are listed in `aliases` and resolved to the Lumen tokens they forward to. `--prefix-*` means the family picks a token from that prefix at runtime, from a prop.                  |
 | `tokenAliases` (top level)              | Every shadcn bridge variable, the tokens it forwards to, and its Tailwind classes.                                                                                                                                                                                                                                                                                                                       |
 
+## Pattern registry
+
+The same build writes `packages/patterns/pattern-registry.json`
+(`@lumen/patterns/pattern-registry.json`, schema
+`schema/pattern-registry.v1.schema.json`) with
+`scripts/registry/patterns.mjs`. It ships in `@lumen/patterns`, so it matches
+the installed patterns version. Every field is generated from source, for
+each module `packages/patterns/src/index.ts` re-exports:
+
+- `api` and `import`: the page's props, from `react-api.mjs`.
+- `composes.components`: the component families (registry ids) of its
+  `@lumen/ui` imports. `composes.otherExports` lists other `@lumen/ui`
+  imports, such as icons and `cn`, and `composes.patterns` lists other
+  patterns it renders.
+- `tokens`: the tokens its own source uses, from `token-usage.mjs`.
+- `storybook`: its story and Storybook docs id.
+
+Written guidance is not generated; `guidance.status` stays `pending` until
+P2.06. The `patterns` conformance check validates the file against its
+schema and fails when it is stale, lists a pattern `@lumen/patterns` does not
+export, records the wrong versions, names an unknown family, or a pattern
+references a token that does not exist.
+
 The same build writes `llms.txt` twice: `packages/ui/llms.txt` (shipped in the
 package, with `node_modules` paths) and `packages/storybook/public/llms.txt`
 (served at the Storybook site root, with web links). Both are the entry point

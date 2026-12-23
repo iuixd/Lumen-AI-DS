@@ -60,7 +60,9 @@ This product is built on the Lumen AI Design System (`@lumen/tokens`,
 0. First read `node_modules/@lumen/ui/llms.txt`. Before using a component,
    look it up in `node_modules/@lumen/ui/component-registry.json` and pass
    only the props listed for that export, with the listed values; skip
-   props marked `"deprecated": true`. Look up tokens in
+   props marked `"deprecated": true`. For a full screen, check
+   `node_modules/@lumen/patterns/pattern-registry.json` for a page pattern
+   first. Look up tokens in
    `node_modules/@lumen/tokens/dist/token-map.json`. These files match the
    installed version.
 1. Do not create a new button, input, card, modal, table, badge, avatar,

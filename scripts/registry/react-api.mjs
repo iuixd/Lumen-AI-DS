@@ -16,15 +16,24 @@ const SUMMARIZED = [
 
 /**
  * @param {string} root repository root
- * @param {string[]} modules module paths relative to packages/ui/src, without extension
+ * @param {string[]} modules module paths relative to <packageDir>/src, without extension
+ * @param {{ packageDir?: string, packageName?: string }} [options] the package
+ *   to read (repository-relative directory with a tsconfig.json) and its name;
+ *   defaults to @lumen/ui. A prop declared in another package records it as
+ *   its origin.
  * @returns {Map<string, { files: string[], exports: object[] }>} keyed by module
  *   path; `files` are the module plus the shadcn-derived internal files it
  *   wraps (repository-relative), the implementation its styles come from
  */
-export function extractReactApi(root, modules) {
+export function extractReactApi(
+  root,
+  modules,
+  { packageDir = "packages/ui", packageName = "@lumen/ui" } = {}
+) {
   const ts = require(require.resolve("typescript", { paths: [resolve(root, "packages/ui")] }));
   const uiDir = resolve(root, "packages/ui");
-  const configPath = resolve(uiDir, "tsconfig.json");
+  const packageRoot = resolve(root, packageDir);
+  const configPath = resolve(packageRoot, "tsconfig.json");
   const config = ts.getParsedCommandLineOfConfigFile(
     configPath,
     {},
@@ -32,7 +41,7 @@ export function extractReactApi(root, modules) {
   );
   const files = new Map();
   for (const module of modules) {
-    const base = resolve(uiDir, "src", module);
+    const base = resolve(packageRoot, "src", module);
     const file = [`${base}.tsx`, `${base}.ts`].find((candidate) => ts.sys.fileExists(candidate));
     if (file) files.set(module, file);
   }
@@ -127,7 +136,7 @@ export function extractReactApi(root, modules) {
       if (defaults.has(name)) member.default = defaults.get(name);
       if (tags.some((tag) => tag.name === "deprecated")) member.deprecated = true;
       const origin = originOf(declarationFile);
-      if (origin !== "@lumen/ui") member.origin = origin;
+      if (origin !== packageName) member.origin = origin;
       props.push(member);
     }
     props.sort((a, b) => Number(b.required) - Number(a.required) || a.name.localeCompare(b.name));
@@ -181,13 +190,14 @@ export function extractReactApi(root, modules) {
   function originOf(fileName) {
     const match = fileName.match(/node_modules[\\/](@[^\\/]+[\\/][^\\/]+|[^\\/]+)/g);
     if (match) return match[match.length - 1].replace(/^node_modules[\\/]/, "").replace(/\\/g, "/");
+    if (resolve(fileName).startsWith(packageRoot)) return packageName;
     if (resolve(fileName).startsWith(uiDir)) return "@lumen/ui";
     return asRepoPath(fileName);
   }
 
   /** The module plus the `components/internal/` files it imports, transitively. */
   function implementationFiles(sourceFile) {
-    const internalDir = resolve(uiDir, "src/components/internal");
+    const internalDir = resolve(packageRoot, "src/components/internal");
     const seen = new Map([[resolve(sourceFile.fileName), sourceFile]]);
     const queue = [sourceFile];
     while (queue.length > 0) {

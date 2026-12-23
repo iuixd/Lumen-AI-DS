@@ -14,6 +14,7 @@
     "!src/**/*.test.tsx",
     "!src/**/*.stories.tsx",
     "!src/**/*.mdx",
+    "pattern-registry.json",
     "README.md",
     "CHANGELOG.md"
   ],
@@ -22,6 +23,7 @@
       "types": "./src/index.ts",
       "default": "./src/index.ts"
     },
+    "./pattern-registry.json": "./pattern-registry.json",
     "./package.json": "./package.json"
   },
   "publishConfig": {
@@ -32,6 +34,7 @@
         "types": "./dist/index.d.ts",
         "default": "./dist/index.js"
       },
+      "./pattern-registry.json": "./pattern-registry.json",
       "./package.json": "./package.json"
     }
   },

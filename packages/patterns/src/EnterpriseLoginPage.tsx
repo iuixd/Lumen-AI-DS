@@ -1249,7 +1249,7 @@ function PasskeyScreen({ onCancel, onUseAnotherMethod }: { onCancel: () => void;
           aria-hidden="true"
           className="absolute inset-0 animate-ping rounded-full border border-[var(--color-primary-500)]"
         />
-        <span className="flex size-[72px] items-center justify-center rounded-full bg-[var(--color-primary-500-a10)] text-[var(--color-primary-500)]">
+        <span className="flex size-[72px] items-center justify-center rounded-full bg-[var(--color-primary-500-a8)] text-[var(--color-primary-500)]">
           <FingerprintPatternIcon className="size-[30px]" aria-hidden="true" />
         </span>
       </div>
@@ -1368,7 +1368,7 @@ function MfaScreen({
 function DoneScreen({ orgName, region }: { orgName: string; region: string }) {
   return (
     <div className="flex flex-col items-center gap-[var(--spacing-20)] py-[var(--spacing-40)] text-center">
-      <span className="flex size-16 items-center justify-center rounded-full bg-[var(--color-primary-500-a10)] text-[var(--color-primary-500)]">
+      <span className="flex size-16 items-center justify-center rounded-full bg-[var(--color-primary-500-a8)] text-[var(--color-primary-500)]">
         <CheckCircleFilledIcon className="size-7" aria-hidden="true" />
       </span>
       <h1 className="m-0 font-editorial text-headline-md font-semibold text-[var(--color-text-title)]">Signed in</h1>
