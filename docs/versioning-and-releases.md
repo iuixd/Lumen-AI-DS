@@ -41,10 +41,12 @@ reviews and merges that PR, then tags the resulting commit (e.g.
 `git tag ui-v0.2.0 && git push origin ui-v0.2.0`) so product repos have a
 stable ref to pin.
 
-The `version-packages` script also regenerates
-`packages/ui/component-registry.json` and `docs/component-support-matrix.md`
-after Changesets updates package versions. Keep that generation in the script:
-CI validates both generated files against the package manifests on every PR.
+The `version-packages` script also rebuilds `@lumen/tokens` (its
+`dist/token-map.json` records the package version) and then regenerates
+`packages/ui/component-registry.json`, both `llms.txt` files, and
+`docs/component-support-matrix.md` after Changesets updates package versions.
+Keep that generation in the script, tokens first: the registry build reads the
+token output, and CI validates every generated file on every PR.
 
 If enough product teams end up consuming this that git-dependency installs
 become a bottleneck (slow installs, no lockfile integrity hashes, awkward
