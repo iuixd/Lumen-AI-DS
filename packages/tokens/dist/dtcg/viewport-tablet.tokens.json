@@ -1,0 +1,82 @@
+{
+  "text": {
+    "standard-button-sm": {
+      "size": {
+        "$type": "dimension",
+        "$value": {
+          "value": 11,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.lumen": {
+            "cssVariable": "--text-standard-button-sm-size"
+          }
+        }
+      },
+      "line-height": {
+        "$type": "dimension",
+        "$value": {
+          "value": 18,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.lumen": {
+            "cssVariable": "--text-standard-button-sm-line-height"
+          }
+        }
+      }
+    },
+    "standard-button-lg": {
+      "size": {
+        "$type": "dimension",
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.lumen": {
+            "cssVariable": "--text-standard-button-lg-size"
+          }
+        }
+      },
+      "line-height": {
+        "$type": "dimension",
+        "$value": {
+          "value": 28,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.lumen": {
+            "cssVariable": "--text-standard-button-lg-line-height"
+          }
+        }
+      }
+    },
+    "standard-button-xl": {
+      "size": {
+        "$type": "dimension",
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.lumen": {
+            "cssVariable": "--text-standard-button-xl-size"
+          }
+        }
+      },
+      "line-height": {
+        "$type": "dimension",
+        "$value": {
+          "value": 28,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.lumen": {
+            "cssVariable": "--text-standard-button-xl-line-height"
+          }
+        }
+      }
+    }
+  }
+}

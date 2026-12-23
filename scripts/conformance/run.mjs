@@ -6,10 +6,19 @@ import * as exportsCheck from "./checks/exports.mjs";
 import * as storiesCheck from "./checks/stories.mjs";
 import * as figmaCheck from "./checks/figma.mjs";
 import * as tokensCheck from "./checks/tokens.mjs";
+import * as dtcgCheck from "./checks/dtcg.mjs";
+import { loadDtcg } from "./load-dtcg.mjs";
 
 /** Version of the `--json` report shape; bump on any breaking change to it. */
 export const reportVersion = "1.0.0";
-export const checks = [registryCheck, exportsCheck, storiesCheck, figmaCheck, tokensCheck];
+export const checks = [
+  registryCheck,
+  exportsCheck,
+  storiesCheck,
+  figmaCheck,
+  tokensCheck,
+  dtcgCheck
+];
 const levels = ["error", "warning", "unverifiable", "info"];
 
 const count = (findings) =>
@@ -80,7 +89,8 @@ export async function main(argv = process.argv.slice(2)) {
     serialized,
     supportMatrix,
     tokenUsage: usage,
-    llms
+    llms,
+    dtcg: await loadDtcg(root)
   });
   const report = runConformance(context);
   if (argv.includes("--json")) process.stdout.write(`${JSON.stringify(report, null, 2)}\n`);

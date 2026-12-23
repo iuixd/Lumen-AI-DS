@@ -38,6 +38,15 @@ Use the following headings for every release:
 
 ### Added
 
+- Exported the design tokens in the DTCG 2025.10 format, validated against the CSS (P1.04).
+  - Source: direct user-approved enterprise-readiness remediation task; not a Figma-sourced change. The token source in `packages/tokens/src/` is unchanged.
+  - Previous: tokens shipped as CSS variables, a Tailwind preset, JavaScript, and `token-map.json`, in no standard interchange format. The source JSON is not DTCG: it uses `value` without types, implicit units added by the build, and bare-path references such as `"neutral.white"`. Nothing validated tokens against the DTCG specification.
+  - Current: the tokens build writes `dist/dtcg/` from `scripts/dtcg.mjs`: a Resolver Module 2025.10 document (`lumen.resolver.json`) with `theme` and `viewport` modifiers, and six Format Module 2025.10 token files. Semantic colors are aliases of primitives; values are sRGB color objects, `px` dimensions, `ms` durations, cubic Béziers, shadow objects, font families, and font weights; every token records its CSS variable in `$extensions`. A new `dtcg` conformance check parses the export with `@terrazzo/parser` 2.11 and compares every resolved value, for all six theme and viewport combinations, with `dist/css/variables.css`. `@lumen/tokens` exports the seven files, and both `llms.txt` files link the resolver.
+  - Affects: `packages/tokens/scripts/{dtcg.mjs (new),build.mjs}`, `packages/tokens/dist/dtcg/*` (new), `packages/tokens/{package.json,README.md}`, `scripts/conformance/{load-dtcg.mjs (new),checks/dtcg.mjs (new),run.mjs,conformance.test.mjs}`, `scripts/registry/llms.mjs`, `packages/ui/llms.txt`, `packages/storybook/public/llms.txt`, root `package.json`, `pnpm-lock.yaml`, `README.md`, `CLAUDE.md`, and `docs/{design-tokens,development-guidelines,roadmap,remediation-tracker}.md`.
+  - Migration: none; existing outputs are unchanged.
+  - Validation: see `docs/remediation-tracker.md` P1.04.
+  - Changeset: `.changeset/dtcg-token-export.md` (`@lumen/tokens` minor, `@lumen/ui` patch).
+
 - Added a consumer contract test for React + Vite apps (P1.03).
   - Source: direct user-approved enterprise-readiness remediation task; scope set to React with Vite only by user decision on 2026-12-23. Not a Figma-sourced change.
   - Previous: the consumer smoke test imported 8 of the 256 component exports the registry lists and never installed `@lumen/patterns`. Nothing checked an installed package against the registry it ships, the package entry points, or the installed type declarations. The patterns README did not say to add the patterns source to Tailwind `content`, so a consumer app built without pattern styles.
