@@ -22,7 +22,7 @@
     "lint": "eslint . --ext .ts,.tsx",
     "format": "prettier --write .",
     "changeset": "changeset",
-    "version-packages": "changeset version",
+    "version-packages": "changeset version && corepack pnpm registry:build",
     "create:react": "corepack pnpm --filter @lumen/create-app start",
     "create:react:dev": "corepack pnpm --filter @lumen/create-app dev"
   },
