@@ -8,30 +8,41 @@ of generating new ones for every screen.
 
 ## 1. Add the dependency
 
-```bash
-pnpm add @lumen/tokens @lumen/ui @lumen/patterns
-```
+Follow the root README's "Use Lumen in a product application" quick start:
+it is the single, CI-verified setup (`.github/workflows/react-consumer.yml`
+runs it against `examples/react-vite`). In short:
 
-(See the root README's "Consuming this repo" section for how the dependency
-resolves before this is published to a registry — git dependency, pnpm
-workspace `link:`, or private registry, depending on what your org has set
-up.)
+- Add each `@lumen/*` package as a pnpm Git dependency pinned to one tag or
+  commit (`github:iuixd/Lumen-AI-DS#<ref>&path:packages/ui`). Do not run
+  `pnpm add @lumen/ui`; the name is not on the public npm registry.
+- Allow esbuild's install script in `pnpm-workspace.yaml` (`allowBuilds`).
 
 ## 2. Wire up Tailwind + tokens once at app root
 
 ```js
-// tailwind.config.js
-const lumenPreset = require("@lumen/tokens/tailwind-preset");
+// tailwind.config.cjs
 module.exports = {
-  presets: [lumenPreset],
-  content: ["./src/**/*.{ts,tsx}", "./node_modules/@lumen/ui/src/**/*.{ts,tsx}"]
+  presets: [require("@lumen/ui/tailwind-preset")],
+  content: [
+    "./src/**/*.{ts,tsx}",
+    "./node_modules/@lumen/ui/src/**/*.{ts,tsx}",
+    "!./node_modules/@lumen/ui/src/**/*.{test,stories}.{ts,tsx}"
+  ]
 };
 ```
 
-```ts
-// app entrypoint
-import "@lumen/tokens/css";
+```css
+/* src/index.css — Lumen imports must precede the Tailwind directives */
+@import "@lumen/ui/fonts.css";
+@import "@lumen/tokens/css";
+@import "@lumen/ui/shadcn.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 ```
+
+Add `"node"` to `compilerOptions.types` and install `@types/node`.
 
 ## 3. Paste this block into your product repo's CLAUDE.md
 

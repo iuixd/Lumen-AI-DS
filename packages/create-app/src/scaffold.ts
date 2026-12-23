@@ -68,7 +68,8 @@ export function buildTailwindConfig(options: ScaffoldOptions): string {
     contentPaths.push('"../../packages/patterns/src/**/*.{ts,tsx}"', '"!../../packages/patterns/src/**/*.test.{ts,tsx}"');
   }
 
-  return `const lumenPreset = require("@lumen/tokens/tailwind-preset");
+  return `// @lumen/ui's public preset composes the token and shadcn presets its components need.
+const lumenPreset = require("@lumen/ui/tailwind-preset");
 
 /** @type {import('tailwindcss').Config} */
 module.exports = {

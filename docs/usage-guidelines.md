@@ -6,30 +6,40 @@
 pnpm add @lumen/tokens @lumen/ui @lumen/patterns
 ```
 
-(Until this repo is published to a private npm registry or GitHub Packages,
-consumers add it as a git dependency or pnpm workspace path — see the root
-README "Consuming this repo" section.)
+Lumen is consumed as pnpm Git dependencies until it is published to a
+registry. The root README's "Use Lumen in a product application" quick start
+is the single, CI-verified setup; `examples/react-vite` is a working copy of
+it. The essentials:
 
 ## Wiring up Tailwind
 
 ```js
-// tailwind.config.js in the consuming app
-const lumenPreset = require("@lumen/tokens/tailwind-preset");
-
+// tailwind.config.cjs in the consuming app
 module.exports = {
-  presets: [lumenPreset],
+  presets: [require("@lumen/ui/tailwind-preset")],
   content: [
     "./src/**/*.{ts,tsx}",
-    "./node_modules/@lumen/ui/src/**/*.{ts,tsx}"
+    "./node_modules/@lumen/ui/src/**/*.{ts,tsx}",
+    "!./node_modules/@lumen/ui/src/**/*.{test,stories}.{ts,tsx}"
   ]
 };
 ```
 
-Import the CSS variables once at the app root:
+Import Lumen's styles once, in the CSS entry, before the Tailwind directives:
 
-```ts
-import "@lumen/tokens/css";
+```css
+@import "@lumen/ui/fonts.css";
+@import "@lumen/tokens/css";
+@import "@lumen/ui/shadcn.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 ```
+
+Use `@lumen/ui/tailwind-preset`, not `@lumen/tokens/tailwind-preset` alone:
+the token preset lacks the theme keys shadcn-sourced components such as Card
+and Input use, so they would render unstyled.
 
 ## The one rule
 

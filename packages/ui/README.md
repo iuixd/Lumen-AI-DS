@@ -8,20 +8,27 @@ this package.
 
 ## Installation
 
-```bash
-pnpm add @lumen/ui @lumen/tokens react react-dom
+Follow the root README's "Use Lumen in a product application" quick start
+(pnpm Git dependencies, `@lumen/ui/tailwind-preset`, and the CSS entry below);
+`examples/react-vite` is a working copy. `@lumen/tokens` is a peer dependency,
+so list it alongside `@lumen/ui` at the same tag or commit.
+
+```css
+/* src/index.css */
+@import "@lumen/ui/fonts.css";
+@import "@lumen/tokens/css";
+@import "@lumen/ui/shadcn.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 ```
 
 ```tsx
-import "@lumen/tokens/css";
-// shadcn-sourced components (see "shadcn-sourced components" below) also
-// need this bridge stylesheet, which maps their generic classes onto
-// real Lumen tokens:
-import "@lumen/ui/shadcn.css";
 import { Button } from "@lumen/ui";
 
 function Example() {
-  return <Button variant="default">Save changes</Button>;
+  return <Button>Save changes</Button>;
 }
 ```
 

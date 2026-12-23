@@ -1,0 +1,43 @@
+name: React consumer (first-time install)
+
+# P0.07: proves a separate product repository can install Lumen from GitHub at
+# this exact commit, then type-check, build, and server-render the documented
+# example with fully styled components. Each step is timed in the job summary.
+on:
+  pull_request:
+    paths:
+      - "packages/tokens/**"
+      - "packages/ui/**"
+      - "examples/react-vite/**"
+      - "scripts/react-consumer-smoke.mjs"
+      - ".github/workflows/react-consumer.yml"
+  push:
+    branches: [main]
+    paths:
+      - "packages/tokens/**"
+      - "packages/ui/**"
+      - "examples/react-vite/**"
+      - "scripts/react-consumer-smoke.mjs"
+      - ".github/workflows/react-consumer.yml"
+
+jobs:
+  react-consumer:
+    name: React consumer (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      # Only the smoke script is needed from the checkout; Lumen itself is
+      # downloaded from GitHub exactly as a product repository would.
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .node-version
+
+      - name: Install, type-check, build, and render the example
+        env:
+          LUMEN_SOURCE: github:${{ github.repository }}#${{ github.event.pull_request.head.sha || github.sha }}
+        run: node scripts/react-consumer-smoke.mjs

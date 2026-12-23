@@ -52,14 +52,13 @@ importers:
         version: 2.1.9(@types/node@20.19.43)(jsdom@25.0.1(supports-color@7.2.0))(supports-color@7.2.0)
 
   packages/patterns:
-    dependencies:
+    devDependencies:
       "@lumen/tokens":
         specifier: workspace:*
         version: link:../tokens
       "@lumen/ui":
         specifier: workspace:*
         version: link:../ui
-    devDependencies:
       "@storybook/react":
         specifier: ^8.3.5
         version: 8.6.18(@storybook/test@8.6.18(storybook@8.6.18(prettier@3.9.4)(supports-color@7.2.0)))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(storybook@8.6.18(prettier@3.9.4)(supports-color@7.2.0))(typescript@5.9.3)
@@ -180,9 +179,6 @@ importers:
       "@hookform/resolvers":
         specifier: ^5.4.0
         version: 5.4.0(react-hook-form@7.82.0(react@18.3.1))
-      "@lumen/tokens":
-        specifier: workspace:*
-        version: link:../tokens
       "@radix-ui/react-accordion":
         specifier: ^1.2.17
         version: 1.2.17(@types/react-dom@18.3.7(@types/react@18.3.31))(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
@@ -304,6 +300,9 @@ importers:
         specifier: ^4.4.3
         version: 4.4.3
     devDependencies:
+      "@lumen/tokens":
+        specifier: workspace:*
+        version: link:../tokens
       "@storybook/react":
         specifier: ^8.3.5
         version: 8.6.18(@storybook/test@8.6.18(storybook@8.6.18(prettier@3.9.4)(supports-color@7.2.0)))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(storybook@8.6.18(prettier@3.9.4)(supports-color@7.2.0))(typescript@5.9.3)

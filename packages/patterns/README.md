@@ -13,13 +13,12 @@ the required loading/empty/error states for any list or detail screen.
 
 ## Installation
 
-```bash
-pnpm add @lumen/patterns @lumen/ui @lumen/tokens react react-dom
-```
+Set up `@lumen/ui` first by following the root README's "Use Lumen in a
+product application" quick start, then add `@lumen/patterns` as a Git
+dependency at the same tag or commit (`&path:packages/patterns`).
+`@lumen/ui` and `@lumen/tokens` are peer dependencies.
 
 ```tsx
-import "@lumen/tokens/css";
-import "@lumen/ui/shadcn.css";
 import { DashboardPage } from "@lumen/patterns";
 ```
 

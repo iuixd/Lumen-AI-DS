@@ -17,8 +17,12 @@ describe("buildPackageJson", () => {
     const withPatterns = buildPackageJson({ projectName: "demo-app", includePatterns: true });
     const withoutPatterns = buildPackageJson({ projectName: "demo-app", includePatterns: false });
 
-    expect((withPatterns.dependencies as Record<string, string>)["@lumen/patterns"]).toBe("workspace:*");
-    expect((withoutPatterns.dependencies as Record<string, string>)["@lumen/patterns"]).toBeUndefined();
+    expect((withPatterns.dependencies as Record<string, string>)["@lumen/patterns"]).toBe(
+      "workspace:*"
+    );
+    expect(
+      (withoutPatterns.dependencies as Record<string, string>)["@lumen/patterns"]
+    ).toBeUndefined();
   });
 
   it("always includes @lumen/tokens, @lumen/ui, react, and react-dom as workspace/pinned deps", () => {
@@ -49,7 +53,10 @@ describe("buildPackageJson", () => {
 describe("buildTailwindConfig", () => {
   it("includes the patterns content path only when patterns are selected", () => {
     const withPatterns = buildTailwindConfig({ projectName: "demo-app", includePatterns: true });
-    const withoutPatterns = buildTailwindConfig({ projectName: "demo-app", includePatterns: false });
+    const withoutPatterns = buildTailwindConfig({
+      projectName: "demo-app",
+      includePatterns: false
+    });
 
     expect(withPatterns).toContain("../../packages/patterns/src/**/*.{ts,tsx}");
     expect(withoutPatterns).not.toContain("packages/patterns");
@@ -57,7 +64,10 @@ describe("buildTailwindConfig", () => {
 
   it("excludes *.test.{ts,tsx} files from every package it scans", () => {
     const withPatterns = buildTailwindConfig({ projectName: "demo-app", includePatterns: true });
-    const withoutPatterns = buildTailwindConfig({ projectName: "demo-app", includePatterns: false });
+    const withoutPatterns = buildTailwindConfig({
+      projectName: "demo-app",
+      includePatterns: false
+    });
 
     expect(withoutPatterns).toContain("!../../packages/ui/src/**/*.test.{ts,tsx}");
     expect(withPatterns).toContain("!../../packages/ui/src/**/*.test.{ts,tsx}");
@@ -69,7 +79,7 @@ describe("buildTailwindConfig", () => {
 
     expect(config).toContain("../../packages/ui/src/**/*.{ts,tsx}");
     expect(config).toContain("./src/**/*.{ts,tsx}");
-    expect(config).toContain('require("@lumen/tokens/tailwind-preset")');
+    expect(config).toContain('require("@lumen/ui/tailwind-preset")');
   });
 });
 
@@ -113,12 +123,23 @@ describe("scaffoldApp", () => {
     expect(readme).not.toContain("{{");
 
     const mainSource = await readFile(path.join(targetDir, "src", "main.tsx"), "utf8");
-    expect(mainSource).toContain('import "@lumen/tokens/css"');
+    expect(mainSource).toContain('import "./index.css"');
+    // The shadcn bridge uses `@layer base`, so it must share a stylesheet with `@tailwind base`.
+    const cssSource = await readFile(path.join(targetDir, "src", "index.css"), "utf8");
+    const imports = [
+      '@import "@lumen/ui/fonts.css"',
+      '@import "@lumen/tokens/css"',
+      '@import "@lumen/ui/shadcn.css"'
+    ];
+    for (const line of imports) expect(cssSource).toContain(line);
+    expect(cssSource.indexOf(imports[2])).toBeLessThan(cssSource.indexOf("@tailwind base;"));
 
     const appSource = await readFile(path.join(targetDir, "src", "App.tsx"), "utf8");
     expect(appSource).toContain('from "@lumen/ui"');
 
-    const tsconfigApp = JSON.parse(await readFile(path.join(targetDir, "tsconfig.app.json"), "utf8"));
+    const tsconfigApp = JSON.parse(
+      await readFile(path.join(targetDir, "tsconfig.app.json"), "utf8")
+    );
     expect(tsconfigApp.extends).toBe("../../tsconfig.base.json");
     expect(tsconfigApp.compilerOptions.types).toContain("node");
   });
@@ -141,7 +162,12 @@ describe("scaffoldApp", () => {
       await expect(readFile(path.join(targetDir, leftover), "utf8")).rejects.toThrow();
     }
 
-    for (const expected of ["README.md", "tsconfig.json", "tsconfig.app.json", "tsconfig.node.json"]) {
+    for (const expected of [
+      "README.md",
+      "tsconfig.json",
+      "tsconfig.app.json",
+      "tsconfig.node.json"
+    ]) {
       await expect(readFile(path.join(targetDir, expected), "utf8")).resolves.not.toBe("");
     }
   });

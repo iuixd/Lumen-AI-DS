@@ -1,9 +1,9 @@
-const lumenPreset = require("@lumen/tokens/tailwind-preset");
-const shadcnPreset = require("../ui/src/styles/shadcn-tailwind-preset.cjs");
+// Same composition consumers load as `@lumen/ui/tailwind-preset`.
+const lumenPreset = require("../ui/src/styles/tailwind-preset.cjs");
 
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-  presets: [lumenPreset, shadcnPreset],
+  presets: [lumenPreset],
   content: [
     "../ui/src/**/*.{ts,tsx,mdx}",
     "../patterns/src/**/*.{ts,tsx,mdx}",

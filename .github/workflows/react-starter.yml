@@ -84,6 +84,15 @@ jobs:
           test -f apps/ci-lumen-react-app/src/App.tsx
           test -f apps/ci-lumen-react-app/dist/index.html
 
+      # Building is not rendering: confirm the generated app's CSS contains the
+      # shadcn-preset classes and bridge variables @lumen/ui's components need.
+      - name: Confirm Lumen component styles are generated
+        run: |
+          css=$(cat apps/ci-lumen-react-app/dist/assets/*.css)
+          for needle in '.bg-card{' '.text-card-foreground{' '--card:' '--color-button-primary-bg:'; do
+            grep -qF -- "$needle" <<<"$css" || { echo "missing $needle"; exit 1; }
+          done
+
       # Generated app lives only in this ephemeral runner's workspace — the
       # runner is discarded after the job, and it was never committed to the
       # repository, so no explicit cleanup step is required.

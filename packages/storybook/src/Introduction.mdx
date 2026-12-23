@@ -28,19 +28,17 @@ other tool generating UI for a Lumen product.
 
 ## Installing this in a product repo
 
-```bash
-pnpm add @lumen/tokens @lumen/ui @lumen/patterns
-```
+Follow the root [README](https://github.com/iuixd/Lumen-AI-DS#use-lumen-in-a-product-application)'s
+"Use Lumen in a product application" quick start. It installs the packages as pnpm Git
+dependencies, configures `@lumen/ui/tailwind-preset`, and imports Lumen's styles from the
+CSS entry. `examples/react-vite` in the repository is a working copy, and CI verifies it on
+every change. See `docs/claude-code-integration.md` for wiring Claude Code in a product repo to
+reuse this system automatically.
 
 ```tsx
 import { Button, Card, DataTable } from "@lumen/ui";
 import { CrudListPage } from "@lumen/patterns";
-import "@lumen/tokens/css";
 ```
-
-See the root [README](https://github.com/iuixd/Lumen-AI-DS#readme) for the current
-git-dependency install syntax, and `docs/claude-code-integration.md` for wiring Claude Code
-in a product repo to reuse this system automatically.
 
 ## Contributing
 
