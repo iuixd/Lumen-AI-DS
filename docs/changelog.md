@@ -38,6 +38,14 @@ Use the following headings for every release:
 
 ### Added
 
+- Added printable test sheets for the React onboarding walkthrough (P0.07) and the first 10 manual accessibility tests (P1.07).
+  - Source: direct user request on 2026-12-24; not a Figma-sourced change.
+  - Previous: the onboarding walkthrough had no script or pass criteria, and manual accessibility testers had to work from the JSON record format.
+  - Current: `docs/onboarding-test-sheet.md` gives an observer the setup, script, timeline, and pass criteria. `docs/accessibility-test-sheet.md` lists 39 stories across Button, Checkbox, RadioGroup, Switch, Input, Textarea, Accordion, Dialog, Tooltip, and Toast, with results tables for the keyboard, NVDA, and VoiceOver rounds. Both are blank; no test has been run. The tracker now records the first published release.
+  - Affects: `docs/{onboarding-test-sheet (new),accessibility-test-sheet (new),remediation-tracker,changelog}.md`.
+  - Migration: none; documentation only.
+  - Changeset: none; no package changed.
+
 - Published per-component accessibility conformance evidence, and a framework for recording manual assistive-technology test results (P1.07).
   - Source: direct user-approved enterprise-readiness remediation task; user decisions on 2026-12-24: build the framework now with manual testing later, and require both NVDA and VoiceOver for `verified`. Not a Figma-sourced change.
   - Previous: every component's registry `conformance` evidence was hardcoded to `pending`. The P1.06 scan results were not linked to components, there was no way to record manual keyboard or screen reader results, and no conformance report was published, so no component could ever reach `verified` accessibility or the Stable lifecycle.
