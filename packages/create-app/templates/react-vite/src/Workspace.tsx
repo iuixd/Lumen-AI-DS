@@ -13,6 +13,7 @@ import {
   ContentState,
   Input,
   Stack,
+  ThemeToggle,
   type AIPanelMessage
 } from "@lumen/ui";
 import { generateChatReply, generateResponse, type DemoUser, type MockResponse } from "./mock-ai";
@@ -28,6 +29,12 @@ const EXAMPLE_PROMPTS = [
   "Propose pricing tiers",
   "Show me an error"
 ];
+
+/** Lumen's dark theme is on while `<html>` has `data-theme="dark"`. */
+function setDarkTheme(dark: boolean) {
+  if (dark) document.documentElement.setAttribute("data-theme", "dark");
+  else document.documentElement.removeAttribute("data-theme");
+}
 
 export function Workspace({ user, onSignOut }: { user: DemoUser; onSignOut: () => void }) {
   const [prompt, setPrompt] = useState("");
@@ -64,6 +71,11 @@ export function Workspace({ user, onSignOut }: { user: DemoUser; onSignOut: () =
     }
   }
 
+  function submitExample(text: string) {
+    setPrompt(text);
+    void run(text);
+  }
+
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     void run(prompt);
@@ -83,6 +95,8 @@ export function Workspace({ user, onSignOut }: { user: DemoUser; onSignOut: () =
             direction="row"
             justify="between"
             align="center"
+            wrap
+            gap={8}
             className="py-[var(--spacing-12)]"
           >
             <Stack direction="row" gap={8} align="center">
@@ -90,7 +104,13 @@ export function Workspace({ user, onSignOut }: { user: DemoUser; onSignOut: () =
               <Badge status="light-blue">Demo · mock AI</Badge>
             </Stack>
             <Stack direction="row" gap={12} align="center">
-              <span className="text-body-sm text-[var(--color-text-muted)]">{user.email}</span>
+              <span className="hidden text-body-sm text-[var(--color-text-muted)] tablet:inline">
+                {user.email}
+              </span>
+              <ThemeToggle
+                defaultChecked={document.documentElement.getAttribute("data-theme") === "dark"}
+                onChange={(event) => setDarkTheme(event.target.checked)}
+              />
               <Button variant="outline" size="sm" onClick={onSignOut}>
                 Sign out
               </Button>
@@ -135,10 +155,7 @@ export function Workspace({ user, onSignOut }: { user: DemoUser; onSignOut: () =
                           key={example}
                           variant="ghost"
                           size="sm"
-                          onClick={() => {
-                            setPrompt(example);
-                            void run(example);
-                          }}
+                          onClick={() => submitExample(example)}
                         >
                           {example}
                         </Button>
@@ -168,7 +185,9 @@ export function Workspace({ user, onSignOut }: { user: DemoUser; onSignOut: () =
                       <Button
                         variant="outline"
                         onClick={() =>
-                          void run(lastPrompt.replace(/error/gi, "").trim() || "Hello")
+                          submitExample(
+                            lastPrompt.replace(/\b(an |the )?errors?\b/gi, "").trim() || "Hello"
+                          )
                         }
                       >
                         Try again
@@ -184,10 +203,7 @@ export function Workspace({ user, onSignOut }: { user: DemoUser; onSignOut: () =
                     sourcesCount={result.response.sourcesCount}
                     suggestedAction={{
                       label: result.response.suggestedAction,
-                      onClick: () => {
-                        setPrompt(result.response.suggestedAction);
-                        void run(result.response.suggestedAction);
-                      }
+                      onClick: () => submitExample(result.response.suggestedAction)
                     }}
                     onRegenerate={regenerate}
                   />
@@ -198,6 +214,7 @@ export function Workspace({ user, onSignOut }: { user: DemoUser; onSignOut: () =
             <AIPanel
               title="Assistant"
               messages={messages}
+              inputPlaceholder="Ask the assistant…"
               onSend={(value) => void handleSend(value)}
             />
           </div>
