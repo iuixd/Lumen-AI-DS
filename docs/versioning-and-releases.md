@@ -30,6 +30,16 @@ git commit -m "feat(ui): add DatePicker"
 - **major** — removed/renamed prop, removed component, token renamed or
   removed, any change that requires consuming apps to touch their code.
 
+### Keep the peer ranges current
+
+`@lumen/ui` declares `@lumen/tokens` as a peer dependency, and
+`@lumen/patterns` declares both. When a change makes one package use something
+new in another, such as a new token, component, or prop, raise the minimum
+version in `peerDependencies` to the release that adds it. Otherwise a product
+can update one package alone and lose styles without a warning. Raise it before
+merging the Version Packages PR that releases that version, so both go out
+together.
+
 ## Releasing
 
 There is no npm publish step: the `@lumen` scope is not published to a

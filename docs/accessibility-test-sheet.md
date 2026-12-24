@@ -2,7 +2,10 @@
 
 > Test 10 Lumen components with a keyboard, NVDA, and VoiceOver, and write down the results.
 
-This sheet covers `@lumen/ui` 1.1.0 and test protocol 1.0. The full rules are in
+This sheet covers `@lumen/ui` 1.2.0 and later 1.2 patch releases, and test
+protocol 1.0. Write the exact version you tested, shown on the
+[releases page](https://github.com/iuixd/Lumen-AI-DS/releases), in your session
+details. The full rules are in
 [`docs/accessibility-testing.md`](accessibility-testing.md). All 10 components
 pass the automated scan, so these manual results are what they still need to
 become `verified`.
@@ -158,6 +161,7 @@ lists places where a problem is more likely. They are not known results.
 | ---------------------------- | ----- |
 | Tester (person or team)      |       |
 | Date                         |       |
+| `@lumen/ui` version          |       |
 | Browser and version          |       |
 | Operating system and version |       |
 
@@ -202,6 +206,7 @@ Test in both browse mode and focus mode. Press NVDA+Space to switch.
 | --------------------------------------- | ----- |
 | Tester (person or team)                 |       |
 | Date                                    |       |
+| `@lumen/ui` version                     |       |
 | NVDA version                            |       |
 | Browser (Chrome or Firefox) and version |       |
 | Windows version                         |       |
@@ -227,6 +232,7 @@ Use the VO keys (Control+Option) to move through the page, and the rotor (VO+U).
 | -------------------------------------------------- | ----- |
 | Tester (person or team)                            |       |
 | Date                                               |       |
+| `@lumen/ui` version                                |       |
 | Safari version                                     |       |
 | macOS version (this is also the VoiceOver version) |       |
 
