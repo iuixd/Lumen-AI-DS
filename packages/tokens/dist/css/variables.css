@@ -913,7 +913,7 @@
   --color-icon-success-icon: #00A700;
   --color-icon-warning-bg: #FFF3EA;
   --color-icon-warning-icon: #FF832B;
-  --color-input-primary-placeholder-text: #7F7F7F;
+  --color-input-primary-placeholder-text: #626B6E;
   --color-input-primary-bg: #FFFFFF;
   --color-input-primary-border: #C8D1D4;
   --color-input-primary-hover-border: #626B6E;
@@ -1319,7 +1319,7 @@
   --color-modal-title-text: #FFF5F8;
   --color-content-state-bg: #1E2021;
   --color-content-state-icon-badge-bg: #3D3039;
-  --color-content-state-icon-fg: #191919;
+  --color-content-state-icon-fg: #F9F3F7;
   --color-content-state-title-text: #F9F3F7;
   --color-content-state-description-text: #A8939F;
   --color-content-state-error-description-text: #B8ACB3;

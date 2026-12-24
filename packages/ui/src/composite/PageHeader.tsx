@@ -55,7 +55,7 @@ export function PageHeader({
                 </span>
               )}
               {crumb.href && i < breadcrumbs.length - 1 ? (
-                <TextLink href={crumb.href} className="text-[var(--color-app-shell-text-link)]">
+                <TextLink href={crumb.href} underline="hover" className="text-[var(--color-app-shell-text-link)]">
                   {crumb.label}
                 </TextLink>
               ) : (

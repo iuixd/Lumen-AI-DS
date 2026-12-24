@@ -773,16 +773,16 @@ export function EnterpriseLoginPage({
           <footer className="flex items-center justify-between gap-[var(--spacing-16)] border-t border-[var(--color-border-default)] px-[var(--spacing-24)] py-[var(--spacing-16)] text-[11px] font-normal leading-[16px]">
             <span className="text-[var(--color-text-muted)]">© 2026 Lumen AI, Inc.</span>
             <div className="flex items-center gap-[var(--spacing-16)]">
-              <TextLink href="#privacy" className="text-[var(--color-text-secondary)]">
+              <TextLink href="#privacy" underline="hover" className="text-[var(--color-text-secondary)]">
                 Privacy
               </TextLink>
-              <TextLink href="#terms" className="text-[var(--color-text-secondary)]">
+              <TextLink href="#terms" underline="hover" className="text-[var(--color-text-secondary)]">
                 Terms
               </TextLink>
-              <TextLink href="#security" className="text-[var(--color-text-secondary)]">
+              <TextLink href="#security" underline="hover" className="text-[var(--color-text-secondary)]">
                 Security
               </TextLink>
-              <TextLink href="#status" className="text-[var(--color-text-secondary)]">
+              <TextLink href="#status" underline="hover" className="text-[var(--color-text-secondary)]">
                 Status
               </TextLink>
             </div>

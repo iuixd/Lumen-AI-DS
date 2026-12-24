@@ -1007,6 +1007,12 @@ Rules for the baseline:
   `parameters.a11y.config.rules: [{ id, enabled: false }]` with a comment
   giving the reason. `parameters.a11y.disable` skips the story entirely and
   needs the same justification.
+- The entries that remain are known false alarms. They come from the
+  `DropdownMenu` (checkbox, radio, and long content) and `Select` (open state)
+  stories. `aria-hidden-focus` reports the trigger behind an open menu, but
+  focus stays inside the menu until it closes. `scrollable-region-focusable`
+  reports the long menu, but the arrow, Home, and End keys scroll it. Checked
+  with a keyboard in Chromium on 2026-12-24.
 - A passing scan is automated evidence only. It does not move a registry
   accessibility status to `verified`, which also needs manual testing.
 

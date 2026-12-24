@@ -22,8 +22,15 @@ import { Separator } from "./separator"
  *   every other Lumen primitive already does hover/focus transitions
  */
 
+/** True directly inside an `ItemGroup`, whose `role="list"` requires each row to be a list item. */
+const ItemGroupContext = React.createContext(false)
+
 function ItemGroup({ className, ...props }: React.ComponentProps<"div">) {
-  return <div role="list" data-slot="item-group" className={cn("group/item-group flex flex-col", className)} {...props} />
+  return (
+    <ItemGroupContext.Provider value={true}>
+      <div role="list" data-slot="item-group" className={cn("group/item-group flex flex-col", className)} {...props} />
+    </ItemGroupContext.Provider>
+  )
 }
 
 function ItemSeparator({ className, ...props }: React.ComponentProps<typeof Separator>) {
@@ -56,17 +63,28 @@ function Item({
   variant = "default",
   size = "default",
   asChild = false,
+  role,
   ...props
 }: React.ComponentProps<"div"> & VariantProps<typeof itemVariants> & { asChild?: boolean }) {
+  const inGroup = React.useContext(ItemGroupContext)
   const Comp = asChild ? Slot : "div"
-  return (
+  // A row that is itself a link or button keeps its own role, inside a list item.
+  const needsWrapper = inGroup && role !== "listitem" && (asChild || role !== undefined)
+  const item = (
     <Comp
+      {...(inGroup && !needsWrapper ? { role: "listitem" } : role ? { role } : undefined)}
       data-slot="item"
       data-variant={variant}
       data-size={size}
       className={cn(itemVariants({ variant, size, className }))}
       {...props}
     />
+  )
+  if (!inGroup) return item
+  return (
+    <ItemGroupContext.Provider value={false}>
+      {needsWrapper ? <div role="listitem">{item}</div> : item}
+    </ItemGroupContext.Provider>
   )
 }
 

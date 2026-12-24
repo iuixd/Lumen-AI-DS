@@ -8,7 +8,8 @@ import {
   CommandGroup,
   CommandInput,
   CommandItem,
-  CommandList
+  CommandList,
+  CommandSeparator
 } from "./Command";
 import * as PublicExports from "../../index";
 
@@ -133,5 +134,31 @@ describe("Command", () => {
     const group = screen.getByText("First item").closest('[cmdk-group=""]');
     expect(group).not.toBeNull();
     expect(within(group as HTMLElement).getByText("Suggestions")).toBeInTheDocument();
+  });
+
+  it("announces the empty message from a status region outside the listbox", async () => {
+    render(<BasicCommand />);
+    const status = screen.getByRole("status");
+    expect(status).toBeEmptyDOMElement();
+    await userEvent.type(screen.getByPlaceholderText("Search..."), "nonexistent query");
+    expect(status).toHaveTextContent("No results found.");
+    expect(screen.getByRole("listbox")).not.toContainElement(status);
+  });
+
+  it("hides separators from assistive technology, and removes them while searching", async () => {
+    const { container } = render(
+      <Command>
+        <CommandInput placeholder="Search..." />
+        <CommandList>
+          <CommandItem>First item</CommandItem>
+          <CommandSeparator />
+          <CommandItem>Second item</CommandItem>
+        </CommandList>
+      </Command>
+    );
+    expect(container.querySelector("[cmdk-separator]")).toHaveAttribute("aria-hidden", "true");
+    expect(screen.queryByRole("separator")).not.toBeInTheDocument();
+    await userEvent.type(screen.getByPlaceholderText("Search..."), "item");
+    expect(container.querySelector("[cmdk-separator]")).not.toBeInTheDocument();
   });
 });

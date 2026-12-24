@@ -1,7 +1,15 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "./Resizable";
 import * as PublicExports from "../../index";
+
+/** jsdom has no layout, so give every element content taller than itself. */
+function mockOverflow() {
+  vi.spyOn(Element.prototype, "scrollHeight", "get").mockReturnValue(500);
+  vi.spyOn(Element.prototype, "clientHeight", "get").mockReturnValue(100);
+}
+
+afterEach(() => vi.restoreAllMocks());
 
 describe("Resizable", () => {
   it("is exported from @lumen/ui's public entry point", () => {
@@ -87,5 +95,20 @@ describe("Resizable", () => {
       </ResizablePanelGroup>
     );
     expect(container.querySelector("svg")).toBeInTheDocument();
+  });
+
+  it("makes an overflowing panel a named Tab stop", () => {
+    mockOverflow();
+    render(
+      <ResizablePanelGroup>
+        <ResizablePanel aria-label="Notes">Long text</ResizablePanel>
+        <ResizableHandle />
+        <ResizablePanel aria-label="Actions">
+          <button type="button">Save</button>
+        </ResizablePanel>
+      </ResizablePanelGroup>
+    );
+    expect(screen.getByRole("group", { name: "Notes" })).toHaveAttribute("tabindex", "0");
+    expect(screen.getByRole("group", { name: "Actions" })).not.toHaveAttribute("tabindex");
   });
 });

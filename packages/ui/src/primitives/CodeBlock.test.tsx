@@ -115,4 +115,12 @@ describe("CodeBlock", () => {
       SHIKI_TIMEOUT + 5000
     );
   });
+
+  it("names the scroll container and makes it a Tab stop when the code overflows", () => {
+    vi.spyOn(Element.prototype, "scrollWidth", "get").mockReturnValue(500);
+    vi.spyOn(Element.prototype, "clientWidth", "get").mockReturnValue(100);
+    render(<CodeBlock code="SELECT 1;" filename="report.sql" />);
+    expect(screen.getByRole("group", { name: "report.sql code" })).toHaveAttribute("tabindex", "0");
+    vi.restoreAllMocks();
+  });
 });
