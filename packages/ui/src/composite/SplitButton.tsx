@@ -41,6 +41,10 @@ import { ChevronDownIcon } from "../icons/generated";
  * separate state per half), and CSS :hover/:active naturally apply to an
  * ancestor while a descendant is hovered/pressed, so a single shared visual
  * state is both what's spec'd and what plain CSS produces for free.
+ *
+ * Fills and text bind Button's tokens and `background.default`, not
+ * `brand.default` and `neutral-white`: the values are the same in the light
+ * theme, but in the dark theme the old pairs were pink on white (3.39:1).
  */
 const containerVariants = cva(
   // `has-[:focus-visible]:` rather than `focus-within:` deliberately — the
@@ -53,13 +57,13 @@ const containerVariants = cva(
     variants: {
       variant: {
         primary:
-          "bg-[var(--color-brand-default)] text-neutral-white hover:bg-[var(--color-brand-hover)] active:bg-[var(--color-brand-pressed)] aria-disabled:bg-[var(--color-button-disabled-background)] aria-disabled:text-[var(--color-button-disabled-text)]",
+          "bg-[var(--color-button-primary-bg)] text-[var(--color-button-primary-on-action)] hover:bg-[var(--color-button-primary-hover-bg)] active:bg-[var(--color-brand-pressed)] active:text-[var(--color-text-inverse)] aria-disabled:bg-[var(--color-button-disabled-background)] aria-disabled:text-[var(--color-button-disabled-text)]",
         raised:
-          "bg-[var(--color-brand-default)] text-neutral-white [box-shadow:var(--shadow-button-default)] hover:bg-[var(--color-brand-hover)] hover:[box-shadow:var(--shadow-button-hover)] active:bg-[var(--color-brand-pressed)] active:[box-shadow:var(--shadow-button-active)] aria-disabled:bg-[var(--color-button-disabled-background)] aria-disabled:text-[var(--color-button-disabled-text)] aria-disabled:[box-shadow:var(--shadow-button-disabled)]",
+          "bg-[var(--color-button-primary-bg)] text-[var(--color-button-primary-on-action)] [box-shadow:var(--shadow-button-default)] hover:bg-[var(--color-button-primary-hover-bg)] hover:[box-shadow:var(--shadow-button-hover)] active:bg-[var(--color-brand-pressed)] active:text-[var(--color-text-inverse)] active:[box-shadow:var(--shadow-button-active)] aria-disabled:bg-[var(--color-button-disabled-background)] aria-disabled:text-[var(--color-button-disabled-text)] aria-disabled:[box-shadow:var(--shadow-button-disabled)]",
         secondary:
-          "border-[1.5px] border-[var(--color-brand-border)] bg-neutral-white text-[var(--color-brand-default)] hover:border-[var(--color-brand-default)] hover:bg-[var(--color-brand-subtle)] active:border-[var(--color-brand-default)] active:bg-[var(--color-brand-subtle-pressed)] aria-disabled:border aria-disabled:border-[var(--color-button-disabled-border)] aria-disabled:bg-[var(--color-button-disabled-background)] aria-disabled:text-[var(--color-button-disabled-text)]",
+          "border-[1.5px] border-[var(--color-brand-border)] bg-[var(--color-background-default)] text-[var(--color-button-secondary-on-action)] hover:border-[var(--color-brand-default)] hover:bg-[var(--color-brand-subtle)] active:border-[var(--color-brand-default)] active:bg-[var(--color-brand-subtle-pressed)] aria-disabled:border aria-disabled:border-[var(--color-button-disabled-border)] aria-disabled:bg-[var(--color-button-disabled-background)] aria-disabled:text-[var(--color-button-disabled-text)]",
         outline:
-          "border-[1.5px] border-[var(--color-brand-border-strong)] bg-neutral-white text-[var(--color-brand-default)] hover:border-[var(--color-brand-default)] hover:bg-[var(--color-brand-subtle)] active:border-[var(--color-brand-default)] active:bg-[var(--color-brand-subtle-pressed)] aria-disabled:border aria-disabled:border-[var(--color-button-disabled-border)] aria-disabled:bg-[var(--color-button-disabled-background)] aria-disabled:text-[var(--color-button-disabled-text)]"
+          "border-[1.5px] border-[var(--color-brand-border-strong)] bg-[var(--color-background-default)] text-[var(--color-button-secondary-on-action)] hover:border-[var(--color-brand-default)] hover:bg-[var(--color-brand-subtle)] active:border-[var(--color-brand-default)] active:bg-[var(--color-brand-subtle-pressed)] aria-disabled:border aria-disabled:border-[var(--color-button-disabled-border)] aria-disabled:bg-[var(--color-button-disabled-background)] aria-disabled:text-[var(--color-button-disabled-text)]"
       },
       size: {
         sm: "h-[var(--spacing-36)] text-button-sm",

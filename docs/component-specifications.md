@@ -1990,9 +1990,12 @@ Use short, scannable filter-category labels (e.g. "Status", "Owner").
 
 ```text
 Color/Brand/Border-Strong  (new, primary.200 — unselected border)
-Color/Brand/Default        (selected fill/border)
+Color/Brand/Default        (unselected text)
 Color/Brand/Subtle         (unselected hover fill/border)
-Color/Brand/Hover          (selected hover fill/border)
+color.button.primary-bg, .primary-hover-bg, .primary-on-action
+                           (selected fill/border, hover, text)
+color.chip.disabled-bg, .disabled-border, .disabled-on-action
+                           (dark values not in Figma yet)
 Radius/Full
 Spacing/36 (height), Spacing/12, Spacing/16, Spacing/6 (gap)
 ```
@@ -2137,6 +2140,9 @@ Use short option labels (e.g. "Small", "Medium", "Large").
 
 Same token set as Filter Chip (see §44) — Choice Chip's Default/Selected
 instances bind identical variable names.
+
+Unselected `tone="subtle"` uses `color.chip.subtle-*` (`bg`, `border`,
+`on-action`, `hover-bg`, `hover-border`). Its dark values are not in Figma yet.
 
 ## Accessibility
 

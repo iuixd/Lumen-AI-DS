@@ -72,6 +72,31 @@ describe("CodeBlock", () => {
     SHIKI_TIMEOUT + 5000
   );
 
+  it(
+    "applies Shiki's dark colors in the dark theme",
+    async () => {
+      const { container } = render(<CodeBlock code="SELECT 1;" language="sql" />);
+      await waitFor(() => expect(container.querySelector(".lm-code-block .shiki .line span")).not.toBeNull(), {
+        timeout: SHIKI_TIMEOUT
+      });
+      const token = container.querySelector<HTMLElement>(".lm-code-block .shiki .line span")!;
+      expect(token.style.getPropertyValue("--shiki-dark")).not.toBe("");
+
+      const styles = document.getElementById("lm-code-block-styles") as HTMLStyleElement;
+      const darkRule = [...styles.sheet!.cssRules].find(
+        (rule): rule is CSSStyleRule =>
+          rule instanceof CSSStyleRule && rule.style.color === "var(--shiki-dark, inherit)"
+      );
+      expect(darkRule).toBeDefined();
+      expect(darkRule!.style.getPropertyPriority("color")).toBe("important");
+      document.documentElement.setAttribute("data-theme", "dark");
+      expect(token.matches(darkRule!.selectorText)).toBe(true);
+      document.documentElement.removeAttribute("data-theme");
+      expect(token.matches(darkRule!.selectorText)).toBe(false);
+    },
+    SHIKI_TIMEOUT + 5000
+  );
+
   describe("Copy action", () => {
     afterEach(() => {
       vi.restoreAllMocks();

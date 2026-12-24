@@ -432,6 +432,25 @@ Use the following headings for every release:
 
 ### Fixed
 
+- Fixed chips that kept light colors in the dark theme.
+  - Source: direct user-approved change on 2026-12-24. Light values are the existing ones (Figma nodes `581:409`, `581:485`, `969:5287`); the dark values are not in Figma yet.
+  - Previous: disabled `ChoiceChip` and `FilterChip`, and unselected `ChoiceChip` with `tone="subtle"`, used fixed neutral primitives, so they stayed light gray or white in the dark theme.
+  - Current: eight new `chip.*` semantic tokens. Dark disabled: `#191919` background, `#4C4C4C` border, `#7F7F7F` text (the dark Button values). Dark subtle: transparent background, `#5E5E5E` border, `#BFBFBF` text; hover `#393939` background, `#7F7F7F` border.
+  - Affects: `packages/tokens/src/semantic/color.json` and `dist/`, `packages/ui/src/primitives/{ChoiceChip,FilterChip}{,.test}.tsx`, and the generated registries.
+  - Light theme: unchanged.
+  - Drift: Figma needs matching `chip/*` variables with Light and Dark values.
+  - Changeset: `.changeset/chip-dark-theme.md` (`@lumen/tokens` minor, `@lumen/ui` patch).
+
+- Fixed text that failed WCAG 2 AA contrast in the dark theme.
+  - Source: direct user-approved fix on 2026-12-24, after a contrast audit of the 115 `color-contrast` entries in the axe baseline; not a Figma-sourced change.
+  - Previous: `CodeBlock` never applied Shiki's dark colors (1.03:1). The adaptive authentication panel in `EnterpriseLoginPage` and the `SplitButton` secondary and outline variants kept a light background. Primary `SplitButton`, selected `ChoiceChip` and `FilterChip`, and selected `Calendar` days put text on `brand.default`, which is light pink in the dark theme. Error text used the destructive button background.
+  - Current: `dark.text.muted` `neutral.400`→`neutral.200` and `dark.text.link` `primary.300`→`primary.200`. `CodeBlock` applies `--shiki-dark` under `[data-theme="dark"]`, with `orange.900` behind highlighted lines. `SplitButton`, the chips, and `Calendar` bind Button's tokens. Pressed primary `SplitButton` text uses `text.inverse`, because `brand.pressed` is near-white in the dark theme. Error text in `Alert`, `Form`, and `KPICard` uses `text.danger`.
+  - Affects: `packages/tokens/src/semantic/color.json` and `dist/`, `packages/ui/src/{composite/SplitButton,primitives/{ChoiceChip,FilterChip,CodeBlock,KPICard},components/internal/{alert,calendar,form}}.tsx`, `packages/patterns/src/EnterpriseLoginPage.tsx`, `packages/storybook/a11y-baseline.json`, and the generated registries and conformance report.
+  - Light theme: unchanged, except the login panel background (`#EDF0F1`→`#EFEFEF`).
+  - Validation: `pnpm test:a11y` on 291 stories in both themes: `color-contrast` entries 115→37, no new or larger entries.
+  - Drift: Figma needs the two new dark text values. The other 37 entries mostly use Figma-sourced colors and await a design decision.
+  - Changeset: `.changeset/dark-contrast.md` (`@lumen/tokens`, `@lumen/ui`, and `@lumen/patterns` patch).
+
 - Fixed keyboard focus that was lost after closing overlays and toasts, and toasts that closed while in use.
   - Source: direct user-approved fix on 2026-12-24, after a keyboard check of the 1.1.0 Storybook; not a Figma-sourced change.
   - Previous: `Dialog`, `Modal`, `Sheet`, and `CommandDialog` dropped focus on `<body>` when opened from app state, because Radix returns focus only to a registered trigger. A toast's countdown restarted when the pointer left it, even while its close button had focus, and closing a toast lost focus. Each toast was inserted with its own `role="status"`, which screen readers can miss.

@@ -58,4 +58,12 @@ describe("FilterChip", () => {
     className = screen.getByRole("button", { name: "Status" }).className;
     expect(className).toMatch(/\bpx-\[var\(--spacing-12\)\]/);
   });
+
+  it("uses theme-aware chip tokens when disabled", () => {
+    render(<FilterChip disabled>Status</FilterChip>);
+    const { className } = screen.getByRole("button", { name: "Status" });
+    expect(className).toContain("aria-disabled:bg-[var(--color-chip-disabled-bg)]");
+    expect(className).toContain("aria-disabled:border-[var(--color-chip-disabled-border)]");
+    expect(className).toContain("aria-disabled:text-[var(--color-chip-disabled-on-action)]");
+  });
 });

@@ -79,6 +79,10 @@ import { FileCodeIcon } from "../icons/generated/FileCodeIcon";
  *   type beyond the two Figma had evidenced (see this file's prior
  *   history) — full syntax-color token coverage was never actually
  *   achieved before this rewrite either.
+ *   Shiki writes the light color inline and the dark one as `--shiki-dark`;
+ *   the injected stylesheet applies the latter under `[data-theme="dark"]`
+ *   (`!important`, to win over the inline color). Highlighted lines use a
+ *   darker amber there, so every token color stays above 4.5:1.
  * - `language` is now Shiki's own `BundledLanguage` type (previously
  *   Prism's `Language`) — both use compatible identifiers for every
  *   language this repo's one real consumer (`AIResponseCard`) passes
@@ -87,6 +91,8 @@ import { FileCodeIcon } from "../icons/generated/FileCodeIcon";
 
 const CODE_BLOCK_STYLES_ID = "lm-code-block-styles";
 const CODE_BLOCK_STYLES = `
+[data-theme="dark"] .lm-code-block .shiki,
+[data-theme="dark"] .lm-code-block .shiki span { color: var(--shiki-dark, inherit) !important; }
 .lm-code-block-line-numbers code { counter-reset: line; counter-increment: line 0; }
 .lm-code-block-line-numbers .line::before {
   content: counter(line);
@@ -108,6 +114,7 @@ const CODE_BLOCK_STYLES = `
   margin: 0 -1rem;
   padding: 0 1rem;
 }
+[data-theme="dark"] .lm-code-block-highlight-lines .line-highlighted { background-color: var(--color-orange-900); }
 `;
 
 function injectCodeBlockStyles() {
@@ -204,7 +211,7 @@ function CodeRenderer({
         <div
           dangerouslySetInnerHTML={{ __html: html }}
           className={cn(
-            "text-sm [&>pre]:p-4 [&_.line]:leading-[1.7]",
+            "lm-code-block text-sm [&>pre]:p-4 [&_.line]:leading-[1.7]",
             showLineNumbers && "lm-code-block-line-numbers",
             highlightLines?.length && "lm-code-block-highlight-lines"
           )}

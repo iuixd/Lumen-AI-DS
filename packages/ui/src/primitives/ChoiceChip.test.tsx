@@ -74,4 +74,20 @@ describe("ChoiceChip", () => {
     chip = screen.getByRole("button", { name: "Summarize" });
     expect(chip.querySelectorAll("svg")).toHaveLength(2);
   });
+
+  it("uses theme-aware chip tokens when disabled", () => {
+    render(<ChoiceChip disabled>Status</ChoiceChip>);
+    const { className } = screen.getByRole("button", { name: "Status" });
+    expect(className).toContain("aria-disabled:bg-[var(--color-chip-disabled-bg)]");
+    expect(className).toContain("aria-disabled:border-[var(--color-chip-disabled-border)]");
+    expect(className).toContain("aria-disabled:text-[var(--color-chip-disabled-on-action)]");
+  });
+
+  it("uses theme-aware chip tokens when unselected with tone=\"subtle\"", () => {
+    render(<ChoiceChip tone="subtle">Summarize</ChoiceChip>);
+    const { className } = screen.getByRole("button", { name: "Summarize" });
+    expect(className).toContain("bg-[var(--color-chip-subtle-bg)]");
+    expect(className).toContain("text-[var(--color-chip-subtle-on-action)]");
+    expect(className).toContain("border-[var(--color-chip-subtle-border)]");
+  });
 });
