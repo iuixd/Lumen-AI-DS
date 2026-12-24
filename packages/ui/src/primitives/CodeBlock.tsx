@@ -1,6 +1,7 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { codeToHtml, type BundledLanguage } from "shiki";
 import { cn } from "../lib/cn";
+import { scrollFocusClassName, useScrollFocus } from "../lib/useScrollFocus";
 import { Button } from "../components/button/Button";
 import { CheckIcon } from "../icons/generated/CheckIcon";
 import { CopyIcon } from "../icons/generated/CopyIcon";
@@ -178,6 +179,8 @@ function CopyButton({ code }: { code: string }) {
 
 interface CodeRendererProps {
   code: string;
+  /** Names the scroll container. */
+  label: string;
   language: string;
   showLineNumbers: boolean;
   scrollable: boolean;
@@ -188,6 +191,7 @@ interface CodeRendererProps {
 
 function CodeRenderer({
   code,
+  label,
   language,
   showLineNumbers,
   scrollable,
@@ -196,6 +200,8 @@ function CodeRenderer({
   bodyClassName
 }: CodeRendererProps) {
   const [html, setHtml] = useState<string | null>(null);
+  const scrollerRef = useRef<HTMLDivElement>(null);
+  const needsFocus = useScrollFocus(scrollerRef);
 
   useEffect(() => {
     injectCodeBlockStyles();
@@ -204,7 +210,17 @@ function CodeRenderer({
 
   return (
     <div
-      className={cn("overflow-x-auto", scrollable && "overflow-y-auto", bodyClassName ?? "bg-background")}
+      ref={scrollerRef}
+      role="group"
+      aria-label={label}
+      // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- keyboard users must be able to scroll it
+      tabIndex={needsFocus ? 0 : undefined}
+      className={cn(
+        "overflow-x-auto",
+        scrollFocusClassName,
+        scrollable && "overflow-y-auto",
+        bodyClassName ?? "bg-background"
+      )}
       style={scrollable ? { maxHeight: `${maxHeight}px` } : undefined}
     >
       {html ? (
@@ -269,6 +285,7 @@ export function CodeBlock({
       </div>
       <CodeRenderer
         code={code}
+        label={`${filename ?? language} code`}
         language={language}
         showLineNumbers={showLineNumbers}
         scrollable={scrollable}

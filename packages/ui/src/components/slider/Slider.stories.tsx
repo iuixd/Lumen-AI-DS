@@ -13,7 +13,7 @@ const meta = {
       }
     }
   },
-  args: { defaultValue: [50], max: 100, step: 1 }
+  args: { defaultValue: [50], max: 100, step: 1, "aria-label": "Volume" }
 } satisfies Meta<typeof Slider>;
 
 export default meta;
@@ -29,7 +29,7 @@ export const Disabled: Story = {
 };
 
 export const Range: Story = {
-  args: { defaultValue: [25, 75] },
+  args: { defaultValue: [25, 75], "aria-label": "Price range", thumbLabels: ["Lowest price", "Highest price"] },
   render: (args) => <Slider {...args} className="w-[300px]" />
 };
 

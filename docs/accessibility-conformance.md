@@ -17,8 +17,8 @@ Lumen targets **WCAG 2.2 Level AA**. This report publishes the evidence behind e
 | Evidence | Components |
 | --- | --- |
 | Conformance verified | 0 of 80 |
-| Automated scan clean | 70 |
-| Automated scan with known violations | 9 |
+| Automated scan clean | 77 |
+| Automated scan with known violations | 2 |
 | No story scanned | 1 |
 | Components with manual runs recorded | 0 (0 runs) |
 
@@ -45,9 +45,9 @@ Lumen targets **WCAG 2.2 Level AA**. This report publishes the evidence behind e
 | Chart | Clean (3 stories) | Not tested | Not tested | Not tested | documented |
 | Checkbox | Clean (6 stories) | Not tested | Not tested | Not tested | documented |
 | ChoiceChip | Clean (4 stories) | Not tested | Not tested | Not tested | documented |
-| CodeBlock | `scrollable-region-focusable` (light, dark; 1 story) | Not tested | Not tested | Not tested | documented |
+| CodeBlock | Clean (7 stories) | Not tested | Not tested | Not tested | documented |
 | Collapsible | Clean (2 stories) | Not tested | Not tested | Not tested | documented |
-| Command | `aria-required-children` (light, dark; 2 stories) | Not tested | Not tested | Not tested | documented |
+| Command | Clean (7 stories) | Not tested | Not tested | Not tested | documented |
 | Container | Clean (1 stories) | Not tested | Not tested | Not tested | documented |
 | ContentState | Clean (9 stories) | Not tested | Not tested | Not tested | documented |
 | ContextMenu | Clean (1 stories) | Not tested | Not tested | Not tested | documented |
@@ -71,7 +71,7 @@ Lumen targets **WCAG 2.2 Level AA**. This report publishes the evidence behind e
 | Input | Clean (6 stories) | Not tested | Not tested | Not tested | documented |
 | InputGroup | Clean (6 stories) | Not tested | Not tested | Not tested | documented |
 | InputOTP | Clean (3 stories) | Not tested | Not tested | Not tested | documented |
-| Item | `aria-required-children` (light, dark; 1 story) | Not tested | Not tested | Not tested | documented |
+| Item | Clean (4 stories) | Not tested | Not tested | Not tested | documented |
 | Kbd | Clean (3 stories) | Not tested | Not tested | Not tested | documented |
 | KPICard | Clean (3 stories) | Not tested | Not tested | Not tested | documented |
 | Label | Clean (3 stories) | Not tested | Not tested | Not tested | documented |
@@ -85,22 +85,22 @@ Lumen targets **WCAG 2.2 Level AA**. This report publishes the evidence behind e
 | Progress | Clean (4 stories) | Not tested | Not tested | Not tested | documented |
 | Radio | Clean (3 stories) | Not tested | Not tested | Not tested | documented |
 | RadioGroup | Clean (1 stories) | Not tested | Not tested | Not tested | documented |
-| Resizable | `scrollable-region-focusable` (light, dark; 1 story) | Not tested | Not tested | Not tested | documented |
-| ScrollArea | `scrollable-region-focusable` (light, dark; 2 stories) | Not tested | Not tested | Not tested | documented |
+| Resizable | Clean (4 stories) | Not tested | Not tested | Not tested | documented |
+| ScrollArea | Clean (3 stories) | Not tested | Not tested | Not tested | documented |
 | SegmentedControl | Clean (5 stories) | Not tested | Not tested | Not tested | documented |
 | Select | `aria-hidden-focus` (light, dark; 1 story) | Not tested | Not tested | Not tested | documented |
 | Separator | Clean (2 stories) | Not tested | Not tested | Not tested | documented |
 | Sheet | Clean (4 stories) | Not tested | Not tested | Not tested | documented |
 | SideNav | Clean (5 stories) | Not tested | Not tested | Not tested | documented |
 | Skeleton | Clean (2 stories) | Not tested | Not tested | Not tested | documented |
-| Slider | `aria-input-field-name` (light, dark; 3 stories) | Not tested | Not tested | Not tested | documented |
+| Slider | Clean (4 stories) | Not tested | Not tested | Not tested | documented |
 | SplitButton | Clean (8 stories) | Not tested | Not tested | Not tested | documented |
 | Stack | Clean (2 stories) | Not tested | Not tested | Not tested | documented |
 | Switch | Clean (3 stories) | Not tested | Not tested | Not tested | documented |
 | Table | Clean (3 stories) | Not tested | Not tested | Not tested | documented |
 | Tabs | Clean (1 stories) | Not tested | Not tested | Not tested | documented |
 | Textarea | Clean (4 stories) | Not tested | Not tested | Not tested | documented |
-| TextLink | `link-in-text-block` (light, dark; 1 story) | Not tested | Not tested | Not tested | documented |
+| TextLink | Clean (3 stories) | Not tested | Not tested | Not tested | documented |
 | ThemeToggle | Clean (3 stories) | Not tested | Not tested | Not tested | documented |
 | Toast | Clean (5 stories) | Not tested | Not tested | Not tested | documented |
 | Toggle | Clean (5 stories) | Not tested | Not tested | Not tested | documented |
@@ -111,11 +111,7 @@ Lumen targets **WCAG 2.2 Level AA**. This report publishes the evidence behind e
 
 Patterns and foundation pages are scanned too. Their known violations:
 
-| Story group | Rules |
-| --- | --- |
-| `patterns-authform` | `link-in-text-block` (dark) |
-| `patterns-dataextractiononboardingpage` | `link-in-text-block` (light, dark) |
-| `patterns-enterpriseloginpage` | `link-in-text-block` (light, dark) |
+None.
 
 ## Manual test protocol 1.0
 

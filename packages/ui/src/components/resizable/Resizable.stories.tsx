@@ -49,11 +49,11 @@ export const WithHandleGrip: Story = {
 export const Vertical: Story = {
   render: () => (
     <ResizablePanelGroup direction="vertical" className="h-64 max-w-md rounded-md border">
-      <ResizablePanel defaultSize={25}>
+      <ResizablePanel aria-label="Header" defaultSize={25}>
         <div className="flex h-full items-center justify-center p-6">Header</div>
       </ResizablePanel>
       <ResizableHandle withHandle />
-      <ResizablePanel defaultSize={75}>
+      <ResizablePanel aria-label="Content" defaultSize={75}>
         <div className="flex h-full items-center justify-center p-6">Content</div>
       </ResizablePanel>
     </ResizablePanelGroup>

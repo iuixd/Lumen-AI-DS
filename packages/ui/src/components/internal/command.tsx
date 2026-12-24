@@ -1,8 +1,9 @@
 "use client"
 
 import * as React from "react"
+import { createPortal } from "react-dom"
 import { type DialogProps } from "@radix-ui/react-dialog"
-import { Command as CommandPrimitive } from "cmdk"
+import { Command as CommandPrimitive, useCommandState } from "cmdk"
 import { SearchIcon } from "../../icons/generated/SearchIcon"
 
 import { cn } from "../../lib/cn"
@@ -25,7 +26,17 @@ import { Dialog, DialogContent } from "./dialog"
  *   matching `DropdownMenuItem`/`ContextMenuItem`'s own convention
  * - `CommandGroup`'s heading `text-xs` and `CommandShortcut`'s `text-xs`
  *   replaced with `label-sm`, matching `DropdownMenuShortcut`'s convention
+ *
+ * Accessibility changes: a listbox may only contain options and groups, but
+ * cmdk puts the empty message and separators inside it.
+ * - `CommandEmpty` renders into a status region that `CommandList` keeps
+ *   right after the listbox, so screen readers announce the message
+ * - `CommandSeparator` is decorative and hidden from screen readers (cmdk's
+ *   own always sets `role="separator"`)
  */
+
+/** The status region of the enclosing `CommandList`; `undefined` outside one. */
+const CommandStatusContext = React.createContext<HTMLElement | null | undefined>(undefined)
 
 const Command = React.forwardRef<
   React.ElementRef<typeof CommandPrimitive>,
@@ -76,26 +87,37 @@ CommandInput.displayName = CommandPrimitive.Input.displayName
 const CommandList = React.forwardRef<
   React.ElementRef<typeof CommandPrimitive.List>,
   React.ComponentPropsWithoutRef<typeof CommandPrimitive.List>
->(({ className, ...props }, ref) => (
-  <CommandPrimitive.List
-    ref={ref}
-    className={cn("max-h-[300px] overflow-y-auto overflow-x-hidden", className)}
-    {...props}
-  />
-))
+>(({ className, ...props }, ref) => {
+  const [status, setStatus] = React.useState<HTMLElement | null>(null)
+  return (
+    <CommandStatusContext.Provider value={status}>
+      <CommandPrimitive.List
+        ref={ref}
+        className={cn("max-h-[300px] overflow-y-auto overflow-x-hidden", className)}
+        {...props}
+      />
+      <div ref={setStatus} role="status" />
+    </CommandStatusContext.Provider>
+  )
+})
 
 CommandList.displayName = CommandPrimitive.List.displayName
 
 const CommandEmpty = React.forwardRef<
   React.ElementRef<typeof CommandPrimitive.Empty>,
   React.ComponentPropsWithoutRef<typeof CommandPrimitive.Empty>
->((props, ref) => (
-  <CommandPrimitive.Empty
-    ref={ref}
-    className="py-6 text-center text-body-sm"
-    {...props}
-  />
-))
+>((props, ref) => {
+  const status = React.useContext(CommandStatusContext)
+  const message = (
+    <CommandPrimitive.Empty
+      ref={ref}
+      className="py-6 text-center text-body-sm"
+      {...props}
+    />
+  )
+  if (status === undefined) return message
+  return status && createPortal(message, status)
+})
 
 CommandEmpty.displayName = CommandPrimitive.Empty.displayName
 
@@ -118,13 +140,20 @@ CommandGroup.displayName = CommandPrimitive.Group.displayName
 const CommandSeparator = React.forwardRef<
   React.ElementRef<typeof CommandPrimitive.Separator>,
   React.ComponentPropsWithoutRef<typeof CommandPrimitive.Separator>
->(({ className, ...props }, ref) => (
-  <CommandPrimitive.Separator
-    ref={ref}
-    className={cn("-mx-1 h-px bg-border", className)}
-    {...props}
-  />
-))
+>(({ className, alwaysRender = false, ...props }, ref) => {
+  const isSearching = useCommandState((state) => Boolean(state.search))
+  // Same as cmdk: filtering reorders the groups, so separators go away.
+  if (isSearching && !alwaysRender) return null
+  return (
+    <div
+      ref={ref}
+      cmdk-separator=""
+      aria-hidden="true"
+      className={cn("-mx-1 h-px bg-border", className)}
+      {...props}
+    />
+  )
+})
 CommandSeparator.displayName = CommandPrimitive.Separator.displayName
 
 const CommandItem = React.forwardRef<

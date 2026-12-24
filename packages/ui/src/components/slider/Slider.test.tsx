@@ -30,4 +30,26 @@ describe("Slider", () => {
     render(<Slider defaultValue={[50]} disabled />);
     expect(screen.getByRole("slider")).toHaveAttribute("data-disabled");
   });
+
+  it("names its thumb from aria-label or aria-labelledby", () => {
+    const { rerender } = render(<Slider defaultValue={[50]} aria-label="Volume" />);
+    expect(screen.getByRole("slider", { name: "Volume" })).toBeInTheDocument();
+    rerender(
+      <>
+        <span id="brightness">Brightness</span>
+        <Slider defaultValue={[50]} aria-labelledby="brightness" />
+      </>
+    );
+    expect(screen.getByRole("slider", { name: "Brightness" })).toBeInTheDocument();
+  });
+
+  it("names a range slider as a group and each thumb on its own", () => {
+    const { rerender } = render(<Slider defaultValue={[25, 75]} aria-label="Price" />);
+    expect(screen.getByRole("group", { name: "Price" })).toBeInTheDocument();
+    expect(screen.getByRole("slider", { name: "Minimum" })).toBeInTheDocument();
+    expect(screen.getByRole("slider", { name: "Maximum" })).toBeInTheDocument();
+    rerender(<Slider defaultValue={[25, 75]} aria-label="Price" thumbLabels={["Lowest", "Highest"]} />);
+    expect(screen.getByRole("slider", { name: "Lowest" })).toBeInTheDocument();
+    expect(screen.getByRole("slider", { name: "Highest" })).toBeInTheDocument();
+  });
 });

@@ -432,6 +432,16 @@ Use the following headings for every release:
 
 ### Fixed
 
+- Fixed the remaining non-contrast accessibility violations found by the automated scan, plus two low-contrast colors it does not check.
+  - Source: direct user-approved accessibility fix on 2026-12-24, after an audit of the 44 remaining known violations. Not a Figma-sourced change; Figma still needs the link underline and both colors.
+  - Previous: `TextLink` showed its underline only on hover. A name given to `Slider` never reached its thumb. Overflowing `ScrollArea`, `ResizablePanel`, and `CodeBlock` content relied on the browser to make it keyboard-scrollable. `Command` put its empty message and separators inside the listbox. `ItemGroup` was a list without list items.
+  - Current: `TextLink` is underlined by default, with `underline="hover"` for breadcrumbs and the `EnterpriseLoginPage` footer links. `Slider` names its thumb, and range sliders accept `thumbLabels`. The three scroll containers become a Tab stop with a visible focus indicator when their content overflows and holds nothing focusable (`lib/useScrollFocus.ts`). `CommandEmpty` renders in a status region after the listbox, and `CommandSeparator` is hidden from screen readers. Grouped `Item` rows are list items.
+  - Current tokens: light `input.primary-placeholder-text` `#7F7F7F`→`#626B6E` (4.00:1→5.46:1 on white); dark `content-state.icon-fg` `#191919`→`#F9F3F7` (1.41:1→11.42:1 on its badge).
+  - Affects: `packages/tokens/src/semantic/color.json`, `packages/ui/src/lib/useScrollFocus.ts` (new), `packages/ui/src/components/internal/{command,item,resizable,scroll-area,slider}.tsx`, `packages/ui/src/primitives/{CodeBlock,TextLink}.tsx`, `packages/ui/src/composite/PageHeader.tsx`, `packages/patterns/src/EnterpriseLoginPage.tsx`, their stories and tests, `packages/storybook/a11y-baseline.json`, generated registries and reports, and `docs/{accessibility,changelog}.md`.
+  - Migration: links that are not inside text need `underline="hover"` to keep their previous look. A `CommandEmpty` message now sits after the `CommandList` element instead of inside it.
+  - Validation: known violations drop from 44 to 10, all confirmed false alarms (see `docs/accessibility.md`). Not tested with NVDA, VoiceOver, or Safari.
+  - Changeset: `.changeset/keyboard-screen-reader-gaps.md` (`@lumen/ui` minor, `@lumen/tokens` and `@lumen/patterns` patch).
+
 - Fixed the remaining text that failed WCAG 2 AA contrast in the automated scan.
   - Source: direct user-approved change on 2026-12-24. Most previous values were Figma-sourced, so code is ahead of Figma here.
   - Previous: small text used the bright `status.*` colors, `#838F92` tertiary gray, or fixed `#bfbfbf`, at 1.83:1 to 4.19:1.

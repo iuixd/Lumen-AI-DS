@@ -4611,7 +4611,7 @@
       "category": "color",
       "values": {
         "light": "#262626",
-        "dark": "#191919"
+        "dark": "#F9F3F7"
       },
       "tailwind": [
         {
@@ -5885,7 +5885,7 @@
       "cssVariable": "--color-input-primary-placeholder-text",
       "category": "color",
       "values": {
-        "light": "#7F7F7F",
+        "light": "#626B6E",
         "dark": "#A8939F"
       },
       "tailwind": [

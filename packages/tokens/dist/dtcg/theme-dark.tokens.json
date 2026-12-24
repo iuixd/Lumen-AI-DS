@@ -1876,7 +1876,7 @@
       },
       "icon-fg": {
         "$type": "color",
-        "$value": "{color.neutral.900}",
+        "$value": "{color.nightshade.50}",
         "$extensions": {
           "com.lumen": {
             "cssVariable": "--color-content-state-icon-fg"

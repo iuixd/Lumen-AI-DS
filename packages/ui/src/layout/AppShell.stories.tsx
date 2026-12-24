@@ -408,11 +408,11 @@ function TabletContent() {
     <div className="hidden h-full flex-col gap-[var(--spacing-24)] p-[var(--spacing-32)] tablet:flex desktop:hidden">
       <div className="flex flex-col gap-[var(--spacing-16)] pb-[var(--spacing-20)]">
         <div className="flex gap-[var(--spacing-6)] text-app-breadcrumb text-[var(--color-app-shell-text-secondary)]">
-          <TextLink href="#workspace" className="text-[var(--color-app-shell-text-link)]">
+          <TextLink href="#workspace" underline="hover" className="text-[var(--color-app-shell-text-link)]">
             Workspace
           </TextLink>
           <span>›</span>
-          <TextLink href="#projects" className="text-[var(--color-app-shell-text-link)]">
+          <TextLink href="#projects" underline="hover" className="text-[var(--color-app-shell-text-link)]">
             Projects
           </TextLink>
           <span>›</span>

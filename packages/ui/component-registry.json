@@ -5677,7 +5677,7 @@
         "references": [
           {
             "path": "packages/storybook/a11y-baseline.json",
-            "status": "documented"
+            "status": "verified"
           }
         ]
       },
@@ -6474,7 +6474,7 @@
         "references": [
           {
             "path": "packages/storybook/a11y-baseline.json",
-            "status": "documented"
+            "status": "verified"
           }
         ]
       },
@@ -7196,7 +7196,7 @@
                 },
                 {
                   "name": "sticky",
-                  "type": "\"partial\" | \"always\"",
+                  "type": "\"always\" | \"partial\"",
                   "required": false,
                   "description": "",
                   "origin": "@radix-ui/react-popper"
@@ -7580,7 +7580,7 @@
                 },
                 {
                   "name": "sticky",
-                  "type": "\"partial\" | \"always\"",
+                  "type": "\"always\" | \"partial\"",
                   "required": false,
                   "description": "",
                   "origin": "@radix-ui/react-popper"
@@ -9415,7 +9415,7 @@
                 },
                 {
                   "name": "sticky",
-                  "type": "\"partial\" | \"always\"",
+                  "type": "\"always\" | \"partial\"",
                   "required": false,
                   "description": "",
                   "origin": "@radix-ui/react-popper"
@@ -9799,7 +9799,7 @@
                 },
                 {
                   "name": "sticky",
-                  "type": "\"partial\" | \"always\"",
+                  "type": "\"always\" | \"partial\"",
                   "required": false,
                   "description": "",
                   "origin": "@radix-ui/react-popper"
@@ -12492,7 +12492,7 @@
                 },
                 {
                   "name": "sticky",
-                  "type": "\"partial\" | \"always\"",
+                  "type": "\"always\" | \"partial\"",
                   "required": false,
                   "description": "",
                   "origin": "@radix-ui/react-popper"
@@ -13958,7 +13958,7 @@
         "references": [
           {
             "path": "packages/storybook/a11y-baseline.json",
-            "status": "documented"
+            "status": "verified"
           }
         ]
       },
@@ -14901,7 +14901,7 @@
                 },
                 {
                   "name": "sticky",
-                  "type": "\"partial\" | \"always\"",
+                  "type": "\"always\" | \"partial\"",
                   "required": false,
                   "description": "",
                   "origin": "@radix-ui/react-popper"
@@ -15312,7 +15312,7 @@
                 },
                 {
                   "name": "sticky",
-                  "type": "\"partial\" | \"always\"",
+                  "type": "\"always\" | \"partial\"",
                   "required": false,
                   "description": "",
                   "origin": "@radix-ui/react-popper"
@@ -16867,7 +16867,7 @@
                 },
                 {
                   "name": "sticky",
-                  "type": "\"partial\" | \"always\"",
+                  "type": "\"always\" | \"partial\"",
                   "required": false,
                   "description": "",
                   "origin": "@radix-ui/react-popper"
@@ -17994,7 +17994,7 @@
         "references": [
           {
             "path": "packages/storybook/a11y-baseline.json",
-            "status": "documented"
+            "status": "verified"
           }
         ]
       },
@@ -18046,7 +18046,7 @@
         },
         {
           "name": "type",
-          "type": "\"always\" | \"auto\" | \"scroll\" | \"hover\"",
+          "type": "\"always\" | \"hover\" | \"auto\" | \"scroll\"",
           "required": false,
           "description": "",
           "origin": "@radix-ui/react-scroll-area"
@@ -18115,7 +18115,7 @@
                 },
                 {
                   "name": "type",
-                  "type": "\"always\" | \"auto\" | \"scroll\" | \"hover\"",
+                  "type": "\"always\" | \"hover\" | \"auto\" | \"scroll\"",
                   "required": false,
                   "description": "",
                   "origin": "@radix-ui/react-scroll-area"
@@ -18201,7 +18201,7 @@
         "references": [
           {
             "path": "packages/storybook/a11y-baseline.json",
-            "status": "documented"
+            "status": "verified"
           }
         ]
       },
@@ -18851,7 +18851,7 @@
                 },
                 {
                   "name": "sticky",
-                  "type": "\"partial\" | \"always\"",
+                  "type": "\"always\" | \"partial\"",
                   "required": false,
                   "description": "",
                   "origin": "@radix-ui/react-popper"
@@ -20169,6 +20169,12 @@
           "origin": "@radix-ui/react-slider"
         },
         {
+          "name": "thumbLabels",
+          "type": "string[]",
+          "required": false,
+          "description": "Accessible name for each thumb, in value order. Use it on range sliders, e.g. `[\"Lowest price\", \"Highest price\"]`."
+        },
+        {
           "name": "value",
           "type": "number[]",
           "required": false,
@@ -20321,6 +20327,12 @@
                   "origin": "@radix-ui/react-slider"
                 },
                 {
+                  "name": "thumbLabels",
+                  "type": "string[]",
+                  "required": false,
+                  "description": "Accessible name for each thumb, in value order. Use it on range sliders, e.g. `[\"Lowest price\", \"Highest price\"]`."
+                },
+                {
                   "name": "value",
                   "type": "number[]",
                   "required": false,
@@ -20376,7 +20388,7 @@
         "references": [
           {
             "path": "packages/storybook/a11y-baseline.json",
-            "status": "documented"
+            "status": "verified"
           }
         ]
       },
@@ -21621,7 +21633,15 @@
       },
       "anatomy": [],
       "propsSource": "react-source",
-      "props": [],
+      "props": [
+        {
+          "name": "underline",
+          "type": "\"always\" | \"hover\"",
+          "required": false,
+          "description": "When the underline shows. Keep `\"always\"` for a link inside text, where color alone must not set it apart. `\"hover\"` is for links that stand on their own, such as breadcrumbs and footer navigation.",
+          "default": "\"always\""
+        }
+      ],
       "slots": [],
       "events": [],
       "states": [],
@@ -21662,7 +21682,15 @@
             {
               "export": "TextLink",
               "element": "HTMLAnchorElement",
-              "props": [],
+              "props": [
+                {
+                  "name": "underline",
+                  "type": "\"always\" | \"hover\"",
+                  "required": false,
+                  "description": "When the underline shows. Keep `\"always\"` for a link inside text, where color alone must not set it apart. `\"hover\"` is for links that stand on their own, such as breadcrumbs and footer navigation.",
+                  "default": "\"always\""
+                }
+              ],
               "inherits": [
                 "DOMAttributes (160 props)",
                 "AriaAttributes (53 props)",
@@ -21699,15 +21727,20 @@
         ]
       },
       "tests": {
-        "status": "pending",
-        "references": []
+        "status": "verified",
+        "references": [
+          {
+            "path": "packages/ui/src/primitives/TextLink.test.tsx",
+            "status": "verified"
+          }
+        ]
       },
       "conformance": {
         "status": "documented",
         "references": [
           {
             "path": "packages/storybook/a11y-baseline.json",
-            "status": "documented"
+            "status": "verified"
           }
         ]
       },
@@ -22951,7 +22984,7 @@
                 },
                 {
                   "name": "sticky",
-                  "type": "\"partial\" | \"always\"",
+                  "type": "\"always\" | \"partial\"",
                   "required": false,
                   "description": "",
                   "origin": "@radix-ui/react-popper"
