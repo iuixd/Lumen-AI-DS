@@ -1,5 +1,29 @@
 # @lumen/ui
 
+## 1.1.0
+
+### Minor Changes
+
+- c7e3340: Ship machine-readable descriptions for AI coding agents and design generators. `@lumen/ui` now includes `component-registry.json` (every component family's import, each export's props with types, allowed values, defaults, deprecations and library origin, the rendered DOM element, and the design tokens its styles use, all generated from source) and `llms.txt` (rules and an index of every component with its Storybook page). `@lumen/tokens` now includes `token-map.json` (every CSS variable with light, dark, and responsive values and the Tailwind classes that apply it, including a note that core Tailwind numeric spacing keys such as `p-16` are not Lumen tokens). All three are exported, so an agent reads the version the product installed.
+- d9c516f: Reconcile the standard Button contract while retaining backward-compatible aliases.
+- a1926ff: `FileUploadDropzone` now shows the full-viewport violet drag overlay ("Drop your files like there's no limit!") while files are dragged over the window, and accepts a drop anywhere — the same behavior `DataExtractionOnboardingPage` already had. The overlay and its drag tracking moved from the pattern into `@lumen/ui` as the new `FileDropOverlay` component and `useWindowFileDrag` hook, and both packages now use them. New `dropOverlay` prop (`"page"` default, `"none"` limits drag feedback to the card). The resting appearance is unchanged.
+
+  New `FileUploadFlow` composite: the working upload journey (dropzone → drag overlay → Uploading → Uploaded → Create Project, with remove confirmation, Cancel, and create-failure recovery), extracted unchanged from `DataExtractionOnboardingPage`. That pattern now renders `FileUploadFlow` after login and no longer adds its own `ToastProvider` wrapper.
+
+- 7ee5692: Make Lumen installable and fully styled from a separate product repository.
+
+  - `@lumen/tokens` (and, for `@lumen/patterns`, `@lumen/ui`) is now a peer dependency instead of a `workspace:*` dependency, which could not resolve outside this monorepo. List every `@lumen/*` package you use, at the same tag or commit.
+  - New `@lumen/ui/tailwind-preset` composes the token and shadcn presets every component needs; use it instead of `@lumen/tokens/tailwind-preset` alone, which left Card, Input, and other shadcn-sourced components unstyled.
+  - New `@lumen/ui/fonts.css` loads the token typefaces. Import it, `@lumen/tokens/css`, and `@lumen/ui/shadcn.css` from your CSS entry before the Tailwind directives.
+
+### Patch Changes
+
+- 39fb644: Fill each component's `conformance` evidence in `component-registry.json` from real evidence instead of a fixed `pending`: the automated axe scan of its Storybook stories in light and dark themes, and manual keyboard and screen reader test records. A component is `verified` only when the scan is clean and keyboard, NVDA, and VoiceOver runs all pass; today 79 components are `documented` (scanned, no manual tests yet) and 1 is `pending`. `llms.txt` links the published accessibility conformance report and tells agents not to call a component accessible unless its status is `verified`.
+- 9ac0455: Export the design tokens in the Design Tokens Community Group (DTCG) Format Module 2025.10. `@lumen/tokens/dtcg/lumen.resolver.json` is a DTCG Resolver Module 2025.10 document with a `theme` modifier (light, dark) and a `viewport` modifier (desktop, tablet, mobile) over the `@lumen/tokens/dtcg/*.tokens.json` files. Semantic colors are aliases of the primitives, values carry DTCG types and units, and every token records its CSS variable in `$extensions["com.lumen"].cssVariable`. `@lumen/ui`'s `llms.txt` now links the export.
+- 8d123d6: Standardize package build output and metadata. Packed tarballs now contain compiled ESM JavaScript, `.d.ts` declarations, and source maps under `dist/` (through `publishConfig`); Git and workspace installs keep resolving `@lumen/ui` and `@lumen/patterns` from `src/`, unchanged. `@lumen/tokens` now resolves to compiled `dist/index.js` with `dist/index.d.ts` instead of `dist/index.ts`. `@lumen/ui` marks its CSS files as side effects (it previously declared `"sideEffects": false`, so a bundler could drop `import "@lumen/ui/fonts.css"`), every package gains `files`, `types` export conditions, and a `./package.json` export, and `@lumen/patterns` gains an `exports` map. Git installs no longer download tests, stories, or icon SVG sources.
+- 7378934: Ship `@lumen/patterns/pattern-registry.json`, a machine-readable record of every page pattern for AI coding agents: its import, props (from TypeScript), the `@lumen/ui` component families it composes (registry ids), other `@lumen/ui` imports and patterns it uses, the tokens its styles use, and its Storybook docs page. It is generated from source and matches the installed `@lumen/patterns` version. `@lumen/ui`'s `llms.txt` links it and lists each pattern's composed families and docs page. Fix `EnterpriseLoginPage`'s passkey and done icon circles, which referenced the removed `--color-primary-500-a10` token and rendered without a background; they now use `--color-primary-500-a8`.
+- 775a13e: Replace `FileUploadDropzone`'s separately assembled header illustration with the supplied default and animated hover SVG exports. Hovering the upload zone now crossfades the fixed-size header artwork to the self-animated SVG and reverses the transition on pointer exit, without changing the component API or layout. The upload zone now uses a native label/file-input relationship, fixing the missing form label and nested interactive-control accessibility violations while preserving click, keyboard, and drag-and-drop behavior.
+
 ## 1.0.0
 
 ### Major Changes

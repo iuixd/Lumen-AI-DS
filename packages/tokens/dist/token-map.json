@@ -1,6 +1,6 @@
 {
   "package": "@lumen/tokens",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "generatedBy": "packages/tokens/scripts/build.mjs",
   "usage": [
     "Use a Lumen component before styling by hand; use these tokens only for custom layout.",
