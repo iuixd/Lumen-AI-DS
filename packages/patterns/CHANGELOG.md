@@ -1,5 +1,25 @@
 # @lumen/patterns
 
+## 0.3.1
+
+### Patch Changes
+
+- 5b8bdb8: Fix unreadable and low-contrast text in the dark theme. `--color-text-muted` is now `#BFBFBF` (was `#7F7F7F`) and `--color-text-link` is now `#E599B1` (was `#D8668A`) in the dark theme. `CodeBlock` now applies its dark syntax colors, which were generated but never used. `SplitButton`, selected `ChoiceChip` and `FilterChip`, and selected `Calendar` days use Button's color tokens, and error text in `Alert`, `Form`, and `KPICard` uses `--color-text-danger`. The adaptive authentication panel in `EnterpriseLoginPage` now follows the theme; its light background changes slightly, from `#EDF0F1` to `#EFEFEF`. Other light theme colors are unchanged.
+- 3690dcc: Fix text that could be unreadable in the dark theme.
+
+  - `Input`, `Textarea`, `Select`, and `InputOTP` set their own text color (`--color-input-primary-text`), and the `AIResponseCard` robot icon sets its own icon color. They used to inherit the page's color. In the light theme, entered text is now `#111111` wherever it inherited a different color.
+  - `@lumen/ui/shadcn.css` sets a default text color (`--color-text-body`) on `html`, for components that inherit theirs. A color your product sets on `html` or `body` after this import still wins. Pages that set none change from black to `#393939` in the light theme and `#DFDFDF` in the dark theme.
+  - `--color-text-danger` is `#F0A5A9` in the dark theme, so error text is readable on cards. `FormField` and `EnterpriseLoginPage` errors now use it. `--color-status-error` is unchanged.
+
+- 4d97a24: Close the remaining accessibility gaps found by the automated scan.
+
+  - `TextLink` is underlined by default. Pass `underline="hover"` for links outside running text, such as breadcrumbs.
+  - `Slider` passes `aria-label` and `aria-labelledby` to its thumb. Range sliders accept `thumbLabels`, one name per thumb.
+  - `ScrollArea`, `ResizablePanel`, and `CodeBlock` can be reached and scrolled with the keyboard when their content overflows. `aria-label` on `ScrollArea` and `ResizablePanel` names the scrolling element.
+  - `CommandEmpty` renders in a status region after the list, so screen readers announce it. `CommandSeparator` is hidden from screen readers.
+  - `Item` inside `ItemGroup` is a list item.
+  - `--color-input-primary-placeholder-text` is `#626B6E` in the light theme, and `--color-content-state-icon-fg` is `#F9F3F7` in the dark theme.
+
 ## 0.3.0
 
 ### Minor Changes
