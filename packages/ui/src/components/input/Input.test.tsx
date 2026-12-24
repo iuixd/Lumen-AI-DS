@@ -45,4 +45,9 @@ describe("Input", () => {
     render(<Input placeholder="Email" ref={ref} />);
     expect(ref.current).toBeInstanceOf(HTMLInputElement);
   });
+
+  it("sets its own text color instead of inheriting the page's", () => {
+    render(<Input placeholder="Email" />);
+    expect(screen.getByPlaceholderText("Email")).toHaveClass("text-[var(--color-input-primary-text)]");
+  });
 });

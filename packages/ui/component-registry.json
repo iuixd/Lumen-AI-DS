@@ -11955,6 +11955,7 @@
         "status": "documented",
         "dependencies": [
           "--color-status-error",
+          "--color-text-danger",
           "--color-text-muted",
           "--color-text-title",
           "--text-label-lg-line-height",
@@ -13475,6 +13476,7 @@
         "dependencies": [
           "--color-border-focus",
           "--color-border-input",
+          "--color-input-primary-text",
           "--color-text-body",
           "--radius-lg",
           "--text-input-md-line-height",
@@ -18597,6 +18599,7 @@
           "--color-background-subtle",
           "--color-border-focus",
           "--color-border-input",
+          "--color-input-primary-text",
           "--color-text-body",
           "--color-text-muted",
           "--color-text-title",
@@ -21782,6 +21785,7 @@
         "dependencies": [
           "--color-border-focus",
           "--color-border-input",
+          "--color-input-primary-text",
           "--color-text-muted",
           "--radius-lg",
           "--text-input-md-line-height",

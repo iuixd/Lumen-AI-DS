@@ -1186,7 +1186,7 @@ function SignInScreen({
             </button>
           </div>
           {error && (
-            <p role="alert" className="m-0 text-label-md text-[var(--color-status-error)]">
+            <p role="alert" className="m-0 text-label-md text-[var(--color-text-danger)]">
               {error}
             </p>
           )}

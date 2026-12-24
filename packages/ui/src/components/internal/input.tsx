@@ -100,9 +100,13 @@ import { cn } from "../../lib/cn"
  * `disabled` styling (`opacity-50`) has no Figma evidence either way (no
  * `State=Disabled` symbol exists anywhere in this collection) — left as
  * this repo's existing generic convention rather than invented.
+ *
+ * The text color is always set here. Without it the browser's reset makes the
+ * input inherit the page's color, which hid typed text in the dark theme on
+ * pages that set none.
  */
 const inputVariants = cva(
-  "flex w-full appearance-none rounded-[var(--radius-input)] border-solid transition-colors placeholder:text-[var(--color-input-primary-placeholder-text)] aria-invalid:font-semibold aria-invalid:text-[var(--color-input-primary-text)] focus-visible:border-[2.5px] focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 file:border-0 file:bg-transparent file:font-medium file:text-foreground [&::-webkit-search-cancel-button]:appearance-none",
+  "flex w-full appearance-none rounded-[var(--radius-input)] border-solid text-[var(--color-input-primary-text)] transition-colors placeholder:text-[var(--color-input-primary-placeholder-text)] aria-invalid:font-semibold focus-visible:border-[2.5px] focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 file:border-0 file:bg-transparent file:font-medium file:text-foreground [&::-webkit-search-cancel-button]:appearance-none",
   {
     variants: {
       size: {

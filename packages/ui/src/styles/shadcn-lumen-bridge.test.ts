@@ -55,6 +55,10 @@ describe("shadcn-lumen-bridge.css", () => {
     }
   });
 
+  it("gives the page a default text color, for components that inherit theirs", () => {
+    expect(bridgeCss).toMatch(/html\s*\{\s*color:\s*var\(--foreground\);\s*\}/);
+  });
+
   it("does not redefine a duplicate dark-mode block (Lumen tokens already swap under [data-theme])", () => {
     // Match an actual rule (selector immediately followed by `{`), not the
     // explanatory comment above that mentions the attribute by name.

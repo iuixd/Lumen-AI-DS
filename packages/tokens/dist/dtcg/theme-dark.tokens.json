@@ -383,7 +383,7 @@
       },
       "danger": {
         "$type": "color",
-        "$value": "{color.red.300}",
+        "$value": "{color.red.200}",
         "$extensions": {
           "com.lumen": {
             "cssVariable": "--color-text-danger"
