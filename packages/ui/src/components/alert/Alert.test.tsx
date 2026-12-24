@@ -31,6 +31,6 @@ describe("Alert", () => {
         Destructive
       </Alert>
     );
-    expect(screen.getByTestId("alert").className).toContain("text-destructive");
+    expect(screen.getByTestId("alert").className).toContain("text-[var(--color-text-danger)]");
   });
 });

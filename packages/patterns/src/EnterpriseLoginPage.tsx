@@ -1222,8 +1222,8 @@ function SignInScreen({
         </Button>
       </form>
 
-      <div className="flex gap-[var(--spacing-8)] rounded-[var(--radius-button)] bg-[var(--color-lumen-gray-100)] px-[var(--spacing-24)] py-[var(--spacing-16)]">
-        <LmAisymbolIcon className="mt-0.5 size-[18px] shrink-0 text-[var(--color-primary-500)]" aria-hidden="true" />
+      <div className="flex gap-[var(--spacing-8)] rounded-[var(--radius-button)] bg-[var(--color-background-subtle)] px-[var(--spacing-24)] py-[var(--spacing-16)]">
+        <LmAisymbolIcon className="mt-0.5 size-[18px] shrink-0 text-[var(--color-brand-default)]" aria-hidden="true" />
         <div className="flex flex-col gap-[var(--spacing-8)]">
           <span className="text-body-xs font-medium text-[var(--color-text-title)]">Adaptive authentication</span>
           <span className="text-body-xs text-[var(--color-text-body)]">

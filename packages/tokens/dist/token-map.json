@@ -4287,6 +4287,158 @@
       ]
     },
     {
+      "cssVariable": "--color-chip-disabled-bg",
+      "category": "color",
+      "values": {
+        "light": "#EFEFEF",
+        "dark": "#191919"
+      },
+      "tailwind": [
+        {
+          "theme": "colors",
+          "key": "chip-disabled-bg",
+          "classes": [
+            "bg-chip-disabled-bg",
+            "text-chip-disabled-bg",
+            "border-chip-disabled-bg"
+          ]
+        }
+      ]
+    },
+    {
+      "cssVariable": "--color-chip-disabled-border",
+      "category": "color",
+      "values": {
+        "light": "#BFBFBF",
+        "dark": "#4C4C4C"
+      },
+      "tailwind": [
+        {
+          "theme": "colors",
+          "key": "chip-disabled-border",
+          "classes": [
+            "bg-chip-disabled-border",
+            "text-chip-disabled-border",
+            "border-chip-disabled-border"
+          ]
+        }
+      ]
+    },
+    {
+      "cssVariable": "--color-chip-disabled-on-action",
+      "category": "color",
+      "values": {
+        "light": "#7F7F7F",
+        "dark": "#7F7F7F"
+      },
+      "tailwind": [
+        {
+          "theme": "colors",
+          "key": "chip-disabled-on-action",
+          "classes": [
+            "bg-chip-disabled-on-action",
+            "text-chip-disabled-on-action",
+            "border-chip-disabled-on-action"
+          ]
+        }
+      ]
+    },
+    {
+      "cssVariable": "--color-chip-subtle-bg",
+      "category": "color",
+      "values": {
+        "light": "#FFFFFF",
+        "dark": "#00000000"
+      },
+      "tailwind": [
+        {
+          "theme": "colors",
+          "key": "chip-subtle-bg",
+          "classes": [
+            "bg-chip-subtle-bg",
+            "text-chip-subtle-bg",
+            "border-chip-subtle-bg"
+          ]
+        }
+      ]
+    },
+    {
+      "cssVariable": "--color-chip-subtle-border",
+      "category": "color",
+      "values": {
+        "light": "#DFDFDF",
+        "dark": "#5E5E5E"
+      },
+      "tailwind": [
+        {
+          "theme": "colors",
+          "key": "chip-subtle-border",
+          "classes": [
+            "bg-chip-subtle-border",
+            "text-chip-subtle-border",
+            "border-chip-subtle-border"
+          ]
+        }
+      ]
+    },
+    {
+      "cssVariable": "--color-chip-subtle-hover-bg",
+      "category": "color",
+      "values": {
+        "light": "#EFEFEF",
+        "dark": "#393939"
+      },
+      "tailwind": [
+        {
+          "theme": "colors",
+          "key": "chip-subtle-hover-bg",
+          "classes": [
+            "bg-chip-subtle-hover-bg",
+            "text-chip-subtle-hover-bg",
+            "border-chip-subtle-hover-bg"
+          ]
+        }
+      ]
+    },
+    {
+      "cssVariable": "--color-chip-subtle-hover-border",
+      "category": "color",
+      "values": {
+        "light": "#BFBFBF",
+        "dark": "#7F7F7F"
+      },
+      "tailwind": [
+        {
+          "theme": "colors",
+          "key": "chip-subtle-hover-border",
+          "classes": [
+            "bg-chip-subtle-hover-border",
+            "text-chip-subtle-hover-border",
+            "border-chip-subtle-hover-border"
+          ]
+        }
+      ]
+    },
+    {
+      "cssVariable": "--color-chip-subtle-on-action",
+      "category": "color",
+      "values": {
+        "light": "#5E5E5E",
+        "dark": "#BFBFBF"
+      },
+      "tailwind": [
+        {
+          "theme": "colors",
+          "key": "chip-subtle-on-action",
+          "classes": [
+            "bg-chip-subtle-on-action",
+            "text-chip-subtle-on-action",
+            "border-chip-subtle-on-action"
+          ]
+        }
+      ]
+    },
+    {
       "cssVariable": "--color-code-bg",
       "category": "color",
       "values": {
@@ -10364,7 +10516,7 @@
       "category": "color",
       "values": {
         "light": "#BE003C",
-        "dark": "#D8668A"
+        "dark": "#E599B1"
       },
       "tailwind": [
         {
@@ -10402,7 +10554,7 @@
       "category": "color",
       "values": {
         "light": "#5E5E5E",
-        "dark": "#7F7F7F"
+        "dark": "#BFBFBF"
       },
       "tailwind": [
         {

@@ -29,15 +29,19 @@ import { PlusIcon, XIcon } from "../icons/generated";
  * `get_design_context` returns it as a flattened image, not vector data)
  * is a bold cross spanning 75% of the icon at a 3-unit stroke — over twice
  * as long and twice as thick.
+ *
+ * The selected fill binds Button's primary tokens rather than
+ * `brand.default`: same value in the light theme, but `brand.default` turns
+ * light pink in the dark theme, where white text on it is only 3.39:1.
  */
 const filterChipVariants = cva(
-  "inline-flex h-[var(--spacing-36)] items-center justify-center gap-[var(--spacing-6)] whitespace-nowrap rounded-full border-[1.5px] text-button-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-4 focus-visible:ring-[var(--color-border-focus)] aria-disabled:pointer-events-none aria-disabled:border-neutral-200 aria-disabled:bg-neutral-50 aria-disabled:text-neutral-400",
+  "inline-flex h-[var(--spacing-36)] items-center justify-center gap-[var(--spacing-6)] whitespace-nowrap rounded-full border-[1.5px] text-button-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-4 focus-visible:ring-[var(--color-border-focus)] aria-disabled:pointer-events-none aria-disabled:border-[var(--color-chip-disabled-border)] aria-disabled:bg-[var(--color-chip-disabled-bg)] aria-disabled:text-[var(--color-chip-disabled-on-action)]",
   {
     variants: {
       selected: {
         false:
           "border-[var(--color-brand-border-strong)] bg-transparent pl-[var(--spacing-12)] pr-[var(--spacing-16)] text-[var(--color-brand-default)] hover:border-[var(--color-brand-subtle)] hover:bg-[var(--color-brand-subtle)]",
-        true: "border-[var(--color-brand-default)] bg-[var(--color-brand-default)] px-[var(--spacing-12)] text-neutral-white hover:border-[var(--color-brand-hover)] hover:bg-[var(--color-brand-hover)]"
+        true: "border-[var(--color-button-primary-bg)] bg-[var(--color-button-primary-bg)] px-[var(--spacing-12)] text-[var(--color-button-primary-on-action)] hover:border-[var(--color-button-primary-hover-bg)] hover:bg-[var(--color-button-primary-hover-bg)]"
       }
     },
     defaultVariants: { selected: false }

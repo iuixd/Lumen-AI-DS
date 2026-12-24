@@ -83,7 +83,7 @@ export const ToggleGroup: Story = {
               );
             })}
           </div>
-          <p className="text-body-xs text-[var(--color-lumen-gray-800)]">
+          <p className="text-body-xs text-[var(--color-text-body)]">
             {selected.size} of {ids.length} capabilities enabled for this workspace
           </p>
         </div>

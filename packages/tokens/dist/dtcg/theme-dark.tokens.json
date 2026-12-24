@@ -257,7 +257,7 @@
       },
       "muted": {
         "$type": "color",
-        "$value": "{color.neutral.400}",
+        "$value": "{color.neutral.200}",
         "$extensions": {
           "com.lumen": {
             "cssVariable": "--color-text-muted"
@@ -275,7 +275,7 @@
       },
       "link": {
         "$type": "color",
-        "$value": "{color.primary.300}",
+        "$value": "{color.primary.200}",
         "$extensions": {
           "com.lumen": {
             "cssVariable": "--color-text-link"
@@ -1034,6 +1034,80 @@
         "$extensions": {
           "com.lumen": {
             "cssVariable": "--color-badge-pink-text"
+          }
+        }
+      }
+    },
+    "chip": {
+      "disabled-bg": {
+        "$type": "color",
+        "$value": "{color.neutral.900}",
+        "$extensions": {
+          "com.lumen": {
+            "cssVariable": "--color-chip-disabled-bg"
+          }
+        }
+      },
+      "disabled-border": {
+        "$type": "color",
+        "$value": "{color.neutral.600}",
+        "$extensions": {
+          "com.lumen": {
+            "cssVariable": "--color-chip-disabled-border"
+          }
+        }
+      },
+      "disabled-on-action": {
+        "$type": "color",
+        "$value": "{color.neutral.400}",
+        "$extensions": {
+          "com.lumen": {
+            "cssVariable": "--color-chip-disabled-on-action"
+          }
+        }
+      },
+      "subtle-bg": {
+        "$type": "color",
+        "$value": "{color.neutral.transparent}",
+        "$extensions": {
+          "com.lumen": {
+            "cssVariable": "--color-chip-subtle-bg"
+          }
+        }
+      },
+      "subtle-border": {
+        "$type": "color",
+        "$value": "{color.neutral.500}",
+        "$extensions": {
+          "com.lumen": {
+            "cssVariable": "--color-chip-subtle-border"
+          }
+        }
+      },
+      "subtle-on-action": {
+        "$type": "color",
+        "$value": "{color.neutral.200}",
+        "$extensions": {
+          "com.lumen": {
+            "cssVariable": "--color-chip-subtle-on-action"
+          }
+        }
+      },
+      "subtle-hover-bg": {
+        "$type": "color",
+        "$value": "{color.neutral.700}",
+        "$extensions": {
+          "com.lumen": {
+            "cssVariable": "--color-chip-subtle-hover-bg"
+          }
+        }
+      },
+      "subtle-hover-border": {
+        "$type": "color",
+        "$value": "{color.neutral.400}",
+        "$extensions": {
+          "com.lumen": {
+            "cssVariable": "--color-chip-subtle-hover-border"
           }
         }
       }

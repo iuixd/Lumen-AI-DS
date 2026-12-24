@@ -22,8 +22,8 @@ import { CheckIcon } from "../icons/generated";
  * color treatment and an always-visible (not selected-only) leading icon
  * were missing. `tone="solid"` (default) is this component's original,
  * unchanged Figma-581:485 look. `tone="subtle"` reproduces the Toggle
- * Group's pill styling exactly — unselected uses plain `neutral.white`/
- * `neutral.100`/`neutral.500`, selected uses the same `brand.subtle`/
+ * Group's pill styling exactly — unselected uses the `chip.subtle-*` tokens
+ * (white/`neutral.100`/`neutral.500` in the light theme), selected uses the same `brand.subtle`/
  * `brand.border-strong`/`brand.default` tokens `Button`'s own `secondary`
  * variant already binds to (Figma reuses `--button/surface/secondary/*`
  * variables here, not a new set) — no new tokens were needed for either
@@ -40,9 +40,13 @@ import { CheckIcon } from "../icons/generated";
  * gap, **16px** horizontal padding, and a plain 1px border (not 1.5px) —
  * and its leading icon is **14px**, not the 16px `size-4` used elsewhere.
  * The trailing check icon (12px, `size-3`) was already correct.
+ *
+ * The selected fill binds Button's primary tokens rather than
+ * `brand.default`: same value in the light theme, but `brand.default` turns
+ * light pink in the dark theme, where white text on it is only 3.39:1.
  */
 const choiceChipVariants = cva(
-  "inline-flex items-center justify-center whitespace-nowrap rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-4 focus-visible:ring-[var(--color-border-focus)] aria-disabled:pointer-events-none aria-disabled:border-neutral-200 aria-disabled:bg-neutral-50 aria-disabled:text-neutral-400",
+  "inline-flex items-center justify-center whitespace-nowrap rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-4 focus-visible:ring-[var(--color-border-focus)] aria-disabled:pointer-events-none aria-disabled:border-[var(--color-chip-disabled-border)] aria-disabled:bg-[var(--color-chip-disabled-bg)] aria-disabled:text-[var(--color-chip-disabled-on-action)]",
   {
     variants: {
       tone: {
@@ -62,12 +66,13 @@ const choiceChipVariants = cva(
         tone: "solid",
         selected: true,
         class:
-          "border-[var(--color-brand-default)] bg-[var(--color-brand-default)] text-neutral-white hover:border-[var(--color-brand-hover)] hover:bg-[var(--color-brand-hover)]"
+          "border-[var(--color-button-primary-bg)] bg-[var(--color-button-primary-bg)] text-[var(--color-button-primary-on-action)] hover:border-[var(--color-button-primary-hover-bg)] hover:bg-[var(--color-button-primary-hover-bg)]"
       },
       {
         tone: "subtle",
         selected: false,
-        class: "border-neutral-100 bg-neutral-white text-neutral-500 hover:border-neutral-200 hover:bg-neutral-50"
+        class:
+          "border-[var(--color-chip-subtle-border)] bg-[var(--color-chip-subtle-bg)] text-[var(--color-chip-subtle-on-action)] hover:border-[var(--color-chip-subtle-hover-border)] hover:bg-[var(--color-chip-subtle-hover-bg)]"
       },
       {
         tone: "subtle",

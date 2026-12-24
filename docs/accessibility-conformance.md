@@ -17,8 +17,8 @@ Lumen targets **WCAG 2.2 Level AA**. This report publishes the evidence behind e
 | Evidence | Components |
 | --- | --- |
 | Conformance verified | 0 of 80 |
-| Automated scan clean | 40 |
-| Automated scan with known violations | 39 |
+| Automated scan clean | 62 |
+| Automated scan with known violations | 17 |
 | No story scanned | 1 |
 | Components with manual runs recorded | 0 (0 runs) |
 
@@ -31,48 +31,48 @@ Lumen targets **WCAG 2.2 Level AA**. This report publishes the evidence behind e
 | AIButton | Clean (3 stories) | Not tested | Not tested | Not tested | documented |
 | AIPanel | `color-contrast` (light; 1 story) | Not tested | Not tested | Not tested | documented |
 | AIResponseCard | `color-contrast` (light, dark; 4 stories) | Not tested | Not tested | Not tested | documented |
-| Alert | `color-contrast` (dark; 1 story) | Not tested | Not tested | Not tested | documented |
+| Alert | Clean (4 stories) | Not tested | Not tested | Not tested | documented |
 | AppShell | `color-contrast` (light, dark; 6 stories) | Not tested | Not tested | Not tested | documented |
-| AspectRatio | `color-contrast` (dark; 2 stories) | Not tested | Not tested | Not tested | documented |
+| AspectRatio | Clean (2 stories) | Not tested | Not tested | Not tested | documented |
 | Avatar | Clean (2 stories) | Not tested | Not tested | Not tested | documented |
 | Badge | Clean (3 stories) | Not tested | Not tested | Not tested | documented |
-| Breadcrumb | `color-contrast` (dark; 3 stories) | Not tested | Not tested | Not tested | documented |
+| Breadcrumb | Clean (3 stories) | Not tested | Not tested | Not tested | documented |
 | Button | Clean (5 stories) | Not tested | Not tested | Not tested | documented |
 | ButtonGroup | Clean (3 stories) | Not tested | Not tested | Not tested | documented |
-| Calendar | `color-contrast` (dark; 3 stories) | Not tested | Not tested | Not tested | documented |
-| Card | `color-contrast` (dark; 1 story) | Not tested | Not tested | Not tested | documented |
+| Calendar | Clean (3 stories) | Not tested | Not tested | Not tested | documented |
+| Card | Clean (2 stories) | Not tested | Not tested | Not tested | documented |
 | Carousel | Clean (2 stories) | Not tested | Not tested | Not tested | documented |
 | Chart | Clean (3 stories) | Not tested | Not tested | Not tested | documented |
 | Checkbox | Clean (6 stories) | Not tested | Not tested | Not tested | documented |
-| ChoiceChip | `color-contrast` (dark; 3 stories) | Not tested | Not tested | Not tested | documented |
-| CodeBlock | `color-contrast` (light, dark; 7 stories)<br>`scrollable-region-focusable` (light, dark; 1 story) | Not tested | Not tested | Not tested | documented |
+| ChoiceChip | Clean (4 stories) | Not tested | Not tested | Not tested | documented |
+| CodeBlock | `color-contrast` (light; 3 stories)<br>`scrollable-region-focusable` (light, dark; 1 story) | Not tested | Not tested | Not tested | documented |
 | Collapsible | Clean (2 stories) | Not tested | Not tested | Not tested | documented |
-| Command | `aria-required-children` (light, dark; 2 stories)<br>`color-contrast` (dark; 5 stories) | Not tested | Not tested | Not tested | documented |
+| Command | `aria-required-children` (light, dark; 2 stories) | Not tested | Not tested | Not tested | documented |
 | Container | Clean (1 stories) | Not tested | Not tested | Not tested | documented |
 | ContentState | `color-contrast` (light; 4 stories) | Not tested | Not tested | Not tested | documented |
-| ContextMenu | `color-contrast` (dark; 1 story) | Not tested | Not tested | Not tested | documented |
-| DataTable | `color-contrast` (dark; 3 stories) | Not tested | Not tested | Not tested | documented |
+| ContextMenu | Clean (1 stories) | Not tested | Not tested | Not tested | documented |
+| DataTable | Clean (3 stories) | Not tested | Not tested | Not tested | documented |
 | Dialog | Clean (2 stories) | Not tested | Not tested | Not tested | documented |
 | Drawer | Clean (1 stories) | Not tested | Not tested | Not tested | documented |
 | DropdownMenu | `aria-hidden-focus` (light, dark; 3 stories)<br>`scrollable-region-focusable` (light, dark; 1 story) | Not tested | Not tested | Not tested | documented |
-| EmptyState | `color-contrast` (dark; 2 stories) | Not tested | Not tested | Not tested | documented |
+| EmptyState | Clean (2 stories) | Not tested | Not tested | Not tested | documented |
 | FileDropOverlay | Clean (2 stories) | Not tested | Not tested | Not tested | documented |
-| FileUploadDropzone | `color-contrast` (dark; 4 stories) | Not tested | Not tested | Not tested | documented |
-| FileUploadFlow | `color-contrast` (dark; 2 stories) | Not tested | Not tested | Not tested | documented |
+| FileUploadDropzone | Clean (5 stories) | Not tested | Not tested | Not tested | documented |
+| FileUploadFlow | Clean (2 stories) | Not tested | Not tested | Not tested | documented |
 | FileUploadProgressList | `color-contrast` (light; 1 story) | Not tested | Not tested | Not tested | documented |
-| FilterChip | `color-contrast` (dark; 1 story) | Not tested | Not tested | Not tested | documented |
+| FilterChip | Clean (3 stories) | Not tested | Not tested | Not tested | documented |
 | Footer | `color-contrast` (dark; 2 stories) | Not tested | Not tested | Not tested | documented |
-| Form | `color-contrast` (dark; 2 stories) | Not tested | Not tested | Not tested | documented |
-| FormField | `color-contrast` (dark; 1 story) | Not tested | Not tested | Not tested | documented |
+| Form | Clean (2 stories) | Not tested | Not tested | Not tested | documented |
+| FormField | Clean (2 stories) | Not tested | Not tested | Not tested | documented |
 | Grid | Clean (1 stories) | Not tested | Not tested | Not tested | documented |
 | HoverCard | Clean (3 stories) | Not tested | Not tested | Not tested | documented |
-| Icon | `color-contrast` (dark; 1 story) | Not tested | Not tested | Not tested | documented |
+| Icon | Clean (2 stories) | Not tested | Not tested | Not tested | documented |
 | IconButton | Clean (5 stories) | Not tested | Not tested | Not tested | documented |
 | Input | Clean (6 stories) | Not tested | Not tested | Not tested | documented |
-| InputGroup | `color-contrast` (dark; 2 stories) | Not tested | Not tested | Not tested | documented |
+| InputGroup | Clean (6 stories) | Not tested | Not tested | Not tested | documented |
 | InputOTP | Clean (3 stories) | Not tested | Not tested | Not tested | documented |
-| Item | `aria-required-children` (light, dark; 1 story)<br>`color-contrast` (dark; 3 stories) | Not tested | Not tested | Not tested | documented |
-| Kbd | `color-contrast` (dark; 2 stories) | Not tested | Not tested | Not tested | documented |
+| Item | `aria-required-children` (light, dark; 1 story) | Not tested | Not tested | Not tested | documented |
+| Kbd | Clean (3 stories) | Not tested | Not tested | Not tested | documented |
 | KPICard | `color-contrast` (light; 2 stories) | Not tested | Not tested | Not tested | documented |
 | Label | Clean (3 stories) | Not tested | Not tested | Not tested | documented |
 | LumenLogo | Clean (3 stories) | Not tested | Not tested | Not tested | documented |
@@ -81,24 +81,24 @@ Lumen targets **WCAG 2.2 Level AA**. This report publishes the evidence behind e
 | NavigationMenu | Clean (1 stories) | Not tested | Not tested | Not tested | documented |
 | PageHeader | Clean (3 stories) | Not tested | Not tested | Not tested | documented |
 | Pagination | Clean (1 stories) | Not tested | Not tested | Not tested | documented |
-| Popover | `color-contrast` (dark; 1 story) | Not tested | Not tested | Not tested | documented |
+| Popover | Clean (4 stories) | Not tested | Not tested | Not tested | documented |
 | Progress | Clean (4 stories) | Not tested | Not tested | Not tested | documented |
 | Radio | Clean (3 stories) | Not tested | Not tested | Not tested | documented |
 | RadioGroup | Clean (1 stories) | Not tested | Not tested | Not tested | documented |
 | Resizable | `scrollable-region-focusable` (light, dark; 1 story) | Not tested | Not tested | Not tested | documented |
 | ScrollArea | `scrollable-region-focusable` (light, dark; 2 stories) | Not tested | Not tested | Not tested | documented |
-| SegmentedControl | `color-contrast` (dark; 1 story) | Not tested | Not tested | Not tested | documented |
-| Select | `aria-hidden-focus` (light, dark; 1 story)<br>`color-contrast` (dark; 2 stories) | Not tested | Not tested | Not tested | documented |
+| SegmentedControl | Clean (5 stories) | Not tested | Not tested | Not tested | documented |
+| Select | `aria-hidden-focus` (light, dark; 1 story) | Not tested | Not tested | Not tested | documented |
 | Separator | Clean (2 stories) | Not tested | Not tested | Not tested | documented |
 | Sheet | Clean (4 stories) | Not tested | Not tested | Not tested | documented |
 | SideNav | `color-contrast` (light; 1 story) | Not tested | Not tested | Not tested | documented |
 | Skeleton | Clean (2 stories) | Not tested | Not tested | Not tested | documented |
 | Slider | `aria-input-field-name` (light, dark; 3 stories) | Not tested | Not tested | Not tested | documented |
-| SplitButton | `color-contrast` (dark; 6 stories) | Not tested | Not tested | Not tested | documented |
+| SplitButton | Clean (8 stories) | Not tested | Not tested | Not tested | documented |
 | Stack | Clean (2 stories) | Not tested | Not tested | Not tested | documented |
 | Switch | Clean (3 stories) | Not tested | Not tested | Not tested | documented |
-| Table | `color-contrast` (dark; 3 stories) | Not tested | Not tested | Not tested | documented |
-| Tabs | `color-contrast` (dark; 1 story) | Not tested | Not tested | Not tested | documented |
+| Table | Clean (3 stories) | Not tested | Not tested | Not tested | documented |
+| Tabs | Clean (1 stories) | Not tested | Not tested | Not tested | documented |
 | Textarea | Clean (4 stories) | Not tested | Not tested | Not tested | documented |
 | TextLink | `link-in-text-block` (light, dark; 1 story) | Not tested | Not tested | Not tested | documented |
 | ThemeToggle | Clean (3 stories) | Not tested | Not tested | Not tested | documented |
@@ -114,12 +114,10 @@ Patterns and foundation pages are scanned too. Their known violations:
 | Story group | Rules |
 | --- | --- |
 | `foundations` | `color-contrast` (light) |
-| `patterns-authform` | `color-contrast` (dark)<br>`link-in-text-block` (dark) |
-| `patterns-crudlistpage` | `color-contrast` (dark) |
-| `patterns-dashboardpage` | `color-contrast` (light, dark) |
-| `patterns-dataextractiononboardingpage` | `color-contrast` (dark)<br>`link-in-text-block` (light, dark) |
-| `patterns-enterpriseloginpage` | `color-contrast` (dark)<br>`link-in-text-block` (light, dark) |
-| `patterns-settingspage` | `color-contrast` (dark) |
+| `patterns-authform` | `link-in-text-block` (dark) |
+| `patterns-dashboardpage` | `color-contrast` (light) |
+| `patterns-dataextractiononboardingpage` | `link-in-text-block` (light, dark) |
+| `patterns-enterpriseloginpage` | `link-in-text-block` (light, dark) |
 
 ## Manual test protocol 1.0
 
