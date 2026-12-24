@@ -5,10 +5,12 @@ import {
   useEffect,
   useRef,
   useState,
+  type FocusEvent,
   type ReactNode
 } from "react";
 import { motion } from "@lumen/tokens";
 import { cn } from "../lib/cn";
+import { restoreFocus } from "../lib/returnFocus";
 import { InfoOutlinedIcon } from "../icons/generated/InfoOutlinedIcon";
 import { WarningAmberOutlinedIcon } from "../icons/generated/WarningAmberOutlinedIcon";
 import { CloseFilledIcon } from "../icons/generated/CloseFilledIcon";
@@ -204,15 +206,28 @@ const defaultIcon: Partial<Record<Tone, ReactNode>> = {
   celebration: <CircleCheckIcon className="size-full" />
 };
 
+/**
+ * Whether a blur event means focus moved out of `currentTarget`, rather than
+ * between its children or because the whole browser window lost focus (the
+ * element stays `document.activeElement` in that case).
+ */
+function focusLeft(event: FocusEvent<HTMLElement>) {
+  return (
+    !event.currentTarget.contains(event.relatedTarget) && document.activeElement !== event.target
+  );
+}
+
 const DISMISS_LABEL = "Dismiss notification";
 
 function ToastCard({
   toast,
   onDismiss,
+  onReturnFocus,
   isRemoving
 }: {
   toast: ToastItem;
   onDismiss: (id: string) => void;
+  onReturnFocus: () => void;
   isRemoving?: boolean;
 }) {
   const tone = toast.tone ?? "neutral";
@@ -225,6 +240,10 @@ function ToastCard({
   const remainingRef = useRef(durationMs);
   const startedAtRef = useRef(0);
   const timerRef = useRef<ReturnType<typeof setTimeout>>();
+  const cardRef = useRef<HTMLDivElement>(null);
+  const hoveredRef = useRef(false);
+  const focusedRef = useRef(false);
+  const pausedRef = useRef(false);
   const [paused, setPaused] = useState(false);
   const [entered, setEntered] = useState(false);
 
@@ -254,31 +273,50 @@ function ToastCard({
     // the countdown.
   }, []);
 
-  const pause = useCallback(() => {
-    setPaused((wasPaused) => {
-      if (wasPaused) return wasPaused;
-      const elapsed = Date.now() - startedAtRef.current;
-      remainingRef.current = Math.max(remainingRef.current - elapsed, 0);
+  // The countdown stays paused until the pointer and focus have both left, so
+  // a toast never disappears from under someone who is still using it.
+  const updatePaused = useCallback(() => {
+    const shouldPause = hoveredRef.current || focusedRef.current;
+    if (shouldPause === pausedRef.current) return;
+    pausedRef.current = shouldPause;
+    setPaused(shouldPause);
+    if (shouldPause) {
+      remainingRef.current = Math.max(
+        remainingRef.current - (Date.now() - startedAtRef.current),
+        0
+      );
       clearTimer();
-      return true;
-    });
-  }, [clearTimer]);
-
-  const resume = useCallback(() => {
-    setPaused((wasPaused) => {
-      if (!wasPaused) return wasPaused;
+    } else {
       start(remainingRef.current);
-      return false;
-    });
-  }, [start]);
+    }
+  }, [clearTimer, start]);
+
+  // Hand focus back as soon as dismissal starts, while the card still holds it.
+  useEffect(() => {
+    if (isRemoving && cardRef.current?.contains(document.activeElement)) onReturnFocus();
+  }, [isRemoving, onReturnFocus]);
 
   return (
     <div
-      role="status"
-      onMouseEnter={pause}
-      onMouseLeave={resume}
-      onFocus={pause}
-      onBlur={resume}
+      ref={cardRef}
+      data-slot="toast"
+      onMouseEnter={() => {
+        hoveredRef.current = true;
+        updatePaused();
+      }}
+      onMouseLeave={() => {
+        hoveredRef.current = false;
+        updatePaused();
+      }}
+      onFocus={() => {
+        focusedRef.current = true;
+        updatePaused();
+      }}
+      onBlur={(event) => {
+        if (!focusLeft(event)) return;
+        focusedRef.current = false;
+        updatePaused();
+      }}
       className={cn(
         "relative overflow-hidden rounded-[var(--radius-lg)] border transition-[opacity,transform] duration-[var(--duration-moderate)] motion-reduce:transition-none",
         // `solid` hugs its content (Figma's own node is `w-full`/`size-full`
@@ -427,6 +465,12 @@ export function ToastProvider({ children, position = "bottom-right" }: ToastProv
   // `toasts` (below) is deferred by `--duration-moderate` while `removingIds`
   // drives the exit classes on the still-mounted `ToastCard`.
   const [removingIds, setRemovingIds] = useState<ReadonlySet<string>>(new Set());
+  // Where focus was before the user moved it into the toasts.
+  const returnFocusRef = useRef<HTMLElement | null>(null);
+  const returnFocus = useCallback(() => {
+    restoreFocus(returnFocusRef.current);
+    returnFocusRef.current = null;
+  }, []);
   const dismiss = useCallback((id: string) => {
     setRemovingIds((prev) => new Set(prev).add(id));
     setTimeout(() => {
@@ -446,9 +490,34 @@ export function ToastProvider({ children, position = "bottom-right" }: ToastProv
   return (
     <ToastContext.Provider value={{ toasts, push, dismiss }}>
       {children}
-      <div className={cn("fixed z-50 flex flex-col gap-2", positionClass[position])}>
+      {/* One live region that exists before any toast does: screen readers can
+          miss a region inserted together with its text. `aria-live` is explicit
+          (not only implied by the role) so an open modal, which hides the rest
+          of the page, leaves it exposed. `aria-atomic="false"` announces only
+          the new toast, not the whole stack again. */}
+      <div
+        role="status"
+        aria-live="polite"
+        aria-atomic="false"
+        onFocus={(event) => {
+          const from = event.relatedTarget;
+          if (from instanceof HTMLElement && !event.currentTarget.contains(from)) {
+            returnFocusRef.current = from;
+          }
+        }}
+        onBlur={(event) => {
+          if (focusLeft(event)) returnFocusRef.current = null;
+        }}
+        className={cn("fixed z-50 flex flex-col gap-2", positionClass[position])}
+      >
         {toasts.map((t) => (
-          <ToastCard key={t.id} toast={t} onDismiss={dismiss} isRemoving={removingIds.has(t.id)} />
+          <ToastCard
+            key={t.id}
+            toast={t}
+            onDismiss={dismiss}
+            onReturnFocus={returnFocus}
+            isRemoving={removingIds.has(t.id)}
+          />
         ))}
       </div>
     </ToastContext.Provider>

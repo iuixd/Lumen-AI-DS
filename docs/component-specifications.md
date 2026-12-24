@@ -3423,9 +3423,12 @@ owns each toast's auto-dismiss lifecycle. Source:
 - The bottom progress bar animates from 100% to 0% width over the same 6
   seconds (`lumen-toast-progress` keyframes, emitted by the token build).
 - Hovering or focusing a toast pauses both the dismiss timer and the
-  progress-bar animation; leaving/blurring resumes both from the remaining
-  time, not a full reset.
-- The close button dismisses immediately, independent of the timer.
+  progress-bar animation. Both resume from the remaining time, not a full
+  reset, once the pointer and focus have both left. Switching to another
+  window while a toast has focus keeps it paused.
+- The close button dismisses immediately, independent of the timer. If focus
+  was in the toast, it returns to where it was before the user entered the
+  toasts.
 - `prefers-reduced-motion: reduce` freezes the progress bar at a static
   full width; the dismiss timer is JS-driven and keeps running regardless,
   so the toast's own disappearance remains the non-animated status cue.
@@ -3460,8 +3463,9 @@ toast.*                     (new — width, icon-size, close-size,
 
 ## Accessibility
 
-- `role="status"` on each toast card; content is announced through a
-  polite live region.
+- One polite live region (`role="status"`, `aria-atomic="false"`) wraps the
+  toast stack and exists before any toast does, so each new toast is
+  announced on its own. Not yet tested with NVDA or VoiceOver.
 - Focus is never moved to a toast automatically.
 - The close button has an explicit accessible name ("Dismiss notification")
   and is a native `<button>`, reachable by keyboard independent of the
@@ -3486,11 +3490,12 @@ stacked with distinct contextual copy), PauseOnHover, ManualDismiss.
 ## Tests
 
 `packages/ui/src/composite/Toast.test.tsx`: `useToast` outside a provider
-throws; a pushed toast renders with `role="status"`; default icon presence
+throws; the live region exists before any toast and contains each pushed toast; default icon presence
 per tone (info/warning/error yes, success/neutral no); caller-supplied
 icon overrides for any tone; the close button's accessible name and click
 dismissal; the 6-second auto-dismiss boundary; hover pause/resume; focus
-pause/resume.
+pause/resume; staying open while focused after the pointer passes over;
+staying paused on window blur; returning focus on dismissal.
 
 ## Code mapping
 

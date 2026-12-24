@@ -432,6 +432,15 @@ Use the following headings for every release:
 
 ### Fixed
 
+- Fixed keyboard focus that was lost after closing overlays and toasts, and toasts that closed while in use.
+  - Source: direct user-approved fix on 2026-12-24, after a keyboard check of the 1.1.0 Storybook; not a Figma-sourced change.
+  - Previous: `Dialog`, `Modal`, `Sheet`, and `CommandDialog` dropped focus on `<body>` when opened from app state, because Radix returns focus only to a registered trigger. A toast's countdown restarted when the pointer left it, even while its close button had focus, and closing a toast lost focus. Each toast was inserted with its own `role="status"`, which screen readers can miss.
+  - Current: `packages/ui/src/lib/returnFocus.tsx` records what had focus when a modal overlay opens and returns focus to it on close; `preventDefault()` in `onCloseAutoFocus` still overrides it, and non-modal dialogs are unchanged. A toast stays paused until the pointer and focus have both left, and returns focus when dismissed. `ToastProvider` always renders one polite live region around the stack.
+  - Affects: `packages/ui/src/lib/returnFocus{,.test}.tsx` (new), `packages/ui/src/components/internal/{dialog,sheet}.tsx`, `packages/ui/src/composite/Toast{,.test}.tsx`, `docs/component-specifications.md`.
+  - Migration: tests that find a toast with `getByRole("status")` now get the region around all toasts; find the toast by its text instead.
+  - Not changed: toasts still close after 6 seconds, including errors. Screen reader announcements are not yet tested with NVDA or VoiceOver.
+  - Changeset: `.changeset/overlay-toast-focus.md` (`@lumen/ui` patch).
+
 - Corrected stale token documentation that disagreed with the built tokens.
   - Source: found while comparing the unmerged branch `docs/second-pass-audit-and-pnpm-pin` with `main`; not a Figma-sourced change.
   - Previous: `docs/quality-checklist.md` required a `--lumen-` token prefix that the build has never produced. `docs/design-tokens.md` said no easing curve had a Figma source, and listed the dark values of `--color-button-disabled-bg` and `--color-button-disabled-on-action` as `#231C24` and `#7B777C`.

@@ -4,6 +4,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { XIcon } from "../../icons/generated/XIcon"
 
 import { cn } from "../../lib/cn"
+import { OpenerCapture, useReturnFocus } from "../../lib/returnFocus"
 
 /**
  * Adapted from shadcn/ui's Sheet (new-york style) — internal to @lumen/ui.
@@ -58,18 +59,28 @@ export interface SheetContentProps
     VariantProps<typeof sheetVariants> {}
 
 const SheetContent = React.forwardRef<React.ElementRef<typeof SheetPrimitive.Content>, SheetContentProps>(
-  ({ side = "right", className, children, ...props }, ref) => (
-    <SheetPortal>
-      <SheetOverlay />
-      <SheetPrimitive.Content ref={ref} className={cn(sheetVariants({ side }), className)} {...props}>
-        <SheetPrimitive.Close className="absolute right-4 top-4 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-secondary">
-          <XIcon className="h-4 w-4" />
-          <span className="sr-only">Close</span>
-        </SheetPrimitive.Close>
-        {children}
-      </SheetPrimitive.Content>
-    </SheetPortal>
-  )
+  ({ side = "right", className, children, onCloseAutoFocus, ...props }, ref) => {
+    const returnFocus = useReturnFocus(onCloseAutoFocus)
+    return (
+      <SheetPortal>
+        <SheetOverlay>
+          <OpenerCapture openerRef={returnFocus.openerRef} />
+        </SheetOverlay>
+        <SheetPrimitive.Content
+          ref={ref}
+          className={cn(sheetVariants({ side }), className)}
+          {...props}
+          onCloseAutoFocus={returnFocus.onCloseAutoFocus}
+        >
+          <SheetPrimitive.Close className="absolute right-4 top-4 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-secondary">
+            <XIcon className="h-4 w-4" />
+            <span className="sr-only">Close</span>
+          </SheetPrimitive.Close>
+          {children}
+        </SheetPrimitive.Content>
+      </SheetPortal>
+    )
+  }
 )
 SheetContent.displayName = SheetPrimitive.Content.displayName
 

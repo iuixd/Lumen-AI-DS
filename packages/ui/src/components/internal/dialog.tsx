@@ -3,6 +3,7 @@ import * as DialogPrimitive from "@radix-ui/react-dialog"
 import { X } from "lucide-react"
 
 import { cn } from "../../lib/cn"
+import { OpenerCapture, useReturnFocus } from "../../lib/returnFocus"
 
 const Dialog = DialogPrimitive.Root
 
@@ -39,39 +40,45 @@ DialogOverlay.displayName = DialogPrimitive.Overlay.displayName
 const DialogContent = React.forwardRef<
   React.ElementRef<typeof DialogPrimitive.Content>,
   React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content>
->(({ className, children, style, ...props }, ref) => (
-  <DialogPortal>
-    <DialogOverlay />
-    <DialogPrimitive.Content
-      ref={ref}
-      className={cn(
-        // Corrected 2026-08-05 against Figma's canonical "Modal" component
-        // (node 1737:4152), direct user request to make Figma the single
-        // source of truth for this component's chrome: radius 8px->14px
-        // (radius.xxl, an existing token), width capped at Figma's exact
-        // 550px (was max-w-lg/512px), the flat shadcn `border` removed
-        // (Figma's Modal has none), and `shadow-lg` replaced by the new
-        // `--shadow-modal-default` (Figma's own "Elevation/4 — Modal"
-        // effect) via inline style below — the same
-        // arbitrary-value-var()-misparses-as-a-color-hint Tailwind bug
-        // already documented and worked around in Toast.tsx. Vertical
-        // rhythm widened 16px->24px (gap-4->gap-6) to match the 24px gap
-        // Figma's "Dialog Elements" frame uses between title/description/
-        // actions.
-        "fixed left-[50%] top-[50%] z-50 grid w-full max-w-[550px] translate-x-[-50%] translate-y-[-50%] gap-6 bg-[var(--color-background-raised)] p-6 duration-200 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[state=closed]:slide-out-to-left-1/2 data-[state=closed]:slide-out-to-top-[48%] data-[state=open]:slide-in-from-left-1/2 data-[state=open]:slide-in-from-top-[48%] rounded-[var(--radius-xxl)]",
-        className
-      )}
-      style={{ boxShadow: "var(--shadow-modal-default)", ...style }}
-      {...props}
-    >
-      {children}
-      <DialogPrimitive.Close className="absolute right-4 top-4 flex size-6 items-center justify-center rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-accent data-[state=open]:text-muted-foreground">
-        <X className="h-4 w-4" />
-        <span className="sr-only">Close</span>
-      </DialogPrimitive.Close>
-    </DialogPrimitive.Content>
-  </DialogPortal>
-))
+>(({ className, children, style, onCloseAutoFocus, ...props }, ref) => {
+  const returnFocus = useReturnFocus(onCloseAutoFocus)
+  return (
+    <DialogPortal>
+      <DialogOverlay>
+        <OpenerCapture openerRef={returnFocus.openerRef} />
+      </DialogOverlay>
+      <DialogPrimitive.Content
+        ref={ref}
+        className={cn(
+          // Corrected 2026-08-05 against Figma's canonical "Modal" component
+          // (node 1737:4152), direct user request to make Figma the single
+          // source of truth for this component's chrome: radius 8px->14px
+          // (radius.xxl, an existing token), width capped at Figma's exact
+          // 550px (was max-w-lg/512px), the flat shadcn `border` removed
+          // (Figma's Modal has none), and `shadow-lg` replaced by the new
+          // `--shadow-modal-default` (Figma's own "Elevation/4 — Modal"
+          // effect) via inline style below — the same
+          // arbitrary-value-var()-misparses-as-a-color-hint Tailwind bug
+          // already documented and worked around in Toast.tsx. Vertical
+          // rhythm widened 16px->24px (gap-4->gap-6) to match the 24px gap
+          // Figma's "Dialog Elements" frame uses between title/description/
+          // actions.
+          "fixed left-[50%] top-[50%] z-50 grid w-full max-w-[550px] translate-x-[-50%] translate-y-[-50%] gap-6 bg-[var(--color-background-raised)] p-6 duration-200 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[state=closed]:slide-out-to-left-1/2 data-[state=closed]:slide-out-to-top-[48%] data-[state=open]:slide-in-from-left-1/2 data-[state=open]:slide-in-from-top-[48%] rounded-[var(--radius-xxl)]",
+          className
+        )}
+        style={{ boxShadow: "var(--shadow-modal-default)", ...style }}
+        {...props}
+        onCloseAutoFocus={returnFocus.onCloseAutoFocus}
+      >
+        {children}
+        <DialogPrimitive.Close className="absolute right-4 top-4 flex size-6 items-center justify-center rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-accent data-[state=open]:text-muted-foreground">
+          <X className="h-4 w-4" />
+          <span className="sr-only">Close</span>
+        </DialogPrimitive.Close>
+      </DialogPrimitive.Content>
+    </DialogPortal>
+  )
+})
 DialogContent.displayName = DialogPrimitive.Content.displayName
 
 const DialogHeader = ({
