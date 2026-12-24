@@ -5,28 +5,28 @@
   "packages": [
     {
       "name": "@lumen/tokens",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "private": false,
       "role": "foundations",
       "support": "shipped"
     },
     {
       "name": "@lumen/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "private": false,
       "role": "react",
       "support": "shipped"
     },
     {
       "name": "@lumen/patterns",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "private": false,
       "role": "patterns",
       "support": "shipped"
     },
     {
       "name": "@lumen/storybook",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "private": true,
       "role": "documentation",
       "support": "internal"

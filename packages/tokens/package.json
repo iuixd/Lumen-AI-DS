@@ -1,6 +1,6 @@
 {
   "name": "@lumen/tokens",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Lumen design tokens — single source of truth for color, typography, spacing, radius, and elevation. Generated from the Lumen AI Design System Figma library.",
   "license": "Apache-2.0",
   "type": "module",

@@ -8,10 +8,10 @@ This matrix is generated from the versioned component registry. Package versions
 
 | Package | Version | Role | Delivery |
 | --- | --- | --- | --- |
-| `@lumen/tokens` | `1.0.0` | foundations | shipped |
-| `@lumen/ui` | `1.0.0` | react | shipped |
-| `@lumen/patterns` | `0.2.0` | patterns | shipped |
-| `@lumen/storybook` | `0.1.1` | documentation | internal |
+| `@lumen/tokens` | `1.1.0` | foundations | shipped |
+| `@lumen/ui` | `1.1.0` | react | shipped |
+| `@lumen/patterns` | `0.3.0` | patterns | shipped |
+| `@lumen/storybook` | `0.1.2` | documentation | internal |
 | `@lumen/create-app` | `0.1.0` | tooling | internal |
 
 ## Component coverage

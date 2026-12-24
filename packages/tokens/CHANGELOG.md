@@ -1,5 +1,16 @@
 # @lumen/tokens
 
+## 1.1.0
+
+### Minor Changes
+
+- c7e3340: Ship machine-readable descriptions for AI coding agents and design generators. `@lumen/ui` now includes `component-registry.json` (every component family's import, each export's props with types, allowed values, defaults, deprecations and library origin, the rendered DOM element, and the design tokens its styles use, all generated from source) and `llms.txt` (rules and an index of every component with its Storybook page). `@lumen/tokens` now includes `token-map.json` (every CSS variable with light, dark, and responsive values and the Tailwind classes that apply it, including a note that core Tailwind numeric spacing keys such as `p-16` are not Lumen tokens). All three are exported, so an agent reads the version the product installed.
+- 9ac0455: Export the design tokens in the Design Tokens Community Group (DTCG) Format Module 2025.10. `@lumen/tokens/dtcg/lumen.resolver.json` is a DTCG Resolver Module 2025.10 document with a `theme` modifier (light, dark) and a `viewport` modifier (desktop, tablet, mobile) over the `@lumen/tokens/dtcg/*.tokens.json` files. Semantic colors are aliases of the primitives, values carry DTCG types and units, and every token records its CSS variable in `$extensions["com.lumen"].cssVariable`. `@lumen/ui`'s `llms.txt` now links the export.
+
+### Patch Changes
+
+- 8d123d6: Standardize package build output and metadata. Packed tarballs now contain compiled ESM JavaScript, `.d.ts` declarations, and source maps under `dist/` (through `publishConfig`); Git and workspace installs keep resolving `@lumen/ui` and `@lumen/patterns` from `src/`, unchanged. `@lumen/tokens` now resolves to compiled `dist/index.js` with `dist/index.d.ts` instead of `dist/index.ts`. `@lumen/ui` marks its CSS files as side effects (it previously declared `"sideEffects": false`, so a bundler could drop `import "@lumen/ui/fonts.css"`), every package gains `files`, `types` export conditions, and a `./package.json` export, and `@lumen/patterns` gains an `exports` map. Git installs no longer download tests, stories, or icon SVG sources.
+
 ## 1.0.0
 
 ### Major Changes
