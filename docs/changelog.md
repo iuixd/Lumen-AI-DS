@@ -442,6 +442,14 @@ Use the following headings for every release:
 
 ### Fixed
 
+- Fixed Lumen packages accepting older versions of each other that lack what they use.
+  - Source: direct user-approved fix on 2026-12-25, found while checking the 1.2.0 release. Not a Figma-sourced change.
+  - Previous: `@lumen/ui` and `@lumen/patterns` accepted any 1.x version of their Lumen peers. `@lumen/ui` 1.2.0 with `@lumen/tokens` 1.1.0 installed without a warning, but chips lost the colors that `chip.*` tokens define.
+  - Current: `@lumen/ui` requires `@lumen/tokens` `^1.2.0`, and `@lumen/patterns` requires `@lumen/tokens` and `@lumen/ui` `^1.2.0`. `docs/versioning-and-releases.md` says when to raise these ranges. The accessibility test sheet covers `@lumen/ui` 1.2 and asks for the tested version.
+  - Affects: `packages/{ui,patterns}/package.json`, `packages/patterns/pattern-registry.json`, and `docs/{versioning-and-releases,accessibility-test-sheet,changelog}.md`.
+  - Migration: update the three packages together.
+  - Changeset: `.changeset/matching-versions.md` (`@lumen/ui` and `@lumen/patterns` patch).
+
 - Fixed form controls taking their text color from the page, and dark error text that was too faint on cards.
   - Source: direct user-approved bug fix on 2026-12-25, found while testing the React starter. Not a Figma-sourced change; Figma still needs the dark `text/danger` value.
   - Previous: `Input`, `Textarea`, `Select`, `InputOTP`, and the `AIResponseCard` robot icon set no color of their own, so they inherited the page's color. In the dark theme, on a page that set none, it was black on `#1E2021` (1.28:1). Storybook sets a page color, which hid the problem.

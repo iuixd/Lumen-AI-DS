@@ -39,8 +39,8 @@
     }
   },
   "peerDependencies": {
-    "@lumen/tokens": "^1.0.0",
-    "@lumen/ui": "^1.0.0",
+    "@lumen/tokens": "^1.2.0",
+    "@lumen/ui": "^1.2.0",
     "react": ">=18",
     "react-dom": ">=18"
   },
