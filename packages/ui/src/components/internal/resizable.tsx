@@ -3,6 +3,7 @@ import { GripVerticalIcon } from "../../icons/generated/GripVerticalIcon"
 import { Group, Panel, Separator } from "react-resizable-panels"
 
 import { cn } from "../../lib/cn"
+import { scrollFocusClassName, useScrollFocus } from "../../lib/useScrollFocus"
 
 /**
  * Adapted from shadcn/ui's Resizable (new-york style) — internal to
@@ -57,19 +58,62 @@ const ResizablePanelGroup = ({
   direction?: ResizableDirection
 }) => <Group orientation={direction} className={cn("flex h-full w-full", className)} {...props} />
 
+/**
+ * The library renders each panel as an outer element plus an inner one that
+ * scrolls, and passes only `className`/`style` to the inner one. A panel
+ * whose content overflows must be a Tab stop (see `useScrollFocus`), so the
+ * attributes are set on that inner element here. `aria-label`/
+ * `aria-labelledby` name it, unless the caller gives the panel a `role`.
+ */
 const ResizablePanel = ({
   defaultSize,
   minSize,
   maxSize,
+  className,
+  elementRef,
+  "aria-label": ariaLabel,
+  "aria-labelledby": ariaLabelledby,
   ...props
-}: React.ComponentProps<typeof Panel>) => (
-  <Panel
-    defaultSize={toPercent(defaultSize)}
-    minSize={toPercent(minSize)}
-    maxSize={toPercent(maxSize)}
-    {...props}
-  />
-)
+}: React.ComponentProps<typeof Panel>) => {
+  const scrollerRef = React.useRef<HTMLElement | null>(null)
+  const setElement = React.useCallback(
+    (element: HTMLDivElement | null) => {
+      scrollerRef.current = (element?.firstElementChild as HTMLElement | null | undefined) ?? null
+      if (typeof elementRef === "function") elementRef(element)
+      else if (elementRef) (elementRef as React.MutableRefObject<HTMLDivElement | null>).current = element
+    },
+    [elementRef]
+  )
+  const needsFocus = useScrollFocus(scrollerRef)
+  const namesScroller = !props.role && Boolean(ariaLabel || ariaLabelledby)
+
+  React.useEffect(() => {
+    const scroller = scrollerRef.current
+    if (!scroller) return
+    const attributes = {
+      tabindex: needsFocus ? "0" : undefined,
+      role: namesScroller ? "group" : undefined,
+      "aria-label": namesScroller ? ariaLabel : undefined,
+      "aria-labelledby": namesScroller ? ariaLabelledby : undefined
+    }
+    for (const [name, value] of Object.entries(attributes)) {
+      if (value) scroller.setAttribute(name, value)
+      else scroller.removeAttribute(name)
+    }
+  }, [needsFocus, namesScroller, ariaLabel, ariaLabelledby])
+
+  return (
+    <Panel
+      defaultSize={toPercent(defaultSize)}
+      minSize={toPercent(minSize)}
+      maxSize={toPercent(maxSize)}
+      className={cn(scrollFocusClassName, className)}
+      elementRef={setElement}
+      {...(namesScroller ? undefined : { "aria-label": ariaLabel, "aria-labelledby": ariaLabelledby })}
+      {...props}
+    />
+  )
+}
 
 /**
  * The generated source styles vertical-orientation layout via a

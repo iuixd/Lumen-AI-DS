@@ -57,4 +57,36 @@ describe("Item", () => {
     expect(screen.getByText("First")).toBeInTheDocument();
     expect(screen.getByText("Second")).toBeInTheDocument();
   });
+
+  it("exposes each grouped item as a list item", () => {
+    render(
+      <ItemGroup>
+        <Item>First</Item>
+        <ItemSeparator />
+        <Item>Second</Item>
+      </ItemGroup>
+    );
+    expect(screen.getAllByRole("listitem")).toHaveLength(2);
+  });
+
+  it("keeps the role of a grouped item that is a link or a button", () => {
+    render(
+      <ItemGroup>
+        <Item asChild>
+          <a href="#one">One</a>
+        </Item>
+        <Item role="button" tabIndex={0}>
+          Two
+        </Item>
+      </ItemGroup>
+    );
+    const [first, second] = screen.getAllByRole("listitem");
+    expect(first).toContainElement(screen.getByRole("link", { name: "One" }));
+    expect(second).toContainElement(screen.getByRole("button", { name: "Two" }));
+  });
+
+  it("is not a list item outside a group", () => {
+    render(<Item>Alone</Item>);
+    expect(screen.queryByRole("listitem")).not.toBeInTheDocument();
+  });
 });

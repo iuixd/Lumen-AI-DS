@@ -16,6 +16,11 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
 
+/** For links outside running text, such as breadcrumbs and footer navigation. */
+export const UnderlineOnHover: Story = {
+  args: { underline: "hover" }
+};
+
 export const InSentence: Story = {
   parameters: { controls: { disable: true } },
   render: () => (

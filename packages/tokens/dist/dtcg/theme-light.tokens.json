@@ -704,7 +704,7 @@
     "input": {
       "primary-placeholder-text": {
         "$type": "color",
-        "$value": "{color.neutral.400}",
+        "$value": "{color.lumen-gray.700}",
         "$extensions": {
           "com.lumen": {
             "cssVariable": "--color-input-primary-placeholder-text"
