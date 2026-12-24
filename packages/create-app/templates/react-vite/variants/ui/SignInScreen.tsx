@@ -28,20 +28,17 @@ function nameFromEmail(email: string): string {
 export function SignInScreen({ onSignedIn }: { onSignedIn: (user: DemoUser) => void }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [error, setError] = useState("");
+  const [errors, setErrors] = useState<{ email?: string; password?: string }>({});
   const [loading, setLoading] = useState(false);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setError("");
-    if (!email.includes("@")) {
-      setError("Enter an email address, such as demo@example.com.");
-      return;
-    }
-    if (!password) {
-      setError("Enter any password. This demo accepts every password.");
-      return;
-    }
+    const nextErrors = {
+      email: email.includes("@") ? undefined : "Enter an email address, such as demo@example.com.",
+      password: password ? undefined : "Enter any password. This demo accepts every password."
+    };
+    setErrors(nextErrors);
+    if (nextErrors.email || nextErrors.password) return;
     setLoading(true);
     await new Promise((resolve) => setTimeout(resolve, 800));
     setLoading(false);
@@ -62,20 +59,22 @@ export function SignInScreen({ onSignedIn }: { onSignedIn: (user: DemoUser) => v
             </CardHeader>
             <CardContent>
               <Stack gap={16}>
-                <FormField label="Email" htmlFor="email" required error={error || undefined}>
+                <FormField label="Email" htmlFor="email" required error={errors.email}>
                   <Input
                     id="email"
                     type="email"
+                    aria-invalid={errors.email ? true : undefined}
                     autoComplete="email"
                     value={email}
                     onChange={(event) => setEmail(event.target.value)}
                     placeholder="demo@example.com"
                   />
                 </FormField>
-                <FormField label="Password" htmlFor="password" required>
+                <FormField label="Password" htmlFor="password" required error={errors.password}>
                   <Input
                     id="password"
                     type="password"
+                    aria-invalid={errors.password ? true : undefined}
                     autoComplete="current-password"
                     value={password}
                     onChange={(event) => setPassword(event.target.value)}

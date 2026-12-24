@@ -8,3 +8,12 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Page defaults. Text without its own color inherits this one, so it stays
+   readable in both themes. */
+@layer base {
+  body {
+    background-color: var(--color-background-app);
+    color: var(--color-text-body);
+  }
+}
