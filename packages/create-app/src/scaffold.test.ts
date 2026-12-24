@@ -1,9 +1,9 @@
-import { mkdtemp, readFile, rm } from "node:fs/promises";
+import { mkdtemp, readFile, readdir, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { afterEach, describe, expect, it } from "vitest";
-import { buildPackageJson, buildTailwindConfig, renderTemplate, scaffoldApp } from "./scaffold.js";
+import { buildPackageJson, buildTailwindConfig, renderTemplate, scaffoldApp, variantName } from "./scaffold.js";
 
 const TEMPLATE_DIR = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
@@ -134,7 +134,7 @@ describe("scaffoldApp", () => {
     for (const line of imports) expect(cssSource).toContain(line);
     expect(cssSource.indexOf(imports[2])).toBeLessThan(cssSource.indexOf("@tailwind base;"));
 
-    const appSource = await readFile(path.join(targetDir, "src", "App.tsx"), "utf8");
+    const appSource = await readFile(path.join(targetDir, "src", "Workspace.tsx"), "utf8");
     expect(appSource).toContain('from "@lumen/ui"');
 
     const tsconfigApp = JSON.parse(
@@ -170,5 +170,45 @@ describe("scaffoldApp", () => {
     ]) {
       await expect(readFile(path.join(targetDir, expected), "utf8")).resolves.not.toBe("");
     }
+  });
+
+  it.each([
+    { includePatterns: true, login: "EnterpriseLoginPage" },
+    { includePatterns: false, login: "FormField" }
+  ])(
+    "copies the demo shell and the matching sign-in screen (includePatterns: $includePatterns)",
+    async ({ includePatterns, login }) => {
+      tempDir = await mkdtemp(path.join(tmpdir(), "lumen-scaffold-"));
+      const targetDir = path.join(tempDir, "apps", "demo-app");
+
+      await scaffoldApp(
+        { projectName: "demo-app", includePatterns },
+        { repoRoot: tempDir, targetDir, templateDir: TEMPLATE_DIR }
+      );
+
+      const read = (file: string) => readFile(path.join(targetDir, "src", file), "utf8");
+      expect(await read("App.tsx")).toContain('from "./SignInScreen"');
+      expect(await read("Workspace.tsx")).toContain("generateResponse");
+      expect(await read("mock-ai.ts")).toContain("export async function generateResponse");
+
+      const signIn = await read("SignInScreen.tsx");
+      expect(signIn).toContain(login);
+      // A --no-patterns app has no @lumen/patterns dependency, so nothing may import it.
+      if (!includePatterns) {
+        for (const file of await readdir(path.join(targetDir, "src"))) {
+          expect(await read(file)).not.toContain('from "@lumen/patterns"');
+        }
+      }
+
+      // The variant sources are copied into src/, not shipped as a folder of their own.
+      await expect(readdir(path.join(targetDir, "variants"))).rejects.toThrow();
+    }
+  );
+});
+
+describe("variantName", () => {
+  it("picks the patterns sign-in only when patterns are included", () => {
+    expect(variantName({ projectName: "demo-app", includePatterns: true })).toBe("patterns");
+    expect(variantName({ projectName: "demo-app", includePatterns: false })).toBe("ui");
   });
 });

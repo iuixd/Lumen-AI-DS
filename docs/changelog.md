@@ -73,6 +73,16 @@ Use the following headings for every release:
   - Validation: see `docs/remediation-tracker.md` P1.05.
   - Changeset: `.changeset/pattern-registry.md` (`@lumen/patterns` minor, `@lumen/ui` patch).
 
+- Turned the `create-app` React starter into a working demo shell with mocked AI responses.
+  - Source: direct user request (2026-12-23): the generated starter looked functional, but its Generate button only cleared the input. The user approved a two-variant sign-in. Not a Figma-sourced change, not in the P1 backlog, and not previously listed in `[Unreleased]`.
+  - Previous: the template was one static card with a prompt `Input` and a Generate `Button` that cleared the input. There was no mock, no second screen, and no loading or error state. The `Badge` stretched the full width of the card header, and the page used core Tailwind `py-16` (64px), which is not a Lumen token.
+  - Current: a generated app opens on a sign-in screen, then an AI workspace. With `--patterns`, sign-in is `EnterpriseLoginPage` with mocked callbacks (any email and password, any 6-digit MFA code, passkey, SSO); with `--no-patterns`, it is a form built from `@lumen/ui` (`Card`, `FormField`, `Input`, `Button`). The workspace sends prompts to `src/mock-ai.ts`, which waits briefly and returns canned responses chosen by keyword, shown in `AIResponseCard` (Regenerate, Copy, suggested action), with `ContentState` empty, loading, and error states (a prompt containing "error" fails), an `AIPanel` chat, and Sign out. The scaffolder copies the matching sign-in file from `templates/react-vite/variants/<patterns|ui>/` into `src/`. All spacing and colors use tokens.
+  - Added on 2026-12-24 after a browser walkthrough: a `ThemeToggle` in the workspace header, a page text color so inherited text stays readable in the dark theme, a header that fits phone widths, sign-in errors under their own field with `aria-invalid`, an assistant input placeholder, and a "Try again" that shows the prompt it sends.
+  - Affects: `packages/create-app/{src/scaffold.ts,src/scaffold.test.ts,README.md}`, `packages/create-app/templates/react-vite/{README.md.template,src/App.tsx,src/Workspace.tsx (new),src/mock-ai.ts (new),src/index.css,variants/** (new)}`, and `README.md`.
+  - Migration: none; apps generated earlier are unchanged. Regenerate an app to get the demo shell.
+  - Validation: create-app tests (30, 3 new) and typecheck passed. Apps generated with `--patterns` and `--no-patterns` both type-checked and built, and their CSS contains every string `react-starter.yml` checks. The `--no-patterns` app imports nothing from `@lumen/patterns`.
+  - Changeset: none; `@lumen/create-app` is private and never published.
+
 - Exported the design tokens in the DTCG 2025.10 format, validated against the CSS (P1.04).
   - Source: direct user-approved enterprise-readiness remediation task; not a Figma-sourced change. The token source in `packages/tokens/src/` is unchanged.
   - Previous: tokens shipped as CSS variables, a Tailwind preset, JavaScript, and `token-map.json`, in no standard interchange format. The source JSON is not DTCG: it uses `value` without types, implicit units added by the build, and bare-path references such as `"neutral.white"`. Nothing validated tokens against the DTCG specification.

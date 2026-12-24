@@ -6,6 +6,21 @@ workspace and consumes `@lumen/tokens`, `@lumen/ui`{{PATTERNS_DEPENDENCY_NOTE}} 
 `packages/` via `workspace:*` dependencies — no publish or link step, changes to those packages are
 available here immediately.
 
+## What's in this app
+
+A working demo shell with no backend:
+
+1. **Sign in** (`src/SignInScreen.tsx`). {{SIGN_IN_NOTE}}
+2. **AI workspace** (`src/Workspace.tsx`). Enter a prompt or pick an example. The answer appears
+   in an `AIResponseCard` with Regenerate, Copy, and a suggested action. Loading, empty, and error
+   states use `ContentState`; a prompt containing "error" shows the error state. The `AIPanel` on
+   the right is a small chat backed by the same mock. The header has a dark theme switch. Sign out
+   returns to the sign-in screen.
+
+Every response comes from `src/mock-ai.ts`, which waits briefly and returns canned content. To
+connect a real model, replace `generateResponse` and `generateChatReply` there; the screens only
+depend on their return types.
+
 ## Install
 
 Install from the **repository root**, not from this directory — pnpm workspace installs are
@@ -58,4 +73,5 @@ to switch modes:
 <html data-theme="dark"></html>
 ```
 
-The light theme is the default and needs no attribute.
+The light theme is the default and needs no attribute. The switch in `src/Workspace.tsx` sets this
+attribute; the choice is not saved, so a reload returns to the light theme.
