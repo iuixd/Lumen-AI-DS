@@ -432,6 +432,14 @@ Use the following headings for every release:
 
 ### Fixed
 
+- Fixed `ResizablePanelGroup` ignoring the height and width set through `className`.
+  - Source: direct user-approved bug fix on 2026-12-24, found while checking the accessibility fixes. Not a Figma-sourced change.
+  - Previous: `react-resizable-panels` wrote `height: 100%` and `width: 100%` as inline styles, which overrode size classes. In a parent without a fixed height, the vertical story collapsed to 3px instead of 256px, and the horizontal stories were 74px tall instead of 192px.
+  - Current: neither inline value is written, so the component's own `h-full w-full` classes are the default and a caller's class or `style` wins.
+  - Affects: `packages/ui/src/components/internal/resizable.tsx`, its tests, generated registry files if changed, and `docs/changelog.md`.
+  - Migration: a height or width class that had no effect before now applies. `AppShell` is unaffected.
+  - Changeset: `.changeset/resizable-height.md` (`@lumen/ui` patch).
+
 - Fixed the remaining non-contrast accessibility violations found by the automated scan, plus two low-contrast colors it does not check.
   - Source: direct user-approved accessibility fix on 2026-12-24, after an audit of the 44 remaining known violations. Not a Figma-sourced change; Figma still needs the link underline and both colors.
   - Previous: `TextLink` showed its underline only on hover. A name given to `Slider` never reached its thumb. Overflowing `ScrollArea`, `ResizablePanel`, and `CodeBlock` content relied on the browser to make it keyboard-scrollable. `Command` put its empty message and separators inside the listbox. `ItemGroup` was a list without list items.

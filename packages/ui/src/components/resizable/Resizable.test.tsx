@@ -111,4 +111,21 @@ describe("Resizable", () => {
     expect(screen.getByRole("group", { name: "Notes" })).toHaveAttribute("tabindex", "0");
     expect(screen.getByRole("group", { name: "Actions" })).not.toHaveAttribute("tabindex");
   });
+
+  it("lets a size class or style set the group's size", () => {
+    const panels = <ResizablePanel>One</ResizablePanel>;
+    const { container, rerender } = render(<ResizablePanelGroup>{panels}</ResizablePanelGroup>);
+    const group = container.querySelector<HTMLElement>("[data-group]")!;
+    expect(group).toHaveClass("h-full", "w-full");
+    expect(group.style.height).toBe("");
+    expect(group.style.width).toBe("");
+
+    rerender(<ResizablePanelGroup className="h-64">{panels}</ResizablePanelGroup>);
+    expect(group).toHaveClass("h-64");
+    expect(group).not.toHaveClass("h-full");
+    expect(group.style.height).toBe("");
+
+    rerender(<ResizablePanelGroup style={{ height: "auto" }}>{panels}</ResizablePanelGroup>);
+    expect(group.style.height).toBe("auto");
+  });
 });
