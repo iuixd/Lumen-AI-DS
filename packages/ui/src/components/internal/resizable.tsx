@@ -50,13 +50,28 @@ function toPercent(value: number | string | undefined): string | undefined {
   return typeof value === "number" ? `${value}` : value
 }
 
+/**
+ * `Group` writes `height: 100%` and `width: 100%` as inline styles, which
+ * beat any size class the caller sets (`h-64` had no effect, and a vertical
+ * group in an auto-height parent collapsed). Passing `undefined` leaves both
+ * out, so `h-full w-full` below is the default and a caller's class or
+ * `style` wins over it.
+ */
 const ResizablePanelGroup = ({
   className,
   direction = "horizontal",
+  style,
   ...props
 }: Omit<React.ComponentProps<typeof Group>, "orientation"> & {
   direction?: ResizableDirection
-}) => <Group orientation={direction} className={cn("flex h-full w-full", className)} {...props} />
+}) => (
+  <Group
+    orientation={direction}
+    className={cn("flex h-full w-full", className)}
+    style={{ height: undefined, width: undefined, ...style }}
+    {...props}
+  />
+)
 
 /**
  * The library renders each panel as an outer element plus an inner one that
