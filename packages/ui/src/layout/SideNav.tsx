@@ -143,7 +143,7 @@ export function SideNav({
                     {workspace.name}
                   </p>
                   {workspace.plan && (
-                    <p className="truncate text-app-meta text-[var(--color-app-shell-text-placeholder)]">
+                    <p className="truncate text-app-meta text-[var(--color-app-shell-text-muted)]">
                       {workspace.plan}
                     </p>
                   )}

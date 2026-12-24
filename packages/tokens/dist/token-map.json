@@ -1464,7 +1464,7 @@
       "category": "color",
       "values": {
         "light": "#5E5E5E",
-        "dark": "#7A6674"
+        "dark": "#A8939F"
       },
       "tailwind": [
         {
@@ -1558,7 +1558,7 @@
       "cssVariable": "--color-app-shell-text-tertiary",
       "category": "color",
       "values": {
-        "light": "#838F92",
+        "light": "#626B6E",
         "dark": "#A8939F"
       },
       "tailwind": [
@@ -4515,7 +4515,7 @@
       "cssVariable": "--color-content-state-description-text",
       "category": "color",
       "values": {
-        "light": "#838F92",
+        "light": "#626B6E",
         "dark": "#A8939F"
       },
       "tailwind": [
@@ -10648,7 +10648,7 @@
       "cssVariable": "--color-text-success",
       "category": "color",
       "values": {
-        "light": "#00A700",
+        "light": "#006400",
         "dark": "#78E6A0"
       },
       "tailwind": [
@@ -10686,7 +10686,7 @@
       "cssVariable": "--color-text-tertiary",
       "category": "color",
       "values": {
-        "light": "#838F92",
+        "light": "#626B6E",
         "dark": "#DBE1E2"
       },
       "tailwind": [
@@ -10724,7 +10724,7 @@
       "cssVariable": "--color-text-warning",
       "category": "color",
       "values": {
-        "light": "#FF832B",
+        "light": "#994F1A",
         "dark": "#F5B46E"
       },
       "tailwind": [

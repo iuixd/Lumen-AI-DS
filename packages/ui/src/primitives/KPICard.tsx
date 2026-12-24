@@ -10,8 +10,8 @@ export interface KPICardProps extends Omit<HTMLAttributes<HTMLDivElement>, "chil
 }
 
 const deltaToneMap = {
-  success: "text-[var(--color-app-shell-status-success)]",
-  warning: "text-[var(--color-app-shell-status-warning)]",
+  success: "text-[var(--color-text-success)]",
+  warning: "text-[var(--color-text-warning)]",
   error: "text-[var(--color-text-danger)]"
 };
 

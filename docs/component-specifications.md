@@ -3235,7 +3235,9 @@ color.background.nav-active   (empty icon badge fill)
 color.border.table            (skeleton bar fill)
 color.border.subtle           (skeleton card/row border)
 color.text.body               (title)
-color.text.tertiary           (new — empty description)
+color.content-state.description-text
+                               (empty description; light #626B6E for
+                               contrast, Figma still has #838F92)
 color.text.secondary          (error description, empty glyph stroke)
 color.status.error-subtle     (error badge fill)
 color.status.error            (error glyph)

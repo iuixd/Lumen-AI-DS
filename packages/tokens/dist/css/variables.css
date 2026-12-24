@@ -863,7 +863,7 @@
   --color-background-info: #EAF0FD;
   --color-text-title: #262626;
   --color-text-body: #393939;
-  --color-text-tertiary: #838F92;
+  --color-text-tertiary: #626B6E;
   --color-text-muted: #5E5E5E;
   --color-text-inverse: #FFFFFF;
   --color-text-link: #BE003C;
@@ -875,9 +875,9 @@
   --color-text-heading: #2B2F2F;
   --color-text-placeholder: #7F7F7F;
   --color-text-on-brand: #FFFFFF;
-  --color-text-success: #00A700;
+  --color-text-success: #006400;
   --color-text-success-muted: #00A700;
-  --color-text-warning: #FF832B;
+  --color-text-warning: #994F1A;
   --color-text-danger: #DA1E28;
   --color-text-badge: #008080;
   --color-border-default: #DFDFDF;
@@ -1043,7 +1043,7 @@
   --color-content-state-icon-badge-bg: #EDF0F1;
   --color-content-state-icon-fg: #262626;
   --color-content-state-title-text: #424849;
-  --color-content-state-description-text: #838F92;
+  --color-content-state-description-text: #626B6E;
   --color-content-state-error-description-text: #626B6E;
   --color-content-state-error-icon-bg: #FCE9EA;
   --color-content-state-error-icon-fg: #DA1E28;
@@ -1073,7 +1073,7 @@
   --color-app-shell-text-heading: #2B2F2F;
   --color-app-shell-text-body: #424849;
   --color-app-shell-text-secondary: #626B6E;
-  --color-app-shell-text-tertiary: #838F92;
+  --color-app-shell-text-tertiary: #626B6E;
   --color-app-shell-text-placeholder: #7F7F7F;
   --color-app-shell-text-muted: #5E5E5E;
   --color-app-shell-text-link: #BE003C;
@@ -1353,7 +1353,7 @@
   --color-app-shell-text-secondary: #B8ACB3;
   --color-app-shell-text-tertiary: #A8939F;
   --color-app-shell-text-placeholder: #A8939F;
-  --color-app-shell-text-muted: #7A6674;
+  --color-app-shell-text-muted: #A8939F;
   --color-app-shell-text-link: #E599B1;
   --color-app-shell-text-on-brand: #FFFFFF;
   --color-app-shell-border-default: #3D3039;
