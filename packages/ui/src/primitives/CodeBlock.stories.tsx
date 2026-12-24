@@ -9,7 +9,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "A syntax-highlighted, read-only code display, built on Shiki (dual `github-light`/`github-dark-default` themes) for real, theme-aware tokenization — adapted from the `@shadcn-space` registry's `code-block-01`. Chrome (header bar, borders, copy button) resolves through Lumen's shadcn bridge tokens; individual syntax-token colors come from Shiki's bundled themes and are not themselves Lumen tokens (see the component's own docblock for the full rationale)."
+          "A syntax-highlighted, read-only code display, built on Shiki (dual `github-light-high-contrast`/`github-dark-default` themes) for real, theme-aware tokenization — adapted from the `@shadcn-space` registry's `code-block-01`. Chrome (header bar, borders, copy button) resolves through Lumen's shadcn bridge tokens; individual syntax-token colors come from Shiki's bundled themes and are not themselves Lumen tokens (see the component's own docblock for the full rationale)."
       }
     }
   },

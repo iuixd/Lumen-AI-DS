@@ -151,7 +151,7 @@ function FileRow({
         <UploadIcon
           className={cn(
             "size-4 shrink-0",
-            disabled ? "text-[#bfbfbf]" : "text-[var(--color-text-secondary)]"
+            disabled ? "text-[var(--color-text-disabled)]" : "text-[var(--color-text-secondary)]"
           )}
           aria-hidden="true"
         />
@@ -168,7 +168,7 @@ function FileRow({
             // before this pull existed.
             "m-0 truncate",
             disabled ? "text-body-xs-medium" : "text-body-sm-w500",
-            disabled ? "text-[#bfbfbf]" : "text-[var(--color-text-title)]"
+            disabled ? "text-[var(--color-text-muted)]" : "text-[var(--color-text-title)]"
           )}
         >
           {file.name}
@@ -183,7 +183,7 @@ function FileRow({
             isError
               ? "text-[var(--color-status-error)]"
               : disabled
-                ? "text-[#bfbfbf]"
+                ? "text-[var(--color-text-muted)]"
                 : "text-[var(--color-text-secondary)]"
           )}
         >
@@ -219,7 +219,7 @@ function FileRow({
         className={cn(
           "flex size-4 shrink-0 items-center justify-center",
           disabled
-            ? "cursor-not-allowed text-[#bfbfbf]"
+            ? "cursor-not-allowed text-[var(--color-text-disabled)]"
             : "text-[var(--color-text-secondary)] hover:text-[var(--color-text-title)]"
         )}
       >
@@ -276,8 +276,10 @@ function FileRow({
  * from this repo's existing shared `text.disabled` token (`neutral.300`,
  * `#9F9F9F`), which has unrelated consumers elsewhere never independently
  * re-verified against this exact Figma value. Deliberately NOT repointing
- * the shared token — using a locally-scoped `#bfbfbf` literal instead,
- * flagged here rather than silently touching a wider-blast-radius token.
+ * the shared token. Diverges from Figma since 2026-12-24 (direct
+ * user-approved accessibility fix): `#bfbfbf` text is only 1.83:1 on white
+ * and did not follow the theme, so the file name and status now use
+ * `text.muted`, and the icons use `text.disabled`.
  * This state also introduces a genuinely new pattern for this codebase:
  * the remove control on every row becomes a real, not just cosmetic,
  * `disabled` button while `primaryActionLoading` is true (no existing

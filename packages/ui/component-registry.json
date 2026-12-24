@@ -996,7 +996,7 @@
         "references": [
           {
             "path": "packages/storybook/a11y-baseline.json",
-            "status": "documented"
+            "status": "verified"
           }
         ]
       },
@@ -1104,6 +1104,7 @@
           "--color-text-body",
           "--color-text-heading",
           "--color-text-primary",
+          "--color-text-success",
           "--color-text-tertiary",
           "--font-mono",
           "--radius-2xl",
@@ -1267,7 +1268,7 @@
         "references": [
           {
             "path": "packages/storybook/a11y-baseline.json",
-            "status": "documented"
+            "status": "verified"
           }
         ]
       },
@@ -1740,7 +1741,7 @@
         "references": [
           {
             "path": "packages/storybook/a11y-baseline.json",
-            "status": "documented"
+            "status": "verified"
           }
         ]
       },
@@ -6877,7 +6878,7 @@
         "references": [
           {
             "path": "packages/storybook/a11y-baseline.json",
-            "status": "documented"
+            "status": "verified"
           }
         ]
       },
@@ -10823,6 +10824,8 @@
           "--color-status-success-subtle",
           "--color-status-warning-subtle",
           "--color-status-warning-text",
+          "--color-text-disabled",
+          "--color-text-muted",
           "--color-text-secondary",
           "--color-text-title",
           "--duration-fast",
@@ -11002,7 +11005,7 @@
         "references": [
           {
             "path": "packages/storybook/a11y-baseline.json",
-            "status": "documented"
+            "status": "verified"
           }
         ]
       },
@@ -11367,7 +11370,7 @@
         "references": [
           {
             "path": "packages/storybook/a11y-baseline.json",
-            "status": "documented"
+            "status": "verified"
           }
         ]
       },
@@ -14156,12 +14159,12 @@
         "status": "documented",
         "dependencies": [
           "--color-app-shell-border-subtle",
-          "--color-app-shell-status-success",
-          "--color-app-shell-status-warning",
           "--color-app-shell-surface",
           "--color-app-shell-text-body",
           "--color-app-shell-text-secondary",
           "--color-text-danger",
+          "--color-text-success",
+          "--color-text-warning",
           "--font-interface",
           "--radius-xl",
           "--shadow-elevation-sm",
@@ -14276,7 +14279,7 @@
         "references": [
           {
             "path": "packages/storybook/a11y-baseline.json",
-            "status": "documented"
+            "status": "verified"
           }
         ]
       },
@@ -19761,8 +19764,8 @@
           "--color-app-shell-nav-on-action",
           "--color-app-shell-nav-selected-on-action",
           "--color-app-shell-text-heading",
+          "--color-app-shell-text-muted",
           "--color-app-shell-text-on-brand",
-          "--color-app-shell-text-placeholder",
           "--color-app-shell-text-secondary",
           "--color-badge-default-bg",
           "--color-badge-default-text",
@@ -19920,7 +19923,7 @@
         "references": [
           {
             "path": "packages/storybook/a11y-baseline.json",
-            "status": "documented"
+            "status": "verified"
           }
         ]
       },

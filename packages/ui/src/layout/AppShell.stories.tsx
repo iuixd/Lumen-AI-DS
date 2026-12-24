@@ -478,7 +478,7 @@ function MobileMetric({
         <p className="text-app-label text-[var(--color-app-shell-text-secondary)]">{label}</p>
         <p className="text-app-mobile-value text-[var(--color-app-shell-text-body)]">{value}</p>
       </div>
-      <div className="flex items-center gap-[var(--spacing-4)] rounded-md bg-[var(--color-app-shell-status-success-bg)] px-[var(--spacing-8)] py-[var(--spacing-4)] text-app-label-semibold text-[var(--color-app-shell-status-success)]">
+      <div className="flex items-center gap-[var(--spacing-4)] rounded-md bg-[var(--color-app-shell-status-success-bg)] px-[var(--spacing-8)] py-[var(--spacing-4)] text-app-label-semibold text-[var(--color-text-success)]">
         {children}
       </div>
     </div>

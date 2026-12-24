@@ -293,7 +293,7 @@ export function AIResponseCard({
             <button
               type="button"
               onClick={suggestedAction.onClick}
-              className="inline-flex h-[var(--spacing-30)] items-center justify-center rounded-[var(--radius-full)] border border-[var(--color-green-100)] bg-[var(--color-status-success-subtle)] px-[var(--spacing-14)] py-[var(--spacing-7)] text-button-sm text-[var(--color-status-success)]"
+              className="inline-flex h-[var(--spacing-30)] items-center justify-center rounded-[var(--radius-full)] border border-[var(--color-green-100)] bg-[var(--color-status-success-subtle)] px-[var(--spacing-14)] py-[var(--spacing-7)] text-button-sm text-[var(--color-text-success)]"
             >
               {suggestedAction.label}
             </button>

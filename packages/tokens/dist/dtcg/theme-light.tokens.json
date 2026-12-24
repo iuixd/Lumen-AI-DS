@@ -248,7 +248,7 @@
       },
       "tertiary": {
         "$type": "color",
-        "$value": "{color.lumen-gray.600}",
+        "$value": "{color.lumen-gray.700}",
         "$extensions": {
           "com.lumen": {
             "cssVariable": "--color-text-tertiary"
@@ -356,7 +356,7 @@
       },
       "success": {
         "$type": "color",
-        "$value": "{color.green.500}",
+        "$value": "{color.green.700}",
         "$extensions": {
           "com.lumen": {
             "cssVariable": "--color-text-success"
@@ -374,7 +374,7 @@
       },
       "warning": {
         "$type": "color",
-        "$value": "{color.orange.500}",
+        "$value": "{color.orange.700}",
         "$extensions": {
           "com.lumen": {
             "cssVariable": "--color-text-warning"
@@ -1912,7 +1912,7 @@
       },
       "description-text": {
         "$type": "color",
-        "$value": "{color.lumen-gray.600}",
+        "$value": "{color.lumen-gray.700}",
         "$extensions": {
           "com.lumen": {
             "cssVariable": "--color-content-state-description-text"
@@ -2186,7 +2186,7 @@
       },
       "text-tertiary": {
         "$type": "color",
-        "$value": "{color.lumen-gray.600}",
+        "$value": "{color.lumen-gray.700}",
         "$extensions": {
           "com.lumen": {
             "cssVariable": "--color-app-shell-text-tertiary"
