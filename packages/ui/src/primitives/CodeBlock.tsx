@@ -70,7 +70,7 @@ import { FileCodeIcon } from "../icons/generated/FileCodeIcon";
  *   punctuation, ...) are NOT Lumen tokens and are a disclosed, deliberate
  *   exception to the "every visual property resolves to a token" rule:
  *   Shiki bakes each token's color as an inline style computed from its
- *   `themes` option (`github-light`/`github-dark-default`, Shiki's own
+ *   `themes` option (`github-light-high-contrast`/`github-dark-default`, Shiki's own
  *   bundled dual themes chosen specifically for cross-theme legibility —
  *   the reported problem), not a CSS class a Lumen variable could
  *   intercept. Hand-mapping dozens of Shiki token types onto bespoke
@@ -129,7 +129,7 @@ function injectCodeBlockStyles() {
 async function renderCode(code: string, language: string, highlightLines?: number[]): Promise<string> {
   return codeToHtml(code, {
     lang: language as BundledLanguage,
-    themes: { light: "github-light", dark: "github-dark-default" },
+    themes: { light: "github-light-high-contrast", dark: "github-dark-default" },
     tabindex: false,
     transformers: [
       {

@@ -2186,7 +2186,7 @@
       },
       "text-muted": {
         "$type": "color",
-        "$value": "{color.app-shell.dark.text-muted}",
+        "$value": "{color.app-shell.dark.text-placeholder}",
         "$extensions": {
           "com.lumen": {
             "cssVariable": "--color-app-shell-text-muted"

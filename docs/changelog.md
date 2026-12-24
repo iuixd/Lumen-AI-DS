@@ -432,6 +432,17 @@ Use the following headings for every release:
 
 ### Fixed
 
+- Fixed the remaining text that failed WCAG 2 AA contrast in the automated scan.
+  - Source: direct user-approved change on 2026-12-24. Most previous values were Figma-sourced, so code is ahead of Figma here.
+  - Previous: small text used the bright `status.*` colors, `#838F92` tertiary gray, or fixed `#bfbfbf`, at 1.83:1 to 4.19:1.
+  - Current tokens: light `text.success` `#00A700`→`#006400`; light `text.warning` `#FF832B`→`#994F1A`; light `text.tertiary`, `content-state.description-text`, and `app-shell.text-tertiary` `#838F92`→`#626B6E`; dark `app-shell.text-muted` `#7A6674`→`#A8939F`.
+  - Current components: `KPICard` and the `AIResponseCard` suggested action use `text.success` and `text.warning`; the `SideNav` plan label uses `app-shell.text-muted`; disabled `FileUploadProgressList` rows use `text.muted` for text and `text.disabled` for icons; `CodeBlock` uses Shiki's `github-light-high-contrast` theme in the light theme.
+  - Rule: `status.*` colors icons, dots, and fills; `text.*` colors words.
+  - Affects: `packages/tokens/src/semantic/color.json` and `dist/`, `packages/ui/src/{primitives/{KPICard,CodeBlock},composite/{AIResponseCard,FileUploadProgressList},layout/SideNav}.tsx`, `packages/storybook/a11y-baseline.json`, and the generated registries and conformance report.
+  - Not changed: input placeholder text (`#7F7F7F` on white, 4.00:1), which axe does not check.
+  - Drift: Figma needs the token values above.
+  - Changeset: `.changeset/text-contrast.md` (`@lumen/tokens` and `@lumen/ui` patch).
+
 - Fixed chips that kept light colors in the dark theme.
   - Source: direct user-approved change on 2026-12-24. Light values are the existing ones (Figma nodes `581:409`, `581:485`, `969:5287`); the dark values are not in Figma yet.
   - Previous: disabled `ChoiceChip` and `FilterChip`, and unselected `ChoiceChip` with `tone="subtle"`, used fixed neutral primitives, so they stayed light gray or white in the dark theme.
