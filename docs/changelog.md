@@ -442,6 +442,15 @@ Use the following headings for every release:
 
 ### Fixed
 
+- Fixed form controls taking their text color from the page, and dark error text that was too faint on cards.
+  - Source: direct user-approved bug fix on 2026-12-25, found while testing the React starter. Not a Figma-sourced change; Figma still needs the dark `text/danger` value.
+  - Previous: `Input`, `Textarea`, `Select`, `InputOTP`, and the `AIResponseCard` robot icon set no color of their own, so they inherited the page's color. In the dark theme, on a page that set none, it was black on `#1E2021` (1.28:1). Storybook sets a page color, which hid the problem.
+  - Current: the four controls use `--color-input-primary-text` (`#111111` light, `#F9F3F7` dark), and the robot icon uses `--color-icon-default`. `@lumen/ui/shadcn.css` sets a default text color on `html`, which covers the other components that inherit theirs (such as `Label`, `Accordion`, `Table`, and `Menubar`). `FormField` and `EnterpriseLoginPage` errors use `--color-text-danger`, the role for words.
+  - Current tokens: dark `text.danger` `#E9787E`→`#F0A5A9` (4.10:1→5.86:1 on `background.raised`). `status.error` is unchanged.
+  - Affects: `packages/tokens/src/semantic/color.json`, `packages/ui/src/components/internal/{input,textarea,select,input-otp}.tsx`, `packages/ui/src/composite/{FormField,AIResponseCard}.tsx`, `packages/ui/src/styles/shadcn-lumen-bridge.css`, `packages/patterns/src/EnterpriseLoginPage.tsx`, tests, generated registry files, and `docs/changelog.md`.
+  - Migration: pages that set no text color change from black to `#393939` (light) and `#DFDFDF` (dark). A color set on `html`, `body`, or through `className` still wins.
+  - Changeset: `.changeset/input-text-color.md` (`@lumen/tokens`, `@lumen/ui`, and `@lumen/patterns` patch).
+
 - Fixed `ResizablePanelGroup` ignoring the height and width set through `className`.
   - Source: direct user-approved bug fix on 2026-12-24, found while checking the accessibility fixes. Not a Figma-sourced change.
   - Previous: `react-resizable-panels` wrote `height: 100%` and `width: 100%` as inline styles, which overrode size classes. In a parent without a fixed height, the vertical story collapsed to 3px instead of 256px, and the horizontal stories were 74px tall instead of 192px.

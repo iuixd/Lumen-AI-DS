@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import { cn } from "../lib/cn";
 
 export function FormField({
   label,
@@ -25,7 +24,7 @@ export function FormField({
       {children}
       {hint && !error && <p className="text-label-md text-[var(--color-text-muted)]">{hint}</p>}
       {error && (
-        <p role="alert" className={cn("text-label-md text-[var(--color-status-error)]")}>
+        <p role="alert" className="text-label-md text-[var(--color-text-danger)]">
           {error}
         </p>
       )}

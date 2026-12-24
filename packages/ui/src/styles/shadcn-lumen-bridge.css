@@ -66,6 +66,13 @@
     --radius: var(--radius-lg);
   }
 
+  /* Default text color. Many components set none of their own and inherit the
+     page's, which without this rule is the browser's black in both themes.
+     On `html`, not `body`, so a product's own color on either one wins. */
+  html {
+    color: var(--foreground);
+  }
+
   /* Standard shadcn convention: bare `border`/`border-b`/etc. utilities only
      set border-width, not color — they inherit color from here. Without
      this, every unadorned `border` class in generated source would fall

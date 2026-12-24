@@ -249,7 +249,7 @@ export function AIResponseCard({
       )}
     >
       <div className="flex w-full items-center gap-[var(--spacing-8)]">
-        <LmBotStaticIcon className="size-[var(--spacing-24)]" aria-hidden />
+        <LmBotStaticIcon className="size-[var(--spacing-24)] text-[var(--color-icon-default)]" aria-hidden />
         <p className="text-input-lg text-[var(--color-text-primary)]">{title}</p>
         {model && (
           <span className="rounded-[var(--radius-sm)] bg-[var(--color-background-nav-active)] px-[var(--spacing-4)] font-mono text-code-sm text-[var(--color-text-primary)]">

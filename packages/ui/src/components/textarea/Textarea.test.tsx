@@ -27,4 +27,9 @@ describe("Textarea", () => {
     await userEvent.type(screen.getByPlaceholderText("Type here"), "a");
     expect(onChange).toHaveBeenCalled();
   });
+
+  it("sets its own text color instead of inheriting the page's", () => {
+    render(<Textarea placeholder="Type here" />);
+    expect(screen.getByPlaceholderText("Type here")).toHaveClass("text-[var(--color-input-primary-text)]");
+  });
 });
