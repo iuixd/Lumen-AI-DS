@@ -159,8 +159,7 @@ Complete this section for each review.
 ## Naming
 
 - [ ] Figma tokens use slash-separated names.
-- [ ] Code tokens use the `--lumen-` prefix.
-- [ ] CSS custom properties use kebab-case.
+- [ ] CSS custom properties use kebab-case with no `--lumen-` prefix (for example, `--spacing-16`).
 - [ ] Token names describe semantics, not visual appearance.
 - [ ] Hex values do not appear in names.
 - [ ] Temporary names such as `New Color` are removed.
