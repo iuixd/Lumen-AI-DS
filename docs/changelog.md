@@ -424,6 +424,15 @@ Use the following headings for every release:
 
 ### Fixed
 
+- Corrected stale token documentation that disagreed with the built tokens.
+  - Source: found while comparing the unmerged branch `docs/second-pass-audit-and-pnpm-pin` with `main`; not a Figma-sourced change.
+  - Previous: `docs/quality-checklist.md` required a `--lumen-` token prefix that the build has never produced. `docs/design-tokens.md` said no easing curve had a Figma source, and listed the dark values of `--color-button-disabled-bg` and `--color-button-disabled-on-action` as `#231C24` and `#7B777C`.
+  - Current: the checklist requires unprefixed kebab-case names; `standard`, `enter`, and `exit` easing are documented as exact Figma matches, with only `emphasized` provisional; the dark values are `#191919` and `#7F7F7F`, matching `packages/tokens/dist/css/variables.css`.
+  - Affects: `docs/{design-tokens,quality-checklist,changelog}.md`.
+  - Migration: none; documentation only.
+  - Validation: values checked against `packages/tokens/dist/css/variables.css` and `packages/tokens/src/motion.json`; `pnpm conformance` and `git diff --check` passed. Prettier reports only formatting differences that were already in `docs/design-tokens.md` and `docs/quality-checklist.md`.
+  - Changeset: none; no package changed.
+
 - Fixed `EnterpriseLoginPage` icon circles that rendered without a background.
   - Source: found by the new `patterns` conformance check (P1.05); not a Figma-sourced change.
   - Affected: the passkey and done screens' icon circles referenced `--color-primary-500-a10`, a primitive renamed to `500-a8` on 2026-08-02; `FileUploadDropzone` was updated then, `EnterpriseLoginPage` was not, so the background was unset.
