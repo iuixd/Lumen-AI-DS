@@ -1,5 +1,32 @@
 # @lumen/ui
 
+## 1.2.0
+
+### Minor Changes
+
+- 4d97a24: Close the remaining accessibility gaps found by the automated scan.
+
+  - `TextLink` is underlined by default. Pass `underline="hover"` for links outside running text, such as breadcrumbs.
+  - `Slider` passes `aria-label` and `aria-labelledby` to its thumb. Range sliders accept `thumbLabels`, one name per thumb.
+  - `ScrollArea`, `ResizablePanel`, and `CodeBlock` can be reached and scrolled with the keyboard when their content overflows. `aria-label` on `ScrollArea` and `ResizablePanel` names the scrolling element.
+  - `CommandEmpty` renders in a status region after the list, so screen readers announce it. `CommandSeparator` is hidden from screen readers.
+  - `Item` inside `ItemGroup` is a list item.
+  - `--color-input-primary-placeholder-text` is `#626B6E` in the light theme, and `--color-content-state-icon-fg` is `#F9F3F7` in the dark theme.
+
+### Patch Changes
+
+- 5b8bdb8: Fix chips that stayed light in the dark theme. New `--color-chip-disabled-*` and `--color-chip-subtle-*` tokens style disabled `ChoiceChip` and `FilterChip`, and unselected `ChoiceChip` with `tone="subtle"`. Light theme colors are unchanged.
+- 5b8bdb8: Fix unreadable and low-contrast text in the dark theme. `--color-text-muted` is now `#BFBFBF` (was `#7F7F7F`) and `--color-text-link` is now `#E599B1` (was `#D8668A`) in the dark theme. `CodeBlock` now applies its dark syntax colors, which were generated but never used. `SplitButton`, selected `ChoiceChip` and `FilterChip`, and selected `Calendar` days use Button's color tokens, and error text in `Alert`, `Form`, and `KPICard` uses `--color-text-danger`. The adaptive authentication panel in `EnterpriseLoginPage` now follows the theme; its light background changes slightly, from `#EDF0F1` to `#EFEFEF`. Other light theme colors are unchanged.
+- 3690dcc: Fix text that could be unreadable in the dark theme.
+
+  - `Input`, `Textarea`, `Select`, and `InputOTP` set their own text color (`--color-input-primary-text`), and the `AIResponseCard` robot icon sets its own icon color. They used to inherit the page's color. In the light theme, entered text is now `#111111` wherever it inherited a different color.
+  - `@lumen/ui/shadcn.css` sets a default text color (`--color-text-body`) on `html`, for components that inherit theirs. A color your product sets on `html` or `body` after this import still wins. Pages that set none change from black to `#393939` in the light theme and `#DFDFDF` in the dark theme.
+  - `--color-text-danger` is `#F0A5A9` in the dark theme, so error text is readable on cards. `FormField` and `EnterpriseLoginPage` errors now use it. `--color-status-error` is unchanged.
+
+- b887b3a: Fix lost keyboard focus in overlays and toasts. `Dialog`, `Modal`, `Sheet`, and `CommandDialog` now return focus to the element that opened them when they are opened from app state instead of a trigger; calling `preventDefault()` in `onCloseAutoFocus` still overrides this. A toast no longer disappears while its close button has focus after the pointer passes over it, and closing it returns focus to where it was. Toasts are now announced through one live region that `ToastProvider` always renders, so `role="status"` is on that region instead of on each toast: tests that find a toast with `getByRole("status")` should look for its text instead.
+- a2865ef: `ResizablePanelGroup` respects the height and width set through `className`. Previously the underlying library forced both to 100%, so a class such as `h-64` had no effect and a vertical group could collapse. Groups without a size class still fill their parent. Check layouts where a height class was being ignored: it now applies.
+- 86eef18: Raise low-contrast text to WCAG AA. In the light theme, `--color-text-success` is now `#006400`, `--color-text-warning` is `#994F1A`, and `--color-text-tertiary`, `--color-app-shell-text-tertiary`, and `--color-content-state-description-text` are `#626B6E`. In the dark theme, `--color-app-shell-text-muted` is `#A8939F`. `KPICard`, `AIResponseCard`, `SideNav`, `FileUploadProgressList`, and `CodeBlock` use readable text colors. Use `--color-text-*` for words and `--color-status-*` for icons and fills.
+
 ## 1.1.0
 
 ### Minor Changes
