@@ -287,6 +287,14 @@ Use the following headings for every release:
 
 ### Changed
 
+- Replaced the outdated picture in the starter prompts page with the README animation.
+  - Source: direct user request on 2026-12-25. Not a Figma-sourced change.
+  - Previous: `docs/ai-prompts.md` showed a still image of the simple dashboard from prompt 1.
+  - Current: the page opens with the same animation as the README, labeled as the result of prompt 4. People who turn off motion see a still image. Prompt 1 describes its result in words.
+  - Affects: `docs/ai-prompts.md`, `docs/images/ai-prompt-dashboard.png` (removed), and `docs/changelog.md`.
+  - Migration: none.
+  - Changeset: none; no package changes.
+
 - Upgraded the development tools Vite (5 to 6.4) and Vitest (2 to 4.1) to clear four critical security advisories.
   - Source: direct user-approved security task on 2026-12-25. Not a Figma-sourced change.
   - Previous: `pnpm audit` reported 4 critical and 5 high advisories, all in development tools: Vite 5.4.21 (GHSA-p4f5-76q4-ffq7), Vitest 2.1.9 (GHSA-5xrq-8626-4rwp), and tinypool 1.1.1 (GHSA-5gmw-xhrv-c9v3, GHSA-85c8-ppgw-ccpr). Vite 5 has no fix, and Vitest 3 still uses the affected tinypool. Apps from `pnpm create:react` also started on Vite 5.

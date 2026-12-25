@@ -2,6 +2,14 @@
 
 > Four prompts to copy into Claude Code that show how an AI agent works with Lumen.
 
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="images/lumen-walkthrough-still.png">
+  <img src="images/lumen-walkthrough.gif" alt="Walkthrough in four steps: create a React app, install Lumen, paste a prompt into Claude Code, and use the finished support dashboard with an AI summary, reply drafts, and a ticket assistant">
+</picture>
+
+_From an empty folder to an AI-native dashboard, using
+[prompt 4](#4-build-an-ai-native-page). Sped up; the AI replies are samples._
+
 Lumen installs with instructions for AI agents. They cover its rules, every
 component, and every design token, for the exact version in your app. These
 prompts tell Claude to read them first.
@@ -28,10 +36,9 @@ Use only Lumen components and tokens, with realistic sample data.
 Then list each component you used and where you looked up its props.
 ```
 
-**What to expect:** a finished page like this one, which Claude made with this
-prompt. It should also work in the dark theme.
-
-![Support dashboard with a New ticket button, three KPI cards, and a table of six tickets with colored status badges](images/ai-prompt-dashboard.png)
+**What to expect:** a finished page with a "New ticket" button, three KPI cards,
+and a table of tickets with colored status badges. It should also work in the
+dark theme.
 
 **What it shows:** Claude uses real Lumen components and looks up their props
 instead of guessing.
@@ -83,7 +90,8 @@ you used and where you looked up its props.
 **What to expect:** a dashboard with an AI summary, a reply draft for each ticket,
 and a panel that answers questions. A person edits and approves each draft, and
 approving does not send it. The AI is simulated in the browser, so you do not need
-an AI service. The [README](../README.md) shows a page made with this prompt.
+an AI service. The animation at the top of this page shows a page made with this
+prompt.
 
 Use `@lumen/ui` 1.2.1 or later. With 1.2.0 the page works, but the browser console
 may show an error about invalid HTML.
