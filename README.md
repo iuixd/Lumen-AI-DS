@@ -36,12 +36,15 @@ Tailwind CSS 3.4. Tailwind CSS 4 is not supported yet.
 
 ### 1. Create a React app
 
-Skip this step if you already have a React and Vite app.
+If you already have a React and Vite app, open its folder and go to step 2.
 
 ```bash
 corepack pnpm create vite@5 my-app --template react-ts
 cd my-app
 ```
+
+Then **open the `my-app` folder in your editor**, not the folder above it. Every
+file in the next steps goes inside `my-app`.
 
 ### 2. Install Lumen
 
@@ -58,7 +61,18 @@ the [releases page](https://github.com/iuixd/Lumen-AI-DS/releases). Do not run
 
 ### 3. Add two config files
 
-Create both files next to `package.json`.
+Create both files inside `my-app`, in the same folder as `package.json`:
+
+```text
+my-app/
+├── index.html
+├── package.json
+├── postcss.config.cjs     ← new
+├── tailwind.config.cjs    ← new
+└── src/
+    ├── App.tsx
+    └── index.css
+```
 
 `postcss.config.cjs`:
 
@@ -81,6 +95,9 @@ module.exports = {
   ]
 };
 ```
+
+**If you later see** `Cannot find module 'tailwindcss'`, these files are probably in
+the folder above `my-app`. Move them into `my-app` and start the app again.
 
 ### 4. Add the styles
 

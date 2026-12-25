@@ -442,6 +442,14 @@ Use the following headings for every release:
 
 ### Fixed
 
+- Fixed the README not making clear which folder the app config files belong in.
+  - Source: direct user-approved documentation fix on 2026-12-25, found while following "Build an app with Lumen". Not a Figma-sourced change.
+  - Previous: step 3 said to create the files "next to `package.json`". With the editor open on the parent folder, they were easy to create one level too high, and `pnpm dev` stopped with `Cannot find module 'tailwindcss'`.
+  - Current: step 1 says to open the app folder in the editor. Step 3 shows where the files go in a folder tree, and explains that error and its fix.
+  - Affects: `README.md` and `docs/changelog.md`.
+  - Migration: none.
+  - Changeset: none; no package changes.
+
 - Fixed the README not showing which setup path to follow.
   - Source: direct user-approved documentation fix on 2026-12-25, from user feedback on the README. Not a Figma-sourced change.
   - Previous: two sections were called a quick start, and a third had its own. The first was for people changing Lumen, so people building an app could clone the repository without needing to. The app setup mixed required steps with optional ones.
