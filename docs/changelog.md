@@ -287,6 +287,15 @@ Use the following headings for every release:
 
 ### Changed
 
+- Upgraded the development tools Vite (5 to 6.4) and Vitest (2 to 4.1) to clear four critical security advisories.
+  - Source: direct user-approved security task on 2026-12-25. Not a Figma-sourced change.
+  - Previous: `pnpm audit` reported 4 critical and 5 high advisories, all in development tools: Vite 5.4.21 (GHSA-p4f5-76q4-ffq7), Vitest 2.1.9 (GHSA-5xrq-8626-4rwp), and tinypool 1.1.1 (GHSA-5gmw-xhrv-c9v3, GHSA-85c8-ppgw-ccpr). Vite 5 has no fix, and Vitest 3 still uses the affected tinypool. Apps from `pnpm create:react` also started on Vite 5.
+  - Current: 0 critical and 4 high advisories. Storybook, the example app, and generated apps use Vite 6.4.6. `@lumen/ui`, `@lumen/patterns`, and `@lumen/create-app` use Vitest 4.1.12, with Vite 6 as a direct development dependency so that Vitest does not install Vite 8, which `@vitejs/plugin-react` 4 does not support. The remaining high advisories are in `ws`, `parse5`, and `domutils` (two), which come in through development tools.
+  - Affects: `packages/{ui,patterns,create-app,storybook}/package.json`, `packages/create-app/src/scaffold.ts`, `examples/react-vite/package.json`, `pnpm-lock.yaml`, and `docs/changelog.md`.
+  - Migration: none for package consumers. In an app generated earlier, set `vite` to `^6.4.6` and install again.
+  - Validation: the same 573 tests pass before and after. Type checks, lint, conformance, `pack:check`, the tarball consumer test, a generated app build, the accessibility scan, and the Storybook development server passed. The visual regression check found no changes between Storybook built with Vite 5 and with Vite 6.
+  - Changeset: none; only development dependencies changed.
+
 - Updated the setup steps and walkthrough to `@lumen/ui` 1.2.1.
   - Source: direct user-approved documentation on 2026-12-25, after the 1.2.1 release. Not a Figma-sourced change.
   - Previous: the README installed `@lumen/ui` 1.2.0, and its AI-native prompt could cause a console error from `AIPanel`.
