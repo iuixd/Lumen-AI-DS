@@ -450,6 +450,14 @@ Use the following headings for every release:
 
 ### Fixed
 
+- Fixed the README setup installing a Vite version with known security problems.
+  - Source: direct user-approved documentation fix on 2026-12-25, from a dependency security review. Not a Figma-sourced change.
+  - Previous: step 1 created an app with Vite 5, which has a critical alert (GHSA-p4f5-76q4-ffq7) and no fixed release.
+  - Current: step 1 creates an app with Vite 6 and React 19. Following every step gave a working app in both themes, and `pnpm audit` found no known vulnerabilities. Vite 8 does not build with Lumen yet.
+  - Affects: `README.md` and `docs/changelog.md`. `examples/react-vite` still uses Vite 5.
+  - Migration: existing apps should update to Vite 6.4.6 or later.
+  - Changeset: none; no package changes.
+
 - Fixed the README not making clear which folder the app config files belong in.
   - Source: direct user-approved documentation fix on 2026-12-25, found while following "Build an app with Lumen". Not a Figma-sourced change.
   - Previous: step 3 said to create the files "next to `package.json`". With the editor open on the parent folder, they were easy to create one level too high, and `pnpm dev` stopped with `Cannot find module 'tailwindcss'`.

@@ -36,10 +36,12 @@ Tailwind CSS 3.4. Tailwind CSS 4 is not supported yet.
 
 ### 1. Create a React app
 
-If you already have a React and Vite app, open its folder and go to step 2.
+If you already have a React and Vite app, open its folder and go to step 2. Use
+Vite 6. Vite 5 has known security problems with no fix available, and Lumen does
+not build with Vite 8 yet.
 
 ```bash
-corepack pnpm create vite@5 my-app --template react-ts
+corepack pnpm create vite@6 my-app --template react-ts
 cd my-app
 ```
 
