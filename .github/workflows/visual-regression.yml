@@ -1,0 +1,56 @@
+name: Visual regression
+
+# Takes a picture of every Storybook story from the target branch and from the
+# pull request on this runner, and compares them (P1.08). See
+# docs/storybook-guidelines.md "Visual regression check".
+#
+# This is separate from ci.yml so that adding a label does not run all of CI.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: visual-regression-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  # Do not add an `if:` to skip unrelated labels: GitHub counts a skipped job as
+  # passed, which would hide a failure.
+  visual-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # The check needs the commit where the pull request left its target.
+          fetch-depth: 0
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .node-version
+          cache: "pnpm"
+
+      - run: pnpm install --frozen-lockfile
+      - name: Install Chromium
+        run: pnpm --filter @lumen/storybook exec playwright install --with-deps chromium
+
+      - name: Compare stories with the target branch
+        env:
+          BASE_REF: ${{ github.base_ref }}
+          # Only adding the label approves. A later push is checked again, so an
+          # old approval never covers new changes.
+          VISUAL_APPROVED: ${{ github.event.action == 'labeled' && github.event.label.name == 'visual-change-approved' }}
+        run: pnpm test:visual --base "origin/$BASE_REF"
+
+      - name: Upload the visual report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: visual-report
+          path: packages/storybook/visual-results/report
+          if-no-files-found: ignore

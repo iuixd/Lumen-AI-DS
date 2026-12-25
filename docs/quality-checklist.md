@@ -545,14 +545,14 @@ Lumen targets WCAG 2.2 AA.
 
 ## Visual regression
 
-- [ ] Approved baseline exists.
-- [ ] Changed snapshots are reviewed.
+- [ ] `pnpm test:visual` passes, or a reviewer approved every change in its report (`docs/storybook-guidelines.md` "Visual regression check").
+- [ ] Changed pictures are reviewed.
 - [ ] Light mode is covered.
 - [ ] Dark mode is covered.
 - [ ] Responsive states are covered.
 - [ ] Density states are covered.
 - [ ] Customized Storybook visuals are covered where appropriate.
-- [ ] Snapshot changes correspond only to approved changes.
+- [ ] Picture changes correspond only to approved changes.
 
 ## Integration
 

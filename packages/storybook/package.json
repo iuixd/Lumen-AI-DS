@@ -9,6 +9,7 @@
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
     "test:a11y": "node scripts/a11y.mjs",
+    "test:visual": "node scripts/visual.mjs",
     "typecheck": "tsc --noEmit",
     "test": "node --experimental-strip-types --test src/*.test.mjs"
   },

@@ -3271,7 +3271,7 @@ Recorded rather than silently closed — see `docs/figma-sync.md`:
 
 - Screen-reader announcement behavior is covered structurally by unit
   tests, not verified with a real screen reader.
-- No visual-regression coverage; the repo has no such tooling configured.
+- Visual regression covers this component's Storybook stories in Chromium only (`pnpm test:visual`).
 
 ## Reference implementation (React)
 
@@ -3548,7 +3548,7 @@ Recorded rather than silently closed — see `docs/figma-sync.md`:
 
 ## Known limitations
 
-- No visual-regression coverage; the repo has no such tooling configured.
+- Visual regression covers this component's Storybook stories in Chromium only (`pnpm test:visual`).
 - Not verified with a real screen reader.
 
 ## Change history
@@ -3779,7 +3779,7 @@ the native `type="button"` default.
   component exists to source them from, confirmed 2026-08-04 (see "Known
   differences from Figma" above).
 - No Loading state (not evidenced).
-- No visual-regression coverage; the repo has no such tooling configured.
+- Visual regression covers this component's Storybook stories in Chromium only (`pnpm test:visual`).
 
 ## Change history
 
@@ -3939,7 +3939,7 @@ hardcoded to the one evidenced SQL example; the `sql` default.
 
 - Only 2 Prism token-type colors are Figma-evidenced; all others use the
   plain text color, not an invented palette.
-- No visual-regression coverage; the repo has no such tooling configured.
+- Visual regression covers this component's Storybook stories in Chromium only (`pnpm test:visual`).
 
 ## Change history
 
@@ -4204,7 +4204,7 @@ Recorded rather than silently closed — see `docs/figma-sync.md`:
 
 ## Known limitations
 
-- No visual-regression coverage; the repo has no such tooling configured.
+- Visual regression covers this component's Storybook stories in Chromium only (`pnpm test:visual`).
 - Not verified with a real screen reader.
 - Long table cell content and very long code lines are not tested against
   narrow viewports.
