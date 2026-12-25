@@ -11,15 +11,163 @@ Lumen is the shared design language and implementation system for Lumen products
 
 ## Start here
 
-| Audience                  | Recommended starting point                                                                                                                                    |
-| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Product and delivery      | [Storybook](https://iuixd.github.io/Lumen-AI-DS/) and the [roadmap](docs/roadmap.md)                                                                          |
-| Designers                 | [Figma source](docs/figma-source.md), [design tokens](docs/design-tokens.md), and [design review](docs/design-review.md)                                      |
-| Engineers                 | [Usage guide](docs/usage-guidelines.md), Storybook Docs, and the integration example below                                                                    |
-| Architects                | [Component architecture](docs/component-architecture.md), [project governance](docs/project-governance.md), and [versioning](docs/versioning-and-releases.md) |
-| Accessibility specialists | [Accessibility requirements](docs/accessibility.md) and Storybook accessibility checks                                                                        |
-| Contributors              | [Contributing guide](CONTRIBUTING.md) and [development guidelines](docs/development-guidelines.md)                                                            |
-| AI-assisted teams         | [AI-ready design system](#ai-ready-design-system) and [Claude Code integration](docs/claude-code-integration.md)                                              |
+Choose what you want to do:
+
+| I want to…                             | Follow                                                                    | Clone this repository? |
+| -------------------------------------- | ------------------------------------------------------------------------- | ---------------------- |
+| **Build an app with Lumen**            | [Use Lumen in a product application](#use-lumen-in-a-product-application) | No                     |
+| Change Lumen itself                    | [Work on Lumen-AI-Design-System](#work-on-lumen-ai-design-system)         | Yes                    |
+| Build an app and change Lumen together | [Create a React application](#create-a-react-application)                 | Yes                    |
+
+Most people need the first one. To look at the components before you install
+anything, open [Storybook](https://iuixd.github.io/Lumen-AI-DS/). For guides by
+role, see [Documentation](#documentation).
+
+## Use Lumen in a product application
+
+**How it works:** you install Lumen's packages in your app, Tailwind CSS
+generates the styles, and you import components from `@lumen/ui`. You do not
+need to clone this repository.
+
+**You need:** Node.js 22 with Corepack, and React 18 or later. Lumen uses
+Tailwind CSS 3.4. Tailwind CSS 4 is not supported yet.
+
+### 1. Create a React app
+
+Skip this step if you already have a React and Vite app.
+
+```bash
+corepack pnpm create vite@5 my-app --template react-ts
+cd my-app
+```
+
+### 2. Install Lumen
+
+Run both commands in your app's folder:
+
+```bash
+corepack pnpm add -D --allow-build=esbuild tailwindcss@3.4 postcss autoprefixer
+corepack pnpm add https://github.com/iuixd/Lumen-AI-DS/releases/download/tokens-v1.2.0/lumen-tokens-1.2.0.tgz https://github.com/iuixd/Lumen-AI-DS/releases/download/ui-v1.2.0/lumen-ui-1.2.0.tgz
+```
+
+The links install version 1.2.0. For a newer version, copy the `.tgz` links from
+the [releases page](https://github.com/iuixd/Lumen-AI-DS/releases). Do not run
+`pnpm add @lumen/ui`, because Lumen is not on the npm registry.
+
+### 3. Add two config files
+
+Create both files next to `package.json`.
+
+`postcss.config.cjs`:
+
+```js
+module.exports = {
+  plugins: { tailwindcss: {}, autoprefixer: {} }
+};
+```
+
+`tailwind.config.cjs`:
+
+```js
+module.exports = {
+  presets: [require("@lumen/ui/tailwind-preset")],
+  content: [
+    "./index.html",
+    "./src/**/*.{js,jsx,ts,tsx}",
+    "./node_modules/@lumen/ui/src/**/*.{ts,tsx}",
+    "!./node_modules/@lumen/ui/src/**/*.{test,stories}.{ts,tsx}"
+  ]
+};
+```
+
+### 4. Add the styles
+
+Replace everything in `src/index.css` with these lines, in this order. In an
+existing app, put them at the top of the file instead.
+
+```css
+@import "@lumen/ui/fonts.css";
+@import "@lumen/tokens/css";
+@import "@lumen/ui/shadcn.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+```
+
+### 5. Show a component
+
+Replace everything in `src/App.tsx`:
+
+```tsx
+import { Button, Card, CardContent, CardHeader, CardTitle } from "@lumen/ui";
+
+export default function App() {
+  return (
+    <main className="min-h-screen bg-background p-6">
+      <Card>
+        <CardHeader>
+          <CardTitle>Your first Lumen screen</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <Button>Get started</Button>
+        </CardContent>
+      </Card>
+    </main>
+  );
+}
+```
+
+Start the app, then open the address it prints:
+
+```bash
+corepack pnpm dev
+```
+
+**You should now see** a card titled "Your first Lumen screen" with a red **Get
+started** button. If it has no styling, check steps 3 and 4, then restart the
+app.
+
+### 6. Switch to the dark theme
+
+In `index.html`, add `data-theme="dark"` to the `<html>` tag:
+
+```html
+<html lang="en" data-theme="dark"></html>
+```
+
+**You should now see** a dark page and card. Setup is complete.
+
+### Next steps
+
+- Find components and copy their code in
+  [Storybook](https://iuixd.github.io/Lumen-AI-DS/).
+- Read the [usage guide](docs/usage-guidelines.md) before you extend a component.
+- Help AI coding agents use Lumen correctly: see
+  [AI-ready design system](#ai-ready-design-system).
+
+### Optional setup
+
+You do not need any of these to get started.
+
+- **Ready-made screens:** install `@lumen/patterns` from its own `.tgz` link on
+  the releases page. Its version number differs from the other packages. Then add
+  `"./node_modules/@lumen/patterns/src/**/*.{ts,tsx}"` and
+  `"!./node_modules/@lumen/patterns/src/**/*.{test,stories}.{ts,tsx}"` to
+  `content` in `tailwind.config.cjs`.
+- **Forms:** to use `Form`, also install `react-hook-form`, in the range
+  `@lumen/ui` depends on.
+- **Next.js:** add `transpilePackages: ["@lumen/ui", "@lumen/patterns"]` to
+  `next.config.js`. CI does not cover Next.js yet.
+- **Unreleased changes:** install a Git commit with
+  `"github:iuixd/Lumen-AI-DS#<commit>&path:packages/tokens"` and
+  `&path:packages/ui`. This works only with pnpm. It installs TypeScript source,
+  so also install `@types/node` and add `"node"` to `compilerOptions.types`.
+- **Verify a download:** each release has a SHA-256 checksum and a build
+  attestation. Run
+  `gh attestation verify lumen-ui-1.2.0.tgz --repo iuixd/Lumen-AI-DS`.
+- **Working example:** [`examples/react-vite`](examples/react-vite) uses the same
+  configuration. CI installs and builds it on Linux and Windows.
 
 ## Explore the system
 
@@ -106,11 +254,16 @@ Tokens + React packages → Storybook
 
 The canonical design foundation is **Lumen AI Design System**, page **Design Tokens**. Source identifiers and the authority hierarchy are maintained in [docs/figma-source.md](docs/figma-source.md).
 
-## Prerequisites
+## Work on Lumen-AI-Design-System
+
+Follow this section only if you want to change Lumen's tokens, components, or
+documentation. To build an app, see
+[Use Lumen in a product application](#use-lumen-in-a-product-application).
+
+### Prerequisites
 
 - Node.js 22.16.0 (pinned in `.node-version`)
 - pnpm 11.20.0, selected through Corepack
-- React 18 or later when consuming `@lumen/ui` or `@lumen/patterns`
 
 Confirm the repository package-manager version:
 
@@ -132,17 +285,7 @@ state is stale. Run the frozen install below after cloning or changing
 dependencies, then use root scripts through Corepack. Root scripts that invoke
 pnpm recursively also route through Corepack.
 
-### Verify the toolchain
-
-```bash
-corepack pnpm toolchain:verify
-```
-
-If verification fails, use the Node version from `.node-version`, confirm
-Corepack is available, and rerun `corepack pnpm install --frozen-lockfile`.
-Do not work around the failure by installing an unpinned global pnpm.
-
-## Quick start
+### Set up the repository
 
 Clone the repository and enter its root directory:
 
@@ -156,6 +299,16 @@ Install dependencies:
 ```bash
 corepack pnpm install --frozen-lockfile
 ```
+
+Check the toolchain:
+
+```bash
+corepack pnpm toolchain:verify
+```
+
+If verification fails, use the Node version from `.node-version`, confirm
+Corepack is available, and rerun `corepack pnpm install --frozen-lockfile`.
+Do not work around the failure by installing an unpinned global pnpm.
 
 Run the repository quality checks:
 
@@ -179,142 +332,6 @@ corepack pnpm --filter @lumen/storybook storybook
 
 Open `http://localhost:6006/?path=/docs/introduction--docs`.
 
-## Use Lumen in a product application
-
-This quick start takes a new React + Vite app to a styled Lumen screen. It is
-verified on every change by `.github/workflows/react-consumer.yml`, which runs
-the same steps against [`examples/react-vite`](examples/react-vite) on Linux
-and Windows. Copy that folder to start from a working app.
-
-**Requirements:** Node.js 22, pnpm 11 through Corepack, React 18 or later, and Tailwind CSS 3.4
-(Tailwind CSS 4 is not supported yet).
-
-1. **Add the dependencies.** Packages are consumed from GitHub, not a package
-   registry. Install a released version from its
-   [GitHub Release](https://github.com/iuixd/Lumen-AI-DS/releases)
-   (recommended), or a Git ref. Use matching releases of every `@lumen/*`
-   package you install, and pin a release or commit SHA in production rather
-   than `main`.
-
-   ```jsonc
-   // package.json — from releases (compiled JavaScript and type declarations)
-   {
-     "dependencies": {
-       "@lumen/tokens": "https://github.com/iuixd/Lumen-AI-DS/releases/download/tokens-v1.2.0/lumen-tokens-1.2.0.tgz",
-       "@lumen/ui": "https://github.com/iuixd/Lumen-AI-DS/releases/download/ui-v1.2.0/lumen-ui-1.2.0.tgz",
-       "react": "^18.3.1",
-       "react-dom": "^18.3.1"
-     },
-     "devDependencies": {
-       "@types/node": "^20.14.15",
-       "@vitejs/plugin-react": "^4.3.1",
-       "autoprefixer": "^10.4.20",
-       "postcss": "^8.4.47",
-       "tailwindcss": "^3.4.13",
-       "typescript": "^5.5.4",
-       "vite": "^5.4.8"
-     }
-   }
-   ```
-
-   The example uses version 1.2.0. To install a newer release, copy its `.tgz`
-   link from the releases page. The version appears twice in each URL.
-
-   Each release lists its tarball's SHA-256 checksum and carries a GitHub
-   build-provenance attestation. To confirm a downloaded tarball was built by
-   this repository's release workflow, run
-   `gh attestation verify lumen-ui-1.2.0.tgz --repo iuixd/Lumen-AI-DS`.
-
-   To install a Git ref instead (an unreleased commit, for example), use
-   `"github:iuixd/Lumen-AI-DS#<commit>&path:packages/tokens"` and
-   `&path:packages/ui`; this `&path:` syntax is pnpm-only.
-
-   Add `@lumen/patterns` the same way (`patterns-v<version>`, or
-   `&path:packages/patterns`) if you use composed screens. To use `Form`, also
-   add `react-hook-form` (in the range `@lumen/ui` depends on) for `useForm`.
-   Do not use `pnpm add @lumen/ui`: the `@lumen` name is not published to the
-   public npm registry.
-
-2. **Allow Vite's build script.** pnpm 11 blocks dependency install scripts
-   unless approved. Create `pnpm-workspace.yaml` next to `package.json`:
-
-   ```yaml
-   allowBuilds:
-     esbuild: true
-   ```
-
-   Then run `corepack pnpm install`.
-
-3. **Configure Tailwind.** `@lumen/ui/tailwind-preset` provides every theme
-   key Lumen components use. `@lumen/ui` ships TypeScript source, so Tailwind
-   must scan it. The `./src` pattern also covers `.js` and `.jsx` files, for apps
-   that do not use TypeScript:
-
-   ```js
-   // tailwind.config.cjs (with the usual postcss.config.cjs for tailwindcss + autoprefixer)
-   module.exports = {
-     presets: [require("@lumen/ui/tailwind-preset")],
-     content: [
-       "./index.html",
-       "./src/**/*.{js,jsx,ts,tsx}",
-       "./node_modules/@lumen/ui/src/**/*.{ts,tsx}",
-       "!./node_modules/@lumen/ui/src/**/*.{test,stories}.{ts,tsx}"
-     ]
-   };
-   ```
-
-   If you use `@lumen/patterns`, add
-   `"./node_modules/@lumen/patterns/src/**/*.{ts,tsx}"` and the matching
-   `test`/`stories` exclusion too, or pattern styles are missing.
-
-4. **Import Lumen styles in your CSS entry**, in this order, before the
-   Tailwind directives. Import them here, not from JavaScript: the bridge
-   stylesheet must share a file with `@tailwind base`.
-
-   ```css
-   /* src/index.css, imported once from src/main.tsx */
-   @import "@lumen/ui/fonts.css";
-   @import "@lumen/tokens/css";
-   @import "@lumen/ui/shadcn.css";
-
-   @tailwind base;
-   @tailwind components;
-   @tailwind utilities;
-   ```
-
-5. **Add `"node"` to `compilerOptions.types`** in `tsconfig.json` (alongside
-   `"vite/client"`). `@lumen/ui`'s source references `process.env` for
-   development warnings, so type-checking needs `@types/node`.
-
-6. **Render a component.**
-
-   ```tsx
-   import { Button, Card, CardContent, CardHeader, CardTitle } from "@lumen/ui";
-
-   export function App() {
-     return (
-       <Card>
-         <CardHeader>
-           <CardTitle>Your first Lumen screen</CardTitle>
-         </CardHeader>
-         <CardContent>
-           <Button>Get started</Button>
-         </CardContent>
-       </Card>
-     );
-   }
-   ```
-
-   Run `corepack pnpm vite`. Set `data-theme="dark"` on a root element to switch
-   themes.
-
-Next.js applications also need `transpilePackages: ["@lumen/ui",
-"@lumen/patterns"]` in `next.config.js`; that path is not yet covered by CI.
-
-To let AI coding agents in your product use Lumen correctly, see
-[AI-ready design system](#ai-ready-design-system).
-Review the [usage guide](docs/usage-guidelines.md) before extending components.
-
 ## Create a React application
 
 For developing a product application and the design system together in this monorepo, use the
@@ -322,7 +339,7 @@ For developing a product application and the design system together in this mono
 member of this repository's pnpm workspace, consuming `@lumen/tokens`, `@lumen/ui`, and (optionally)
 `@lumen/patterns` as `workspace:*` dependencies — no Git-dependency pinning, no publish step.
 
-### Quick start
+### Create the app
 
 ```bash
 corepack pnpm install
@@ -418,6 +435,18 @@ The `docs/` directory is the authoritative knowledge base. Key references includ
 - [Storybook guidelines](docs/storybook-guidelines.md)
 - [GitHub workflow](docs/github-workflow.md)
 - [Claude Code integration](docs/claude-code-integration.md)
+
+### Guides by role
+
+| Audience                  | Recommended starting point                                                                                                                                    |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Product and delivery      | [Storybook](https://iuixd.github.io/Lumen-AI-DS/) and the [roadmap](docs/roadmap.md)                                                                          |
+| Designers                 | [Figma source](docs/figma-source.md), [design tokens](docs/design-tokens.md), and [design review](docs/design-review.md)                                      |
+| Engineers                 | [Usage guide](docs/usage-guidelines.md), Storybook Docs, and [Use Lumen in a product application](#use-lumen-in-a-product-application)                        |
+| Architects                | [Component architecture](docs/component-architecture.md), [project governance](docs/project-governance.md), and [versioning](docs/versioning-and-releases.md) |
+| Accessibility specialists | [Accessibility requirements](docs/accessibility.md) and Storybook accessibility checks                                                                        |
+| Contributors              | [Contributing guide](CONTRIBUTING.md) and [development guidelines](docs/development-guidelines.md)                                                            |
+| AI-assisted teams         | [AI-ready design system](#ai-ready-design-system) and [Claude Code integration](docs/claude-code-integration.md)                                              |
 
 ## Support and ownership
 
