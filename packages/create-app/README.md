@@ -5,7 +5,7 @@ that generates a React + TypeScript + Vite + Tailwind application under
 `apps/<name>`, wired to `@lumen/tokens`, `@lumen/ui`, and (optionally)
 `@lumen/patterns` via pnpm `workspace:*` dependencies — for developing a
 product application alongside this design system in one repository. See the
-root [README.md](../../README.md#create-a-react-application) for the full
+root [CONTRIBUTING.md](../../CONTRIBUTING.md#create-a-react-application) for the full
 walkthrough (what you get, non-interactive/CI usage) — this file covers the
 package itself.
 

@@ -13,7 +13,7 @@ those files. See the root README's "AI-ready design system" section.
 
 ## 1. Add the dependency
 
-Follow the root README's "Use Lumen in a product application" quick start:
+Follow the root README's "Build an app with Lumen" quick start:
 it is the single, CI-verified setup (`.github/workflows/react-consumer.yml`
 runs it against `examples/react-vite`). In short:
 

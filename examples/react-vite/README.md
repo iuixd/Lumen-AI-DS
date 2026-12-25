@@ -4,8 +4,8 @@ A minimal product application that consumes Lumen exactly as a separate
 repository would: `@lumen/tokens`, `@lumen/ui`, and `@lumen/patterns` as pnpm
 Git dependencies,
 `@lumen/ui/tailwind-preset`, and Lumen's styles imported from `src/index.css`.
-It is the working copy of the root README's "Use Lumen in a product
-application" quick start.
+It is the working copy of the root README's "Build an app with
+Lumen" quick start.
 
 ## AI-ready
 

@@ -445,8 +445,8 @@ Use the following headings for every release:
 - Fixed the README not showing which setup path to follow.
   - Source: direct user-approved documentation fix on 2026-12-25, from user feedback on the README. Not a Figma-sourced change.
   - Previous: two sections were called a quick start, and a third had its own. The first was for people changing Lumen, so people building an app could clone the repository without needing to. The app setup mixed required steps with optional ones.
-  - Current: "Start here" is a table of three paths, and "Use Lumen in a product application" follows it as six short steps with the expected result. It installs with `pnpm add` instead of editing `package.json`. Optional setup has its own section. "Quick start" is now part of "Work on Lumen-AI-Design-System", and the links by role moved to "Documentation".
-  - Affects: `README.md` and `docs/changelog.md`. The "Use Lumen in a product application" and "Create a React application" links still work.
+  - Current: the README opens with two choices and contains one setup, "Build an app with Lumen", as six short steps with the expected result. It installs with `pnpm add` instead of editing `package.json`. Optional setup has its own section. "Quick start" is now "Work on Lumen-AI-Design-System" in `CONTRIBUTING.md`, together with "Create a React application". The links by role moved to "Documentation".
+  - Affects: `README.md`, `CONTRIBUTING.md`, `CLAUDE.md`, `docs/{claude-code-integration,usage-guidelines,versioning-and-releases,changelog}.md`, `examples/react-vite/README.md`, `packages/{ui,patterns,create-app}/README.md`, and `packages/storybook/src/Introduction.mdx`. Links to the old "Use Lumen in a product application" section still work.
   - Migration: none.
   - Changeset: none; no package changes.
 

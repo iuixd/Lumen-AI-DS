@@ -7,7 +7,7 @@ pnpm add @lumen/tokens @lumen/ui @lumen/patterns
 ```
 
 Lumen is consumed as pnpm Git dependencies until it is published to a
-registry. The root README's "Use Lumen in a product application" quick start
+registry. The root README's "Build an app with Lumen" quick start
 is the single, CI-verified setup; `examples/react-vite` is a working copy of
 it. The essentials:
 

@@ -58,7 +58,7 @@ generates a React + TypeScript + Vite + Tailwind app under `apps/<name>`,
 wired to `@lumen/tokens`/`@lumen/ui`/`@lumen/patterns` via pnpm `workspace:*`
 dependencies for developing a product application alongside this design
 system in one repository. See `docs/roadmap.md` Phase 14 and the
-"Create a React application" section of `README.md`. Generated apps under
+"Create a React application" section of `CONTRIBUTING.md`. Generated apps under
 `apps/*` are gitignored scaffolds, not part of the design system itself —
 don't treat them as a place to add or change `@lumen/*` package source.
 

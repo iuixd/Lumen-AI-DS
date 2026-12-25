@@ -13,8 +13,8 @@ the required loading/empty/error states for any list or detail screen.
 
 ## Installation
 
-Set up `@lumen/ui` first by following the root README's "Use Lumen in a
-product application" quick start, then add `@lumen/patterns` as a Git
+Set up `@lumen/ui` first by following the root README's "Build an app
+with Lumen" quick start, then add `@lumen/patterns` as a Git
 dependency at the same tag or commit (`&path:packages/patterns`).
 `@lumen/ui` and `@lumen/tokens` are peer dependencies. Add the patterns source
 to your Tailwind `content`, as you did for `@lumen/ui`, so pattern classes are
