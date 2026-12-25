@@ -6,9 +6,9 @@
 // ffmpeg, and Playwright's Chromium from packages/storybook. While it runs, it
 // adds files to the app and replaces src/App.tsx; it restores the app at the end.
 //
-// The prompt comes from the README, and the setup files come from the app, so
-// both match what readers see. dashboard.tsx is what Claude made with that
-// prompt. If the prompt changes, run it again and replace dashboard.tsx. If the
+// The prompt and the Lumen versions come from the README, and the setup files
+// come from the app, so they match what readers see. dashboard.tsx is what
+// Claude made with that prompt. If the prompt changes, run it again and replace dashboard.tsx. If the
 // install commands change, update them below.
 import { createRequire } from "node:module";
 import { spawn, execFileSync } from "node:child_process";
@@ -25,6 +25,13 @@ if (!process.argv[2]) {
 const app = path.resolve(process.argv[2]);
 const readme = fs.readFileSync(repo + "/README.md", "utf8").replace(/\r\n/g, "\n");
 const prompt = readme.split("### Try it with Claude")[1].match(/```text\n([\s\S]*?)\n```/)[1];
+const version = (name) => {
+  const found = readme.match(new RegExp(`lumen-${name}-([\\d.]+)\\.tgz`));
+  if (!found) throw new Error(`No lumen-${name} install link in README.md`);
+  return found[1];
+};
+const tokens = version("tokens"),
+  ui = version("ui");
 const original = fs.readFileSync(app + "/src/App.tsx", "utf8");
 const { chromium } = createRequire(repo + "/packages/storybook/package.json")("playwright");
 const shots = app + "/public/shots",
@@ -43,7 +50,7 @@ const serve = (d, p) =>
     cwd: d,
     stdio: "ignore"
   });
-const server = serve(app, "5362");
+let server = serve(app, "5362");
 const b = await chromium.launch();
 const open = async (p, u) => {
   for (let i = 0; ; i++) {
@@ -71,12 +78,18 @@ try {
   await p.getByRole("button").first().waitFor();
   await p.waitForTimeout(500);
   const first = await snap("first");
+  // Restart the app after the swap, so Tailwind generates the dashboard classes
+  // before the first screenshot.
+  server.kill();
+  await new Promise((r) => server.once("exit", r));
   fs.copyFileSync(here + "/dashboard.tsx", app + "/src/App.tsx");
-  await p.waitForTimeout(500);
+  server = serve(app, "5362");
   await open(p, "http://localhost:5362");
   await p.evaluate(() => delete document.documentElement.dataset.theme);
   await p.getByRole("button", { name: /draft/i }).first().waitFor();
   await p.waitForTimeout(1000);
+  const assistant = await p.getByPlaceholder(/ask/i).last().boundingBox();
+  if (assistant.x < 640) throw new Error("The assistant panel is not beside the dashboard.");
   const W = [];
   const web = (img, cap, ms, pt, click, note) =>
     W.push({
@@ -165,14 +178,13 @@ try {
     note: "Sped up. Copy the full links from step 2 below"
   };
   const c2 = "corepack pnpm add -D --allow-build=esbuild tailwindcss@3.4 postcss autoprefixer",
-    c3 =
-      "corepack pnpm add https://github.com/…/lumen-tokens-1.2.0.tgz https://github.com/…/lumen-ui-1.2.0.tgz";
+    c3 = `corepack pnpm add https://github.com/…/lumen-tokens-${tokens}.tgz https://github.com/…/lumen-ui-${ui}.tgz`;
   type(t2, [], c2, 5);
   const l2 = [P + c2, OK("+ tailwindcss 3.4.19  + postcss  + autoprefixer"), ""];
   type(t2, l2, c3, 5);
   F.push({
     ...t2,
-    lines: [...l2, P + c3, OK("+ @lumen/tokens 1.2.0"), OK("+ @lumen/ui 1.2.0"), "", D("Done")],
+    lines: [...l2, P + c3, OK(`+ @lumen/tokens ${tokens}`), OK(`+ @lumen/ui ${ui}`), "", D("Done")],
     cursor: true,
     ms: 1500
   });

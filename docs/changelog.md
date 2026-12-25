@@ -278,6 +278,14 @@ Use the following headings for every release:
 
 ### Changed
 
+- Updated the setup steps and walkthrough to `@lumen/ui` 1.2.1.
+  - Source: direct user-approved documentation on 2026-12-25, after the 1.2.1 release. Not a Figma-sourced change.
+  - Previous: the README installed `@lumen/ui` 1.2.0, and its AI-native prompt could cause a console error from `AIPanel`.
+  - Current: the README, the download check example, and the animation use 1.2.1, which fixes the error. The animation script reads the versions from the README's install links.
+  - Affects: `README.md`, `docs/ai-prompts.md`, `docs/optional-setup.md`, `docs/images/lumen-walkthrough.gif`, `docs/images/lumen-walkthrough-still.png`, `scripts/readme-walkthrough/make.mjs`, and `docs/changelog.md`.
+  - Migration: none.
+  - Changeset: none; no package changes.
+
 - Updated development tools with known security problems.
   - Source: direct user-approved maintenance on 2026-12-25, from a dependency security review. Not a Figma-sourced change.
   - Previous: `pnpm audit` reported 68 vulnerabilities (7 critical, 30 high). The Storybook 8.6.18 development server could let a malicious website change project files (GHSA-f2ph-cmg5-wxc8).
