@@ -287,6 +287,15 @@ Use the following headings for every release:
 
 ### Changed
 
+- Updated the setup steps and walkthrough to `@lumen/tokens` 1.2.1 and `@lumen/ui` 1.2.2.
+  - Source: direct user-approved documentation on 2026-12-25, after the 1.2.2 release. Not a Figma-sourced change.
+  - Previous: the README installed `@lumen/tokens` 1.2.0 and `@lumen/ui` 1.2.1, which have faint keyboard focus indicators in the light theme.
+  - Current: the README, the download check example, and the animation use the new versions, which fix the focus indicators.
+  - Affects: `README.md`, `docs/optional-setup.md`, `docs/images/lumen-walkthrough.gif`, `docs/images/lumen-walkthrough-still.png`, and `docs/changelog.md`.
+  - Validation: a new app made with the README's own commands and files installed both versions, built, and showed no browser errors in either theme.
+  - Migration: none.
+  - Changeset: none; no package changes.
+
 - Replaced the outdated picture in the starter prompts page with the README animation.
   - Source: direct user request on 2026-12-25. Not a Figma-sourced change.
   - Previous: `docs/ai-prompts.md` showed a still image of the simple dashboard from prompt 1.
