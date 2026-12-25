@@ -2591,6 +2591,7 @@
       "tokens": {
         "status": "documented",
         "dependencies": [
+          "--color-background-default",
           "--color-button-accent-bg",
           "--color-button-accent-hover-bg",
           "--color-button-accent-hover-on-action",
@@ -4279,6 +4280,7 @@
       "tokens": {
         "status": "documented",
         "dependencies": [
+          "--color-background-default",
           "--color-button-accent-bg",
           "--color-button-accent-hover-bg",
           "--color-button-accent-hover-on-action",
@@ -12768,6 +12770,7 @@
       "tokens": {
         "status": "documented",
         "dependencies": [
+          "--color-background-default",
           "--color-button-destructive-bg",
           "--color-button-destructive-hover-bg",
           "--color-button-destructive-on-action",
@@ -13117,6 +13120,7 @@
       "tokens": {
         "status": "documented",
         "dependencies": [
+          "--color-background-default",
           "--color-border-focus",
           "--color-border-input",
           "--color-button-accent-bg",
@@ -16332,6 +16336,7 @@
       "tokens": {
         "status": "documented",
         "dependencies": [
+          "--color-background-default",
           "--color-button-accent-bg",
           "--color-button-accent-hover-bg",
           "--color-button-accent-hover-on-action",

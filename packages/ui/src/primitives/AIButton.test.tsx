@@ -4,6 +4,14 @@ import userEvent from "@testing-library/user-event";
 import { AIButton } from "./AIButton";
 
 describe("AIButton", () => {
+  it("draws the filled split button's focus ring in a color that differs from its fill", () => {
+    render(<AIButton split>AI Draft</AIButton>);
+    for (const button of screen.getAllByRole("button")) {
+      expect(button).toHaveClass("focus-visible:ring-[var(--color-button-primary-on-action)]");
+      expect(button).not.toHaveClass("focus-visible:ring-[var(--color-button-focus-ring)]");
+    }
+  });
+
   it("renders the default AI symbol and label", () => {
     render(<AIButton>AI Draft</AIButton>);
     const button = screen.getByRole("button", { name: "AI Draft" });

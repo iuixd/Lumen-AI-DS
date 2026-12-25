@@ -811,7 +811,7 @@ Shared interaction roles are:
 
 | Role                    | CSS custom property                 | Light     | Dark      |
 | ----------------------- | ----------------------------------- | --------- | --------- |
-| Focus ring              | `--color-button-focus-ring`         | `#E599B1` | `#E599B1` |
+| Focus ring              | `--color-button-focus-ring`         | `#BE003C` | `#E599B1` |
 | Disabled background     | `--color-button-disabled-bg`        | `#DFDFDF` | `#191919` |
 | Disabled action content | `--color-button-disabled-on-action` | `#7F7F7F` | `#7F7F7F` |
 
