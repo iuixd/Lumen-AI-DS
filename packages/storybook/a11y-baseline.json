@@ -15,6 +15,7 @@
   "stories": [
     "ai-components-ai-empty-communication-state--playground",
     "ai-components-aipanel--empty",
+    "ai-components-aipanel--formatted-content",
     "ai-components-aipanel--interactive",
     "ai-components-aipanel--playground",
     "ai-components-aipanel--with-response-actions",
