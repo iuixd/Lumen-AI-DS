@@ -38,6 +38,15 @@ Use the following headings for every release:
 
 ### Added
 
+- Added a visual regression check of every Storybook story, run on each pull request (P1.08).
+  - Source: direct user-approved enterprise-readiness remediation task; user decision on 2026-12-25: Chromium only. Not a Figma-sourced change.
+  - Previous: nothing compared how components look before and after a change, so a style change could reach `main` unnoticed.
+  - Current: `pnpm test:visual` builds Storybook from the base commit and from the working files, takes a picture of every story except the Governance ones from both, and compares them. It covers light and dark themes at 1280 px, and also 390 px for Layout and Patterns stories (648 pictures per side). No reference pictures are stored in Git. It fails when a picture changed, a story was removed, or a story did not render, and writes a report with before, after, and difference pictures. The new `Visual regression` workflow runs it on pull requests. Adding the `visual-change-approved` label accepts changes and removals, but not a story that did not render, and a later push needs a new approval.
+  - Affects: `packages/storybook/{scripts/visual.mjs (new),scripts/visual/{capture,report,rules}.mjs (new),src/visual-rules.test.mjs (new),package.json}`, `.github/workflows/visual-regression.yml` (new), root `package.json`, `.gitignore`, and `docs/{storybook-guidelines,quality-checklist,github-workflow,component-specifications,remediation-tracker,changelog}.md`.
+  - Migration: none. A maintainer must create the `visual-change-approved` label on GitHub once.
+  - Validation: see `docs/remediation-tracker.md` P1.08.
+  - Changeset: none; `@lumen/storybook` is private.
+
 - Added an animated walkthrough and an AI-native starter prompt to the README.
   - Source: direct user-approved documentation on 2026-12-25. Not a Figma-sourced change.
   - Previous: the README showed a still image of a simple dashboard, so new users could not see the setup steps or Lumen's AI components in use.

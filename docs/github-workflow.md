@@ -745,11 +745,12 @@ Visual regression should cover:
 
 ## Rules
 
+- `.github/workflows/visual-regression.yml` runs `pnpm test:visual` on every pull request. `docs/storybook-guidelines.md` "Visual regression check" says what it covers and how to approve a change.
 - Never auto-approve changed snapshots.
 - Review only diffs caused by the pull request.
 - Link approved design changes to the Figma node.
 - Treat unexpected global changes as possible token drift.
-- Do not update all baselines to hide a failure.
+- Do not add the `visual-change-approved` label to hide a failure.
 
 ---
 

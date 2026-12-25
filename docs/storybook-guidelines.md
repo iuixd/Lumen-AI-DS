@@ -158,9 +158,46 @@ Before merging changes:
 
 ✓ Design tokens synchronized
 
+✓ Visual regression check passes, or its changes are approved (`pnpm test:visual`)
+
 ✓ Visual comparison with Figma completed
 
 ✓ Navigation still matches Lumen branding
+
+---
+
+## Visual regression check
+
+`pnpm test:visual` builds Storybook from `origin/main` and from your files,
+takes a picture of every story in both, and compares them. Both sets are taken
+on the same machine, so no reference pictures are stored in Git. The first run
+needs `pnpm --filter @lumen/storybook exec playwright install chromium`.
+
+| Covered                                       | Not covered                                          |
+| --------------------------------------------- | ---------------------------------------------------- |
+| Light and dark themes                         | Firefox and Safari                                   |
+| 1280 px wide, all stories                     | Tablet width                                         |
+| 390 px wide, Layout and Patterns stories      | 390 px wide, all other stories                       |
+| Each story as it first renders                | Hover, focus, and open states that have no story     |
+| Component, layout, pattern, and token stories | Governance stories, MDX pages, Storybook's own menus |
+
+The check fails when a picture changed, a story was removed, or a story did not
+render. Open `packages/storybook/visual-results/report/index.html` to see each
+change before, after, and with the differences marked. New stories are listed
+but do not fail the check.
+
+To run it faster while you work, add `--filter button` to compare only stories
+whose id contains "button".
+
+On a pull request, the `Visual regression` workflow runs the same check and
+uploads the report as the `visual-report` artifact. To accept the changes:
+
+1. Download the report and look at every change.
+2. Add the `visual-change-approved` label. The check runs again and passes.
+
+The label counts only when it is added. After a new push, or after any other
+label is added or removed, remove it and add it again. Approval never covers a
+story that did not render.
 
 ---
 
