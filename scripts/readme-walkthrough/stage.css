@@ -1,0 +1,179 @@
+@import "@lumen/ui/fonts.css";
+@import "@lumen/tokens/css";
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+body {
+  width: 1200px;
+  height: 750px;
+  overflow: hidden;
+  background: var(--color-background-nav-active);
+  font-family: var(--font-sans);
+  color: var(--color-text-primary);
+}
+.steps {
+  display: flex;
+  gap: 10px;
+  padding: 22px 32px 0;
+}
+.step {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  height: 44px;
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
+  background: var(--color-background-default);
+  color: var(--color-text-muted);
+  font-size: 18px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.step b {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--color-background-subtle);
+  font-size: 15px;
+}
+.step.on {
+  background: var(--color-border-active);
+  color: var(--color-text-inverse);
+}
+.step.on b {
+  background: var(--color-background-default);
+  color: var(--color-text-link);
+}
+.step.done b {
+  background: var(--color-background-status-success);
+  color: var(--color-text-success);
+}
+.cap {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 56px;
+  padding: 0 34px;
+  font-size: 22px;
+  font-weight: 600;
+}
+.cap small {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--color-text-muted);
+}
+.win {
+  position: relative;
+  margin: 0 32px;
+  width: 1136px;
+  height: 604px;
+  border-radius: var(--radius-xxl);
+  overflow: hidden;
+  box-shadow: var(--shadow-menu-default);
+  background: var(--color-background-default);
+}
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 14px;
+  background: var(--color-background-subtle);
+  font-size: 15px;
+  color: var(--color-text-muted);
+}
+.bar i {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--color-border-strong);
+}
+.bar span {
+  margin-left: 10px;
+}
+.dark {
+  background: var(--color-background-code);
+  color: var(--color-text-inverse);
+}
+.term {
+  padding: 24px 28px;
+  font: 19px/1.6 var(--font-mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.p {
+  color: var(--color-status-green-light);
+}
+.d {
+  color: var(--color-border-strong);
+}
+.a {
+  color: var(--color-status-amber-light);
+}
+.cur {
+  display: inline-block;
+  width: 10px;
+  height: 21px;
+  background: var(--color-text-inverse);
+  vertical-align: -4px;
+}
+.split {
+  display: flex;
+  height: 568px;
+}
+.tree {
+  width: 330px;
+  padding: 24px;
+  background: var(--color-background-app);
+  font: 17px/2 var(--font-mono);
+  white-space: pre;
+}
+.tree .n {
+  color: var(--color-text-success);
+  font-weight: 700;
+}
+.code {
+  flex: 1;
+  padding: 24px 28px;
+  font: 18px/1.6 var(--font-mono);
+  white-space: pre-wrap;
+  overflow: hidden;
+}
+.code h4 {
+  font: 600 16px var(--font-sans);
+  color: var(--color-border-strong);
+  margin-bottom: 12px;
+}
+.half {
+  width: 50%;
+  height: 568px;
+  overflow: hidden;
+}
+.half + .half {
+  border-left: 1px solid var(--color-text-muted);
+}
+.shot {
+  display: block;
+  width: 1136px;
+  height: 568px;
+  object-fit: cover;
+  object-position: top;
+}
+.mouse {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  transform: translate(-4px, -3px);
+}
+.ring {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  margin: -22px;
+  border-radius: 50%;
+  border: 4px solid var(--color-border-active);
+}
