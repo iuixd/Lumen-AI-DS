@@ -8,7 +8,7 @@ this package.
 
 ## Installation
 
-Follow the root README's "Use Lumen in a product application" quick start
+Follow the root README's "Build an app with Lumen" quick start
 (pnpm Git dependencies, `@lumen/ui/tailwind-preset`, and the CSS entry below);
 `examples/react-vite` is a working copy. `@lumen/tokens` is a peer dependency,
 so list it alongside `@lumen/ui` at the same tag or commit.

@@ -44,7 +44,7 @@ together.
 
 There is no npm publish step: the `@lumen` scope is not published to a
 registry. Each released version is a GitHub Release with a tarball instead
-(see root README "Use Lumen in a product application"). CI
+(see root README "Build an app with Lumen"). CI
 (`.github/workflows/release.yml`) runs `changeset version` on merges to `main`
 once changesets have accumulated, opening a "Version Packages" PR that bumps
 `package.json` versions and changelogs. A maintainer reviews and merges that

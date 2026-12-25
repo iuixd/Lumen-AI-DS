@@ -9,25 +9,27 @@ Lumen is the shared design language and implementation system for Lumen products
 
 > **Status:** Component families are Experimental until their documented Stable gates are evidenced. Package versions are independent release coordinates and do not imply component maturity; see the [support matrix](docs/component-support-matrix.md).
 
-## Start here
+## What do you want to do?
 
-Choose what you want to do:
+**🟢 Build an app with Lumen**<br>
+You add Lumen to your own project. You do not clone this repository.<br>
+→ **[Start here: 6 steps](#build-an-app-with-lumen)**
 
-| I want to…                             | Follow                                                                    | Clone this repository? |
-| -------------------------------------- | ------------------------------------------------------------------------- | ---------------------- |
-| **Build an app with Lumen**            | [Use Lumen in a product application](#use-lumen-in-a-product-application) | No                     |
-| Change Lumen itself                    | [Work on Lumen-AI-Design-System](#work-on-lumen-ai-design-system)         | Yes                    |
-| Build an app and change Lumen together | [Create a React application](#create-a-react-application)                 | Yes                    |
+**🛠️ Change Lumen itself**<br>
+You edit Lumen's tokens, components, or documentation. You clone this repository.<br>
+→ [Go to the contributing guide](CONTRIBUTING.md)
 
-Most people need the first one. To look at the components before you install
-anything, open [Storybook](https://iuixd.github.io/Lumen-AI-DS/). For guides by
-role, see [Documentation](#documentation).
+Only looking? Open [Storybook](https://iuixd.github.io/Lumen-AI-DS/) to see every
+component, or find [guides by role](#guides-by-role).
 
-## Use Lumen in a product application
+<!-- Keeps older links to this section working. -->
+
+<a id="use-lumen-in-a-product-application"></a>
+
+## Build an app with Lumen
 
 **How it works:** you install Lumen's packages in your app, Tailwind CSS
-generates the styles, and you import components from `@lumen/ui`. You do not
-need to clone this repository.
+generates the styles, and you import components from `@lumen/ui`.
 
 **You need:** Node.js 22 with Corepack, and React 18 or later. Lumen uses
 Tailwind CSS 3.4. Tailwind CSS 4 is not supported yet.
@@ -215,13 +217,13 @@ the [roadmap](docs/roadmap.md).
 
 ## What is included
 
-| Package             | Contents                                                                                                                                                                                                       | Current delivery model                          |
-| ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
-| `@lumen/tokens`     | Color, typography, spacing, radius, motion, and a partial shadow/elevation tier. Generated CSS variables, a Tailwind preset, and typed TypeScript exports.                                                     | Built output consumed from this repository      |
-| `@lumen/ui`         | React, TypeScript, and Tailwind primitives, composite components, and layout primitives. Lumen's React framework package — see [Architecture](#architecture).                                                  | TypeScript source consumed from this repository |
-| `@lumen/patterns`   | Composed enterprise screens built from `@lumen/ui`, including CRUD, settings, authentication, dashboard, enterprise-login, and data-extraction-onboarding patterns.                                            | TypeScript source consumed from this repository |
-| `@lumen/create-app` | Private CLI scaffolder (`pnpm create:react`) generating a React + Vite app under `apps/<name>`, wired to the packages above via `workspace:*` — see [Create a React application](#create-a-react-application). | Private; never published                        |
-| `@lumen/storybook`  | Interactive component and pattern documentation with controls, usage code, themes, and accessibility tooling.                                                                                                  | Private; deployed as static documentation       |
+| Package             | Contents                                                                                                                                                                                                                      | Current delivery model                          |
+| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
+| `@lumen/tokens`     | Color, typography, spacing, radius, motion, and a partial shadow/elevation tier. Generated CSS variables, a Tailwind preset, and typed TypeScript exports.                                                                    | Built output consumed from this repository      |
+| `@lumen/ui`         | React, TypeScript, and Tailwind primitives, composite components, and layout primitives. Lumen's React framework package — see [Architecture](#architecture).                                                                 | TypeScript source consumed from this repository |
+| `@lumen/patterns`   | Composed enterprise screens built from `@lumen/ui`, including CRUD, settings, authentication, dashboard, enterprise-login, and data-extraction-onboarding patterns.                                                           | TypeScript source consumed from this repository |
+| `@lumen/create-app` | Private CLI scaffolder (`pnpm create:react`) generating a React + Vite app under `apps/<name>`, wired to the packages above via `workspace:*` — see [Create a React application](CONTRIBUTING.md#create-a-react-application). | Private; never published                        |
+| `@lumen/storybook`  | Interactive component and pattern documentation with controls, usage code, themes, and accessibility tooling.                                                                                                                 | Private; deployed as static documentation       |
 
 The generated [component support matrix](docs/component-support-matrix.md)
 is the current source for package versions, maturity, and evidence status.
@@ -254,134 +256,6 @@ Tokens + React packages → Storybook
 
 The canonical design foundation is **Lumen AI Design System**, page **Design Tokens**. Source identifiers and the authority hierarchy are maintained in [docs/figma-source.md](docs/figma-source.md).
 
-## Work on Lumen-AI-Design-System
-
-Follow this section only if you want to change Lumen's tokens, components, or
-documentation. To build an app, see
-[Use Lumen in a product application](#use-lumen-in-a-product-application).
-
-### Prerequisites
-
-- Node.js 22.16.0 (pinned in `.node-version`)
-- pnpm 11.20.0, selected through Corepack
-
-Confirm the repository package-manager version:
-
-```bash
-corepack pnpm --version
-```
-
-The result must be `11.20.0`. A global `pnpm` installation is neither required nor recommended.
-
-This pin is checked weekly by Renovate (`renovate.json`, scoped only to the
-`packageManager` field — it never touches `dependencies`/`devDependencies`)
-and proposed as a PR when a new stable pnpm release has been out for a few
-days; it's never bumped automatically without CI passing and a human
-merging.
-
-Dependency installation is explicit: `verifyDepsBeforeRun: false` prevents
-`pnpm run` and `pnpm exec` from silently launching an install when workspace
-state is stale. Run the frozen install below after cloning or changing
-dependencies, then use root scripts through Corepack. Root scripts that invoke
-pnpm recursively also route through Corepack.
-
-### Set up the repository
-
-Clone the repository and enter its root directory:
-
-```bash
-git clone https://github.com/iuixd/Lumen-AI-DS.git
-cd Lumen-AI-DS
-```
-
-Install dependencies:
-
-```bash
-corepack pnpm install --frozen-lockfile
-```
-
-Check the toolchain:
-
-```bash
-corepack pnpm toolchain:verify
-```
-
-If verification fails, use the Node version from `.node-version`, confirm
-Corepack is available, and rerun `corepack pnpm install --frozen-lockfile`.
-Do not work around the failure by installing an unpinned global pnpm.
-
-Run the repository quality checks:
-
-```bash
-corepack pnpm run lint
-corepack pnpm run typecheck
-corepack pnpm run test
-corepack pnpm --filter @lumen/tokens build
-corepack pnpm --filter @lumen/storybook build-storybook
-```
-
-`typecheck` and `test` are scoped to `./packages/**` (not a blanket recursive run) so that
-generated apps under `apps/*` — see [Create a React application](#create-a-react-application)
-below — never get silently picked up by the repository's own root commands.
-
-Start Storybook locally:
-
-```bash
-corepack pnpm --filter @lumen/storybook storybook
-```
-
-Open `http://localhost:6006/?path=/docs/introduction--docs`.
-
-## Create a React application
-
-For developing a product application and the design system together in this monorepo, use the
-**pnpm workspace integration model** instead: a generated app lives under `apps/<name>` as a real
-member of this repository's pnpm workspace, consuming `@lumen/tokens`, `@lumen/ui`, and (optionally)
-`@lumen/patterns` as `workspace:*` dependencies — no Git-dependency pinning, no publish step.
-
-### Create the app
-
-```bash
-corepack pnpm install
-corepack pnpm --filter @lumen/create-app build
-corepack pnpm create:react
-```
-
-Answer the three prompts — project name (default `lumen-ai-saas`), whether to include
-`@lumen/patterns`, and whether to install dependencies now — then run the generated app:
-
-```bash
-cd apps/<name>
-corepack pnpm dev
-```
-
-### What you get
-
-- The app is created under `apps/<name>` — never committed by default; generate a throwaway app
-  locally whenever you need one.
-- It uses local `workspace:*` dependencies, linked via pnpm symlinks, not copied.
-- Changes to any package under `packages/` (tokens, ui, patterns) are available in the generated
-  app immediately — no build or reinstall step.
-- A working demo shell: a sign-in screen, then an AI workspace with mocked responses
-  (`src/mock-ai.ts`), so the app runs with no backend or API key. With `@lumen/patterns` the
-  sign-in is `EnterpriseLoginPage`; without it, a form built from `@lumen/ui`.
-- Installation is always managed from the repository root, even when prompted from inside the
-  generated app's directory.
-- This setup is intended for developing the product and the design system together, side by side,
-  in one repository — for consuming Lumen from a separate product repository, see
-  [Use Lumen in a product application](#use-lumen-in-a-product-application) above instead.
-
-<details>
-<summary>Non-interactive / scripted usage</summary>
-
-Skip the prompts with flags, e.g. for CI or scripting:
-
-```bash
-corepack pnpm create:react -- --name my-app --patterns --no-install
-```
-
-</details>
-
 ## Design and Figma workflow
 
 Figma is the canonical design source for approved foundations and components. Code changes sourced from Figma must follow the scope recorded under `[Unreleased]` in [docs/changelog.md](docs/changelog.md).
@@ -410,7 +284,7 @@ See the [quality checklist](docs/quality-checklist.md) for the complete release 
 
 ## Contributing
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md) before changing tokens, components, patterns, or Storybook. Every component change must include its typed API, semantic-token styling, accessibility behavior, tests, Storybook documentation, and a Changeset when a published package is affected.
+Read [CONTRIBUTING.md](CONTRIBUTING.md) to set up the repository and before changing tokens, components, patterns, or Storybook. Every component change must include its typed API, semantic-token styling, accessibility behavior, tests, Storybook documentation, and a Changeset when a published package is affected.
 
 Use one logical change per pull request. Do not silently patch Figma drift or introduce a duplicate component.
 
@@ -442,7 +316,7 @@ The `docs/` directory is the authoritative knowledge base. Key references includ
 | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Product and delivery      | [Storybook](https://iuixd.github.io/Lumen-AI-DS/) and the [roadmap](docs/roadmap.md)                                                                          |
 | Designers                 | [Figma source](docs/figma-source.md), [design tokens](docs/design-tokens.md), and [design review](docs/design-review.md)                                      |
-| Engineers                 | [Usage guide](docs/usage-guidelines.md), Storybook Docs, and [Use Lumen in a product application](#use-lumen-in-a-product-application)                        |
+| Engineers                 | [Usage guide](docs/usage-guidelines.md), Storybook Docs, and [Build an app with Lumen](#build-an-app-with-lumen)                                              |
 | Architects                | [Component architecture](docs/component-architecture.md), [project governance](docs/project-governance.md), and [versioning](docs/versioning-and-releases.md) |
 | Accessibility specialists | [Accessibility requirements](docs/accessibility.md) and Storybook accessibility checks                                                                        |
 | Contributors              | [Contributing guide](CONTRIBUTING.md) and [development guidelines](docs/development-guidelines.md)                                                            |
