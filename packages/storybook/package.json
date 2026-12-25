@@ -34,7 +34,7 @@
     "@storybook/test-runner": "^0.22.1",
     "playwright": "1.66.1",
     "axe-playwright": "^2.2.2",
-    "vite": "^5.4.8",
+    "vite": "^6.4.6",
     "@vitejs/plugin-react": "^4.3.1",
     "typescript": "^5.5.4",
     "@types/react": "^18.3.3",
