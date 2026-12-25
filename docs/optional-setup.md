@@ -19,6 +19,6 @@ You do not need any of these to get started.
   so also install `@types/node` and add `"node"` to `compilerOptions.types`.
 - **Verify a download:** each release has a SHA-256 checksum and a build
   attestation. Run
-  `gh attestation verify lumen-ui-1.2.0.tgz --repo iuixd/Lumen-AI-DS`.
+  `gh attestation verify lumen-ui-1.2.1.tgz --repo iuixd/Lumen-AI-DS`.
 - **Working example:** [`examples/react-vite`](../examples/react-vite) uses the same
   configuration. CI installs and builds it on Linux and Windows.

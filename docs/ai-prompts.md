@@ -85,8 +85,8 @@ and a panel that answers questions. A person edits and approves each draft, and
 approving does not send it. The AI is simulated in the browser, so you do not need
 an AI service. The [README](../README.md) shows a page made with this prompt.
 
-With `@lumen/ui` 1.2.0, the browser console may show an error about invalid HTML
-in `AIPanel`. The page still works, and the next release fixes it.
+Use `@lumen/ui` 1.2.1 or later. With 1.2.0 the page works, but the browser console
+may show an error about invalid HTML.
 
 **What it shows:** Claude can combine Lumen's AI components into a page that keeps
 a person in control.
@@ -105,9 +105,8 @@ Copy them from [Claude Code integration](claude-code-integration.md).
 
 ## How these prompts were tested
 
-On 2026-12-25, each prompt ran twice in a new app, using `@lumen/ui` 1.2.0 (except
-one run of prompt 4),
-Claude Code 2.1.330, and Claude Opus 5.5.
+On 2026-12-25, each prompt ran twice in a new app, using Claude Code 2.1.330 and
+Claude Opus 5.5. The apps used `@lumen/ui` 1.2.0, except one run of prompt 4.
 
 | Prompt               | Result in both runs                                                                  | Time                |
 | -------------------- | ------------------------------------------------------------------------------------ | ------------------- |
@@ -116,7 +115,8 @@ Claude Code 2.1.330, and Claude Opus 5.5.
 | 3. Review            | Found all five problems planted in a test page and edited nothing                    | 59 and 69 seconds   |
 | 4. AI-native page    | Built without errors, approving a draft did not send it, and had no hardcoded colors | 189 and 240 seconds |
 
-One run of prompt 4 used `@lumen/ui` 1.2.0 and showed the console error described
-above. The other used a build with the `AIPanel` fix and showed no errors.
+One run of prompt 4 used 1.2.0 and showed the console error described above. The
+other used the `AIPanel` fix before its release and showed no errors. After an
+upgrade to 1.2.1, the first page showed no errors either.
 
 Test the prompts again when `llms.txt` or a component they use changes.
