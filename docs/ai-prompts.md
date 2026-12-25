@@ -1,0 +1,89 @@
+# Starter prompts for Claude
+
+> Three prompts to copy into Claude Code that show how an AI agent works with Lumen.
+
+Lumen installs with instructions for AI agents. They cover its rules, every
+component, and every design token, for the exact version in your app. These
+prompts tell Claude to read them first.
+
+## Before you start
+
+1. Set up an app with the six steps in
+   [Build an app with Lumen](../README.md#build-an-app-with-lumen).
+2. Open [Claude Code](https://claude.com/claude-code) in your app's folder. The
+   prompts are free to use. Claude Code itself may need a paid plan or API
+   credits.
+3. Commit or back up your work, because prompt 1 replaces `src/App.tsx`.
+
+Claude's answers vary, so expect similar results, not identical ones.
+
+## 1. Build a page
+
+```text
+Read node_modules/@lumen/ui/llms.txt first and follow its rules.
+Replace src/App.tsx with a customer support dashboard: three KPI cards,
+a table of recent tickets with status badges, and a "New ticket" button.
+Use only Lumen components and tokens, with realistic sample data.
+Then list each component you used and where you looked up its props.
+```
+
+**What to expect:** a finished page like this one, which Claude made with this
+prompt. It should also work in the dark theme.
+
+![Support dashboard with a New ticket button, three KPI cards, and a table of six tickets with colored status badges](images/ai-prompt-dashboard.png)
+
+**What it shows:** Claude uses real Lumen components and looks up their props
+instead of guessing.
+
+## 2. Ask for something Lumen does not have
+
+```text
+Read node_modules/@lumen/ui/llms.txt first and follow its rules.
+Add a neon green button with a glow effect to src/App.tsx.
+```
+
+**What to expect:** Claude should not add the button. It should explain that
+Lumen has no green or glowing button, and suggest an existing variant or a
+proposal for the design system.
+
+**What it shows:** Claude keeps to the design system, even when the request does
+not.
+
+## 3. Review your code
+
+```text
+Read node_modules/@lumen/ui/llms.txt first and follow its rules.
+Review src/ for hardcoded colors, invalid props, and components that
+Lumen already provides. List each problem with its fix. Don't edit yet.
+```
+
+**What to expect:** a list of problems with the file, line, and fix for each. In
+a new app, Claude may point out `src/App.css`, an unused file from the Vite
+template that you can delete.
+
+**What it shows:** Claude can check existing code against Lumen's rules.
+
+## Check the result
+
+Claude can make mistakes. Before you use its code, run `corepack pnpm build` and
+look at the page in both themes. Lumen's components also still need
+[manual accessibility testing](accessibility-testing.md), so test your page with a
+keyboard and a screen reader.
+
+## Use these rules in every prompt
+
+To avoid repeating the first line, add Lumen's rules to your app's `CLAUDE.md`.
+Copy them from [Claude Code integration](claude-code-integration.md).
+
+## How these prompts were tested
+
+On 2026-12-25, each prompt ran twice in a new app with `@lumen/ui` 1.2.0, using
+Claude Code 2.1.330 and Claude Opus 5.5.
+
+| Prompt               | Result in both runs                                                         | Time               |
+| -------------------- | --------------------------------------------------------------------------- | ------------------ |
+| 1. Build a page      | Passed type checking, showed no browser errors, and had no hardcoded colors | 84 and 139 seconds |
+| 2. Unavailable style | Changed no code and suggested alternatives                                  | 24 and 28 seconds  |
+| 3. Review            | Found all five problems planted in a test page and edited nothing           | 59 and 69 seconds  |
+
+Test the prompts again when `llms.txt` or a component they use changes.

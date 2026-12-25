@@ -38,6 +38,14 @@ Use the following headings for every release:
 
 ### Added
 
+- Added starter prompts that show how Claude works with Lumen.
+  - Source: direct user-approved documentation on 2026-12-25. Not a Figma-sourced change.
+  - Previous: the README described the AI-ready files, but nothing showed a new user how to try them.
+  - Current: `docs/ai-prompts.md` has three prompts: build a page, ask for something Lumen does not have, and review existing code. Each has its expected result, and the page records how the prompts were tested.
+  - Affects: `docs/ai-prompts.md` (new), `docs/images/ai-prompt-dashboard.png` (new), and `docs/changelog.md`. The README does not link to the page yet.
+  - Migration: none.
+  - Changeset: none; no package changes.
+
 - Added printable test sheets for the React onboarding walkthrough (P0.07) and the first 10 manual accessibility tests (P1.07).
   - Source: direct user request on 2026-12-24; not a Figma-sourced change.
   - Previous: the onboarding walkthrough had no script or pass criteria, and manual accessibility testers had to work from the JSON record format.
