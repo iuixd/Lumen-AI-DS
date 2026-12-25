@@ -458,6 +458,14 @@ Use the following headings for every release:
 
 ### Fixed
 
+- Fixed `AIPanel` creating invalid HTML for formatted messages and cutting off long follow-up labels.
+  - Source: direct user-approved bug fix on 2026-12-25, found while testing an AI-native dashboard prompt. Not a Figma-sourced change.
+  - Previous: assistant content was inside a `p`, so block content such as a list or a `Stack` caused a React nesting warning. Follow-up buttons had a fixed height and never wrapped, so a narrow panel clipped long labels.
+  - Current: assistant content is inside a `div`. Follow-up buttons keep their Figma height for one line and grow when a label wraps.
+  - Affects: `packages/ui/src/composite/{AIPanel.tsx,AIPanel.stories.tsx,AIPanel.test.tsx}`, the accessibility scan list, the generated accessibility report, and `docs/changelog.md`.
+  - Migration: none, unless a product selects the message with a `p` selector.
+  - Changeset: `.changeset/ai-panel-messages.md` (`@lumen/ui` patch).
+
 - Fixed the README being too long for new users to find what they need.
   - Source: direct user-approved documentation change on 2026-12-25, from user feedback on the README. Not a Figma-sourced change.
   - Previous: the README had about 2,050 words, and most explained Lumen to people who already knew it. The step 5 example used classes that are not Lumen tokens, and the step 6 example had a stray closing `</html>` tag.

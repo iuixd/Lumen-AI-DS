@@ -118,3 +118,44 @@ export const WithResponseActions: Story = {
     </div>
   )
 };
+
+const formattedMessages: AIPanelMessage[] = [
+  { role: "user", content: "What needs attention in the support queue?" },
+  {
+    role: "assistant",
+    content: (
+      <div className="flex flex-col gap-[var(--spacing-8)]">
+        <p>Two tickets need a reply today:</p>
+        <ul className="list-disc pl-[var(--spacing-16)]">
+          <li>Northwind Corp cannot export invoices.</li>
+          <li>Fabrikam Ltd is waiting for a refund.</li>
+        </ul>
+      </div>
+    ),
+    followUps: [
+      { label: "Draft a reply to Northwind Corp about the invoice export" },
+      { label: "Show every ticket that has waited longer than one day", variant: "link" }
+    ],
+    suggestedFollowUps: [
+      { label: "Which customers have opened more than one ticket this week?" },
+      { label: "Show urgent tickets" }
+    ]
+  }
+];
+
+export const FormattedContent: Story = {
+  parameters: {
+    controls: { disable: true },
+    docs: {
+      description: {
+        story:
+          "`content` accepts any React node, so an assistant message can hold paragraphs and lists. Follow-up labels that are too long for one line wrap, and their buttons grow to fit."
+      }
+    }
+  },
+  render: () => (
+    <div className="h-[812px] w-[var(--spacing-304)]">
+      <AIPanel title="Assistant" messages={formattedMessages} inputPlaceholder="Ask a follow-up..." />
+    </div>
+  )
+};

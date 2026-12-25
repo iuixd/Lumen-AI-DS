@@ -29,7 +29,7 @@ Lumen targets **WCAG 2.2 Level AA**. This report publishes the evidence behind e
 | Accordion | Clean (5 stories) | Not tested | Not tested | Not tested | documented |
 | AI capabilities | No story scanned | Not tested | Not tested | Not tested | pending |
 | AIButton | Clean (3 stories) | Not tested | Not tested | Not tested | documented |
-| AIPanel | Clean (4 stories) | Not tested | Not tested | Not tested | documented |
+| AIPanel | Clean (5 stories) | Not tested | Not tested | Not tested | documented |
 | AIResponseCard | Clean (4 stories) | Not tested | Not tested | Not tested | documented |
 | Alert | Clean (4 stories) | Not tested | Not tested | Not tested | documented |
 | AppShell | Clean (6 stories) | Not tested | Not tested | Not tested | documented |

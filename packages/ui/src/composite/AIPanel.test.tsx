@@ -211,4 +211,46 @@ describe("AIPanel", () => {
     render(<AIPanel messages={[{ role: "assistant", content: "Hi" }]} />);
     expect(screen.queryByText("Suggested follow-ups")).not.toBeInTheDocument();
   });
+
+  it("accepts block content in an assistant message without invalid HTML", () => {
+    const consoleError = vi.spyOn(console, "error").mockImplementation(() => {});
+    render(
+      <AIPanel
+        messages={[
+          {
+            role: "assistant",
+            content: (
+              <div>
+                <p>Two tickets need a reply.</p>
+              </div>
+            )
+          }
+        ]}
+      />
+    );
+    expect(screen.getByText("Two tickets need a reply.").parentElement?.closest("p")).toBeNull();
+    expect(consoleError).not.toHaveBeenCalled();
+    consoleError.mockRestore();
+  });
+
+  it("lets long follow-up labels wrap instead of clipping them", () => {
+    const label = "Which tickets are at risk of breaching their first-response SLA today?";
+    render(
+      <AIPanel
+        messages={[
+          {
+            role: "assistant",
+            content: "Hello",
+            followUps: [{ label: `In bubble: ${label}` }],
+            suggestedFollowUps: [{ label }]
+          }
+        ]}
+      />
+    );
+    for (const name of [label, `In bubble: ${label}`]) {
+      const button = screen.getByRole("button", { name });
+      expect(button).toHaveClass("h-auto", "whitespace-normal");
+      expect(button).not.toHaveClass("whitespace-nowrap");
+    }
+  });
 });

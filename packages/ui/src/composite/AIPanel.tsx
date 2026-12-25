@@ -370,8 +370,11 @@ export function AIPanel({
                       aria-hidden
                     />
                   )}
-                  <div className="flex flex-1 flex-col gap-[var(--spacing-12)] rounded-[var(--radius-chat-bubble)] rounded-tl-none bg-[var(--color-app-shell-chat-response-bg)] p-[var(--spacing-16)]">
-                    <p className="text-chat-message text-[var(--color-app-shell-text-primary)]">{message.content}</p>
+                  <div className="flex min-w-0 flex-1 flex-col gap-[var(--spacing-12)] rounded-[var(--radius-chat-bubble)] rounded-tl-none bg-[var(--color-app-shell-chat-response-bg)] p-[var(--spacing-16)]">
+                    {/* A div, not a p: content is a ReactNode, and block elements are invalid inside a p. */}
+                    <div className="text-chat-message text-[var(--color-app-shell-text-primary)]">
+                      {message.content}
+                    </div>
                     {message.followUps && message.followUps.length > 0 && (
                       <div className="flex w-full flex-col gap-[var(--spacing-8)]">
                         {message.followUps.map((followUp, followUpIndex) => (
@@ -379,10 +382,10 @@ export function AIPanel({
                             key={followUpIndex}
                             variant={followUp.variant === "link" ? "link" : "outline"}
                             className={cn(
-                              "w-full rounded-full px-[var(--spacing-14)] py-[var(--spacing-7)]",
+                              "h-auto w-full whitespace-normal rounded-full px-[var(--spacing-14)] py-[var(--spacing-4)]",
                               followUp.variant === "link"
-                                ? "h-[var(--spacing-30)] text-button-sm"
-                                : "h-[var(--spacing-34)] border-[1.5px] text-button-md"
+                                ? "min-h-[var(--spacing-30)] text-button-sm"
+                                : "min-h-[var(--spacing-34)] border-[1.5px] text-button-md"
                             )}
                             onClick={() => followUp.onSelect?.(followUp.label)}
                           >
@@ -442,7 +445,7 @@ export function AIPanel({
                         <Button
                           key={followUpIndex}
                           variant="secondary"
-                          className="h-[var(--spacing-30)] rounded-full px-[var(--spacing-14)] py-[var(--spacing-7)] text-button-sm"
+                          className="h-auto min-h-[var(--spacing-30)] max-w-full whitespace-normal rounded-full px-[var(--spacing-14)] py-[var(--spacing-4)] text-left text-button-sm"
                           onClick={() => followUp.onSelect?.(followUp.label)}
                         >
                           {followUp.label}
