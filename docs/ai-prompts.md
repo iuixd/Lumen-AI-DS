@@ -1,6 +1,6 @@
 # Starter prompts for Claude
 
-> Three prompts to copy into Claude Code that show how an AI agent works with Lumen.
+> Four prompts to copy into Claude Code that show how an AI agent works with Lumen.
 
 Lumen installs with instructions for AI agents. They cover its rules, every
 component, and every design token, for the exact version in your app. These
@@ -13,7 +13,8 @@ prompts tell Claude to read them first.
 2. Open [Claude Code](https://claude.com/claude-code) in your app's folder. The
    prompts are free to use. Claude Code itself may need a paid plan or API
    credits.
-3. Commit or back up your work, because prompt 1 replaces `src/App.tsx`.
+3. Commit or back up your work, because prompts 1 and 4 replace
+   `src/App.tsx`.
 
 Claude's answers vary, so expect similar results, not identical ones.
 
@@ -63,6 +64,33 @@ template that you can delete.
 
 **What it shows:** Claude can check existing code against Lumen's rules.
 
+## 4. Build an AI-native page
+
+```text
+Read node_modules/@lumen/ui/llms.txt first and follow its rules.
+Replace src/App.tsx with an AI-native customer support dashboard:
+- Three KPI cards and a table of recent tickets with status badges.
+- An AI summary of what needs attention today, with a suggested action.
+- A "Draft reply" AI button for each ticket. Show the draft so the agent
+  can edit and approve it. Approving must not send it.
+- An AI assistant panel that answers questions about the tickets.
+Use only Lumen components and tokens, with realistic sample data.
+Simulate the AI in the browser and label its answers as sample replies.
+Run "corepack pnpm build" and fix any errors. Then list each component
+you used and where you looked up its props.
+```
+
+**What to expect:** a dashboard with an AI summary, a reply draft for each ticket,
+and a panel that answers questions. A person edits and approves each draft, and
+approving does not send it. The AI is simulated in the browser, so you do not need
+an AI service. The [README](../README.md) shows a page made with this prompt.
+
+With `@lumen/ui` 1.2.0, the browser console may show an error about invalid HTML
+in `AIPanel`. The page still works, and the next release fixes it.
+
+**What it shows:** Claude can combine Lumen's AI components into a page that keeps
+a person in control.
+
 ## Check the result
 
 Claude can make mistakes. Before you use its code, run `corepack pnpm build` and
@@ -77,13 +105,18 @@ Copy them from [Claude Code integration](claude-code-integration.md).
 
 ## How these prompts were tested
 
-On 2026-12-25, each prompt ran twice in a new app with `@lumen/ui` 1.2.0, using
-Claude Code 2.1.330 and Claude Opus 5.5.
+On 2026-12-25, each prompt ran twice in a new app, using `@lumen/ui` 1.2.0 (except
+one run of prompt 4),
+Claude Code 2.1.330, and Claude Opus 5.5.
 
-| Prompt               | Result in both runs                                                         | Time               |
-| -------------------- | --------------------------------------------------------------------------- | ------------------ |
-| 1. Build a page      | Passed type checking, showed no browser errors, and had no hardcoded colors | 84 and 139 seconds |
-| 2. Unavailable style | Changed no code and suggested alternatives                                  | 24 and 28 seconds  |
-| 3. Review            | Found all five problems planted in a test page and edited nothing           | 59 and 69 seconds  |
+| Prompt               | Result in both runs                                                                  | Time                |
+| -------------------- | ------------------------------------------------------------------------------------ | ------------------- |
+| 1. Build a page      | Passed type checking, showed no browser errors, and had no hardcoded colors          | 84 and 139 seconds  |
+| 2. Unavailable style | Changed no code and suggested alternatives                                           | 24 and 28 seconds   |
+| 3. Review            | Found all five problems planted in a test page and edited nothing                    | 59 and 69 seconds   |
+| 4. AI-native page    | Built without errors, approving a draft did not send it, and had no hardcoded colors | 189 and 240 seconds |
+
+One run of prompt 4 used `@lumen/ui` 1.2.0 and showed the console error described
+above. The other used a build with the `AIPanel` fix and showed no errors.
 
 Test the prompts again when `llms.txt` or a component they use changes.

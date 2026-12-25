@@ -38,6 +38,14 @@ Use the following headings for every release:
 
 ### Added
 
+- Added an animated walkthrough and an AI-native starter prompt to the README.
+  - Source: direct user-approved documentation on 2026-12-25. Not a Figma-sourced change.
+  - Previous: the README showed a still image of a simple dashboard, so new users could not see the setup steps or Lumen's AI components in use.
+  - Current: the README opens with a 35-second animation: create a React app, install Lumen, paste a prompt into Claude Code, and use an AI-native support dashboard. People who turn off motion see a still image. The README prompt now builds that dashboard, and the simpler prompt stays in `docs/ai-prompts.md`.
+  - Affects: `README.md`, `docs/ai-prompts.md`, `docs/images/lumen-walkthrough.gif` (new), `docs/images/lumen-walkthrough-still.png` (new), `scripts/readme-walkthrough/` (new, makes the animation), and `docs/changelog.md`.
+  - Migration: none.
+  - Changeset: none; no package changes.
+
 - Added starter prompts that show how Claude works with Lumen.
   - Source: direct user-approved documentation on 2026-12-25. Not a Figma-sourced change.
   - Previous: the README described the AI-ready files, but nothing showed a new user how to try them.

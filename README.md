@@ -4,10 +4,13 @@ Lumen gives you ready-made React components and design tokens for building SaaS
 and AI products. AI tools such as Claude can read its rules and build with it
 correctly.
 
-![Support dashboard with three KPI cards and a table of tickets with colored status badges](docs/images/ai-prompt-dashboard.png)
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/images/lumen-walkthrough-still.png">
+  <img src="docs/images/lumen-walkthrough.gif" alt="Walkthrough in four steps: create a React app, install Lumen, paste a prompt into Claude Code, and use the finished support dashboard with an AI summary, reply drafts, and a ticket assistant">
+</picture>
 
-_Claude built this page from Lumen components, using
-[one prompt](#try-it-with-claude)._
+_From an empty folder to an AI-native dashboard, using
+[one prompt](#try-it-with-claude). Sped up; the AI replies are samples._
 
 [![CI](https://github.com/iuixd/Lumen-AI-DS/actions/workflows/ci.yml/badge.svg)](https://github.com/iuixd/Lumen-AI-DS/actions/workflows/ci.yml)
 [![Storybook deployment](https://github.com/iuixd/Lumen-AI-DS/actions/workflows/deploy-storybook.yml/badge.svg)](https://github.com/iuixd/Lumen-AI-DS/actions/workflows/deploy-storybook.yml)
@@ -178,21 +181,28 @@ instead of inventing new ones.
 ### Try it with Claude
 
 Open [Claude Code](https://claude.com/claude-code) in your app's folder and paste
-this prompt. It replaces `src/App.tsx`:
+this prompt. It replaces `src/App.tsx` with an AI-native support dashboard:
 
 ```text
 Read node_modules/@lumen/ui/llms.txt first and follow its rules.
-Replace src/App.tsx with a customer support dashboard: three KPI cards,
-a table of recent tickets with status badges, and a "New ticket" button.
+Replace src/App.tsx with an AI-native customer support dashboard:
+- Three KPI cards and a table of recent tickets with status badges.
+- An AI summary of what needs attention today, with a suggested action.
+- A "Draft reply" AI button for each ticket. Show the draft so the agent
+  can edit and approve it. Approving must not send it.
+- An AI assistant panel that answers questions about the tickets.
 Use only Lumen components and tokens, with realistic sample data.
-Then list each component you used and where you looked up its props.
+Simulate the AI in the browser and label its answers as sample replies.
+Run "corepack pnpm build" and fix any errors. Then list each component
+you used and where you looked up its props.
 ```
 
-You should get a page like the one at the top. Claude Code may need a paid plan
-or API credits.
+You should get a page like the one at the top, in about 3 to 4 minutes. The AI is
+simulated, so you do not need an AI service for the page. Claude Code itself may
+need a paid plan or API credits.
 
-- [More prompts](docs/ai-prompts.md): ask for something Lumen does not have, or
-  review your code.
+- [More prompts](docs/ai-prompts.md): build a simpler page, ask for something
+  Lumen does not have, or review your code.
 - [Set up Claude for your project](docs/claude-code-integration.md), so it always
   follows Lumen's rules.
 - [How it works](docs/ai-ready.md): the files that AI agents read.
