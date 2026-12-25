@@ -492,6 +492,16 @@ Use the following headings for every release:
 
 ### Fixed
 
+- Fixed faint keyboard focus indicators in the light theme, and two low-contrast texts on the sign-in page.
+  - Source: direct user-approved accessibility fix on 2026-12-25, after a contrast audit that covered what the automated scan cannot judge. Not a Figma-sourced change.
+  - Previous: in the light theme, the focus indicator was 2.21:1 on `Button`, `IconButton`, `Pagination`, and `Calendar`, and 1.46:1 on `Input`, `Checkbox`, and `Radio`; WCAG 2.2 AA needs 3:1. The "Enterprise" label on the `EnterpriseLoginPage` hero was about 3.35:1, and its workspace initials were 3.33:1 (light) and 2.35:1 (dark); text needs 4.5:1.
+  - Current tokens: light `button.focus-ring` `#E599B1`→`#BE003C`; light `input.primary-focused-border` and `input.search-focused-border` `#F2CCD8`→`#BE003C` (6.45:1 on white); `auth-hero.text-label` `#7A6674`→`#A8939F` in both themes.
+  - Current components: `Button` and `IconButton` leave a 2px gap between the button and its focus ring, as `AIButton` does, so the ring does not blend into a filled red button. The filled primary `AIButton` split button draws its inner ring in its text color. Workspace initials are white on `#BE003C` or `#626B6E` in both themes.
+  - Affects: `packages/tokens/src/semantic/color.json` and `dist/`, `packages/ui/src/{components/internal/button,primitives/{AIButton,AIButton.test,IconButton}}.tsx`, `packages/patterns/src/EnterpriseLoginPage.tsx`, the generated registries, and `docs/{design-tokens,component-specifications,changelog}.md`.
+  - Not changed: resting borders of `Input`, `Checkbox`, and `Radio` in the light theme (1.55:1), which await a design decision.
+  - Drift: Figma needs the token values above.
+  - Changeset: `.changeset/focus-contrast.md` (`@lumen/tokens`, `@lumen/ui`, and `@lumen/patterns` patch).
+
 - Fixed `AIPanel` creating invalid HTML for formatted messages and cutting off long follow-up labels.
   - Source: direct user-approved bug fix on 2026-12-25, found while testing an AI-native dashboard prompt. Not a Figma-sourced change.
   - Previous: assistant content was inside a `p`, so block content such as a list or a `Stack` caused a React nesting warning. Follow-up buttons had a fixed height and never wrapped, so a narrow panel clipped long labels.

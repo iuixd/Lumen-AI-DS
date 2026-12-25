@@ -79,9 +79,11 @@ const aiButtonVariants = cva(
   }
 );
 
+// The split halves draw their focus ring inside the button, so on the filled primary
+// variant the ring uses the text color: the focus-ring red would match the fill.
 const splitVariantClasses: Record<AIButtonSplitVariant, string> = {
   primary:
-    "border-transparent bg-[var(--color-button-primary-bg)] text-[var(--color-button-primary-on-action)] hover:bg-[var(--color-button-primary-hover-bg)] hover:text-[var(--color-button-primary-hover-on-action)]",
+    "border-transparent bg-[var(--color-button-primary-bg)] text-[var(--color-button-primary-on-action)] hover:bg-[var(--color-button-primary-hover-bg)] hover:text-[var(--color-button-primary-hover-on-action)] focus-visible:ring-[var(--color-button-primary-on-action)]",
   secondary:
     "border-[var(--color-button-secondary-border)] bg-[var(--color-button-secondary-bg)] text-[var(--color-button-secondary-on-action)] hover:border-[var(--color-button-secondary-hover-border)] hover:bg-[var(--color-button-secondary-hover-bg)] hover:text-[var(--color-button-secondary-hover-on-action)]",
   outline:

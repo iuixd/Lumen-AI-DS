@@ -740,7 +740,7 @@
       },
       "primary-focused-border": {
         "$type": "color",
-        "$value": "{color.primary.100}",
+        "$value": "{color.primary.500}",
         "$extensions": {
           "com.lumen": {
             "cssVariable": "--color-input-primary-focused-border"
@@ -803,7 +803,7 @@
       },
       "search-focused-border": {
         "$type": "color",
-        "$value": "{color.primary.100}",
+        "$value": "{color.primary.500}",
         "$extensions": {
           "com.lumen": {
             "cssVariable": "--color-input-search-focused-border"
@@ -1160,7 +1160,7 @@
       },
       "focus-ring": {
         "$type": "color",
-        "$value": "{color.primary.200}",
+        "$value": "{color.primary.500}",
         "$extensions": {
           "com.lumen": {
             "cssVariable": "--color-button-focus-ring"
@@ -1995,7 +1995,7 @@
       },
       "text-label": {
         "$type": "color",
-        "$value": "{color.app-shell.dark.text-muted}",
+        "$value": "{color.app-shell.dark.text-placeholder}",
         "$extensions": {
           "com.lumen": {
             "cssVariable": "--color-auth-hero-text-label"

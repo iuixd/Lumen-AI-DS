@@ -1805,8 +1805,8 @@
       "cssVariable": "--color-auth-hero-text-label",
       "category": "color",
       "values": {
-        "light": "#7A6674",
-        "dark": "#7A6674"
+        "light": "#A8939F",
+        "dark": "#A8939F"
       },
       "tailwind": [
         {
@@ -3665,7 +3665,7 @@
       "cssVariable": "--color-button-focus-ring",
       "category": "color",
       "values": {
-        "light": "#E599B1",
+        "light": "#BE003C",
         "dark": "#E599B1"
       },
       "tailwind": [
@@ -5847,7 +5847,7 @@
       "cssVariable": "--color-input-primary-focused-border",
       "category": "color",
       "values": {
-        "light": "#F2CCD8",
+        "light": "#BE003C",
         "dark": "#E599B1"
       },
       "tailwind": [
@@ -6056,7 +6056,7 @@
       "cssVariable": "--color-input-search-focused-border",
       "category": "color",
       "values": {
-        "light": "#F2CCD8",
+        "light": "#BE003C",
         "dark": "#E599B1"
       },
       "tailwind": [

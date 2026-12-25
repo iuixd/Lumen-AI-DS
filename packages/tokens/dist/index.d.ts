@@ -355,6 +355,7 @@ export declare const semanticColor: {
     readonly _statusDarkModeComment: "dark.status.success/.warning (corrected 2026-08-05, direct user-verified live Figma check, part of the broader 'exact color values' known-limitations audit in docs/figma-source.md §18): both had been unverified ramp-mirror guesses (`green.300`/`orange.300`) carried over from this file's original, undocumented dark-theme pass — never checked against a real generic-status Figma source. Figma's real dark values are `status.green` (#0B8A3E) and `status.amber` (#C97A2E) — the exact same primitives already independently confirmed this session for Toast's own scoped `toast.success-accent`/`toast.warning-accent` tokens (see `_toastComment`), now also confirmed for the generic role. Real consumers of the generic tokens (`AIResponseCard`, `FileUploadProgressList`, `CodeBlock`, `ContentState.stories`) all pick up the corrected value automatically. `success-subtle`/`success-text`/`success-border`/`warning-subtle`/`warning-text`/`warning-border` were not part of this claim and are unchanged.";
     readonly _modalComment: "light/dark.modal.overlay (added 2026-08-05, direct user request to align the shadcn-sourced `Dialog` component's default chrome with Figma's canonical 'Modal'/'Modal Mask' components, nodes `1737:4152`/`1737:4154`) is new: Figma's `bg/modal-mask` binds `rgba(27,14,51,0.3)` — a dark purple-tinted scrim, not the generic `black/40` `Dialog`/`Drawer`/`Sheet`/the legacy `Modal` composite had all been intentionally kept in sync on (see `DialogOverlay`'s own prior comment). Added as `deep-purple.900-a30`, a new one-off alpha primitive (the family's existing systematic 8/16/24/40/60/80% alpha set is scoped to its `500` step, not `900`). Scoped to `Dialog` only in this pass — `Drawer`/`Sheet`/the retired `Modal` were not re-audited against their own Figma sources (none were supplied), so they remain on the old `black/40` value; flagged, not silently changed, since this breaks the three components' previous deliberate visual parity. No dark-mode evidence exists for the overlay itself (Figma publishes Light only for `bg/modal-mask`) — dark mirrors light unchanged, same precedent as this file's other single-mode-evidenced tokens. **Corrected 2026-08-06**: Figma now publishes a real dark value for `bg/modal-mask` — solid black at 60% alpha, not a mirror of light's purple-tinted 30% scrim. `dark.modal.overlay` repointed to the new `overlay.black-60` primitive (#00000099; see primitives/color.json's `overlay` family comment). `light.modal.overlay` unchanged. The description color and footer separator needed no new tokens: `text/secondary` (#626b6e light) is an exact match for the existing generic `text.secondary`; `stroke/separator` (#dfdfdf light) matches the existing `border.separator`; the card background (`bg/surface`/`bg/modal`, white) matches `background.raised`; the corner radius (`Radius/xxl`, 14px) matches the already-existing `radius.xxl` token. New `shadow.modal.default` (see `shadow.json`) and `typography.scale.body-lg-w600` (see `typography.json`) were added for the drop shadow and title weight, respectively — neither had an existing match. **Corrected 2026-08-05, same day, direct user-supplied token table**: the title color was initially assumed to be an exact match for the generic `text.primary` too (light is, #1e2021) — dark is not. `text.primary`'s existing dark value aliases `app-shell.dark.text-primary` (#F5EFF3, an app-shell-scoped primitive being reused generically), but this node's real bound dark value is `primary.25` (#FFF5F8) — a different color entirely. Rather than repointing the shared `text.primary` token (real other consumers: `AIResponseCard`, `DataExtractionOnboardingPage`, `EnterpriseLoginPage`, none independently re-verified against this same Figma node), added a dedicated `modal.title-text` token (light `lumen-gray.950`, same value as `text.primary` light; dark `primary.25`) and repointed `DialogTitle` to it instead. This may indicate `text.primary`'s dark value is stale more broadly — flagged, not audited further here.";
     readonly _figmaRefresh20260802Comment: "A fresh full Variables export (Primitives/Default + Lumen-Theme Light+Dark + Typography Desktop/Tablet/Mobile) landed 2026-08-02. Three targeted fixes applied here, all re-verified directly against the export rather than inferred: (1) `status.info` (light AND dark) now aliases the new `blue.500` primitive (#2563EB) instead of `blue.500`/`blue.300` — the export shows this color is uniform/non-theme-adaptive, and it's the exact gap `_toastComment` above and `docs/figma-sync.md` §18 already flagged as unresolved. `status.info-subtle` was initially left unchanged pending a dedicated pass (light's `bg/info`, #EAF0FD, is an exact `blue.50` match; dark's `bg/info` is a translucent 60%-alpha tint, not a simple ramp step, so the two sides didn't obviously resolve the same way) — resolved same-day, on direct user request that colors match Figma exactly: `info-subtle` now follows the same light-`.50`/dark-`.800` pattern every sibling status pair already uses (`success-subtle`/`warning-subtle`/`error-subtle`), i.e. `blue.50` (light) / `blue.800` (dark), rather than inventing a translucency-based rule for this one pair alone. With this fixed, the legacy `blue` primitive family (#0E17FF) has zero remaining consumers and was deleted outright — see 'blue' family's own former comment, now removed, and `blue`'s comment for the resolution record. (2) `button.secondary-bg` (light) and `button.secondary-bg` (dark) now point at the renamed `primary.500-a8`/`primary.300-a20` primitives (previously `500-a10`/`300-a24`) — see `primitives/color.json`'s own comment on those keys for the correction rationale. (3) The large new semantic vocabulary this same export introduces (new `bg`/`text`/`stroke`/`icon` roles) has been added below, aliasing existing or newly-added primitives with zero invented hex values — see `docs/changelog.md`'s `[Unreleased]` entry for the full list. One item remains deliberately flagged and unresolved rather than guessed: `icon.primary-icon` (new) and the pre-existing `icon.primary` now both resolve to `primary.500` under different names — a real naming near-duplicate in Figma's own export, not a code mistake; both are kept distinct since I don't know which callers expect which name. The other previously-flagged item here, `background.badge` (light value `cobalt.50`/#EBF1FF, NOT repointed to this export's own `bg.badge` = `Blue/50`/#EAF0FD despite being 'close but not identical'), is now RESOLVED (2026-08-02): a raw Default.tokens.json Primitives/Default dump confirmed `cobalt` isn't a real Figma collection at all, so the concern about it being a near-duplicate is moot — `background.badge` (light + dark) and `app-shell.badge-bg` (light) were repointed to `blue.50`/`blue.800`, the real evidenced value, and `cobalt` was deleted from primitives/color.json.";
+    readonly _focusContrastComment: "WCAG 2.2 AA focus and label contrast (2026-12-25, direct user-approved). light.button.focus-ring primary.200 (#E599B1, 2.21:1 on white) and light.input.primary-focused-border/search-focused-border primary.100 (#F2CCD8, 1.46:1) -> primary.500 (#BE003C, 6.45:1), the same value as light.border.focus. Dark values already passed and are unchanged. auth-hero.text-label #7A6674 (about 3.35:1 on the hero panel) -> #A8939F in both themes; auth-hero.divider keeps #7A6674. The previous focus values were Figma-sourced, so this is an intentional divergence until Figma is updated.";
     readonly light: {
         readonly background: {
             readonly default: "neutral.white";
@@ -446,14 +447,14 @@ export declare const semanticColor: {
             readonly "primary-bg": "neutral.white";
             readonly "primary-border": "lumen-gray.300";
             readonly "primary-hover-border": "lumen-gray.700";
-            readonly "primary-focused-border": "primary.100";
+            readonly "primary-focused-border": "primary.500";
             readonly "primary-error-border": "red.500";
             readonly "primary-text": "neutral.950";
             readonly "search-icon": "neutral.800";
             readonly "search-bg": "lumen-gray.50";
             readonly "search-border": "lumen-gray.300";
             readonly "search-hover-border": "lumen-gray.700";
-            readonly "search-focused-border": "primary.100";
+            readonly "search-focused-border": "primary.500";
             readonly "radio-checkbox-selected": "neutral.black";
             readonly "radio-checkbox-selected-text": "neutral.white";
             readonly "radio-checkbox-disabled-border": "neutral.100";
@@ -496,7 +497,7 @@ export declare const semanticColor: {
             readonly "disabled-background": "lumen-gray.100";
             readonly "disabled-border": "lumen-gray.200";
             readonly "disabled-text": "lumen-gray.500";
-            readonly "focus-ring": "primary.200";
+            readonly "focus-ring": "primary.500";
             readonly "disabled-bg": "neutral.100";
             readonly "disabled-on-action": "neutral.400";
             readonly "primary-bg": "primary.500";
@@ -603,7 +604,7 @@ export declare const semanticColor: {
         readonly "auth-hero": {
             readonly "text-title": "app-shell.dark.text-heading";
             readonly "text-body": "app-shell.dark.text-secondary";
-            readonly "text-label": "app-shell.dark.text-muted";
+            readonly "text-label": "app-shell.dark.text-placeholder";
             readonly "text-caption": "neutral.white-a48";
             readonly "badge-text": "app-shell.dark.toggle-off-action";
             readonly "badge-border": "app-shell.dark.border";
@@ -914,7 +915,7 @@ export declare const semanticColor: {
         readonly "auth-hero": {
             readonly "text-title": "app-shell.dark.text-heading";
             readonly "text-body": "app-shell.dark.text-secondary";
-            readonly "text-label": "app-shell.dark.text-muted";
+            readonly "text-label": "app-shell.dark.text-placeholder";
             readonly "text-caption": "neutral.white-a48";
             readonly "badge-text": "app-shell.dark.toggle-off-action";
             readonly "badge-border": "app-shell.dark.border";

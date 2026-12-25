@@ -3699,7 +3699,8 @@ Source: `packages/ui/src/primitives/IconButton.tsx`.
 
 - Native `<button type="button">` — never submits an enclosing form.
 - Disabled buttons do not receive interaction (native `disabled` attribute).
-- Focus-visible treatment uses the shared `--color-button-focus-ring` token.
+- Focus-visible treatment uses the shared `--color-button-focus-ring` token. The filled primary split
+  button draws its inner ring in `--color-button-primary-on-action` instead, so the ring does not match the fill.
 
 ## Content
 

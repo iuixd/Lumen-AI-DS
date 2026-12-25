@@ -917,14 +917,14 @@
   --color-input-primary-bg: #FFFFFF;
   --color-input-primary-border: #C8D1D4;
   --color-input-primary-hover-border: #626B6E;
-  --color-input-primary-focused-border: #F2CCD8;
+  --color-input-primary-focused-border: #BE003C;
   --color-input-primary-error-border: #DA1E28;
   --color-input-primary-text: #111111;
   --color-input-search-icon: #262626;
   --color-input-search-bg: #F6F8F8;
   --color-input-search-border: #C8D1D4;
   --color-input-search-hover-border: #626B6E;
-  --color-input-search-focused-border: #F2CCD8;
+  --color-input-search-focused-border: #BE003C;
   --color-input-radio-checkbox-selected: #000000;
   --color-input-radio-checkbox-selected-text: #FFFFFF;
   --color-input-radio-checkbox-disabled-border: #DFDFDF;
@@ -961,7 +961,7 @@
   --color-button-disabled-background: #EDF0F1;
   --color-button-disabled-border: #DBE1E2;
   --color-button-disabled-text: #A4B3B7;
-  --color-button-focus-ring: #E599B1;
+  --color-button-focus-ring: #BE003C;
   --color-button-disabled-bg: #DFDFDF;
   --color-button-disabled-on-action: #7F7F7F;
   --color-button-primary-bg: #BE003C;
@@ -1052,7 +1052,7 @@
   --color-content-state-skeleton-card-border: #EDF0F1;
   --color-auth-hero-text-title: #F9F3F7;
   --color-auth-hero-text-body: #B8ACB3;
-  --color-auth-hero-text-label: #7A6674;
+  --color-auth-hero-text-label: #A8939F;
   --color-auth-hero-text-caption: #ffffff7a;
   --color-auth-hero-badge-text: #C9C2C7;
   --color-auth-hero-badge-border: #3D3039;
@@ -1330,7 +1330,7 @@
   --color-content-state-skeleton-card-border: #1E2021;
   --color-auth-hero-text-title: #F9F3F7;
   --color-auth-hero-text-body: #B8ACB3;
-  --color-auth-hero-text-label: #7A6674;
+  --color-auth-hero-text-label: #A8939F;
   --color-auth-hero-text-caption: #ffffff7a;
   --color-auth-hero-badge-text: #C9C2C7;
   --color-auth-hero-badge-border: #3D3039;

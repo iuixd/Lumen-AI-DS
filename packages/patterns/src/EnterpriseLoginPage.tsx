@@ -964,15 +964,15 @@ function RecentWorkspaces({ workspaces }: { workspaces: EnterpriseLoginWorkspace
                       borderRadius: "8px",
                       fontSize: "8.33px",
                       background: "var(--color-primary-500)",
-                      color: "var(--color-text-inverse)"
+                      color: "var(--color-neutral-white)"
                     }
                   : {
                       width: "16.8px",
                       height: "16.8px",
                       borderRadius: "4.44px",
                       fontSize: "10.5px",
-                      background: "var(--color-lumen-gray-600)",
-                      color: "var(--color-text-inverse)"
+                      background: "var(--color-lumen-gray-700)",
+                      color: "var(--color-neutral-white)"
                     }
               }
             >
