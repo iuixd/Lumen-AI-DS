@@ -1,5 +1,12 @@
 # @lumen/ui
 
+## 1.2.1
+
+### Patch Changes
+
+- ffd8f78: Fix two `AIPanel` problems. Formatted assistant messages no longer produce invalid HTML, because the message content is now in a `div` instead of a `p`. Long follow-up labels now wrap instead of being cut off in a narrow panel.
+- a4dadcb: Require matching Lumen versions. `@lumen/ui` now needs `@lumen/tokens` 1.2.0 or later, and `@lumen/patterns` needs `@lumen/tokens` and `@lumen/ui` 1.2.0 or later. With older tokens, some chips lost their colors without a warning. Update the three packages together.
+
 ## 1.2.0
 
 ### Minor Changes
