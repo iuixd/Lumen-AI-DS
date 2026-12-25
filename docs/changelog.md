@@ -442,6 +442,14 @@ Use the following headings for every release:
 
 ### Fixed
 
+- Fixed the README quick start failing when its install example is copied as written.
+  - Source: direct user-approved documentation fix on 2026-12-25, found while installing Lumen in a new React app. Not a Figma-sourced change.
+  - Previous: the release URLs in step 1 contained a `<version>` placeholder that nothing said to replace, so `pnpm install` failed with a 404. The Tailwind example in step 3 scanned only `.ts` and `.tsx` files, so classes in a JavaScript app were not generated.
+  - Current: step 1 uses the 1.2.0 release URLs and says how to install a newer release. Step 3 also scans `.js` and `.jsx` files. The version in step 1 needs a manual update with each release.
+  - Affects: `README.md` and `docs/changelog.md`.
+  - Migration: none.
+  - Changeset: none; no package changes.
+
 - Fixed Lumen packages accepting older versions of each other that lack what they use.
   - Source: direct user-approved fix on 2026-12-25, found while checking the 1.2.0 release. Not a Figma-sourced change.
   - Previous: `@lumen/ui` and `@lumen/patterns` accepted any 1.x version of their Lumen peers. `@lumen/ui` 1.2.0 with `@lumen/tokens` 1.1.0 installed without a warning, but chips lost the colors that `chip.*` tokens define.

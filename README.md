@@ -200,8 +200,8 @@ and Windows. Copy that folder to start from a working app.
    // package.json — from releases (compiled JavaScript and type declarations)
    {
      "dependencies": {
-       "@lumen/tokens": "https://github.com/iuixd/Lumen-AI-DS/releases/download/tokens-v<version>/lumen-tokens-<version>.tgz",
-       "@lumen/ui": "https://github.com/iuixd/Lumen-AI-DS/releases/download/ui-v<version>/lumen-ui-<version>.tgz",
+       "@lumen/tokens": "https://github.com/iuixd/Lumen-AI-DS/releases/download/tokens-v1.2.0/lumen-tokens-1.2.0.tgz",
+       "@lumen/ui": "https://github.com/iuixd/Lumen-AI-DS/releases/download/ui-v1.2.0/lumen-ui-1.2.0.tgz",
        "react": "^18.3.1",
        "react-dom": "^18.3.1"
      },
@@ -217,10 +217,13 @@ and Windows. Copy that folder to start from a working app.
    }
    ```
 
+   The example uses version 1.2.0. To install a newer release, copy its `.tgz`
+   link from the releases page. The version appears twice in each URL.
+
    Each release lists its tarball's SHA-256 checksum and carries a GitHub
    build-provenance attestation. To confirm a downloaded tarball was built by
    this repository's release workflow, run
-   `gh attestation verify lumen-ui-<version>.tgz --repo iuixd/Lumen-AI-DS`.
+   `gh attestation verify lumen-ui-1.2.0.tgz --repo iuixd/Lumen-AI-DS`.
 
    To install a Git ref instead (an unreleased commit, for example), use
    `"github:iuixd/Lumen-AI-DS#<commit>&path:packages/tokens"` and
@@ -244,7 +247,8 @@ and Windows. Copy that folder to start from a working app.
 
 3. **Configure Tailwind.** `@lumen/ui/tailwind-preset` provides every theme
    key Lumen components use. `@lumen/ui` ships TypeScript source, so Tailwind
-   must scan it:
+   must scan it. The `./src` pattern also covers `.js` and `.jsx` files, for apps
+   that do not use TypeScript:
 
    ```js
    // tailwind.config.cjs (with the usual postcss.config.cjs for tailwindcss + autoprefixer)
@@ -252,7 +256,7 @@ and Windows. Copy that folder to start from a working app.
      presets: [require("@lumen/ui/tailwind-preset")],
      content: [
        "./index.html",
-       "./src/**/*.{ts,tsx}",
+       "./src/**/*.{js,jsx,ts,tsx}",
        "./node_modules/@lumen/ui/src/**/*.{ts,tsx}",
        "!./node_modules/@lumen/ui/src/**/*.{test,stories}.{ts,tsx}"
      ]
