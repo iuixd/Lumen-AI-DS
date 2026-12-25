@@ -11717,7 +11717,15 @@
             {
               "export": "FormControl",
               "element": "HTMLElement",
-              "props": [],
+              "props": [
+                {
+                  "name": "mergeProps",
+                  "type": "MergePropsFunction<UnknownProps, UnknownProps, UnknownProps>",
+                  "required": false,
+                  "description": "",
+                  "origin": "@radix-ui/react-slot"
+                }
+              ],
               "inherits": [
                 "DOMAttributes (160 props)",
                 "AriaAttributes (53 props)",

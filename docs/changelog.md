@@ -270,6 +270,14 @@ Use the following headings for every release:
 
 ### Changed
 
+- Updated development tools with known security problems.
+  - Source: direct user-approved maintenance on 2026-12-25, from a dependency security review. Not a Figma-sourced change.
+  - Previous: `pnpm audit` reported 68 vulnerabilities (7 critical, 30 high). The Storybook 8.6.18 development server could let a malicious website change project files (GHSA-f2ph-cmg5-wxc8).
+  - Current: 31 vulnerabilities (4 critical, 5 high). Storybook is 8.6.20, and `cross-spawn`, `svgo`, `zod`, `js-yaml`, `postcss`, `nanoid`, `browserslist`, and others are on fixed versions. Old duplicate versions are removed, which moves `@radix-ui/react-slot` to 1.3.1 and adds its `mergeProps` prop to the registry entry for `FormControl`. The critical alerts that remain need Vite 6 and Vitest 4.
+  - Affects: `pnpm-lock.yaml`, `packages/ui/component-registry.json`, and `docs/changelog.md`. No version range in a `package.json` changed.
+  - Migration: none. Contributors should run `corepack pnpm install --frozen-lockfile`.
+  - Changeset: none; the package code and dependency ranges are unchanged.
+
 - Highlighted Lumen as an AI-ready design system across the documentation.
   - Source: direct user request, before P1.02.
   - Previous: the P1.05 machine-readable files (`llms.txt`, component registry, token map) were described only in the root README's setup section, the `@lumen/ui` and tokens READMEs, `registry/README.md`, and the Claude Code snippet. `CLAUDE.md`, `AGENTS.md`, the Storybook landing page, and the governance docs did not mention them, and contributor checklists did not ask for them to be regenerated.
