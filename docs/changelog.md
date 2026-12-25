@@ -458,6 +458,14 @@ Use the following headings for every release:
 
 ### Fixed
 
+- Fixed the README being too long for new users to find what they need.
+  - Source: direct user-approved documentation change on 2026-12-25, from user feedback on the README. Not a Figma-sourced change.
+  - Previous: the README had about 2,050 words, and most explained Lumen to people who already knew it. The step 5 example used classes that are not Lumen tokens, and the step 6 example had a stray closing `</html>` tag.
+  - Current: the README has about 950 words: what Lumen is, three choices, six setup steps, a prompt to try with Claude, and links. The detail moved unchanged to `docs/overview.md`, `docs/ai-ready.md`, and `docs/optional-setup.md`. Step 5 uses only Lumen token classes, and step 6 is corrected.
+  - Affects: `README.md` and `docs/{overview,ai-ready,optional-setup}.md` (new), and `docs/changelog.md`.
+  - Migration: none.
+  - Changeset: none; no package changes.
+
 - Fixed the README setup installing a Vite version with known security problems.
   - Source: direct user-approved documentation fix on 2026-12-25, from a dependency security review. Not a Figma-sourced change.
   - Previous: step 1 created an app with Vite 5, which has a critical alert (GHSA-p4f5-76q4-ffq7) and no fixed release.
