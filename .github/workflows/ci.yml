@@ -5,6 +5,15 @@ on:
   push:
     branches: [main]
 
+permissions:
+  contents: read
+
+# A new push to a pull request cancels its older run. Runs on main have a group
+# of their own, so every commit there is checked to the end.
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
 jobs:
   corepack-smoke:
     name: Corepack smoke (${{ matrix.os }})
@@ -27,7 +36,10 @@ jobs:
       - run: corepack pnpm conformance
       - run: corepack pnpm typecheck
 
-  build-and-test:
+  # The jobs below run side by side. None needs another's output: tokens/dist
+  # is committed, and static-checks fails when that copy is stale.
+  static-checks:
+    name: Static checks
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -49,8 +61,38 @@ jobs:
       - run: pnpm conformance
       - run: pnpm conformance:test
       - run: pnpm typecheck
-      - run: pnpm test
       - run: pnpm lint
+
+  unit-tests:
+    name: Unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .node-version
+          cache: "pnpm"
+
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test
+
+  storybook-a11y:
+    name: Storybook and accessibility scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .node-version
+          cache: "pnpm"
+
+      - run: pnpm install --frozen-lockfile
       - run: pnpm build-storybook
       # Automated accessibility scan (P1.06): axe-core on every story, light and
       # dark, against packages/storybook/a11y-baseline.json. A new violation, or
@@ -66,4 +108,37 @@ jobs:
           path: |
             packages/storybook/a11y-results/*.json
           if-no-files-found: warn
+
+  package-check:
+    name: Package check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .node-version
+          cache: "pnpm"
+
+      - run: pnpm install --frozen-lockfile
       - run: pnpm pack:check
+
+  # The check that branch protection requires, so keep this name. It passes only
+  # when every job above passed. Keep `if: always()`: without it, a failed job
+  # would skip this one, and GitHub counts a skipped required check as passed.
+  build-and-test:
+    needs: [static-checks, unit-tests, storybook-a11y, package-check]
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Confirm every job passed
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "Results: $RESULTS"
+          for result in $RESULTS; do
+            [ "$result" = "success" ] || exit 1
+          done

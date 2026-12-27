@@ -478,6 +478,23 @@ concurrency:
 
 Do not cancel production release jobs after publication has begun.
 
+## This repository
+
+`.github/workflows/ci.yml` runs these jobs side by side:
+
+| Job              | Checks                                           |
+| ---------------- | ------------------------------------------------ |
+| `static-checks`  | Token build output, conformance, types, and lint |
+| `unit-tests`     | Unit tests of every package                      |
+| `storybook-a11y` | Storybook build and the accessibility scan       |
+| `package-check`  | Contents and types of the packed packages        |
+| `build-and-test` | Passes only when the four jobs above pass        |
+| `corepack-smoke` | A clean install on Ubuntu and Windows            |
+
+- Branch protection requires `build-and-test`. Keep its name and its `if: always()`: GitHub counts a skipped required check as passed.
+- When you add a job that must pass before merging, add it to the `needs` list of `build-and-test`.
+- A new push to a pull request cancels its older CI run. Runs on `main` are never cancelled.
+
 ---
 
 # 13. Example CI workflow

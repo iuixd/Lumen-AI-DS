@@ -987,7 +987,7 @@ Run:
 through `@storybook/test-runner`, in the light theme and again in the dark
 theme. It checks the WCAG 2.0, 2.1, and 2.2 Level A and AA rules
 (`wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa`, `wcag22aa`). CI runs it in the
-`build-and-test` job and uploads each story's results as the `a11y-results`
+`storybook-a11y` job and uploads each story's results as the `a11y-results`
 artifact.
 
 Known violations are listed in `packages/storybook/a11y-baseline.json`,
