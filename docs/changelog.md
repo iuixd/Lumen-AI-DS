@@ -295,6 +295,14 @@ Use the following headings for every release:
 
 ### Changed
 
+- Split the main CI check into parallel jobs, and cancelled outdated runs on pull requests.
+  - Source: direct user-approved change on 2026-12-28. Not a Figma-sourced change.
+  - Previous: `build-and-test`, the check required to merge, ran every step one after another and took about 8 minutes. A new push to a pull request left the older run going.
+  - Current: `static-checks`, `unit-tests`, `storybook-a11y`, and `package-check` run side by side with the same steps as before. `build-and-test` keeps its name and passes only when all four pass. A new push cancels the older run of the same pull request; runs on `main` are never cancelled.
+  - Affects: `.github/workflows/ci.yml` and `docs/{github-workflow,accessibility,changelog}.md`.
+  - Migration: none; the required check keeps its name.
+  - Changeset: none; no package changes.
+
 - Exempted confirmed false alarms in four stories from the accessibility scan, which leaves no known violations.
   - Source: direct user-approved change on 2026-12-27. Not a Figma-sourced change.
   - Previous: the baseline listed 10 entries for `DropdownMenu` (checkbox, radio, and long content) and `Select` (open state), and the conformance report showed them as violations although keyboard testing found no problem.
