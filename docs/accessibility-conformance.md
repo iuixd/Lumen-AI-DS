@@ -17,8 +17,8 @@ Lumen targets **WCAG 2.2 Level AA**. This report publishes the evidence behind e
 | Evidence | Components |
 | --- | --- |
 | Conformance verified | 0 of 80 |
-| Automated scan clean | 77 |
-| Automated scan with known violations | 2 |
+| Automated scan clean | 79 |
+| Automated scan with known violations | 0 |
 | No story scanned | 1 |
 | Components with manual runs recorded | 1 (1 runs) |
 
@@ -54,7 +54,7 @@ Lumen targets **WCAG 2.2 Level AA**. This report publishes the evidence behind e
 | DataTable | Clean (3 stories) | Not tested | Not tested | Not tested | documented |
 | Dialog | Clean (2 stories) | Not tested | Not tested | Not tested | documented |
 | Drawer | Clean (1 stories) | Not tested | Not tested | Not tested | documented |
-| DropdownMenu | `aria-hidden-focus` (light, dark; 3 stories)<br>`scrollable-region-focusable` (light, dark; 1 story) | Not tested | Not tested | Not tested | documented |
+| DropdownMenu | Clean (4 stories) | Not tested | Not tested | Not tested | documented |
 | EmptyState | Clean (2 stories) | Not tested | Not tested | Not tested | documented |
 | FileDropOverlay | Clean (2 stories) | Not tested | Not tested | Not tested | documented |
 | FileUploadDropzone | Clean (5 stories) | Not tested | Not tested | Not tested | documented |
@@ -88,7 +88,7 @@ Lumen targets **WCAG 2.2 Level AA**. This report publishes the evidence behind e
 | Resizable | Clean (4 stories) | Not tested | Not tested | Not tested | documented |
 | ScrollArea | Clean (3 stories) | Not tested | Not tested | Not tested | documented |
 | SegmentedControl | Clean (5 stories) | Not tested | Not tested | Not tested | documented |
-| Select | `aria-hidden-focus` (light, dark; 1 story) | Not tested | Not tested | Not tested | documented |
+| Select | Clean (3 stories) | Not tested | Not tested | Not tested | documented |
 | Separator | Clean (2 stories) | Not tested | Not tested | Not tested | documented |
 | Sheet | Clean (4 stories) | Not tested | Not tested | Not tested | documented |
 | SideNav | Clean (5 stories) | Not tested | Not tested | Not tested | documented |

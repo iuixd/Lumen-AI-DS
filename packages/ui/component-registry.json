@@ -9923,7 +9923,7 @@
         "references": [
           {
             "path": "packages/storybook/a11y-baseline.json",
-            "status": "documented"
+            "status": "verified"
           }
         ]
       },
@@ -19105,7 +19105,7 @@
         "references": [
           {
             "path": "packages/storybook/a11y-baseline.json",
-            "status": "documented"
+            "status": "verified"
           }
         ]
       },
