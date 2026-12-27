@@ -1,5 +1,12 @@
 # @lumen/ui
 
+## 1.2.4
+
+### Patch Changes
+
+- b1a45e1: Upgrade `input-otp` to 1.5.0, so `InputOTP` cancels its timers when it is removed. The field also turns off spellcheck by default, is left out of browser translation, no longer makes iOS zoom in on focus, and accepts an optional `nonce` for a Content Security Policy.
+- ab7c0de: Report `DropdownMenu` and `Select` as clean in the automated accessibility evidence in `component-registry.json`. The earlier entries were confirmed false alarms and are now exempted in the stories. No component code changed.
+
 ## 1.2.3
 
 ### Patch Changes
