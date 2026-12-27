@@ -1,0 +1,43 @@
+{
+  "$schema": "../schema/accessibility-evidence.v1.schema.json",
+  "component": "button",
+  "runs": [
+    {
+      "date": "2026-12-27",
+      "tester": "Srikumar",
+      "protocolVersion": "1.0",
+      "uiVersion": "1.2.2",
+      "storybookUrl": "https://iuixd.github.io/Lumen-AI-DS/iframe.html?viewMode=story&id=primitives-button--default",
+      "environment": {
+        "assistiveTechnology": "keyboard",
+        "browser": "chrome",
+        "browserVersion": "159.0.8154.113 (Official Build) (64-bit)",
+        "os": "Windows 11"
+      },
+      "checks": [
+        {
+          "id": "kbd-reach",
+          "result": "pass"
+        },
+        {
+          "id": "kbd-operate",
+          "result": "pass"
+        },
+        {
+          "id": "kbd-focus-visible",
+          "result": "pass"
+        },
+        {
+          "id": "kbd-no-trap",
+          "result": "pass"
+        },
+        {
+          "id": "kbd-focus-return",
+          "result": "not-applicable",
+          "notes": "Button has no overlay or removable content."
+        }
+      ],
+      "notes": "Tester confirmed keyboard-only testing of all five Button stories: Default, Disabled, Icon positions, Sizes, and Variants. Focus visibility was checked in both light and dark themes."
+    }
+  ]
+}

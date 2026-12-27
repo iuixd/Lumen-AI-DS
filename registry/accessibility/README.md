@@ -8,4 +8,4 @@ the tests; nothing generates them.
 - Schema: [`../schema/accessibility-evidence.v1.schema.json`](../schema/accessibility-evidence.v1.schema.json)
 - Published status: [`docs/accessibility-conformance.md`](../../docs/accessibility-conformance.md)
 
-No component has been tested by hand yet, so this folder holds no records.
+A component without a file here has not been tested by hand yet.
