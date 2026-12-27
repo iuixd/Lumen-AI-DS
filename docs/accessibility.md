@@ -1003,16 +1003,20 @@ Rules for the baseline:
 - Fix a new violation instead of adding it. Run `--update` only to record a
   fix, or a violation accepted in review with a reason in the PR.
 - Never edit the baseline by hand; it is generated.
-- To switch a rule off for one story, set
-  `parameters.a11y.config.rules: [{ id, enabled: false }]` with a comment
-  giving the reason. `parameters.a11y.disable` skips the story entirely and
-  needs the same justification.
-- The entries that remain are known false alarms. They come from the
-  `DropdownMenu` (checkbox, radio, and long content) and `Select` (open state)
-  stories. `aria-hidden-focus` reports the trigger behind an open menu, but
+- For a confirmed false alarm, exempt only the affected element: set
+  `parameters.a11y.config.rules: [{ id, selector }]` on the story, with a
+  selector that leaves that element out and a comment giving the reason. The
+  rule still checks everything else. If a selector cannot isolate the element,
+  switch the rule off with `[{ id, enabled: false }]`.
+  `parameters.a11y.disable` skips the story entirely and needs the same
+  justification.
+- The baseline has no known violations. Four stories have exemptions:
+  `DropdownMenu` (checkbox, radio, and long content) and `Select` (open
+  state). `aria-hidden-focus` reports the trigger behind an open menu, but
   focus stays inside the menu until it closes. `scrollable-region-focusable`
   reports the long menu, but the arrow, Home, and End keys scroll it. Checked
-  with a keyboard in Chromium on 2026-12-24.
+  with a keyboard in Chromium on 2026-12-24 and 2026-12-27. Products that run
+  axe on an open Lumen menu or select see the same `aria-hidden-focus` report.
 - A passing scan is automated evidence only. It does not move a registry
   accessibility status to `verified`, which also needs manual testing.
 

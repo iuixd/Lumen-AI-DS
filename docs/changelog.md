@@ -295,6 +295,15 @@ Use the following headings for every release:
 
 ### Changed
 
+- Exempted confirmed false alarms in four stories from the accessibility scan, which leaves no known violations.
+  - Source: direct user-approved change on 2026-12-27. Not a Figma-sourced change.
+  - Previous: the baseline listed 10 entries for `DropdownMenu` (checkbox, radio, and long content) and `Select` (open state), and the conformance report showed them as violations although keyboard testing found no problem.
+  - Current: each story narrows the rule's `selector` to leave out only the element that causes the false alarm: the page behind the open menu for `aria-hidden-focus`, and the menu itself for `scrollable-region-focusable`. Both rules still check everything else in those stories. The baseline is empty, and the report shows both components as clean.
+  - Affects: `packages/ui/src/components/{dropdown-menu/DropdownMenu,select/Select}.stories.tsx`, `packages/storybook/{a11y-baseline.json,.storybook/test-runner.ts}`, `packages/ui/component-registry.json`, and `docs/{accessibility,accessibility-conformance,changelog}.md`.
+  - Migration: none. Products that run axe on an open Lumen menu or select still see the `aria-hidden-focus` report.
+  - Validation: the full scan passes on 293 stories in both themes. Real violations of both rules, added to each of the four stories as a test, were still reported. Not tested with NVDA or VoiceOver.
+  - Changeset: `.changeset/menu-scan-exemptions.md` (`@lumen/ui` patch).
+
 - Updated the setup steps and walkthrough to `@lumen/tokens` 1.2.1 and `@lumen/ui` 1.2.2.
   - Source: direct user-approved documentation on 2026-12-25, after the 1.2.2 release. Not a Figma-sourced change.
   - Previous: the README installed `@lumen/tokens` 1.2.0 and `@lumen/ui` 1.2.1, which have faint keyboard focus indicators in the light theme.

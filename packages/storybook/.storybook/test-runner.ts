@@ -11,7 +11,8 @@ import { configureAxe, getViolations, injectAxe } from "axe-playwright";
  * committed baseline (`a11y-baseline.json`).
  *
  * A story may switch off a rule with `parameters.a11y.config.rules`
- * (`[{ id, enabled: false }]`) or skip the scan with `parameters.a11y.disable`,
+ * (`[{ id, enabled: false }]`), exempt only some elements from it with a
+ * narrower `selector` (`[{ id, selector }]`), or skip the scan with `parameters.a11y.disable`,
  * each with a comment giving the reason.
  */
 
