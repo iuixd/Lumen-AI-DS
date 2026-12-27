@@ -1,5 +1,11 @@
 # @lumen/ui
 
+## 1.2.3
+
+### Patch Changes
+
+- f79439d: Add the first manual accessibility test record to `component-registry.json`: a keyboard-only run for `Button`. Its conformance status stays `documented` until NVDA and VoiceOver runs also pass. No component code changed.
+
 ## 1.2.2
 
 ### Patch Changes
