@@ -12,7 +12,7 @@
     },
     {
       "name": "@lumen/ui",
-      "version": "1.2.3",
+      "version": "1.2.4",
       "private": false,
       "role": "react",
       "support": "shipped"
@@ -26,7 +26,7 @@
     },
     {
       "name": "@lumen/storybook",
-      "version": "0.1.6",
+      "version": "0.1.7",
       "private": true,
       "role": "documentation",
       "support": "internal"
@@ -13423,6 +13423,13 @@
           "origin": "input-otp"
         },
         {
+          "name": "nonce",
+          "type": "string",
+          "required": false,
+          "description": "",
+          "origin": "input-otp"
+        },
+        {
           "name": "noScriptCSSFallback",
           "type": "string | null",
           "required": false,
@@ -13543,6 +13550,13 @@
                   "origin": "input-otp"
                 },
                 {
+                  "name": "nonce",
+                  "type": "string",
+                  "required": false,
+                  "description": "",
+                  "origin": "input-otp"
+                },
+                {
                   "name": "noScriptCSSFallback",
                   "type": "string | null",
                   "required": false,
@@ -13602,7 +13616,7 @@
               "inherits": [
                 "DOMAttributes (159 props)",
                 "AriaAttributes (53 props)",
-                "HTMLAttributes (51 props)",
+                "HTMLAttributes (50 props)",
                 "InputHTMLAttributes (28 props)"
               ]
             },
