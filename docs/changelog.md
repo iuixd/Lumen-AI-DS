@@ -295,6 +295,14 @@ Use the following headings for every release:
 
 ### Changed
 
+- Replaced the README walkthrough animation with a new branded video.
+  - Source: direct user request on 2026-12-28; the user supplied the video. Not a Figma-sourced change.
+  - Previous: the README and the starter prompts page showed a GIF recorded from a real app.
+  - Current: both pages show an illustrated version of the same four steps, with Lumen's logo and fonts, and link to the full-quality video. GitHub does not play a video file from the repository inside a page, so the pages show it as an animated WebP. People who turn off motion see a still image.
+  - Affects: `README.md`, `docs/ai-prompts.md`, `docs/images/lumen-motion-web.{mp4,webp}` (new), `docs/images/lumen-motion-still.png` (new), and `docs/changelog.md`.
+  - Migration: none.
+  - Changeset: none; no package changes.
+
 - Split the main CI check into parallel jobs, and cancelled outdated runs on pull requests.
   - Source: direct user-approved change on 2026-12-28. Not a Figma-sourced change.
   - Previous: `build-and-test`, the check required to merge, ran every step one after another and took about 8 minutes. A new push to a pull request left the older run going.

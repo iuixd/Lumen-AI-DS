@@ -5,12 +5,13 @@ and AI products. AI tools such as Claude can read its rules and build with it
 correctly.
 
 <picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="docs/images/lumen-walkthrough-still.png">
-  <img src="docs/images/lumen-walkthrough.gif" alt="Walkthrough in four steps: create a React app, install Lumen, paste a prompt into Claude Code, and use the finished support dashboard with an AI summary, reply drafts, and a ticket assistant">
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/images/lumen-motion-still.png">
+  <img src="docs/images/lumen-motion-web.webp" alt="Illustrated walkthrough in four steps: create a React app, install Lumen, paste a prompt into Claude Code, and use the finished support dashboard with an AI summary, reply drafts, and a ticket assistant">
 </picture>
 
 _From an empty folder to an AI-native dashboard, using
-[one prompt](#try-it-with-claude). Sped up; the AI replies are samples._
+[one prompt](#try-it-with-claude). Illustrated and sped up; the AI replies are
+samples. [Watch the full-quality video](docs/images/lumen-motion-web.mp4)._
 
 [![CI](https://github.com/iuixd/Lumen-AI-DS/actions/workflows/ci.yml/badge.svg)](https://github.com/iuixd/Lumen-AI-DS/actions/workflows/ci.yml)
 [![Storybook deployment](https://github.com/iuixd/Lumen-AI-DS/actions/workflows/deploy-storybook.yml/badge.svg)](https://github.com/iuixd/Lumen-AI-DS/actions/workflows/deploy-storybook.yml)
