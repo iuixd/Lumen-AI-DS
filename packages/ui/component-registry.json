@@ -13423,6 +13423,13 @@
           "origin": "input-otp"
         },
         {
+          "name": "nonce",
+          "type": "string",
+          "required": false,
+          "description": "",
+          "origin": "input-otp"
+        },
+        {
           "name": "noScriptCSSFallback",
           "type": "string | null",
           "required": false,
@@ -13543,6 +13550,13 @@
                   "origin": "input-otp"
                 },
                 {
+                  "name": "nonce",
+                  "type": "string",
+                  "required": false,
+                  "description": "",
+                  "origin": "input-otp"
+                },
+                {
                   "name": "noScriptCSSFallback",
                   "type": "string | null",
                   "required": false,
@@ -13602,7 +13616,7 @@
               "inherits": [
                 "DOMAttributes (159 props)",
                 "AriaAttributes (53 props)",
-                "HTMLAttributes (51 props)",
+                "HTMLAttributes (50 props)",
                 "InputHTMLAttributes (28 props)"
               ]
             },

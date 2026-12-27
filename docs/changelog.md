@@ -517,6 +517,15 @@ Use the following headings for every release:
 
 ### Fixed
 
+- Fixed timers that `InputOTP` left running after it was removed, which made CI fail at random.
+  - Source: direct user-approved fix on 2026-12-27, after CI run #448 failed on `main`. Not a Figma-sourced change.
+  - Previous: `input-otp` 1.4.2 started timers of up to 50 ms and did not cancel them when the component was removed. When the test environment closed first, they failed with `window is not defined`, and the run failed although every test passed.
+  - Current: `input-otp` 1.5.0 cancels the timers. It also turns off spellcheck by default, opts the field out of browser translation, keeps iOS from zooming in on focus, and adds an optional `nonce` prop for a Content Security Policy.
+  - Affects: `packages/ui/package.json`, `pnpm-lock.yaml`, and generated registry files.
+  - Migration: none.
+  - Validation: removing `window` straight after the `InputOTP` tests gave 8 errors with 1.4.2 and none with 1.5.0.
+  - Changeset: `.changeset/input-otp-timers.md` (`@lumen/ui` patch).
+
 - Fixed faint keyboard focus indicators in the light theme, and two low-contrast texts on the sign-in page.
   - Source: direct user-approved accessibility fix on 2026-12-25, after a contrast audit that covered what the automated scan cannot judge. Not a Figma-sourced change.
   - Previous: in the light theme, the focus indicator was 2.21:1 on `Button`, `IconButton`, `Pagination`, and `Calendar`, and 1.46:1 on `Input`, `Checkbox`, and `Radio`; WCAG 2.2 AA needs 3:1. The "Enterprise" label on the `EnterpriseLoginPage` hero was about 3.35:1, and its workspace initials were 3.33:1 (light) and 2.35:1 (dark); text needs 4.5:1.
