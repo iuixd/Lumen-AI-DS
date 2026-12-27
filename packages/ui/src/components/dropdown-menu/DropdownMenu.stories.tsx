@@ -31,6 +31,27 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+/**
+ * False alarm in the axe scan: while the menu is open, Radix hides the page
+ * behind it (`#storybook-root`) from screen readers and keeps focus inside the
+ * menu, but axe still counts the trigger there as focusable. Only that element
+ * is exempt; the rule still checks everything else. See docs/accessibility.md.
+ */
+const pageBehindOpenMenu = {
+  id: "aria-hidden-focus",
+  selector: '[aria-hidden="true"]:not(#storybook-root)'
+};
+
+/**
+ * False alarm in the axe scan: a long menu has no Tab stop of its own, but the
+ * arrow, Home, and End keys move through its items and scroll it. Only menus
+ * are exempt; the rule still checks every other scrollable region.
+ */
+const scrollableMenu = {
+  id: "scrollable-region-focusable",
+  selector: '*:not(select, textarea, [role="menu"])'
+};
+
 export const Default: Story = {
   render: () => (
     <DropdownMenu>
@@ -54,6 +75,7 @@ export const Default: Story = {
 };
 
 export const CheckboxItems: Story = {
+  parameters: { a11y: { config: { rules: [pageBehindOpenMenu] } } },
   render: function Render() {
     const [showStatusBar, setShowStatusBar] = useState(true);
     const [showActivityBar, setShowActivityBar] = useState(false);
@@ -76,6 +98,7 @@ export const CheckboxItems: Story = {
 };
 
 export const RadioItems: Story = {
+  parameters: { a11y: { config: { rules: [pageBehindOpenMenu] } } },
   render: function Render() {
     const [position, setPosition] = useState("bottom");
     return (
@@ -96,6 +119,7 @@ export const RadioItems: Story = {
 };
 
 export const LongContent: Story = {
+  parameters: { a11y: { config: { rules: [pageBehindOpenMenu, scrollableMenu] } } },
   render: () => (
     <DropdownMenu defaultOpen>
       <DropdownMenuTrigger asChild>

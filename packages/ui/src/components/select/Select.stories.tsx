@@ -24,6 +24,17 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+/**
+ * False alarm in the axe scan: while the list is open, Radix hides the page
+ * behind it (`#storybook-root`) from screen readers and keeps focus inside the
+ * list, but axe still counts the trigger there as focusable. Only that element
+ * is exempt; the rule still checks everything else. See docs/accessibility.md.
+ */
+const pageBehindOpenSelect = {
+  id: "aria-hidden-focus",
+  selector: '[aria-hidden="true"]:not(#storybook-root)'
+};
+
 export const Default: Story = {
   render: () => (
     <Select>
@@ -55,6 +66,7 @@ export const Disabled: Story = {
 };
 
 export const OpenState: Story = {
+  parameters: { a11y: { config: { rules: [pageBehindOpenSelect] } } },
   render: () => (
     <Select defaultOpen>
       <SelectTrigger className="w-[220px]" aria-label="Fruit">
