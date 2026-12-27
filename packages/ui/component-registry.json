@@ -2771,6 +2771,10 @@
           {
             "path": "packages/storybook/a11y-baseline.json",
             "status": "verified"
+          },
+          {
+            "path": "registry/accessibility/button.json",
+            "status": "documented"
           }
         ]
       },

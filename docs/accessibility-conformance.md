@@ -20,7 +20,7 @@ Lumen targets **WCAG 2.2 Level AA**. This report publishes the evidence behind e
 | Automated scan clean | 77 |
 | Automated scan with known violations | 2 |
 | No story scanned | 1 |
-| Components with manual runs recorded | 0 (0 runs) |
+| Components with manual runs recorded | 1 (1 runs) |
 
 ## Components
 
@@ -37,7 +37,7 @@ Lumen targets **WCAG 2.2 Level AA**. This report publishes the evidence behind e
 | Avatar | Clean (2 stories) | Not tested | Not tested | Not tested | documented |
 | Badge | Clean (3 stories) | Not tested | Not tested | Not tested | documented |
 | Breadcrumb | Clean (3 stories) | Not tested | Not tested | Not tested | documented |
-| Button | Clean (5 stories) | Not tested | Not tested | Not tested | documented |
+| Button | Clean (5 stories) | Pass (2026-12-27) | Not tested | Not tested | documented |
 | ButtonGroup | Clean (3 stories) | Not tested | Not tested | Not tested | documented |
 | Calendar | Clean (3 stories) | Not tested | Not tested | Not tested | documented |
 | Card | Clean (2 stories) | Not tested | Not tested | Not tested | documented |

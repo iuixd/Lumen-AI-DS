@@ -38,6 +38,14 @@ Use the following headings for every release:
 
 ### Added
 
+- Recorded the first manual accessibility test: Button, keyboard only.
+  - Source: test run by Srikumar on 2026-12-27 with `@lumen/ui` 1.2.2, Chrome, and Windows 11. Not a Figma-sourced change.
+  - Previous: no component had a manual test record.
+  - Current: four keyboard checks pass across all five Button stories. `kbd-focus-return` is not applicable, because Button has no overlay or removable content. The conformance report shows a keyboard pass for Button. Its conformance stays `documented` until NVDA and VoiceOver runs also pass.
+  - Affects: `registry/accessibility/{button.json (new),README.md}`, `packages/ui/component-registry.json`, and `docs/{accessibility-conformance,remediation-tracker,changelog}.md`.
+  - Migration: none.
+  - Changeset: `.changeset/button-keyboard-evidence.md` (`@lumen/ui` patch).
+
 - Added a visual regression check of every Storybook story, run on each pull request (P1.08).
   - Source: direct user-approved enterprise-readiness remediation task; user decision on 2026-12-25: Chromium only. Not a Figma-sourced change.
   - Previous: nothing compared how components look before and after a change, so a style change could reach `main` unnoticed.
