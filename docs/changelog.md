@@ -534,6 +534,15 @@ Use the following headings for every release:
 
 ### Fixed
 
+- Fixed the four high-severity security alerts in development tools.
+  - Source: direct user-approved fix on 2026-12-28. Not a Figma-sourced change.
+  - Previous: Storybook, its test runner, `jsdom`, and `svgo` used versions of `ws`, `parse5`, and `domutils` that malicious input could slow down or crash. The published packages were not affected.
+  - Current: `overrides` in `pnpm-workspace.yaml` set the patched versions: `ws` 8.23, `parse5` 8.1, and `domutils` 4.1. `pnpm audit` reports no high-severity problems, and 7 moderate ones instead of 11, all in development tools.
+  - Affects: `pnpm-workspace.yaml`, `pnpm-lock.yaml`, and `docs/changelog.md`.
+  - Migration: none.
+  - Validation: `svgo` gives identical output for 1,951 SVG inputs. `jsdom` stays at version 25, because version 29 reads some CSS differently and fails two tests.
+  - Changeset: none; no published package changes.
+
 - Fixed timers that `InputOTP` left running after it was removed, which made CI fail at random.
   - Source: direct user-approved fix on 2026-12-27, after CI run #448 failed on `main`. Not a Figma-sourced change.
   - Previous: `input-otp` 1.4.2 started timers of up to 50 ms and did not cancel them when the component was removed. When the test environment closed first, they failed with `window is not defined`, and the run failed although every test passed.

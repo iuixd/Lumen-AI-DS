@@ -5,3 +5,13 @@ verifyDepsBeforeRun: false
 allowBuilds:
   '@swc/core': false
   esbuild: true
+# Patched versions of packages that only development tools use. Those tools still
+# ask for older versions. Remove an entry once its tool asks for a patched one.
+overrides:
+  # GHSA-wp8c-jm64-5g84
+  "jsdom>parse5": "^8.1.1"
+  # GHSA-37g9-w4hg-h9qr (jsdom, Storybook)
+  "ws@8": "^8.23.0"
+  # GHSA-42h4-gpjh-8xhf, GHSA-67qx-9g9r-35qr (svgo, Storybook test runner)
+  "css-select>domutils": "^4.1.2"
+  "htmlparser2@3>domutils": "^4.1.2"
