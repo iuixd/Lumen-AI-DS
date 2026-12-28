@@ -458,9 +458,19 @@ export interface ToastProviderProps {
   position?: "bottom-right" | "bottom-center";
 }
 
+/**
+ * Space between the toasts and the window's edges. It is padding, so that the
+ * scrolling stack does not cut off the cards' shadows, and it is there only
+ * with a toast, so that an empty stack does not cover the page.
+ */
+const insetClass: Record<NonNullable<ToastProviderProps["position"]>, string> = {
+  "bottom-right": "p-[var(--spacing-16)]",
+  "bottom-center": "p-[var(--spacing-16)] pb-[var(--spacing-40)]"
+};
+
 const positionClass: Record<NonNullable<ToastProviderProps["position"]>, string> = {
-  "bottom-right": "bottom-4 right-4",
-  "bottom-center": "bottom-[40px] left-1/2 -translate-x-1/2"
+  "bottom-right": "right-0",
+  "bottom-center": "left-1/2 -translate-x-1/2"
 };
 
 export function ToastProvider({ children, position = "bottom-right" }: ToastProviderProps) {
@@ -513,17 +523,27 @@ export function ToastProvider({ children, position = "bottom-right" }: ToastProv
         onBlur={(event) => {
           if (focusLeft(event)) returnFocusRef.current = null;
         }}
-        className={cn("fixed z-50 flex flex-col gap-2", positionClass[position])}
+        // A stack taller than the window scrolls. `flex-col-reverse` around one
+        // child starts the scrolling at the bottom, where the newest toast is.
+        className={cn(
+          "fixed bottom-0 z-50 flex max-h-[100dvh] flex-col-reverse overflow-y-auto scroll-p-[var(--spacing-16)]",
+          positionClass[position],
+          toasts.length > 0 && insetClass[position]
+        )}
       >
-        {toasts.map((t) => (
-          <ToastCard
-            key={t.id}
-            toast={t}
-            onDismiss={dismiss}
-            onReturnFocus={returnFocus}
-            isRemoving={removingIds.has(t.id)}
-          />
-        ))}
+        {toasts.length > 0 && (
+          <div className="flex shrink-0 flex-col gap-2">
+            {toasts.map((t) => (
+              <ToastCard
+                key={t.id}
+                toast={t}
+                onDismiss={dismiss}
+                onReturnFocus={returnFocus}
+                isRemoving={removingIds.has(t.id)}
+              />
+            ))}
+          </div>
+        )}
       </div>
     </ToastContext.Provider>
   );

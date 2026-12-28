@@ -30,7 +30,7 @@ import { automatedChecks } from "../../../scripts/registry/accessibility.mjs";
 import { components } from "./behavior/components.mjs";
 import { checkTabOrder, checkTree, interactions } from "./behavior/interactions.mjs";
 import { openStory, SCALE, slowTimers, tree } from "./behavior/page.mjs";
-import { coverageProblems, isFocusVisible, missingChecks, summarize } from "./behavior/rules.mjs";
+import { coverageProblems, githubError, missingChecks, summarize } from "./behavior/rules.mjs";
 import { serve } from "./visual/capture.mjs";
 
 const { values: args } = parseArgs({
@@ -56,7 +56,11 @@ async function testStory({ browser, base, helper }, component, story, expected, 
     checks.set(id, checks.get(id) === false ? false : Boolean(ok));
     if (!ok) problems.push(`${id}: ${message}`);
   };
-  const context = await browser.newContext({ reducedMotion: "reduce", deviceScaleFactor: SCALE });
+  const context = await browser.newContext({
+    reducedMotion: "reduce",
+    deviceScaleFactor: SCALE,
+    viewport: expected.viewport ?? { width: 1280, height: 720 }
+  });
   try {
     if (component.kind === "toast" && !expected.realTime) await slowTimers(context);
     const opened = await openStory(context, base, `${component.prefix}${story}`, theme);
@@ -99,7 +103,9 @@ const queue = components
       THEMES.map((theme) => [component, story, expected, theme])
     )
   )
-  .filter(([component, story]) => !args.filter || `${component.prefix}${story}`.includes(args.filter));
+  .filter(
+    ([component, story]) => !args.filter || `${component.prefix}${story}`.includes(args.filter)
+  );
 // The one story that waits for a real timeout goes first, so it does not run alone at the end.
 queue.sort((a, b) => Number(Boolean(b[2].realTime)) - Number(Boolean(a[2].realTime)));
 const total = queue.length;
@@ -129,9 +135,14 @@ try {
 const key = ({ component, story, theme }) => `${component} ${story} ${theme}`;
 results.sort((a, b) => key(a).localeCompare(key(b)));
 writeFileSync(out, `${JSON.stringify({ coverage, results }, null, 2)}\n`);
-for (const problem of coverage) console.error(`COVERAGE ${problem}`);
+const errors = [];
+const report = (label, problem) => {
+  console.error(`${label.padEnd(8)} ${problem}`);
+  errors.push(problem);
+};
+for (const problem of coverage) report("COVERAGE", problem);
 for (const result of results)
-  for (const problem of result.problems) console.error(`FAIL     ${key(result)}: ${problem}`);
+  for (const problem of result.problems) report("FAIL", `${key(result)}: ${problem}`);
 const failed = results.filter(({ problems }) => problems.length).length;
 
 // The committed record covers every story, so a filtered run cannot be compared.
@@ -164,7 +175,11 @@ if (!args.filter) {
       );
   }
 }
-for (const problem of recordProblems) console.error(`RECORD   ${problem}`);
+for (const problem of recordProblems) report("RECORD", problem);
+// GitHub's logs need a sign-in; errors on the pull request page do not. It shows
+// 10 per step, so repeated problems are sent once.
+if (process.env.GITHUB_ACTIONS)
+  for (const problem of new Set(errors)) console.log(githubError(problem));
 const ok = failed === 0 && coverage.length === 0 && recordProblems.length === 0;
 console.log(
   `\nBehavior check ${ok ? "passed" : "failed"}: ${total - failed} of ${total} story and theme combinations pass (${Math.round((Date.now() - start) / 1000)} s).`

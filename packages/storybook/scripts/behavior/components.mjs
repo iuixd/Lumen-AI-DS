@@ -4,6 +4,8 @@
  * `kind` picks the interaction in interactions.mjs. `stops` lists the controls
  * Tab reaches when that is not all of them.
  *
+ * `viewport` replaces the default window size of 1280 by 720.
+ *
  * `controls` lists every control in the order Tab reaches it, as the browser
  * exposes it to assistive technology. A control with `disabled: true` must be
  * exposed as disabled and skipped by Tab. Check ids match the manual protocol
@@ -254,7 +256,9 @@ export const components = [
       },
       "all-tones": {
         controls: [button("Show all five tones")],
-        toasts: [[HOLIDAY, DUE, WAGE, PAYROLL, PAYROLL]]
+        toasts: [[HOLIDAY, DUE, WAGE, PAYROLL, PAYROLL]],
+        // As at 200% zoom: the stack is taller than the window on every system.
+        viewport: { width: 640, height: 360 }
       },
       "pause-on-hover": {
         controls: [button("Trigger a pausable toast")],
