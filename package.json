@@ -19,6 +19,7 @@
     "storybook": "corepack pnpm --filter @lumen/storybook storybook",
     "build-storybook": "corepack pnpm --filter @lumen/storybook build-storybook",
     "test:a11y": "corepack pnpm --filter @lumen/storybook test:a11y",
+    "test:a11y:behavior": "corepack pnpm --filter @lumen/storybook test:a11y:behavior",
     "test:visual": "corepack pnpm --filter @lumen/storybook test:visual",
     "registry:build": "node scripts/build-component-registry.mjs --write",
     "registry:validate": "node scripts/validate-component-registry.mjs",

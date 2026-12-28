@@ -24,7 +24,7 @@ const MIME = {
   ".woff2": "font/woff2"
 };
 
-function serve(dir) {
+export function serve(dir) {
   const server = createServer((req, res) => {
     const file = path.join(dir, decodeURIComponent(new URL(req.url, "http://localhost").pathname));
     if (!file.startsWith(dir) || !existsSync(file) || !statSync(file).isFile()) {

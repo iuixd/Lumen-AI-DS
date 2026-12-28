@@ -38,6 +38,15 @@ Use the following headings for every release:
 
 ### Added
 
+- Added an automated keyboard and accessibility tree check for Button, Checkbox, and Dialog (P1.09, Stage 1).
+  - Source: direct user-approved accessibility automation pilot; user decision on 2026-12-28: automated results stay separate from `verified`. Not a Figma-sourced change.
+  - Previous: Tab order, key presses, focus visibility, and focus return were tested in a real browser only by hand. The axe scan saw Dialog only while it was closed.
+  - Current: `pnpm test:a11y:behavior` opens all 13 stories of the three components in the light and dark themes and uses real key presses. It checks Tab and Shift+Tab order, activation, focus traps, focus return, focus indicator contrast (3:1), and the role, name, and state the browser exposes. It also runs axe on the open Dialog. A story without expected behavior fails the check. CI runs it in the `storybook-a11y` job. It does not run a screen reader and does not change any conformance status.
+  - Affects: `packages/storybook/{scripts/a11y-behavior.mjs (new),scripts/behavior/{components,page,rules}.mjs (new),scripts/visual/capture.mjs,src/behavior-rules.test.mjs (new),package.json}`, `.github/workflows/ci.yml`, root `package.json`, `.gitignore`, and `docs/{accessibility,quality-checklist,storybook-guidelines,remediation-tracker,changelog}.md`.
+  - Migration: none.
+  - Validation: see `docs/remediation-tracker.md` P1.09.
+  - Changeset: none; `@lumen/storybook` is private.
+
 - Recorded the first manual accessibility test: Button, keyboard only.
   - Source: test run by Srikumar on 2026-12-27 with `@lumen/ui` 1.2.2, Chrome, and Windows 11. Not a Figma-sourced change.
   - Previous: no component had a manual test record.
@@ -541,6 +550,14 @@ Use the following headings for every release:
   - Changeset: none for the removed packages (Changesets cannot express package removal); the pending Button changeset now bumps `@lumen/ui` only.
 
 ### Fixed
+
+- Made the focus ring of Dialog's Close button easier to see.
+  - Source: found by the P1.09 keyboard check; user approved on 2026-12-28. Not a Figma-sourced change.
+  - Previous: the button stayed at 70% opacity while focused, which faded its focus ring to 2.6:1 contrast in the dark theme.
+  - Current: the button is fully opaque while focused, in both themes, so the ring reaches the 3:1 that WCAG 1.4.11 requires.
+  - Affects: `packages/ui/src/components/internal/dialog.tsx` and `docs/{remediation-tracker,changelog}.md`.
+  - Migration: none.
+  - Changeset: `.changeset/dialog-close-focus.md` (`@lumen/ui` patch).
 
 - Fixed the four high-severity security alerts in development tools.
   - Source: direct user-approved fix on 2026-12-28. Not a Figma-sourced change.

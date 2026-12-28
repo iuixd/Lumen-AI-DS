@@ -100,6 +100,10 @@ jobs:
       - name: Install Chromium for the accessibility scan
         run: pnpm --filter @lumen/storybook exec playwright install --with-deps chromium
       - run: pnpm test:a11y
+      # Keyboard and accessibility tree check (P1.09): real key presses on the
+      # stories listed in packages/storybook/scripts/behavior/components.mjs.
+      - run: pnpm test:a11y:behavior
+        if: ${{ !cancelled() }}
       - name: Upload accessibility results
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v7
@@ -107,6 +111,7 @@ jobs:
           name: a11y-results
           path: |
             packages/storybook/a11y-results/*.json
+            packages/storybook/a11y-behavior-results.json
           if-no-files-found: warn
 
   package-check:

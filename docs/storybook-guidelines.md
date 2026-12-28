@@ -150,6 +150,8 @@ Before merging changes:
 
 ✓ Accessibility tests pass (`pnpm test:a11y`, light and dark; see docs/accessibility.md §21)
 
+✓ Keyboard and accessibility tree check passes (`pnpm test:a11y:behavior`; Button, Checkbox, and Dialog)
+
 ✓ Dark mode verified
 
 ✓ Mobile responsive
