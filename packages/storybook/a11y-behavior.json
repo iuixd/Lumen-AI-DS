@@ -215,6 +215,36 @@
         }
       }
     },
+    "input-group": {
+      "stories": 6,
+      "checks": {
+        "kbd-focus-return": {
+          "result": "not-applicable",
+          "notes": "InputGroup has no overlay or removable content."
+        },
+        "kbd-focus-visible": {
+          "result": "pass"
+        },
+        "kbd-no-trap": {
+          "result": "pass"
+        },
+        "kbd-operate": {
+          "result": "pass"
+        },
+        "kbd-reach": {
+          "result": "pass"
+        },
+        "sr-name": {
+          "result": "pass"
+        },
+        "sr-role": {
+          "result": "pass"
+        },
+        "sr-state": {
+          "result": "pass"
+        }
+      }
+    },
     "textarea": {
       "stories": 4,
       "checks": {

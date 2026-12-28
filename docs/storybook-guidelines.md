@@ -150,7 +150,7 @@ Before merging changes:
 
 ✓ Accessibility tests pass (`pnpm test:a11y`, light and dark; see docs/accessibility.md §21)
 
-✓ Keyboard and accessibility tree check passes (`pnpm test:a11y:behavior`; the 11 components it covers)
+✓ Keyboard and accessibility tree check passes (`pnpm test:a11y:behavior`; the 12 components it covers)
 
 ✓ Dark mode verified
 

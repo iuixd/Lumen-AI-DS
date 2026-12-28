@@ -181,6 +181,20 @@ export const components = [
     }
   },
   {
+    id: "input-group",
+    prefix: "composite-inputgroup--",
+    kind: "input-group",
+    notApplicable: noOverlay("InputGroup"),
+    stories: {
+      default: { controls: [field("Search...")] },
+      "with-button": { controls: [field("Email address"), button("Send")] },
+      "with-text": { controls: [field("example.com")] },
+      textarea: { controls: [field("Type a message..."), button("Send")], multiline: true },
+      disabled: { controls: [field("Disabled", { disabled: true })] },
+      invalid: { controls: [field("you@example.com", { invalid: "true", value: "not-an-email" })] }
+    }
+  },
+  {
     id: "textarea",
     prefix: "primitives-textarea--",
     kind: "field",

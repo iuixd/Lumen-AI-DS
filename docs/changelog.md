@@ -585,6 +585,14 @@ Use the following headings for every release:
 
 ### Fixed
 
+- Fixed the focus indicator and the double border of InputGroup, and added InputGroup to the keyboard check.
+  - Source: seen while fixing Input for P1.09; user approved on 2026-12-28. No Figma source: InputGroup is not in Figma (`docs/figma-sync.md` §18).
+  - Previous: a group with an error looked the same with and without focus. The input inside kept its own hover, focus, and error borders, a square inside the rounded group. A group with a multi-line field only got a 1px focus ring.
+  - Current: the group draws every state in Input's colors and widths, the input inside draws none, and focus with an error adds the same outer ring as Input. `pnpm test:a11y:behavior` covers InputGroup, so the dashboard shows 12 of 80 with an automated pass. Toasts no longer expire during that check on a slow machine.
+  - Affects: `packages/ui/src/components/internal/input-group.tsx`, `packages/ui/src/components/input-group/InputGroup.test.tsx`, `packages/ui/component-registry.json`, `packages/storybook/{a11y-behavior.json,scripts/behavior/{components,interactions,page}.mjs,src/conformance-dashboard.test.mjs}`, and `docs/{accessibility,accessibility-conformance,figma-sync,quality-checklist,remediation-tracker,storybook-guidelines,changelog}.md`.
+  - Migration: none.
+  - Changeset: `.changeset/input-group-error-focus.md` (`@lumen/ui` patch).
+
 - Fixed focus and contrast problems in Input and Toast.
   - Source: found by the P1.09 keyboard check; user approved on 2026-12-28. Not Figma-sourced: code is ahead of Figma (`docs/figma-sync.md` §18).
   - Previous: an Input with an error looked the same with and without focus. A large Input only changed its border color, by 2.4:1 in the dark theme. The solid toast's title had 3.1:1 contrast in the dark theme. A closing toast could still take focus, which was lost when the toast was removed. A stack of toasts taller than the window put the oldest ones outside it, for example at 200% zoom.

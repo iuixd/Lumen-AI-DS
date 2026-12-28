@@ -14,12 +14,19 @@ const NO_MOTION =
 const NO_SELECTION =
   "::selection { background: transparent !important; color: inherit !important; }";
 
-/** Makes long timers 20 times longer, so a toast cannot leave while a slow machine checks it. */
+/**
+ * Makes long timers 20 times longer, so a toast cannot leave while a slow
+ * machine checks it. The clock slows down with them, because a toast uses it to
+ * work out how much of its time is left after a pause.
+ */
 export const slowTimers = (context) =>
   context.addInitScript(() => {
     const original = window.setTimeout;
     window.setTimeout = (handler, delay, ...rest) =>
       original(handler, delay > 1000 ? delay * 20 : delay, ...rest);
+    const now = Date.now.bind(Date);
+    const start = now();
+    Date.now = () => start + Math.round((now() - start) / 20);
   });
 
 export async function openStory(context, base, id, theme) {

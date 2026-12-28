@@ -1022,10 +1022,10 @@ Rules for the baseline:
 
 ### Keyboard and accessibility tree check in CI
 
-`pnpm test:a11y:behavior` (after `pnpm build-storybook`) tests 11
+`pnpm test:a11y:behavior` (after `pnpm build-storybook`) tests 12
 components in Chromium with real key presses, in both themes (P1.09): Accordion,
-Button, Checkbox, Dialog, Input, RadioGroup, Sheet, Switch, Textarea, Toast, and
-Tooltip. It checks:
+Button, Checkbox, Dialog, Input, InputGroup, RadioGroup, Sheet, Switch, Textarea,
+Toast, and Tooltip. It checks:
 
 - Tab and Shift+Tab order, activation keys, focus traps, and focus return;
 - that the focus indicator has at least 3:1 contrast with what was there
