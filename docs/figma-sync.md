@@ -596,6 +596,7 @@ nodes, or the next sync will report them as drift:
 
 - Input (`1262:1181`): a focus ring in `input/primary/focused-border`, 2 px
   outside the border, on focused inputs with an error and on focused large inputs.
+- Textarea has no Figma source. It now uses Input's error border and focus ring.
 - InputGroup has no Figma source. It now uses Input's hover, focus, and error
   colors and widths, with the same outer focus ring for errors.
 - Toast, solid (`1519:6185`): `bg/toaster-systeminfo-bg` in the dark theme is

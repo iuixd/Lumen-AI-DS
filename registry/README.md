@@ -27,6 +27,10 @@ adds facts read from source, so they cannot drift from the code:
 | `tokens.dependencies`, `tokens.aliases` | `scripts/registry/token-usage.mjs` compiles the family's files (with comments removed) using Lumen's Tailwind preset and collects every CSS variable in the output and source. shadcn bridge variables such as `--card` are listed in `aliases` and resolved to the Lumen tokens they forward to. `--prefix-*` means the family picks a token from that prefix at runtime, from a prop.                  |
 | `tokenAliases` (top level)              | Every shadcn bridge variable, the tokens it forwards to, and its Tailwind classes.                                                                                                                                                                                                                                                                                                                       |
 
+`generatedAt` is the date (UTC) on which the content of the component or pattern
+registry last changed (`scripts/registry/generated-at.mjs`). A rebuild without
+changes keeps it.
+
 ## Pattern registry
 
 The same build writes `packages/patterns/pattern-registry.json`

@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.3.0",
   "registryVersion": "1.4.0",
-  "generatedAt": "2026-12-23",
+  "generatedAt": "2026-12-28",
   "packages": [
     {
       "name": "@lumen/tokens",
@@ -22797,8 +22797,11 @@
         "dependencies": [
           "--color-border-focus",
           "--color-border-input",
+          "--color-input-primary-error-border",
+          "--color-input-primary-focused-border",
           "--color-input-primary-text",
           "--color-text-muted",
+          "--input-focus-width-md",
           "--radius-lg",
           "--text-input-md-line-height",
           "--text-input-md-size",

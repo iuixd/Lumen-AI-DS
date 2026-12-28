@@ -80,6 +80,18 @@ describe("InputGroup", () => {
     );
   });
 
+  it("leaves the error ring of a multi-line field to the group", () => {
+    render(
+      <InputGroup>
+        <InputGroupTextarea placeholder="Message" aria-invalid="true" />
+      </InputGroup>
+    );
+    const textarea = screen.getByPlaceholderText("Message");
+    expect(textarea).toHaveClass("border-0", "aria-invalid:ring-0");
+    expect(textarea).toHaveClass("aria-invalid:focus-visible:outline-transparent");
+    expect(textarea).not.toHaveClass("aria-invalid:ring-1");
+  });
+
   it("renders InputGroupTextarea as a real textarea accepting multiline input", async () => {
     render(
       <InputGroup>

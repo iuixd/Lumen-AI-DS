@@ -7,6 +7,7 @@ import { extractReactApi } from "./registry/react-api.mjs";
 import { createTokenUsage } from "./registry/token-usage.mjs";
 import { renderLlms } from "./registry/llms.mjs";
 import { buildPatternRegistry, patternRegistryPath } from "./registry/patterns.mjs";
+import { generatedAt } from "./registry/generated-at.mjs";
 import { buildAccessibilityEvidence, REPORT_PATH } from "./registry/accessibility.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -144,7 +145,8 @@ function resolveComponent(component) {
 const registry = {
   schemaVersion: catalog.schemaVersion,
   registryVersion: catalog.registryVersion,
-  generatedAt: "2026-12-23",
+  // Set below, once the content is complete.
+  generatedAt: null,
   packages: packageDefinitions.map(([directory, role, support]) => {
     const manifest = JSON.parse(
       readFileSync(resolve(root, `packages/${directory}/package.json`), "utf8")
@@ -198,14 +200,17 @@ for (const component of registry.components) {
 }
 const accessibilityReport = accessibility.report;
 
-const serialized = `${JSON.stringify(registry, null, 2)}\n`;
-
 // Ships in @lumen/patterns (see scripts/registry/patterns.mjs).
 const { registry: patternRegistry, usage: patternUsage } = await buildPatternRegistry(
   root,
   registry,
   tokenUsage
 );
+registry.generatedAt = patternRegistry.generatedAt = generatedAt([
+  [outputPath, registry],
+  [resolve(root, patternRegistryPath), patternRegistry]
+]);
+const serialized = `${JSON.stringify(registry, null, 2)}\n`;
 const patternSerialized = `${JSON.stringify(patternRegistry, null, 2)}\n`;
 
 const supportMatrix = `# Lumen component support matrix
