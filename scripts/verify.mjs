@@ -37,6 +37,7 @@ const LANES = [
       ["Accessibility scan", "test:a11y"],
       ["Keyboard check", "test:a11y:behavior"]
     ],
+    ["Keyboard check, slow", "test:a11y:behavior --slow"],
     ["Pictures", `test:visual --after ${STORYBOOK}`]
   ]
 ];
@@ -47,7 +48,7 @@ const failures = [];
 
 async function runStep([name, command]) {
   const began = Date.now();
-  const log = path.join(logs, `${name.toLowerCase().replaceAll(" ", "-")}.log`);
+  const log = path.join(logs, `${name.toLowerCase().replaceAll(/[ ,]+/g, "-")}.log`);
   const code = await new Promise((resolve) => {
     const output = createWriteStream(log);
     const child = spawn("corepack", ["pnpm", ...command.split(" ")], {

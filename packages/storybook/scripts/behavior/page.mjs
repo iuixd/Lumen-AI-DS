@@ -29,7 +29,8 @@ export const slowTimers = (context) =>
     Date.now = () => start + Math.round((now() - start) / 20);
   });
 
-export async function openStory(context, base, id, theme) {
+/** `slowdown` runs the page that many times slower, like a busy machine. */
+export async function openStory(context, base, id, theme, slowdown = 1) {
   const page = await context.newPage();
   // Only the story itself: web fonts and photos do not affect these checks. Font
   // stylesheets get an empty answer, because Storybook stops when one fails.
@@ -75,6 +76,7 @@ export async function openStory(context, base, id, theme) {
     throw new Error("Storybook shows an error instead of the story.");
   const cdp = await context.newCDPSession(page);
   await cdp.send("Accessibility.enable");
+  if (slowdown > 1) await cdp.send("Emulation.setCPUThrottlingRate", { rate: slowdown });
   return { page, cdp };
 }
 
@@ -86,8 +88,17 @@ export const settle = (page) =>
       )
   );
 
+/**
+ * Holds the key until the page has reacted, as a person does. RadioGroup selects
+ * only while an arrow key is down, so an instant release can come too early.
+ */
 export async function press(page, key) {
-  await page.keyboard.press(key);
+  if (key.includes("+")) await page.keyboard.press(key);
+  else {
+    await page.keyboard.down(key);
+    await settle(page);
+    await page.keyboard.up(key);
+  }
   await settle(page);
 }
 
