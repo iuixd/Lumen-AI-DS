@@ -15,3 +15,11 @@ overrides:
   # GHSA-42h4-gpjh-8xhf, GHSA-67qx-9g9r-35qr (svgo, Storybook test runner)
   "css-select>domutils": "^4.1.2"
   "htmlparser2@3>domutils": "^4.1.2"
+  # GHSA-4x64-245j-54h4, GHSA-2xp8-p559-r942, GHSA-9j36-46c5-8qff (svgo)
+  "css-what@<8.1.0": "^8.1.0"
+  # GHSA-g3hv-75wg-m249, GHSA-c859-jr93-m5j4 (typescript-eslint, glob)
+  "minimatch@>=7 <11.0.8": "^11.0.8"
+  # GHSA-3g3m-2fjr-6pw4, GHSA-qxr8-q827-836c (Storybook)
+  "glob@>=9 <14.0.9": "^14.0.9"
+  # GHSA-w5hq-g745-h8pq (Storybook and its test runner)
+  "uuid@<11.1.1": "^11.1.1"

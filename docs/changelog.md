@@ -354,6 +354,15 @@ Use the following headings for every release:
 
 ### Changed
 
+- Updated four development packages with known security problems.
+  - Source: direct user request on 2026-12-29, after GitHub reported 7 moderate security alerts. Not a Figma-sourced change.
+  - Previous: Storybook, its test runner, `svgo`, and the lint tools used older versions of `css-what`, `minimatch`, `glob`, and `uuid`. The packages that products install were not affected.
+  - Current: `pnpm-workspace.yaml` sets patched versions, and `pnpm audit` reports no known vulnerabilities.
+  - Affects: `pnpm-workspace.yaml`, `pnpm-lock.yaml`, and `docs/changelog.md`.
+  - Migration: none.
+  - Validation: `pnpm verify` passes, and importing all icons gives the same files as before.
+  - Changeset: none; no published package changes.
+
 - Stopped the keyboard check from failing at random on slow machines (P1.09).
   - Source: direct user request on 2026-12-28, after the check failed on PR #159 without a related change. Not a Figma-sourced change.
   - Previous: the check released each key at once. RadioGroup selects an option only while the arrow key is down, so on a slow machine the release could come first and the wrong option stayed selected.
