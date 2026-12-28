@@ -1,6 +1,10 @@
 /** Rules for the behavior check that need no browser. */
 
-/** WCAG 1.4.11: a focus indicator needs this contrast with what was there before. */
+/**
+ * Contrast between the focused and unfocused look. For a ring drawn on the page
+ * this is WCAG 1.4.11 (AA). For a border that only changes color it is stricter
+ * than AA: it is the change that 2.4.13 (AAA) asks for.
+ */
 export const MIN_CONTRAST = 3;
 
 /** Share of the control's outline that must change by at least MIN_CONTRAST. */

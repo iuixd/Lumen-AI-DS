@@ -1022,16 +1022,18 @@ Rules for the baseline:
 
 ### Keyboard and accessibility tree check in CI
 
-`pnpm test:a11y:behavior` (after `pnpm build-storybook`) tests Button,
-Checkbox, Dialog, and Sheet in Chromium with real key presses, in both themes.
-It is a pilot (P1.09). It checks:
+`pnpm test:a11y:behavior` (after `pnpm build-storybook`) tests 11
+components in Chromium with real key presses, in both themes (P1.09): Accordion,
+Button, Checkbox, Dialog, Input, RadioGroup, Sheet, Switch, Textarea, Toast, and
+Tooltip. It checks:
 
 - Tab and Shift+Tab order, activation keys, focus traps, and focus return;
 - that the focus indicator has at least 3:1 contrast with what was there
-  before and goes around most of the control;
+  before and goes around most of the control. This is stricter than WCAG AA for
+  a border that only changes color;
 - the role, name, and state that the browser exposes;
-- axe rules on the open Dialog and Sheet, which the story scan sees only while
-  closed.
+- axe rules on open dialogs, sheets, tooltips, and toasts, which the story scan
+  sees only while closed.
 
 The expected behavior of every story is in
 `packages/storybook/scripts/behavior/components.mjs`. Update it when a story of

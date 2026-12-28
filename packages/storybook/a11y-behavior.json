@@ -124,6 +124,219 @@
           "result": "pass"
         }
       }
+    },
+    "radio-group": {
+      "stories": 1,
+      "checks": {
+        "kbd-focus-return": {
+          "result": "not-applicable",
+          "notes": "RadioGroup has no overlay or removable content."
+        },
+        "kbd-focus-visible": {
+          "result": "pass"
+        },
+        "kbd-no-trap": {
+          "result": "pass"
+        },
+        "kbd-operate": {
+          "result": "pass"
+        },
+        "kbd-reach": {
+          "result": "pass"
+        },
+        "sr-name": {
+          "result": "pass"
+        },
+        "sr-role": {
+          "result": "pass"
+        },
+        "sr-state": {
+          "result": "pass"
+        }
+      }
+    },
+    "switch": {
+      "stories": 3,
+      "checks": {
+        "kbd-focus-return": {
+          "result": "not-applicable",
+          "notes": "Switch has no overlay or removable content."
+        },
+        "kbd-focus-visible": {
+          "result": "pass"
+        },
+        "kbd-no-trap": {
+          "result": "pass"
+        },
+        "kbd-operate": {
+          "result": "pass"
+        },
+        "kbd-reach": {
+          "result": "pass"
+        },
+        "sr-name": {
+          "result": "pass"
+        },
+        "sr-role": {
+          "result": "pass"
+        },
+        "sr-state": {
+          "result": "pass"
+        }
+      }
+    },
+    "input": {
+      "stories": 6,
+      "checks": {
+        "kbd-focus-return": {
+          "result": "not-applicable",
+          "notes": "Input has no overlay or removable content."
+        },
+        "kbd-focus-visible": {
+          "result": "pass"
+        },
+        "kbd-no-trap": {
+          "result": "pass"
+        },
+        "kbd-operate": {
+          "result": "pass"
+        },
+        "kbd-reach": {
+          "result": "pass"
+        },
+        "sr-name": {
+          "result": "pass"
+        },
+        "sr-role": {
+          "result": "pass"
+        },
+        "sr-state": {
+          "result": "pass"
+        }
+      }
+    },
+    "textarea": {
+      "stories": 4,
+      "checks": {
+        "kbd-focus-return": {
+          "result": "not-applicable",
+          "notes": "Textarea has no overlay or removable content."
+        },
+        "kbd-focus-visible": {
+          "result": "pass"
+        },
+        "kbd-no-trap": {
+          "result": "pass"
+        },
+        "kbd-operate": {
+          "result": "pass"
+        },
+        "kbd-reach": {
+          "result": "pass"
+        },
+        "sr-name": {
+          "result": "pass"
+        },
+        "sr-role": {
+          "result": "pass"
+        },
+        "sr-state": {
+          "result": "pass"
+        }
+      }
+    },
+    "accordion": {
+      "stories": 5,
+      "checks": {
+        "kbd-focus-return": {
+          "result": "pass"
+        },
+        "kbd-focus-visible": {
+          "result": "pass"
+        },
+        "kbd-no-trap": {
+          "result": "pass"
+        },
+        "kbd-operate": {
+          "result": "pass"
+        },
+        "kbd-reach": {
+          "result": "pass"
+        },
+        "sr-name": {
+          "result": "pass"
+        },
+        "sr-role": {
+          "result": "pass"
+        },
+        "sr-state": {
+          "result": "pass"
+        }
+      }
+    },
+    "tooltip": {
+      "stories": 2,
+      "checks": {
+        "axe-open": {
+          "result": "pass"
+        },
+        "kbd-focus-return": {
+          "result": "pass"
+        },
+        "kbd-focus-visible": {
+          "result": "pass"
+        },
+        "kbd-no-trap": {
+          "result": "pass"
+        },
+        "kbd-operate": {
+          "result": "pass"
+        },
+        "kbd-reach": {
+          "result": "pass"
+        },
+        "sr-name": {
+          "result": "pass"
+        },
+        "sr-role": {
+          "result": "pass"
+        },
+        "sr-state": {
+          "result": "pass"
+        }
+      }
+    },
+    "toast": {
+      "stories": 5,
+      "checks": {
+        "axe-open": {
+          "result": "pass"
+        },
+        "kbd-focus-return": {
+          "result": "pass"
+        },
+        "kbd-focus-visible": {
+          "result": "pass"
+        },
+        "kbd-no-trap": {
+          "result": "pass"
+        },
+        "kbd-operate": {
+          "result": "pass"
+        },
+        "kbd-reach": {
+          "result": "pass"
+        },
+        "sr-name": {
+          "result": "pass"
+        },
+        "sr-role": {
+          "result": "pass"
+        },
+        "sr-state": {
+          "result": "pass"
+        }
+      }
     }
   }
 }

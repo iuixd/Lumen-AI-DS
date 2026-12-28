@@ -10,6 +10,17 @@ export const SCALE = 2;
 const NO_MOTION =
   "*, *::before, *::after { transition-duration: 0s !important; transition-delay: 0s !important; animation-duration: 0s !important; animation-delay: 0s !important; }";
 
+/** Tab selects the text in a field. That highlight is not a focus indicator. */
+const NO_SELECTION = "::selection { background: transparent !important; color: inherit !important; }";
+
+/** Makes long timers 20 times longer, so a toast cannot leave while a slow machine checks it. */
+export const slowTimers = (context) =>
+  context.addInitScript(() => {
+    const original = window.setTimeout;
+    window.setTimeout = (handler, delay, ...rest) =>
+      original(handler, delay > 1000 ? delay * 20 : delay, ...rest);
+  });
+
 export async function openStory(context, base, id, theme) {
   const page = await context.newPage();
   // Only the story itself: web fonts and photos do not affect these checks. Font
@@ -35,7 +46,7 @@ export async function openStory(context, base, id, theme) {
     null,
     { timeout: 30_000 }
   );
-  await page.addStyleTag({ content: NO_MOTION });
+  await page.addStyleTag({ content: `${NO_MOTION} ${NO_SELECTION}` });
   // Hidden buttons before and after the story show where Tab enters and leaves it.
   await page.evaluate((value) => {
     document.documentElement.setAttribute("data-theme", value);
@@ -87,6 +98,7 @@ export async function tree(cdp) {
         disabled: property("disabled") ?? false,
         expanded: property("expanded"),
         invalid: property("invalid"),
+        value: node.value?.value,
         focused: property("focused") ?? false
       };
     })

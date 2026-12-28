@@ -40,6 +40,14 @@ describe("Input", () => {
     );
   });
 
+  it("shows a focus ring where the border alone does not show focus", () => {
+    const ring = "outline-[color:var(--color-input-primary-focused-border)]";
+    render(<Input placeholder="Email" size="lg" />);
+    const input = screen.getByPlaceholderText("Email");
+    expect(input).toHaveClass(`focus-visible:${ring}`);
+    expect(input).toHaveClass(`aria-invalid:focus-visible:${ring}`);
+  });
+
   it("forwards a ref to the underlying input element", () => {
     const ref = { current: null as HTMLInputElement | null };
     render(<Input placeholder="Email" ref={ref} />);

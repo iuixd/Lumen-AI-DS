@@ -343,9 +343,42 @@
         ]
       },
       "automatedAccessibility": {
-        "status": "incomplete",
+        "status": "pass",
         "axe": "pass",
-        "checks": [],
+        "checks": [
+          {
+            "id": "kbd-focus-return",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-focus-visible",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-no-trap",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-operate",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-reach",
+            "result": "pass"
+          },
+          {
+            "id": "sr-name",
+            "result": "pass"
+          },
+          {
+            "id": "sr-role",
+            "result": "pass"
+          },
+          {
+            "id": "sr-state",
+            "result": "pass"
+          }
+        ],
         "notAutomated": [
           "sr-announcements",
           "sr-reading-order"
@@ -13463,6 +13496,8 @@
           "--color-input-search-focused-border",
           "--color-input-search-hover-border",
           "--color-text-body",
+          "--input-focus-width-lg",
+          "--input-focus-width-md",
           "--radius-input",
           "--spacing-10",
           "--spacing-12",
@@ -13572,9 +13607,43 @@
         ]
       },
       "automatedAccessibility": {
-        "status": "incomplete",
+        "status": "pass",
         "axe": "pass",
-        "checks": [],
+        "checks": [
+          {
+            "id": "kbd-focus-return",
+            "result": "not-applicable",
+            "notes": "Input has no overlay or removable content."
+          },
+          {
+            "id": "kbd-focus-visible",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-no-trap",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-operate",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-reach",
+            "result": "pass"
+          },
+          {
+            "id": "sr-name",
+            "result": "pass"
+          },
+          {
+            "id": "sr-role",
+            "result": "pass"
+          },
+          {
+            "id": "sr-state",
+            "result": "pass"
+          }
+        ],
         "notAutomated": [
           "sr-announcements",
           "sr-reading-order"
@@ -13670,6 +13739,8 @@
           "--color-text-body",
           "--color-text-muted",
           "--font-interface",
+          "--input-focus-width-lg",
+          "--input-focus-width-md",
           "--radius-button",
           "--radius-input",
           "--radius-lg",
@@ -18294,9 +18365,43 @@
         ]
       },
       "automatedAccessibility": {
-        "status": "incomplete",
+        "status": "pass",
         "axe": "pass",
-        "checks": [],
+        "checks": [
+          {
+            "id": "kbd-focus-return",
+            "result": "not-applicable",
+            "notes": "RadioGroup has no overlay or removable content."
+          },
+          {
+            "id": "kbd-focus-visible",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-no-trap",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-operate",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-reach",
+            "result": "pass"
+          },
+          {
+            "id": "sr-name",
+            "result": "pass"
+          },
+          {
+            "id": "sr-role",
+            "result": "pass"
+          },
+          {
+            "id": "sr-state",
+            "result": "pass"
+          }
+        ],
         "notAutomated": [
           "sr-announcements",
           "sr-reading-order"
@@ -21910,9 +22015,43 @@
         ]
       },
       "automatedAccessibility": {
-        "status": "incomplete",
+        "status": "pass",
         "axe": "pass",
-        "checks": [],
+        "checks": [
+          {
+            "id": "kbd-focus-return",
+            "result": "not-applicable",
+            "notes": "Switch has no overlay or removable content."
+          },
+          {
+            "id": "kbd-focus-visible",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-no-trap",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-operate",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-reach",
+            "result": "pass"
+          },
+          {
+            "id": "sr-name",
+            "result": "pass"
+          },
+          {
+            "id": "sr-role",
+            "result": "pass"
+          },
+          {
+            "id": "sr-state",
+            "result": "pass"
+          }
+        ],
         "notAutomated": [
           "sr-announcements",
           "sr-reading-order"
@@ -22714,9 +22853,43 @@
         ]
       },
       "automatedAccessibility": {
-        "status": "incomplete",
+        "status": "pass",
         "axe": "pass",
-        "checks": [],
+        "checks": [
+          {
+            "id": "kbd-focus-return",
+            "result": "not-applicable",
+            "notes": "Textarea has no overlay or removable content."
+          },
+          {
+            "id": "kbd-focus-visible",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-no-trap",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-operate",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-reach",
+            "result": "pass"
+          },
+          {
+            "id": "sr-name",
+            "result": "pass"
+          },
+          {
+            "id": "sr-role",
+            "result": "pass"
+          },
+          {
+            "id": "sr-state",
+            "result": "pass"
+          }
+        ],
         "notAutomated": [
           "sr-announcements",
           "sr-reading-order"
@@ -23027,9 +23200,46 @@
         ]
       },
       "automatedAccessibility": {
-        "status": "incomplete",
+        "status": "pass",
         "axe": "pass",
-        "checks": [],
+        "checks": [
+          {
+            "id": "axe-open",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-focus-return",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-focus-visible",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-no-trap",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-operate",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-reach",
+            "result": "pass"
+          },
+          {
+            "id": "sr-name",
+            "result": "pass"
+          },
+          {
+            "id": "sr-role",
+            "result": "pass"
+          },
+          {
+            "id": "sr-state",
+            "result": "pass"
+          }
+        ],
         "notAutomated": [
           "sr-announcements",
           "sr-reading-order"
@@ -23991,9 +24201,46 @@
         ]
       },
       "automatedAccessibility": {
-        "status": "incomplete",
+        "status": "pass",
         "axe": "pass",
-        "checks": [],
+        "checks": [
+          {
+            "id": "axe-open",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-focus-return",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-focus-visible",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-no-trap",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-operate",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-reach",
+            "result": "pass"
+          },
+          {
+            "id": "sr-name",
+            "result": "pass"
+          },
+          {
+            "id": "sr-role",
+            "result": "pass"
+          },
+          {
+            "id": "sr-state",
+            "result": "pass"
+          }
+        ],
         "notAutomated": [
           "sr-announcements",
           "sr-reading-order"

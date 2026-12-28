@@ -683,7 +683,7 @@ export declare const semanticColor: {
             readonly "chat-input": "neutral.black";
             readonly "chat-response": "overlay.white-10";
             readonly "toaster-bg": "nightshade.950";
-            readonly "toaster-systeminfo-bg": "deep-purple.300";
+            readonly "toaster-systeminfo-bg": "deep-purple.400";
             readonly "table-bg": "nightshade.950";
             readonly "table-header-bg": "nightshade.900";
             readonly "table-text": "nightshade.50";

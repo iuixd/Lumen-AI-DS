@@ -350,7 +350,7 @@
       "chat-input": "neutral.black",
       "chat-response": "overlay.white-10",
       "toaster-bg": "nightshade.950",
-      "toaster-systeminfo-bg": "deep-purple.300",
+      "toaster-systeminfo-bg": "deep-purple.400",
       "table-bg": "nightshade.950",
       "table-header-bg": "nightshade.900",
       "table-text": "nightshade.50",

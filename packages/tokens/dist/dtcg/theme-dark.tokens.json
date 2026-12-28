@@ -129,7 +129,7 @@
       },
       "toaster-systeminfo-bg": {
         "$type": "color",
-        "$value": "{color.deep-purple.300}",
+        "$value": "{color.deep-purple.400}",
         "$extensions": {
           "com.lumen": {
             "cssVariable": "--color-background-toaster-systeminfo-bg"

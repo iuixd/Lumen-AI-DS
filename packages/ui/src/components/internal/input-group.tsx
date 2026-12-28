@@ -166,7 +166,7 @@ function InputGroupInput({
       data-slot="input-group-control"
       size="sm"
       className={cn(
-        "h-auto flex-1 rounded-none border-0 bg-transparent shadow-none focus-visible:ring-0",
+        "h-auto flex-1 rounded-none border-0 bg-transparent shadow-none focus-visible:ring-0 aria-invalid:focus-visible:outline-transparent",
         className
       )}
       {...props}

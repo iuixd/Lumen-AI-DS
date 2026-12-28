@@ -104,15 +104,20 @@ import { cn } from "../../lib/cn"
  * The text color is always set here. Without it the browser's reset makes the
  * input inherit the page's color, which hid typed text in the dark theme on
  * pages that set none.
+ *
+ * Focus ring (2026-12-28, found by `pnpm test:a11y:behavior`, no Figma source
+ * yet): the error border keeps its color and width on focus, and `lg` only
+ * changes color, so both also get an outline in the focus color. `sm` and `md`
+ * already get a thicker border.
  */
 const inputVariants = cva(
-  "flex w-full appearance-none rounded-[var(--radius-input)] border-solid text-[var(--color-input-primary-text)] transition-colors placeholder:text-[var(--color-input-primary-placeholder-text)] aria-invalid:font-semibold focus-visible:border-[2.5px] focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 file:border-0 file:bg-transparent file:font-medium file:text-foreground [&::-webkit-search-cancel-button]:appearance-none",
+  "flex w-full appearance-none rounded-[var(--radius-input)] border-solid text-[var(--color-input-primary-text)] transition-colors placeholder:text-[var(--color-input-primary-placeholder-text)] aria-invalid:font-semibold focus-visible:border-[2.5px] focus-visible:outline-none aria-invalid:focus-visible:outline-[length:var(--input-focus-width-md)] aria-invalid:focus-visible:outline-[color:var(--color-input-primary-focused-border)] disabled:cursor-not-allowed disabled:opacity-50 file:border-0 file:bg-transparent file:font-medium file:text-foreground [&::-webkit-search-cancel-button]:appearance-none",
   {
     variants: {
       size: {
         sm: "h-[var(--spacing-36)] px-[var(--spacing-10)] py-[var(--spacing-8)] text-[14px] font-normal leading-[22px] border",
         md: "h-[var(--spacing-44)] px-[var(--spacing-14)] py-[var(--spacing-8)] text-[16px] font-normal leading-[26px] border-[1.5px]",
-        lg: "h-[var(--spacing-60)] px-[var(--spacing-18)] py-[var(--spacing-8)] text-input-lg border-2"
+        lg: "h-[var(--spacing-60)] px-[var(--spacing-18)] py-[var(--spacing-8)] text-input-lg border-2 focus-visible:outline-[length:var(--input-focus-width-lg)] focus-visible:outline-[color:var(--color-input-primary-focused-border)]"
       },
       variant: {
         primary:

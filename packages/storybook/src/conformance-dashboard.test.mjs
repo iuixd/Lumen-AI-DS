@@ -25,7 +25,7 @@ describe("conformance dashboard data", () => {
 
   it("counts automated accessibility results", () => {
     const { automatedAccessibility } = summarizeRegistry(registry);
-    assert.deepEqual(automatedAccessibility, { incomplete: 75, "not-tested": 1, pass: 4 });
+    assert.deepEqual(automatedAccessibility, { incomplete: 68, "not-tested": 1, pass: 11 });
     const passing = filterComponents(registry.components, {
       query: "",
       lifecycle: "all",
@@ -33,7 +33,19 @@ describe("conformance dashboard data", () => {
     });
     assert.deepEqual(
       passing.map(({ id }) => id),
-      ["button", "checkbox", "dialog", "sheet"]
+      [
+        "accordion",
+        "button",
+        "checkbox",
+        "dialog",
+        "input",
+        "radio-group",
+        "sheet",
+        "switch",
+        "textarea",
+        "toast",
+        "tooltip"
+      ]
     );
   });
 

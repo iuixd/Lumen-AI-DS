@@ -589,6 +589,16 @@ Figma, token source, generated outputs, code, Storybook, tests, and documentatio
 
 Maintain a synchronization manifest.
 
+## Code ahead of Figma: Input and Toast (2026-12-28)
+
+Accessibility fixes approved by the user and not yet in Figma. Update these
+nodes, or the next sync will report them as drift:
+
+- Input (`1262:1181`): a focus ring in `input/primary/focused-border`, 2 px
+  outside the border, on focused inputs with an error and on focused large inputs.
+- Toast, solid (`1519:6185`): `bg/toaster-systeminfo-bg` in the dark theme is
+  `deep-purple.400`, not `deep-purple.300`.
+
 ## P0.02 Button reconciliation (2026-12-23)
 
 The current canonical Button component set is `1174:1349` on page
