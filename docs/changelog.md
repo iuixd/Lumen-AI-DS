@@ -329,6 +329,15 @@ Use the following headings for every release:
   - Validation: the full scan passes on 293 stories in both themes. Real violations of both rules, added to each of the four stories as a test, were still reported. Not tested with NVDA or VoiceOver.
   - Changeset: `.changeset/menu-scan-exemptions.md` (`@lumen/ui` patch).
 
+- Updated the setup steps to `@lumen/ui` 1.2.6.
+  - Source: direct user-approved documentation on 2026-12-28, after the 1.2.6 release. Not a Figma-sourced change.
+  - Previous: the README installed `@lumen/ui` 1.2.2, which does not have the InputOTP timer fix or the stronger focus rings on the Close buttons of Dialog and Sheet.
+  - Current: the README and the download check example use 1.2.6. `@lumen/tokens` stays at 1.2.1, its latest version.
+  - Affects: `README.md` and `docs/{optional-setup,changelog}.md`.
+  - Validation: a new app made with the README's own commands and files installed both versions and built.
+  - Migration: none.
+  - Changeset: none; no package changes.
+
 - Updated the setup steps and walkthrough to `@lumen/tokens` 1.2.1 and `@lumen/ui` 1.2.2.
   - Source: direct user-approved documentation on 2026-12-25, after the 1.2.2 release. Not a Figma-sourced change.
   - Previous: the README installed `@lumen/tokens` 1.2.0 and `@lumen/ui` 1.2.1, which have faint keyboard focus indicators in the light theme.
