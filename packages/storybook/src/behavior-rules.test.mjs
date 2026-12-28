@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
   coverageProblems,
+  githubError,
   isFocusVisible,
   missingChecks,
   summarize
@@ -29,6 +30,13 @@ test("every story of a tested component needs expected behavior", () => {
     /"new" has no expected behavior/
   );
   assert.match(coverageProblems(components, index("button--default"))[0], /"disabled" no longer/);
+});
+
+test("a problem with several lines stays one GitHub error", () => {
+  assert.equal(
+    githubError("100%\nof it"),
+    "::error title=Keyboard and accessibility tree check::100%25%0Aof it"
+  );
 });
 
 test("a check fails for the component when it fails in any story or theme", () => {

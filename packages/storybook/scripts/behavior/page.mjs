@@ -11,7 +11,8 @@ const NO_MOTION =
   "*, *::before, *::after { transition-duration: 0s !important; transition-delay: 0s !important; animation-duration: 0s !important; animation-delay: 0s !important; }";
 
 /** Tab selects the text in a field. That highlight is not a focus indicator. */
-const NO_SELECTION = "::selection { background: transparent !important; color: inherit !important; }";
+const NO_SELECTION =
+  "::selection { background: transparent !important; color: inherit !important; }";
 
 /** Makes long timers 20 times longer, so a toast cannot leave while a slow machine checks it. */
 export const slowTimers = (context) =>

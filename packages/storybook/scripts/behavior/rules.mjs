@@ -54,6 +54,12 @@ export function summarize(components, results) {
   );
 }
 
+/** A line that GitHub Actions shows as an error on the pull request page. */
+export function githubError(message) {
+  const text = message.replaceAll("%", "%25").replaceAll("\r", "%0D").replaceAll("\n", "%0A");
+  return `::error title=Keyboard and accessibility tree check::${text}`;
+}
+
 /** Automated checks that a component neither ran nor explains. */
 export function missingChecks(record, required) {
   return Object.entries(record).flatMap(([id, { checks }]) =>

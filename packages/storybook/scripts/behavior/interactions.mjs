@@ -6,7 +6,8 @@ import { isFocusVisible } from "./rules.mjs";
 const WCAG_TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 const enabled = (controls) => controls.filter(({ disabled }) => !disabled);
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
-const list = (names) => names.map((name) => (name === "" ? "unnamed" : (name ?? "nothing"))).join(" > ");
+const list = (names) =>
+  names.map((name) => (name === "" ? "unnamed" : (name ?? "nothing"))).join(" > ");
 
 /** Compares roles, names, and states with the accessibility tree. */
 export function checkTree(nodes, controls, check) {
@@ -181,7 +182,11 @@ async function operateDialog({ page, cdp, helper }, { controls, dialog }, check)
   }
   const forward = stops.map(({ name }) => name);
   const loop = [...names, names[0]];
-  check("kbd-reach", same(forward, loop), `Tab in dialog: ${list(forward)}; expected ${list(loop)}`);
+  check(
+    "kbd-reach",
+    same(forward, loop),
+    `Tab in dialog: ${list(forward)}; expected ${list(loop)}`
+  );
   const held = await page.evaluateHandle(() => document.activeElement);
   await held.evaluate((element) => element.blur());
   await settle(page);
@@ -332,7 +337,11 @@ async function operateAccordion({ page, cdp }, { controls }, check) {
         `after ${key}, "${name}" expanded is ${node?.expanded} and its content is ${region ? "" : "not "}exposed, expected ${open}`
       );
       const target = await focused(page, cdp);
-      check("kbd-focus-return", target === name, `after ${key}, focus is on ${target ?? "nothing"}`);
+      check(
+        "kbd-focus-return",
+        target === name,
+        `after ${key}, focus is on ${target ?? "nothing"}`
+      );
     }
   }
   await tabTo(page, 0);
@@ -345,7 +354,11 @@ async function operateAccordion({ page, cdp }, { controls }, check) {
   ]) {
     await press(page, key);
     const target = await focused(page, cdp);
-    check("kbd-operate", target === names[at], `${key} moves to ${target}, expected "${names[at]}"`);
+    check(
+      "kbd-operate",
+      target === names[at],
+      `${key} moves to ${target}, expected "${names[at]}"`
+    );
   }
 }
 
@@ -404,6 +417,13 @@ async function operateToast(session, { controls, toasts, realTime }, check) {
         (await buttons()) === titles.length && titles.every((title) => text.includes(title)),
         `${key} on "${name}" does not show: ${titles.join("; ")}`
       );
+      const newest = await page.evaluate(() => {
+        const box = [...document.querySelectorAll('[data-slot="toast"]')]
+          .at(-1)
+          ?.getBoundingClientRect();
+        return Boolean(box) && box.top >= 0 && box.bottom <= window.innerHeight;
+      });
+      check("kbd-operate", newest, `${key} on "${name}" shows the newest toast outside the window`);
       const kept = await focused(page, cdp);
       check("kbd-focus-return", kept === name, `a new toast moves focus to ${kept ?? "nothing"}`);
       if (index === 0 && key === "Enter") await checkAxe(page, "toast", check);
