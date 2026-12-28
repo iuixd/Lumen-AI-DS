@@ -646,6 +646,14 @@ Validate:
 - disabled behavior
 - loading behavior
 
+### Leftover timers
+
+A test in `@lumen/ui` or `@lumen/patterns` fails when a timer still runs after
+the component was removed. The error names the code that started it. Clear the
+timer in the component, not in the test: return a cleanup from the effect that
+starts it. `scripts/timer-guard.mjs` lists the few safe timers in other
+libraries.
+
 ## Accessibility tests
 
 Validate:
