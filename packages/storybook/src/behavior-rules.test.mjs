@@ -6,7 +6,7 @@ import {
   missingChecks,
   summarize
 } from "../scripts/behavior/rules.mjs";
-import { githubError } from "../scripts/github.mjs";
+import { githubError } from "../../../scripts/github.mjs";
 
 const components = [{ id: "button", prefix: "button--", stories: { default: {}, disabled: {} } }];
 const index = (...ids) => ({

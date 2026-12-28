@@ -12,7 +12,7 @@
     "test:a11y:behavior": "node scripts/a11y-behavior.mjs",
     "test:visual": "node scripts/visual.mjs",
     "typecheck": "tsc --noEmit",
-    "test": "node --experimental-strip-types --test src/*.test.mjs"
+    "test": "node --experimental-strip-types --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=../../scripts/github-test-reporter.mjs --test-reporter-destination=stdout src/*.test.mjs"
   },
   "dependencies": {
     "@lumen/tokens": "workspace:*",

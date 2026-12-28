@@ -189,7 +189,8 @@ change before, after, and with the differences marked. New stories are listed
 but do not fail the check.
 
 To run it faster while you work, add `--filter button` to compare only stories
-whose id contains "button".
+whose id contains "button". If you have already built Storybook from your files,
+add `--after storybook-static` to use that build.
 
 On a pull request, the `Visual regression` workflow runs the same check and
 uploads the report as the `visual-report` artifact. When it fails, the pull

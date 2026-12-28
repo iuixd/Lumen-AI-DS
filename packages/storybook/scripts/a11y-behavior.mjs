@@ -26,12 +26,12 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { chromium } from "playwright";
+import { githubError } from "../../../scripts/github.mjs";
 import { automatedChecks } from "../../../scripts/registry/accessibility.mjs";
 import { components } from "./behavior/components.mjs";
 import { checkTabOrder, checkTree, interactions } from "./behavior/interactions.mjs";
 import { openStory, SCALE, slowTimers, tree } from "./behavior/page.mjs";
 import { coverageProblems, missingChecks, summarize } from "./behavior/rules.mjs";
-import { githubError } from "./github.mjs";
 import { serve } from "./visual/capture.mjs";
 
 const { values: args } = parseArgs({

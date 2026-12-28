@@ -170,6 +170,8 @@ corepack pnpm create:react -- --name my-app --patterns --no-install
 - PR description should state: what Figma component/token this maps to (if
   any), and what's a deliberate engineering decision vs. a value pulled
   directly from Figma (see the "Known gaps" pattern used in `docs/figma-sync.md`).
+- Run `pnpm verify` before you push. It runs the main CI checks on your
+  computer (see `docs/development-guidelines.md` §25).
 - CI (`.github/workflows/ci.yml`) must pass: build, typecheck, test, lint.
 
 ## Reporting a design/code mismatch

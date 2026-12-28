@@ -38,6 +38,14 @@ Use the following headings for every release:
 
 ### Added
 
+- Added `pnpm verify`, and named failed unit tests on the pull request page.
+  - Source: direct user request on 2026-12-28. Not a Figma-sourced change.
+  - Previous: there was no single command for the pull request checks, so a branch could be pushed after only some of them had run. A failed unit test showed only "Process completed with exit code 1" on the pull request page, because pnpm put the package name in front of the error line and GitHub ignored it.
+  - Current: `pnpm verify` runs the main checks of a pull request, keeps going after a failure, and lists everything that failed. GitHub names each failed unit test and its error on the pull request page. `pnpm test:visual --after <dir>` can use a Storybook that is already built.
+  - Affects: root `package.json`, `scripts/{verify,github-test-reporter}.mjs` (new), `scripts/github.mjs` (moved from `packages/storybook/scripts`), `packages/storybook/{package.json,scripts/{visual,a11y-behavior}.mjs,src/behavior-rules.test.mjs}`, `CLAUDE.md`, `CONTRIBUTING.md`, `.github/PULL_REQUEST_TEMPLATE.md`, and `docs/{development-guidelines,storybook-guidelines,changelog}.md`.
+  - Migration: none.
+  - Changeset: none; no published package changes.
+
 - Extended the keyboard and accessibility tree check to seven more components (P1.09).
   - Source: direct user request on 2026-12-28. Not a Figma-sourced change.
   - Previous: `pnpm test:a11y:behavior` covered Button, Checkbox, Dialog, and Sheet.

@@ -31,8 +31,4 @@ Deliberate engineering decision vs. value pulled directly from Figma (if any):
 
 <!-- What did you run/check? -->
 
-- [ ] `pnpm build`
-- [ ] `pnpm typecheck`
-- [ ] `pnpm test`
-- [ ] `pnpm lint`
-- [ ] `pnpm conformance`
+- [ ] `pnpm verify` (runs the main CI checks)
