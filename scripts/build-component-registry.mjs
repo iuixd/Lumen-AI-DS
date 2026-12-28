@@ -136,6 +136,7 @@ function resolveComponent(component) {
     tests: { status: test ? "verified" : "pending", references: evidence(test) },
     // Filled from the automated baseline and manual test records below.
     conformance: { status: "pending", references: [] },
+    automatedAccessibility: { status: "not-tested", axe: "not-tested", checks: [], notAutomated: [] },
     versioning: { introduced: null, deprecated: null, replacement: null, migration: null }
   };
 }
@@ -190,8 +191,11 @@ function tokenAliases() {
 // Accessibility conformance evidence and its published report (P1.07; see
 // scripts/registry/accessibility.mjs).
 const accessibility = buildAccessibilityEvidence(root, registry.components);
-for (const component of registry.components)
-  component.conformance = accessibility.perComponent.get(component.id).conformance;
+for (const component of registry.components) {
+  const evidenceOf = accessibility.perComponent.get(component.id);
+  component.conformance = evidenceOf.conformance;
+  component.automatedAccessibility = evidenceOf.automatedAccessibility;
+}
 const accessibilityReport = accessibility.report;
 
 const serialized = `${JSON.stringify(registry, null, 2)}\n`;

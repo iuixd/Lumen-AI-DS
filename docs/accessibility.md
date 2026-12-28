@@ -1036,11 +1036,17 @@ It is a pilot (P1.09). It checks:
 The expected behavior of every story is in
 `packages/storybook/scripts/behavior/components.mjs`. Update it when a story of
 these components is added or its behavior changes on purpose. There is no
-baseline: fix a failure, do not record it.
+baseline of failures: fix a failure, do not record it.
 
-The check reads what the browser exposes, not what a screen reader says. It
-does not cover announcements or reading order, and does not count toward
-`verified`.
+`packages/storybook/a11y-behavior.json` records what passed. The check fails
+when the file differs from the live results. After an approved change, run
+`pnpm test:a11y:behavior --update`, then `pnpm registry:build`.
+
+A component with a clean axe scan and a pass on every one of these checks gets
+an **automated pass** in `docs/accessibility-conformance.md` and in the
+registry's `automatedAccessibility` field. An automated pass is not `verified`:
+the check reads what the browser exposes, not what a screen reader says, and it
+does not cover announcements or reading order.
 
 ## Manual keyboard
 

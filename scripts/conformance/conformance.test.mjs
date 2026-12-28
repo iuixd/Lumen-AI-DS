@@ -26,10 +26,13 @@ import * as dtcgCheck from "./checks/dtcg.mjs";
 import * as patternsCheck from "./checks/patterns.mjs";
 import * as accessibilityCheck from "./checks/accessibility.mjs";
 import {
+  automatedChecks,
+  automatedStatus,
+  BEHAVIOR_PATH,
   EVIDENCE_SCHEMA_PATH,
-  REPORT_PATH,
   manualStatus,
-  protocol
+  protocol,
+  REPORT_PATH
 } from "../registry/accessibility.mjs";
 import { loadDtcg } from "./load-dtcg.mjs";
 
@@ -583,6 +586,53 @@ describe("accessibility evidence", () => {
         found.some((item) => item.includes(message)),
         `missing: ${message}\n${found.join("\n")}`
       );
+  });
+
+  const behavior = (overrides = {}) => ({
+    checks: {
+      ...Object.fromEntries(automatedChecks.map((id) => [id, { result: "pass" }])),
+      ...overrides
+    }
+  });
+
+  it("reports an automated pass only for a clean scan and complete passing checks", () => {
+    const clean = { status: "verified" };
+    const reason = { "kbd-focus-return": { result: "not-applicable", notes: "x" } };
+    assert.equal(automatedStatus(clean, behavior()).status, "pass");
+    assert.equal(automatedStatus(clean, behavior(reason)).status, "pass");
+    assert.equal(automatedStatus(clean, undefined).status, "incomplete");
+    assert.equal(automatedStatus({ status: "pending" }, behavior()).status, "incomplete");
+    assert.equal(automatedStatus({ status: "pending" }, undefined).status, "not-tested");
+    assert.equal(automatedStatus({ status: "documented" }, behavior()).status, "fail");
+    assert.equal(
+      automatedStatus(clean, behavior({ "kbd-reach": { result: "fail" } })).status,
+      "fail"
+    );
+    const partial = behavior();
+    delete partial.checks["kbd-reach"];
+    assert.equal(automatedStatus(clean, partial).status, "incomplete");
+  });
+
+  it("never lets an automated pass count toward verified", () => {
+    for (const component of registry.components) {
+      const { conformance, automatedAccessibility } = component;
+      assert.ok(!conformance.references.some((item) => item.path === BEHAVIOR_PATH));
+      assert.ok(automatedAccessibility.notAutomated.includes("sr-announcements"));
+    }
+    const button = registry.components.find((item) => item.id === "button");
+    assert.equal(button.automatedAccessibility.status, "pass");
+    assert.equal(button.conformance.status, "documented");
+  });
+
+  it("rejects automated results for unknown components or with missing checks", () => {
+    const incomplete = behavior();
+    delete incomplete.checks["sr-name"];
+    const base = context({});
+    base.accessibility.behavior = { button: incomplete, widget: behavior() };
+    assert.deepEqual(errors(accessibilityCheck.run(base)), [
+      `${BEHAVIOR_PATH}: button has no result for sr-name`,
+      `${BEHAVIOR_PATH}: no component "widget" in the catalog`
+    ]);
   });
 
   it("fails when the published report is stale", () => {

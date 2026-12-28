@@ -7,6 +7,7 @@ Lumen targets **WCAG 2.2 Level AA**. This report publishes the evidence behind e
 ## How the status is decided
 
 - **Automated scan:** axe-core runs on every Storybook story in the light and dark themes (`pnpm test:a11y`, WCAG 2.0, 2.1, and 2.2 A and AA rules). CI fails whenever results differ from `packages/storybook/a11y-baseline.json`, so the violations listed here are the current ones.
+- **Automated pass:** the scan is clean, and every automated keyboard and accessibility tree check passes (`pnpm test:a11y:behavior`, real key presses in Chromium in both themes; results in `packages/storybook/a11y-behavior.json`). "Scan only" means the scan is clean but these checks do not cover the component yet. An automated pass never counts toward `verified`: it does not run a screen reader, and does not check `sr-announcements` or `sr-reading-order`.
 - **Manual runs:** people test each component with the protocol below and record the results in `registry/accessibility/<component id>.json` (see `docs/accessibility-testing.md`). Only the latest run of each combination counts, and only runs of protocol 1.0.
 - **verified:** the automated scan is clean, and the latest runs of all three required combinations (Keyboard only; NVDA with Chrome or Firefox; VoiceOver with Safari) pass.
 - **documented:** some evidence exists, but not all of the above.
@@ -19,93 +20,94 @@ Lumen targets **WCAG 2.2 Level AA**. This report publishes the evidence behind e
 | Conformance verified | 0 of 80 |
 | Automated scan clean | 79 |
 | Automated scan with known violations | 0 |
+| Automated pass | 4 |
 | No story scanned | 1 |
 | Components with manual runs recorded | 1 (1 runs) |
 
 ## Components
 
-| Component | Automated scan | Keyboard | NVDA | VoiceOver | Conformance |
-| --- | --- | --- | --- | --- | --- |
-| Accordion | Clean (5 stories) | Not tested | Not tested | Not tested | documented |
-| AI capabilities | No story scanned | Not tested | Not tested | Not tested | pending |
-| AIButton | Clean (3 stories) | Not tested | Not tested | Not tested | documented |
-| AIPanel | Clean (5 stories) | Not tested | Not tested | Not tested | documented |
-| AIResponseCard | Clean (4 stories) | Not tested | Not tested | Not tested | documented |
-| Alert | Clean (4 stories) | Not tested | Not tested | Not tested | documented |
-| AppShell | Clean (6 stories) | Not tested | Not tested | Not tested | documented |
-| AspectRatio | Clean (2 stories) | Not tested | Not tested | Not tested | documented |
-| Avatar | Clean (2 stories) | Not tested | Not tested | Not tested | documented |
-| Badge | Clean (3 stories) | Not tested | Not tested | Not tested | documented |
-| Breadcrumb | Clean (3 stories) | Not tested | Not tested | Not tested | documented |
-| Button | Clean (5 stories) | Pass (2026-12-27) | Not tested | Not tested | documented |
-| ButtonGroup | Clean (3 stories) | Not tested | Not tested | Not tested | documented |
-| Calendar | Clean (3 stories) | Not tested | Not tested | Not tested | documented |
-| Card | Clean (2 stories) | Not tested | Not tested | Not tested | documented |
-| Carousel | Clean (2 stories) | Not tested | Not tested | Not tested | documented |
-| Chart | Clean (3 stories) | Not tested | Not tested | Not tested | documented |
-| Checkbox | Clean (6 stories) | Not tested | Not tested | Not tested | documented |
-| ChoiceChip | Clean (4 stories) | Not tested | Not tested | Not tested | documented |
-| CodeBlock | Clean (7 stories) | Not tested | Not tested | Not tested | documented |
-| Collapsible | Clean (2 stories) | Not tested | Not tested | Not tested | documented |
-| Command | Clean (7 stories) | Not tested | Not tested | Not tested | documented |
-| Container | Clean (1 stories) | Not tested | Not tested | Not tested | documented |
-| ContentState | Clean (9 stories) | Not tested | Not tested | Not tested | documented |
-| ContextMenu | Clean (1 stories) | Not tested | Not tested | Not tested | documented |
-| DataTable | Clean (3 stories) | Not tested | Not tested | Not tested | documented |
-| Dialog | Clean (2 stories) | Not tested | Not tested | Not tested | documented |
-| Drawer | Clean (1 stories) | Not tested | Not tested | Not tested | documented |
-| DropdownMenu | Clean (4 stories) | Not tested | Not tested | Not tested | documented |
-| EmptyState | Clean (2 stories) | Not tested | Not tested | Not tested | documented |
-| FileDropOverlay | Clean (2 stories) | Not tested | Not tested | Not tested | documented |
-| FileUploadDropzone | Clean (5 stories) | Not tested | Not tested | Not tested | documented |
-| FileUploadFlow | Clean (2 stories) | Not tested | Not tested | Not tested | documented |
-| FileUploadProgressList | Clean (6 stories) | Not tested | Not tested | Not tested | documented |
-| FilterChip | Clean (3 stories) | Not tested | Not tested | Not tested | documented |
-| Footer | Clean (2 stories) | Not tested | Not tested | Not tested | documented |
-| Form | Clean (2 stories) | Not tested | Not tested | Not tested | documented |
-| FormField | Clean (2 stories) | Not tested | Not tested | Not tested | documented |
-| Grid | Clean (1 stories) | Not tested | Not tested | Not tested | documented |
-| HoverCard | Clean (3 stories) | Not tested | Not tested | Not tested | documented |
-| Icon | Clean (2 stories) | Not tested | Not tested | Not tested | documented |
-| IconButton | Clean (5 stories) | Not tested | Not tested | Not tested | documented |
-| Input | Clean (6 stories) | Not tested | Not tested | Not tested | documented |
-| InputGroup | Clean (6 stories) | Not tested | Not tested | Not tested | documented |
-| InputOTP | Clean (3 stories) | Not tested | Not tested | Not tested | documented |
-| Item | Clean (4 stories) | Not tested | Not tested | Not tested | documented |
-| Kbd | Clean (3 stories) | Not tested | Not tested | Not tested | documented |
-| KPICard | Clean (3 stories) | Not tested | Not tested | Not tested | documented |
-| Label | Clean (3 stories) | Not tested | Not tested | Not tested | documented |
-| LumenLogo | Clean (3 stories) | Not tested | Not tested | Not tested | documented |
-| Menubar | Clean (3 stories) | Not tested | Not tested | Not tested | documented |
-| Modal | Clean (3 stories) | Not tested | Not tested | Not tested | documented |
-| NavigationMenu | Clean (1 stories) | Not tested | Not tested | Not tested | documented |
-| PageHeader | Clean (3 stories) | Not tested | Not tested | Not tested | documented |
-| Pagination | Clean (1 stories) | Not tested | Not tested | Not tested | documented |
-| Popover | Clean (4 stories) | Not tested | Not tested | Not tested | documented |
-| Progress | Clean (4 stories) | Not tested | Not tested | Not tested | documented |
-| Radio | Clean (3 stories) | Not tested | Not tested | Not tested | documented |
-| RadioGroup | Clean (1 stories) | Not tested | Not tested | Not tested | documented |
-| Resizable | Clean (4 stories) | Not tested | Not tested | Not tested | documented |
-| ScrollArea | Clean (3 stories) | Not tested | Not tested | Not tested | documented |
-| SegmentedControl | Clean (5 stories) | Not tested | Not tested | Not tested | documented |
-| Select | Clean (3 stories) | Not tested | Not tested | Not tested | documented |
-| Separator | Clean (2 stories) | Not tested | Not tested | Not tested | documented |
-| Sheet | Clean (4 stories) | Not tested | Not tested | Not tested | documented |
-| SideNav | Clean (5 stories) | Not tested | Not tested | Not tested | documented |
-| Skeleton | Clean (2 stories) | Not tested | Not tested | Not tested | documented |
-| Slider | Clean (4 stories) | Not tested | Not tested | Not tested | documented |
-| SplitButton | Clean (8 stories) | Not tested | Not tested | Not tested | documented |
-| Stack | Clean (2 stories) | Not tested | Not tested | Not tested | documented |
-| Switch | Clean (3 stories) | Not tested | Not tested | Not tested | documented |
-| Table | Clean (3 stories) | Not tested | Not tested | Not tested | documented |
-| Tabs | Clean (1 stories) | Not tested | Not tested | Not tested | documented |
-| Textarea | Clean (4 stories) | Not tested | Not tested | Not tested | documented |
-| TextLink | Clean (3 stories) | Not tested | Not tested | Not tested | documented |
-| ThemeToggle | Clean (3 stories) | Not tested | Not tested | Not tested | documented |
-| Toast | Clean (5 stories) | Not tested | Not tested | Not tested | documented |
-| Toggle | Clean (5 stories) | Not tested | Not tested | Not tested | documented |
-| ToggleGroup | Clean (4 stories) | Not tested | Not tested | Not tested | documented |
-| Tooltip | Clean (2 stories) | Not tested | Not tested | Not tested | documented |
+| Component | Automated scan | Automated pass | Keyboard | NVDA | VoiceOver | Conformance |
+| --- | --- | --- | --- | --- | --- | --- |
+| Accordion | Clean (5 stories) | Scan only | Not tested | Not tested | Not tested | documented |
+| AI capabilities | No story scanned | Not tested | Not tested | Not tested | Not tested | pending |
+| AIButton | Clean (3 stories) | Scan only | Not tested | Not tested | Not tested | documented |
+| AIPanel | Clean (5 stories) | Scan only | Not tested | Not tested | Not tested | documented |
+| AIResponseCard | Clean (4 stories) | Scan only | Not tested | Not tested | Not tested | documented |
+| Alert | Clean (4 stories) | Scan only | Not tested | Not tested | Not tested | documented |
+| AppShell | Clean (6 stories) | Scan only | Not tested | Not tested | Not tested | documented |
+| AspectRatio | Clean (2 stories) | Scan only | Not tested | Not tested | Not tested | documented |
+| Avatar | Clean (2 stories) | Scan only | Not tested | Not tested | Not tested | documented |
+| Badge | Clean (3 stories) | Scan only | Not tested | Not tested | Not tested | documented |
+| Breadcrumb | Clean (3 stories) | Scan only | Not tested | Not tested | Not tested | documented |
+| Button | Clean (5 stories) | Pass | Pass (2026-12-27) | Not tested | Not tested | documented |
+| ButtonGroup | Clean (3 stories) | Scan only | Not tested | Not tested | Not tested | documented |
+| Calendar | Clean (3 stories) | Scan only | Not tested | Not tested | Not tested | documented |
+| Card | Clean (2 stories) | Scan only | Not tested | Not tested | Not tested | documented |
+| Carousel | Clean (2 stories) | Scan only | Not tested | Not tested | Not tested | documented |
+| Chart | Clean (3 stories) | Scan only | Not tested | Not tested | Not tested | documented |
+| Checkbox | Clean (6 stories) | Pass | Not tested | Not tested | Not tested | documented |
+| ChoiceChip | Clean (4 stories) | Scan only | Not tested | Not tested | Not tested | documented |
+| CodeBlock | Clean (7 stories) | Scan only | Not tested | Not tested | Not tested | documented |
+| Collapsible | Clean (2 stories) | Scan only | Not tested | Not tested | Not tested | documented |
+| Command | Clean (7 stories) | Scan only | Not tested | Not tested | Not tested | documented |
+| Container | Clean (1 stories) | Scan only | Not tested | Not tested | Not tested | documented |
+| ContentState | Clean (9 stories) | Scan only | Not tested | Not tested | Not tested | documented |
+| ContextMenu | Clean (1 stories) | Scan only | Not tested | Not tested | Not tested | documented |
+| DataTable | Clean (3 stories) | Scan only | Not tested | Not tested | Not tested | documented |
+| Dialog | Clean (2 stories) | Pass | Not tested | Not tested | Not tested | documented |
+| Drawer | Clean (1 stories) | Scan only | Not tested | Not tested | Not tested | documented |
+| DropdownMenu | Clean (4 stories) | Scan only | Not tested | Not tested | Not tested | documented |
+| EmptyState | Clean (2 stories) | Scan only | Not tested | Not tested | Not tested | documented |
+| FileDropOverlay | Clean (2 stories) | Scan only | Not tested | Not tested | Not tested | documented |
+| FileUploadDropzone | Clean (5 stories) | Scan only | Not tested | Not tested | Not tested | documented |
+| FileUploadFlow | Clean (2 stories) | Scan only | Not tested | Not tested | Not tested | documented |
+| FileUploadProgressList | Clean (6 stories) | Scan only | Not tested | Not tested | Not tested | documented |
+| FilterChip | Clean (3 stories) | Scan only | Not tested | Not tested | Not tested | documented |
+| Footer | Clean (2 stories) | Scan only | Not tested | Not tested | Not tested | documented |
+| Form | Clean (2 stories) | Scan only | Not tested | Not tested | Not tested | documented |
+| FormField | Clean (2 stories) | Scan only | Not tested | Not tested | Not tested | documented |
+| Grid | Clean (1 stories) | Scan only | Not tested | Not tested | Not tested | documented |
+| HoverCard | Clean (3 stories) | Scan only | Not tested | Not tested | Not tested | documented |
+| Icon | Clean (2 stories) | Scan only | Not tested | Not tested | Not tested | documented |
+| IconButton | Clean (5 stories) | Scan only | Not tested | Not tested | Not tested | documented |
+| Input | Clean (6 stories) | Scan only | Not tested | Not tested | Not tested | documented |
+| InputGroup | Clean (6 stories) | Scan only | Not tested | Not tested | Not tested | documented |
+| InputOTP | Clean (3 stories) | Scan only | Not tested | Not tested | Not tested | documented |
+| Item | Clean (4 stories) | Scan only | Not tested | Not tested | Not tested | documented |
+| Kbd | Clean (3 stories) | Scan only | Not tested | Not tested | Not tested | documented |
+| KPICard | Clean (3 stories) | Scan only | Not tested | Not tested | Not tested | documented |
+| Label | Clean (3 stories) | Scan only | Not tested | Not tested | Not tested | documented |
+| LumenLogo | Clean (3 stories) | Scan only | Not tested | Not tested | Not tested | documented |
+| Menubar | Clean (3 stories) | Scan only | Not tested | Not tested | Not tested | documented |
+| Modal | Clean (3 stories) | Scan only | Not tested | Not tested | Not tested | documented |
+| NavigationMenu | Clean (1 stories) | Scan only | Not tested | Not tested | Not tested | documented |
+| PageHeader | Clean (3 stories) | Scan only | Not tested | Not tested | Not tested | documented |
+| Pagination | Clean (1 stories) | Scan only | Not tested | Not tested | Not tested | documented |
+| Popover | Clean (4 stories) | Scan only | Not tested | Not tested | Not tested | documented |
+| Progress | Clean (4 stories) | Scan only | Not tested | Not tested | Not tested | documented |
+| Radio | Clean (3 stories) | Scan only | Not tested | Not tested | Not tested | documented |
+| RadioGroup | Clean (1 stories) | Scan only | Not tested | Not tested | Not tested | documented |
+| Resizable | Clean (4 stories) | Scan only | Not tested | Not tested | Not tested | documented |
+| ScrollArea | Clean (3 stories) | Scan only | Not tested | Not tested | Not tested | documented |
+| SegmentedControl | Clean (5 stories) | Scan only | Not tested | Not tested | Not tested | documented |
+| Select | Clean (3 stories) | Scan only | Not tested | Not tested | Not tested | documented |
+| Separator | Clean (2 stories) | Scan only | Not tested | Not tested | Not tested | documented |
+| Sheet | Clean (4 stories) | Pass | Not tested | Not tested | Not tested | documented |
+| SideNav | Clean (5 stories) | Scan only | Not tested | Not tested | Not tested | documented |
+| Skeleton | Clean (2 stories) | Scan only | Not tested | Not tested | Not tested | documented |
+| Slider | Clean (4 stories) | Scan only | Not tested | Not tested | Not tested | documented |
+| SplitButton | Clean (8 stories) | Scan only | Not tested | Not tested | Not tested | documented |
+| Stack | Clean (2 stories) | Scan only | Not tested | Not tested | Not tested | documented |
+| Switch | Clean (3 stories) | Scan only | Not tested | Not tested | Not tested | documented |
+| Table | Clean (3 stories) | Scan only | Not tested | Not tested | Not tested | documented |
+| Tabs | Clean (1 stories) | Scan only | Not tested | Not tested | Not tested | documented |
+| Textarea | Clean (4 stories) | Scan only | Not tested | Not tested | Not tested | documented |
+| TextLink | Clean (3 stories) | Scan only | Not tested | Not tested | Not tested | documented |
+| ThemeToggle | Clean (3 stories) | Scan only | Not tested | Not tested | Not tested | documented |
+| Toast | Clean (5 stories) | Scan only | Not tested | Not tested | Not tested | documented |
+| Toggle | Clean (5 stories) | Scan only | Not tested | Not tested | Not tested | documented |
+| ToggleGroup | Clean (4 stories) | Scan only | Not tested | Not tested | Not tested | documented |
+| Tooltip | Clean (2 stories) | Scan only | Not tested | Not tested | Not tested | documented |
 
 ## Known violations outside the component registry
 
@@ -125,15 +127,15 @@ Required combinations:
 
 Checks:
 
-| Check | Category | What to confirm |
-| --- | --- | --- |
-| `kbd-reach` | keyboard | Every interactive part can be reached with Tab and Shift+Tab, in an order that matches the layout. |
-| `kbd-operate` | keyboard | Every action works with the keys the pattern expects (Enter, Space, arrow keys, Home, End, Escape). |
-| `kbd-focus-visible` | keyboard | Focus is always visible, in light and dark themes. |
-| `kbd-no-trap` | keyboard | Focus is never trapped, except inside an open modal, which Escape closes. |
-| `kbd-focus-return` | keyboard | When an overlay closes or content is removed, focus returns to a sensible place. |
-| `sr-role` | screen-reader | Each part is announced with the correct role. |
-| `sr-name` | screen-reader | Each control is announced with a meaningful name. |
-| `sr-state` | screen-reader | States and values (expanded, selected, checked, disabled, current value) are announced and update when they change. |
-| `sr-announcements` | screen-reader | Dynamic changes (errors, loading, notifications) are announced without moving focus unexpectedly. |
-| `sr-reading-order` | screen-reader | Reading order matches the visual order, and decorative content is not announced. |
+| Check | Category | Automated | What to confirm |
+| --- | --- | --- | --- |
+| `kbd-reach` | keyboard | Yes | Every interactive part can be reached with Tab and Shift+Tab, in an order that matches the layout. |
+| `kbd-operate` | keyboard | Yes | Every action works with the keys the pattern expects (Enter, Space, arrow keys, Home, End, Escape). |
+| `kbd-focus-visible` | keyboard | Yes | Focus is always visible, in light and dark themes. |
+| `kbd-no-trap` | keyboard | Yes | Focus is never trapped, except inside an open modal, which Escape closes. |
+| `kbd-focus-return` | keyboard | Yes | When an overlay closes or content is removed, focus returns to a sensible place. |
+| `sr-role` | screen-reader | Yes | Each part is announced with the correct role. |
+| `sr-name` | screen-reader | Yes | Each control is announced with a meaningful name. |
+| `sr-state` | screen-reader | Yes | States and values (expanded, selected, checked, disabled, current value) are announced and update when they change. |
+| `sr-announcements` | screen-reader | No | Dynamic changes (errors, loading, notifications) are announced without moving focus unexpectedly. |
+| `sr-reading-order` | screen-reader | No | Reading order matches the visual order, and decorative content is not announced. |

@@ -4,7 +4,8 @@
  * `controls` lists every control in the order Tab reaches it, as the browser
  * exposes it to assistive technology. A control with `disabled: true` must be
  * exposed as disabled and skipped by Tab. Check ids match the manual protocol
- * in scripts/registry/accessibility.mjs.
+ * in scripts/registry/accessibility.mjs. `notApplicable` gives the reason for
+ * each automated check that cannot apply to a component.
  */
 const button = (name, state = {}) => ({ role: "button", name, ...state });
 const checkbox = (name, state = {}) => ({ role: "checkbox", name, checked: "false", ...state });
@@ -14,6 +15,7 @@ export const components = [
     id: "button",
     prefix: "primitives-button--",
     kind: "button",
+    notApplicable: { "kbd-focus-return": "Button has no overlay or removable content." },
     stories: {
       default: { controls: [button("Button")] },
       variants: {
@@ -40,6 +42,7 @@ export const components = [
     id: "checkbox",
     prefix: "primitives-checkbox--",
     kind: "checkbox",
+    notApplicable: { "kbd-focus-return": "Checkbox has no overlay or removable content." },
     stories: {
       default: { controls: [checkbox("Accept terms")] },
       sizes: {

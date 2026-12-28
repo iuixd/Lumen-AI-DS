@@ -1,6 +1,6 @@
 {
-  "schemaVersion": "1.2.0",
-  "registryVersion": "1.3.0",
+  "schemaVersion": "1.3.0",
+  "registryVersion": "1.4.0",
   "components": [
     { "id": "ai-button", "name": "AIButton", "kind": "primitive", "module": "primitives/AIButton" },
     {
