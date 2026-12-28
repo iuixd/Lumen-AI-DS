@@ -32,3 +32,6 @@ jobs:
       - run: npx --no-install guidepup install nvda
       - name: Listen
         run: node run.mjs --rounds 2
+      - name: Listen to planted faults
+        if: ${{ !cancelled() }}
+        run: node run.mjs --rounds 2 --faults

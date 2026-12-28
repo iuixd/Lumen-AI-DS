@@ -3,20 +3,20 @@ export const scenarios = [
   {
     name: "Button",
     story: "primitives-button--default",
-    ready: "button",
+    ready: "#storybook-root button",
     steps: [{ press: "Tab", says: [/\bButton\b.*\bbutton\b/], focus: "Button" }]
   },
   {
     name: "Button disabled",
     story: "primitives-button--disabled",
-    ready: "button",
+    ready: "#storybook-root button",
     // A disabled button cannot take focus, so read it in browse mode.
     steps: [{ command: "moveToNextButton", says: [/\bbutton\b/i, /unavailable/] }]
   },
   {
     name: "Checkbox",
     story: "primitives-checkbox--default",
-    ready: "[role=checkbox]",
+    ready: "#storybook-root [role=checkbox]",
     steps: [
       { press: "Tab", says: [/Accept terms/, /check ?box/, /not checked/] },
       { press: "Space", says: [/(?<!not )\bchecked/] },
@@ -26,7 +26,7 @@ export const scenarios = [
   {
     name: "Dialog",
     story: "composite-dialog--default",
-    ready: "button",
+    ready: "#storybook-root button",
     steps: [
       { press: "Tab", says: [/Edit profile/, /button/] },
       { press: "Enter", says: [/Edit profile/, /dialog/, /Make changes to your profile/] },
@@ -36,7 +36,7 @@ export const scenarios = [
   {
     name: "Toast",
     story: "composite-toast--manual-dismiss",
-    ready: "button",
+    ready: "#storybook-root button",
     steps: [
       { press: "Tab", says: [/button/] },
       {
