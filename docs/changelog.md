@@ -345,6 +345,15 @@ Use the following headings for every release:
 
 ### Changed
 
+- Stopped the keyboard check from failing at random on slow machines (P1.09).
+  - Source: direct user request on 2026-12-28, after the check failed on PR #159 without a related change. Not a Figma-sourced change.
+  - Previous: the check released each key at once. RadioGroup selects an option only while the arrow key is down, so on a slow machine the release could come first and the wrong option stayed selected.
+  - Current: the check holds each key until the page has reacted, as a person does. `pnpm test:a11y:behavior --slow` runs the pages six times slower, and `pnpm verify` includes it.
+  - Affects: `packages/storybook/scripts/{a11y-behavior,behavior/page}.mjs`, `scripts/verify.mjs`, and `docs/{accessibility,changelog}.md`.
+  - Migration: none.
+  - Validation: on a page kept busy for 60 ms, the old key press selected the right option 26 of 30 times, and the new one 30 of 30.
+  - Changeset: none; `@lumen/storybook` is private.
+
 - Stopped timers that kept running after a component was removed.
   - Source: direct user request on 2026-12-28, after the unit tests failed on PR #155. Not a Figma-sourced change.
   - Previous: the "Copied" message in `AIResponseCard` and `CodeBlock`, and the exit animation in `ToastProvider`, used timers that outlived the component. In the unit tests, a timer could end after the test page had closed, which failed the whole run although every test passed.

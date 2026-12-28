@@ -5,6 +5,7 @@
  *   pnpm test:a11y:behavior                      test storybook-static/
  *   pnpm test:a11y:behavior --filter dialog      only stories whose id contains "dialog"
  *   pnpm test:a11y:behavior --static <dir>       test another built Storybook
+ *   pnpm test:a11y:behavior --slow               run the pages six times slower
  *   pnpm test:a11y:behavior --update             test, then rewrite a11y-behavior.json
  *   pnpm test:a11y:behavior --out <file>         write the results somewhere else
  *
@@ -16,6 +17,8 @@
  * a11y-behavior.json records what passed for each component. The registry build
  * (scripts/registry/accessibility.mjs) reads it for the "automated pass" status,
  * so the check fails when the file differs from the live results.
+ *
+ * --slow finds checks that depend on a fast machine, before GitHub does.
  *
  * It does not replace a screen reader: it reads what the browser exposes, not
  * what NVDA or VoiceOver says.
@@ -40,6 +43,7 @@ const { values: args } = parseArgs({
   options: {
     filter: { type: "string" },
     static: { type: "string" },
+    slow: { type: "boolean", default: false },
     update: { type: "boolean", default: false },
     out: { type: "string" }
   }
@@ -49,6 +53,7 @@ const staticDir = path.resolve(args.static ?? path.join(root, "storybook-static"
 const out = path.resolve(args.out ?? path.join(root, "a11y-behavior-results.json"));
 const recordPath = path.join(root, "a11y-behavior.json");
 const THEMES = ["light", "dark"];
+const SLOWDOWN = args.slow ? 6 : 1;
 
 async function testStory({ browser, base, helper }, component, story, expected, theme) {
   const checks = new Map();
@@ -64,7 +69,7 @@ async function testStory({ browser, base, helper }, component, story, expected, 
   });
   try {
     if (component.kind === "toast" && !expected.realTime) await slowTimers(context);
-    const opened = await openStory(context, base, `${component.prefix}${story}`, theme);
+    const opened = await openStory(context, base, `${component.prefix}${story}`, theme, SLOWDOWN);
     const session = { ...opened, helper };
     const enabled = expected.controls.filter(({ disabled }) => !disabled);
     const names = enabled.map(({ name }) => name);

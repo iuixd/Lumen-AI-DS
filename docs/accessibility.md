@@ -1040,6 +1040,9 @@ The expected behavior of every story is in
 these components is added or its behavior changes on purpose. There is no
 baseline of failures: fix a failure, do not record it.
 
+Add `--slow` to run the pages six times slower. It finds a check that would fail
+only on a busy machine, and `pnpm verify` runs it too.
+
 `packages/storybook/a11y-behavior.json` records what passed. The check fails
 when the file differs from the live results. After an approved change, run
 `pnpm test:a11y:behavior --update`, then `pnpm registry:build`.
