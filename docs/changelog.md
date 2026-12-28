@@ -585,6 +585,22 @@ Use the following headings for every release:
 
 ### Fixed
 
+- Fixed the missing error state of Textarea.
+  - Source: seen while fixing InputGroup; user approved on 2026-12-28. No Figma source: Textarea is not in Figma (`docs/figma-sync.md` §18).
+  - Previous: a Textarea with `aria-invalid` looked the same as one without an error.
+  - Current: it gets Input's 2px error border, and the same outer ring for focus with an error. Inside an InputGroup, the group still draws both. A new `ErrorState` story shows it, and `pnpm test:a11y:behavior` checks it.
+  - Affects: `packages/ui/src/components/internal/{textarea,input-group}.tsx`, `packages/ui/src/components/textarea/Textarea.{stories,test}.tsx`, `packages/ui/src/components/input-group/InputGroup.test.tsx`, `packages/ui/component-registry.json`, `packages/storybook/{a11y-baseline.json,a11y-behavior.json,scripts/behavior/components.mjs}`, and `docs/{accessibility-conformance,figma-sync,changelog}.md`.
+  - Migration: none.
+  - Changeset: `.changeset/textarea-error-state.md` (`@lumen/ui` patch).
+
+- Fixed the "Generated" date on the Storybook Conformance Dashboard.
+  - Source: seen while checking the published dashboard; user approved on 2026-12-28. Not a Figma-sourced change.
+  - Previous: the registry build always wrote `2026-12-23`.
+  - Current: `generatedAt` is the date (UTC) on which the content of the component or pattern registry last changed. A rebuild without changes keeps it, so the committed files do not become stale.
+  - Affects: `scripts/build-component-registry.mjs`, `scripts/registry/generated-at.mjs` (new), `scripts/conformance/generated-at.test.mjs` (new), `packages/ui/component-registry.json`, `packages/patterns/pattern-registry.json`, `registry/README.md`, and `docs/changelog.md`.
+  - Migration: none.
+  - Changeset: `.changeset/textarea-error-state.md` (`@lumen/ui` patch).
+
 - Fixed the focus indicator and the double border of InputGroup, and added InputGroup to the keyboard check.
   - Source: seen while fixing Input for P1.09; user approved on 2026-12-28. No Figma source: InputGroup is not in Figma (`docs/figma-sync.md` §18).
   - Previous: a group with an error looked the same with and without focus. The input inside kept its own hover, focus, and error borders, a square inside the rounded group. A group with a multi-line field only got a 1px focus ring.

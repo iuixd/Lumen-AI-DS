@@ -23,6 +23,11 @@ export const Default: Story = {
   render: (args) => <Textarea {...args} className="w-[320px]" />
 };
 
+export const ErrorState: Story = {
+  args: { "aria-invalid": true, defaultValue: "This text is too short." },
+  render: (args) => <Textarea {...args} className="w-[320px]" />
+};
+
 export const Disabled: Story = {
   args: { disabled: true },
   render: (args) => <Textarea {...args} className="w-[320px]" />

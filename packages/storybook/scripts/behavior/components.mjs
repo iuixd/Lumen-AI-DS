@@ -201,6 +201,12 @@ export const components = [
     notApplicable: noOverlay("Textarea"),
     stories: {
       default: { controls: [field("Type your message here.")], multiline: true },
+      "error-state": {
+        controls: [
+          field("Type your message here.", { invalid: "true", value: "This text is too short." })
+        ],
+        multiline: true
+      },
       disabled: { controls: [field("Type your message here.", { disabled: true })] },
       "with-value": {
         controls: [

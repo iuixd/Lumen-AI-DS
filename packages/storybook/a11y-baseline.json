@@ -280,6 +280,7 @@
     "primitives-switch--disabled",
     "primitives-textarea--default",
     "primitives-textarea--disabled",
+    "primitives-textarea--error-state",
     "primitives-textarea--small-viewport",
     "primitives-textarea--with-value",
     "primitives-textlink--in-sentence",

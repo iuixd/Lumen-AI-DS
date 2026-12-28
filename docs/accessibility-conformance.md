@@ -101,7 +101,7 @@ Lumen targets **WCAG 2.2 Level AA**. This report publishes the evidence behind e
 | Switch | Clean (3 stories) | Pass | Not tested | Not tested | Not tested | documented |
 | Table | Clean (3 stories) | Scan only | Not tested | Not tested | Not tested | documented |
 | Tabs | Clean (1 stories) | Scan only | Not tested | Not tested | Not tested | documented |
-| Textarea | Clean (4 stories) | Pass | Not tested | Not tested | Not tested | documented |
+| Textarea | Clean (5 stories) | Pass | Not tested | Not tested | Not tested | documented |
 | TextLink | Clean (3 stories) | Scan only | Not tested | Not tested | Not tested | documented |
 | ThemeToggle | Clean (3 stories) | Scan only | Not tested | Not tested | Not tested | documented |
 | Toast | Clean (5 stories) | Pass | Not tested | Not tested | Not tested | documented |

@@ -21,6 +21,15 @@ describe("Textarea", () => {
     expect(screen.getByPlaceholderText("Type here")).toBeDisabled();
   });
 
+  it("shows an error, and a focus ring that differs from it", () => {
+    render(<Textarea placeholder="Type here" aria-invalid />);
+    const textarea = screen.getByPlaceholderText("Type here");
+    expect(textarea).toHaveClass("aria-invalid:border-[var(--color-input-primary-error-border)]");
+    expect(textarea).toHaveClass(
+      "aria-invalid:focus-visible:outline-[color:var(--color-input-primary-focused-border)]"
+    );
+  });
+
   it("forwards onChange", async () => {
     const onChange = vi.fn();
     render(<Textarea placeholder="Type here" onChange={onChange} />);

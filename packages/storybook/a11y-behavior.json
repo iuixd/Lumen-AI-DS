@@ -246,7 +246,7 @@
       }
     },
     "textarea": {
-      "stories": 4,
+      "stories": 5,
       "checks": {
         "kbd-focus-return": {
           "result": "not-applicable",
