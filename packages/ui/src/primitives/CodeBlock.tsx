@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { codeToHtml, type BundledLanguage } from "shiki";
 import { cn } from "../lib/cn";
+import { useCopied } from "../lib/useCopied";
 import { scrollFocusClassName, useScrollFocus } from "../lib/useScrollFocus";
 import { Button } from "../components/button/Button";
 import { CheckIcon } from "../icons/generated/CheckIcon";
@@ -153,14 +154,11 @@ async function renderCode(code: string, language: string, highlightLines?: numbe
 }
 
 function CopyButton({ code }: { code: string }) {
-  const [copied, setCopied] = useState(false);
+  const [copied, showCopied] = useCopied();
 
   function handleCopy() {
     if (typeof window === "undefined" || !navigator?.clipboard) return;
-    navigator.clipboard.writeText(code).then(() => {
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    });
+    navigator.clipboard.writeText(code).then(showCopied);
   }
 
   return (
