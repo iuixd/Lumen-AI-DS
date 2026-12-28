@@ -13739,6 +13739,7 @@
           "--color-text-body",
           "--color-text-muted",
           "--font-interface",
+          "--input-field-border-width-md",
           "--input-focus-width-lg",
           "--input-focus-width-md",
           "--radius-button",
@@ -13782,7 +13783,6 @@
           "--text-standard-button-xl-weight"
         ],
         "aliases": [
-          "--destructive",
           "--foreground",
           "--input",
           "--muted-foreground",
@@ -13947,9 +13947,43 @@
         ]
       },
       "automatedAccessibility": {
-        "status": "incomplete",
+        "status": "pass",
         "axe": "pass",
-        "checks": [],
+        "checks": [
+          {
+            "id": "kbd-focus-return",
+            "result": "not-applicable",
+            "notes": "InputGroup has no overlay or removable content."
+          },
+          {
+            "id": "kbd-focus-visible",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-no-trap",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-operate",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-reach",
+            "result": "pass"
+          },
+          {
+            "id": "sr-name",
+            "result": "pass"
+          },
+          {
+            "id": "sr-role",
+            "result": "pass"
+          },
+          {
+            "id": "sr-state",
+            "result": "pass"
+          }
+        ],
         "notAutomated": [
           "sr-announcements",
           "sr-reading-order"

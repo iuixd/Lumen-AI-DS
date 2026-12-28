@@ -45,6 +45,11 @@ import { Textarea } from "./textarea"
  *   actually lost — consistent with this repo's established "accept a
  *   minor API/behavior gap rather than paper over it" precedent (see
  *   docs/shadcn-integration.md §7.8)
+ * - the group draws the hover, focus, and error states in `Input`'s colors and
+ *   widths (border plus ring: 2.5px on focus, 2px on error), and the control
+ *   inside draws none, which would be a square in the rounded group. With an
+ *   error, focus adds an outline, because the border keeps the error color.
+ *   No Figma source yet (2026-12-28).
  */
 
 function InputGroup({ className, ...props }: React.ComponentProps<"div">) {
@@ -62,11 +67,16 @@ function InputGroup({ className, ...props }: React.ComponentProps<"div">) {
         "has-[>[data-align=block-start]]:h-auto has-[>[data-align=block-start]]:flex-col has-[>[data-align=block-start]]:[&>input]:pb-3",
         "has-[>[data-align=block-end]]:h-auto has-[>[data-align=block-end]]:flex-col has-[>[data-align=block-end]]:[&>input]:pt-3",
 
+        "hover:border-[var(--color-input-primary-hover-border)]",
+
         // Focus state.
-        "has-[[data-slot=input-group-control]:focus-visible]:ring-ring has-[[data-slot=input-group-control]:focus-visible]:ring-1",
+        "has-[[data-slot=input-group-control]:not([aria-invalid=true]):focus-visible]:border-[var(--color-input-primary-focused-border)] has-[[data-slot=input-group-control]:not([aria-invalid=true]):focus-visible]:ring-[length:var(--input-field-border-width-md)] has-[[data-slot=input-group-control]:not([aria-invalid=true]):focus-visible]:ring-[color:var(--color-input-primary-focused-border)]",
 
         // Error state.
-        "has-[[data-slot][aria-invalid=true]]:ring-destructive has-[[data-slot][aria-invalid=true]]:ring-1 has-[[data-slot][aria-invalid=true]]:border-destructive",
+        "has-[[data-slot][aria-invalid=true]]:border-[var(--color-input-primary-error-border)] has-[[data-slot][aria-invalid=true]]:ring-1 has-[[data-slot][aria-invalid=true]]:ring-[color:var(--color-input-primary-error-border)]",
+
+        // Focus with an error. The outline goes around the error ring.
+        "has-[[data-slot=input-group-control][aria-invalid=true]:focus-visible]:outline-[length:var(--input-focus-width-md)] has-[[data-slot=input-group-control][aria-invalid=true]:focus-visible]:outline-[color:var(--color-input-primary-focused-border)]",
 
         className
       )}
@@ -166,7 +176,7 @@ function InputGroupInput({
       data-slot="input-group-control"
       size="sm"
       className={cn(
-        "h-auto flex-1 rounded-none border-0 bg-transparent shadow-none focus-visible:ring-0 aria-invalid:focus-visible:outline-transparent",
+        "h-auto flex-1 rounded-none border-0 bg-transparent shadow-none hover:border-0 focus-visible:border-0 focus-visible:ring-0 aria-invalid:border-0 aria-invalid:focus-visible:outline-transparent",
         className
       )}
       {...props}

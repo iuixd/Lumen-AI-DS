@@ -67,6 +67,19 @@ describe("InputGroup", () => {
     expect(screen.getByPlaceholderText("Email")).toHaveAttribute("aria-invalid", "true");
   });
 
+  it("draws hover, focus, and error on the group, not as a second border on the input", () => {
+    render(
+      <InputGroup>
+        <InputGroupInput placeholder="Email" aria-invalid="true" />
+      </InputGroup>
+    );
+    const widths = screen.getByPlaceholderText("Email").className.match(/\bborder-(\d|\[\d)\S*/g);
+    expect(new Set(widths)).toEqual(new Set(["border-0"]));
+    expect(screen.getByRole("group").className).toMatch(
+      /\[aria-invalid=true\]:focus-visible\]:outline-\[length:/
+    );
+  });
+
   it("renders InputGroupTextarea as a real textarea accepting multiline input", async () => {
     render(
       <InputGroup>

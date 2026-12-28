@@ -20,7 +20,7 @@ Lumen targets **WCAG 2.2 Level AA**. This report publishes the evidence behind e
 | Conformance verified | 0 of 80 |
 | Automated scan clean | 79 |
 | Automated scan with known violations | 0 |
-| Automated pass | 11 |
+| Automated pass | 12 |
 | No story scanned | 1 |
 | Components with manual runs recorded | 1 (1 runs) |
 
@@ -71,7 +71,7 @@ Lumen targets **WCAG 2.2 Level AA**. This report publishes the evidence behind e
 | Icon | Clean (2 stories) | Scan only | Not tested | Not tested | Not tested | documented |
 | IconButton | Clean (5 stories) | Scan only | Not tested | Not tested | Not tested | documented |
 | Input | Clean (6 stories) | Pass | Not tested | Not tested | Not tested | documented |
-| InputGroup | Clean (6 stories) | Scan only | Not tested | Not tested | Not tested | documented |
+| InputGroup | Clean (6 stories) | Pass | Not tested | Not tested | Not tested | documented |
 | InputOTP | Clean (3 stories) | Scan only | Not tested | Not tested | Not tested | documented |
 | Item | Clean (4 stories) | Scan only | Not tested | Not tested | Not tested | documented |
 | Kbd | Clean (3 stories) | Scan only | Not tested | Not tested | Not tested | documented |

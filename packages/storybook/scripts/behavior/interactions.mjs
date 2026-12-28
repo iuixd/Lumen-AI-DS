@@ -90,15 +90,15 @@ async function tabTo(page, index) {
 }
 
 async function operateButtons({ page }, { controls }, check) {
-  const names = enabled(controls).map(({ name }) => name);
   await page.evaluate(() => {
     window.clicked = [];
     document.addEventListener("click", (event) =>
       window.clicked.push(event.target.closest("button"))
     );
   });
-  for (const [index, name] of names.entries())
-    for (const key of ["Enter", "Space"]) {
+  // Only the buttons: a field next to one is tested by operateFields.
+  for (const [index, { role, name }] of enabled(controls).entries())
+    for (const key of role === "button" ? ["Enter", "Space"] : []) {
       await tabTo(page, index);
       await page.evaluate(() => {
         window.clicked = [];
@@ -281,11 +281,18 @@ async function operateRadios(session, { controls, group, stops }, check) {
   }
 }
 
+/** Buttons next to a field work, and so does the field. */
+async function operateInputGroup(session, expected, check) {
+  await operateButtons(session, expected, check);
+  await operateFields(session, expected, check);
+}
+
 /** Typing reaches the field, and its new value is exposed. */
 async function operateFields({ page, cdp }, { controls, multiline }, check) {
   for (const [index, { role, name }] of enabled(controls).entries()) {
     await tabTo(page, index);
     if (role === "button") {
+      if (await page.evaluate(() => document.activeElement.type !== "file")) continue;
       // A file input: the browser's own button must open the file picker.
       // Listen before the first key press: the browser needs a moment to start reporting.
       let opened = 0;
@@ -464,6 +471,7 @@ export const interactions = {
   dialog: operateDialog,
   radio: operateRadios,
   field: operateFields,
+  "input-group": operateInputGroup,
   accordion: operateAccordion,
   tooltip: operateTooltip,
   toast: operateToast
