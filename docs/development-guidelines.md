@@ -953,6 +953,19 @@ Before merge:
 
 # 25. Validation commands
 
+Before you push, run `pnpm verify`. It runs the main checks of a pull request on
+your computer and lists everything that failed: the token build, lockfile, lint,
+types, unit tests, conformance, packages, Storybook build, accessibility scan,
+keyboard check, and pictures. The first run needs
+`pnpm --filter @lumen/storybook exec playwright install chromium`.
+
+- It does not install Lumen in a new product app or generate a starter app. Only
+  GitHub does that.
+- GitHub runs most checks on Linux, so a rare difference can still appear there.
+- An intended visual change makes the picture check fail. Look at each change in
+  `packages/storybook/visual-results/report/index.html`, and list them in the
+  pull request.
+
 Use the scripts already defined in the repository.
 
 Typical commands may include:

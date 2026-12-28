@@ -5,6 +5,7 @@
  *   pnpm test:visual                      compare your work with origin/main
  *   pnpm test:visual --base <commit>      compare with another commit
  *   pnpm test:visual --filter button      only stories whose id contains "button"
+ *   pnpm test:visual --after <dir>        use this built Storybook as your files
  *   pnpm test:visual --before <dir> --after <dir>   compare two built Storybooks
  *
  * --out <dir> writes the results somewhere other than visual-results/.
@@ -24,7 +25,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { chromium } from "playwright";
-import { githubError } from "./github.mjs";
+import { githubError } from "../../../scripts/github.mjs";
 import { capture, createNetwork } from "./visual/capture.mjs";
 import { compare, problemText, summary, writeReport } from "./visual/report.mjs";
 import { BROWSER_ARGS, decide, RECHECK_LIMIT, RECHECKS } from "./visual/rules.mjs";
@@ -150,8 +151,8 @@ async function check(beforeStatic, afterStatic) {
 
 for (const dir of ["before", "after", "report", "recheck-1", "recheck-2"])
   rmSync(path.join(results, dir), { recursive: true, force: true });
-if (args.before || args.after) {
-  if (!args.before || !args.after) throw new Error("Use --before and --after together.");
+if (args.before) {
+  if (!args.after) throw new Error("--before needs --after.");
   await check(args.before, args.after);
 } else {
   const base = git("merge-base", args.base, "HEAD");
@@ -163,7 +164,9 @@ if (args.before || args.after) {
   } else {
     const start = Date.now();
     const worktree = mkdtempSync(path.join(tmpdir(), "lumen-vr-"));
-    console.log(`Building Storybook from ${base.slice(0, 7)} and from your files...`);
+    console.log(
+      `Building Storybook from ${base.slice(0, 7)}${args.after ? "" : " and from your files"}...`
+    );
     try {
       git("worktree", "add", "--detach", "--force", worktree, base);
       // allSettled: do not delete the worktree while a build still writes to it.
@@ -171,14 +174,14 @@ if (args.before || args.after) {
         pnpm(worktree, "install", "--frozen-lockfile").then(() =>
           pnpm(worktree, "build-storybook")
         ),
-        pnpm(repo, "build-storybook")
+        args.after ? undefined : pnpm(repo, "build-storybook")
       ]);
       const failure = builds.find(({ status }) => status === "rejected");
       if (failure) throw failure.reason;
-      console.log(`Built both in ${seconds(start)}.`);
+      console.log(`Built in ${seconds(start)}.`);
       await check(
         path.join(worktree, "packages/storybook/storybook-static"),
-        path.join(storybook, "storybook-static")
+        args.after ?? path.join(storybook, "storybook-static")
       );
     } finally {
       rmSync(worktree, { recursive: true, force: true, maxRetries: 5, retryDelay: 500 });

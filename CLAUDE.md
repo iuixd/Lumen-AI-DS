@@ -134,6 +134,12 @@ Minimum required behavior when synchronizing a Figma change:
    is the authoritative release process (gates, roles, channels); `docs/
 versioning-and-releases.md` has this repo's actual commands and mechanics.
 
+6. **Run `pnpm verify` before every push,** and push only when it passes. It runs
+   the main CI checks on this computer (`docs/development-guidelines.md` §25).
+   When the picture check fails because of an intended visual change, show the
+   changed stories to the user and let them decide. Never skip or weaken a check
+   to make it pass.
+
 ## Keeping Lumen AI-ready
 
 Lumen is an AI-ready design system: each release ships machine-readable
