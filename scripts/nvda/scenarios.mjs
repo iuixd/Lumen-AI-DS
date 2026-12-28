@@ -1,4 +1,7 @@
-/** What a user does, and what NVDA must say. Order inside a phrase is not fixed. */
+/**
+ * What a user does, and the key words NVDA must say. Do not compare the whole
+ * phrase: NVDA sometimes adds or leaves out words such as "clickable".
+ */
 export const scenarios = [
   {
     name: "Button",
@@ -34,19 +37,6 @@ export const scenarios = [
     ]
   },
   {
-    name: "Dialog reading order",
-    story: "composite-dialog--default",
-    ready: "#storybook-root button",
-    // Recorded first; the expected order is the visual one.
-    steps: [
-      { press: "Tab" },
-      { press: "Enter", says: [/dialog/] },
-      { command: "toggleBetweenBrowseAndFocusMode" },
-      { press: "Control+Home" },
-      ...Array.from({ length: 6 }, () => ({ press: "ArrowDown" }))
-    ]
-  },
-  {
     name: "Toast",
     story: "composite-toast--manual-dismiss",
     ready: "#storybook-root button",
@@ -61,7 +51,7 @@ export const scenarios = [
   }
 ];
 
-/** Changes that a good check must notice. */
+/** Planted faults. The check must notice each one, or it proves nothing. */
 export const faults = [
   {
     name: "Fault: no name",

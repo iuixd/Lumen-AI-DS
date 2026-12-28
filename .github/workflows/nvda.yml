@@ -1,7 +1,11 @@
-name: NVDA trial
+name: Weekly NVDA check
 
-# P1.09, Stage 3. Runs only on the trial branch, never on pull requests.
+# P1.09. Runs once a week on the published Storybook, never on pull requests,
+# so it cannot block a merge. See docs/accessibility.md.
 on:
+  schedule:
+    - cron: "23 4 * * 1"
+  workflow_dispatch:
   push:
     branches: [trial/nvda]
 
@@ -9,33 +13,28 @@ permissions:
   contents: read
 
 concurrency:
-  group: nvda-trial
+  group: nvda
   cancel-in-progress: true
 
 jobs:
   nvda:
-    name: NVDA ${{ matrix.machine }}
+    name: NVDA
+    if: github.repository == 'iuixd/Lumen-AI-DS'
     runs-on: windows-2025
     timeout-minutes: 20
-    strategy:
-      fail-fast: false
-      matrix:
-        machine: [1, 2, 3, 4, 5]
     defaults:
       run:
-        working-directory: trial/nvda
+        working-directory: scripts/nvda
     steps:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
+      # Guidepup needs a newer Node than the rest of this repository.
       - uses: actions/setup-node@v6
         with:
           node-version: 24
       - run: npm ci
       - run: npx --no-install guidepup setup --ci
       - run: npx --no-install guidepup install nvda
-      - name: Listen
-        run: node run.mjs --rounds 4
-      - name: Listen to planted faults
-        if: ${{ !cancelled() }}
-        run: node run.mjs --rounds 4 --faults
+      - name: Check what NVDA says
+        run: node run.mjs

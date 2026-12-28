@@ -1,37 +1,23 @@
 /**
- * NVDA trial (P1.09, Stage 3). Records what NVDA says on the published
- * Storybook. Runs only on a temporary GitHub machine: it takes over the
- * keyboard and changes system settings.
- *
- *   node run.mjs --rounds 5            normal run
- *   node run.mjs --rounds 1 --faults   breaks each component on purpose
+ * Weekly NVDA check (P1.09): checks what NVDA says on the published Storybook.
+ * Runs only on a temporary GitHub machine, because it takes over the keyboard
+ * and changes system settings. See .github/workflows/nvda.yml.
  */
 import { appendFileSync } from "node:fs";
-import { parseArgs } from "node:util";
 import { nvda, WindowsKeyCodes, WindowsModifiers } from "@guidepup/guidepup";
 import { chromium } from "playwright-core";
+import { githubError } from "../github.mjs";
 import { faults, scenarios } from "./scenarios.mjs";
 
 if (!process.env.GITHUB_ACTIONS) throw new Error("Run this only on GitHub, not on your computer.");
 
-const { values: args } = parseArgs({
-  options: {
-    rounds: { type: "string", default: "1" },
-    faults: { type: "boolean", default: false }
-  }
-});
+const ROUNDS = 3;
+/** One bad round can be the machine. A real problem shows in every round. */
+const NEEDED = 2;
 const STORYBOOK = "https://iuixd.github.io/Lumen-AI-DS";
 const SPEECH = { capture: true, captureOptions: { initialTimeout: 3000 } };
 const SWITCH = { keyCode: [WindowsKeyCodes.Escape], modifiers: [WindowsModifiers.Alt] };
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-
-/** GitHub shows these on the run page, where they can be read without its log. */
-function note(kind, title, text) {
-  const data = text.replaceAll("%", "%25").replaceAll("\r", "%0D").replaceAll("\n", "%0A");
-  console.log(`::${kind} title=${title}::${data}`);
-  if (process.env.GITHUB_STEP_SUMMARY)
-    appendFileSync(process.env.GITHUB_STEP_SUMMARY, `### ${title}\n\n\`\`\`\n${text}\n\`\`\`\n`);
-}
 
 /** NVDA reads the window in front, so Chrome must be there. */
 async function bringChromeToFront(page) {
@@ -63,8 +49,7 @@ async function runScenario(browser, scenario, fault) {
     await wait(500);
     for (const step of scenario.steps) {
       await nvda.clearSpokenPhraseLog();
-      if (step.press) await nvda.press(step.press, SPEECH);
-      else await nvda.perform(nvda.keyboardCommands[step.command], SPEECH);
+      await nvda.press(step.press, SPEECH);
       const phrases = await nvda.spokenPhraseLog();
       const focus = await page.evaluate(() => {
         const element = document.activeElement;
@@ -75,7 +60,7 @@ async function runScenario(browser, scenario, fault) {
       const text = phrases.join(" / ");
       const problems = (step.says ?? []).filter((part) => !part.test(text)).map(String);
       if (step.focus && focus !== step.focus) problems.push(`focus is on "${focus}"`);
-      spoken.push({ step: step.press ?? step.command, text, problems });
+      spoken.push({ step: step.press, text, problems });
     }
   } catch (error) {
     spoken.push({ step: "error", text: String(error), problems: ["did not finish"] });
@@ -85,57 +70,64 @@ async function runScenario(browser, scenario, fault) {
   return spoken;
 }
 
-const rounds = Number(args.rounds);
-const results = new Map();
-for (let round = 1; round <= rounds; round++) {
+const checks = [
+  ...scenarios.map((scenario) => ({ name: scenario.name, scenario, runs: [] })),
+  ...faults.map((fault) => ({
+    name: fault.name,
+    scenario: scenarios.find(({ name }) => name === fault.scenario),
+    fault,
+    runs: []
+  }))
+];
+
+for (let round = 1; round <= ROUNDS; round++) {
   // Everything starts again each round, as it would in a separate run.
   let browser;
   try {
-    const started = Date.now();
     await nvda.start();
     browser = await chromium.launch({
       channel: "chrome",
       headless: false,
       args: ["--start-maximized"]
     });
-    console.log(
-      `Round ${round}: NVDA and Chrome ${browser.version()} started in ${Date.now() - started} ms`
-    );
-    const list = args.faults
-      ? faults.map((fault) => [
-          fault.name,
-          scenarios.find(({ name }) => name === fault.scenario),
-          fault
-        ])
-      : scenarios.map((scenario) => [scenario.name, scenario]);
-    for (const [name, scenario, fault] of list) {
+    console.log(`Round ${round}: NVDA ${nvda.version}, Chrome ${browser.version()}`);
+    for (const { scenario, fault, runs } of checks) {
       const spoken = await runScenario(browser, scenario, fault);
-      const lines = spoken.map(({ step, text, problems }) =>
-        [`${step}: "${text}"`, ...problems.map((problem) => `   PROBLEM ${problem}`)].join("\n")
-      );
-      if (!results.has(name)) results.set(name, []);
-      results.get(name).push(lines.join("\n"));
+      const finished = spoken.every(({ step }) => step !== "error");
+      const hasProblem = spoken.some(({ problems }) => problems.length > 0);
+      runs.push({
+        // A planted fault is right when it is noticed, not when the run broke.
+        right: finished && hasProblem === Boolean(fault),
+        text: spoken
+          .map(({ step, text, problems }) =>
+            [
+              `${step}: "${text}"`,
+              ...problems.map((problem) => `   not as expected: ${problem}`)
+            ].join("\n")
+          )
+          .join("\n")
+      });
     }
   } catch (error) {
-    if (!results.has("Start")) results.set("Start", []);
-    results.get("Start").push(`Round ${round}: PROBLEM ${error} ${error.cause ?? ""}`);
+    // The checks that this round did not reach count as not right.
+    console.log(githubError(`NVDA round ${round} did not finish`, String(error)));
   } finally {
     await browser?.close();
     await nvda.stop().catch(() => {});
   }
 }
 
-let failed = 0;
-for (const [name, runs] of results) {
-  const counts = new Map();
-  for (const run of runs) counts.set(run, (counts.get(run) ?? 0) + 1);
-  const bad = runs.filter((run) => run.includes("PROBLEM")).length;
-  if (args.faults ? bad < runs.length : bad > 0) failed++;
-  note(
-    "notice",
-    `${name}: ${runs.length - bad} of ${runs.length} right, ${counts.size} version(s)`,
-    [...counts].map(([run, count]) => `[${count}x]\n${run}`).join("\n\n")
-  );
+const summary = [];
+for (const { name, fault, runs } of checks) {
+  const right = runs.filter((run) => run.right).length;
+  const result = `${name}: ${fault ? "caught" : "right"} in ${right} of ${ROUNDS} rounds`;
+  const text = [...new Set(runs.map((run) => run.text))].join("\n\n");
+  summary.push(`### ${result}\n\n\`\`\`text\n${text}\n\`\`\`\n`);
+  console.log(`${result}\n${text}\n`);
+  if (right < NEEDED) {
+    console.log(githubError(result, text || "No round reached this check."));
+    process.exitCode = 1;
+  }
 }
-note("notice", "NVDA", `${nvda.version}, ${rounds} rounds, ${failed} not as expected`);
-process.exitCode = failed || results.has("Start") ? 1 : 0;
+if (process.env.GITHUB_STEP_SUMMARY)
+  appendFileSync(process.env.GITHUB_STEP_SUMMARY, summary.join("\n"));

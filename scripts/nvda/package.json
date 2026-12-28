@@ -1,8 +1,10 @@
 {
-  "name": "lumen-nvda-trial",
+  "name": "lumen-nvda-check",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=24" },
+  "engines": {
+    "node": ">=24"
+  },
   "dependencies": {
     "@guidepup/guidepup": "0.41.1",
     "@guidepup/setup": "0.30.0",
