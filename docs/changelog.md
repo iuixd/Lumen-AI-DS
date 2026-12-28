@@ -329,6 +329,14 @@ Use the following headings for every release:
 
 ### Changed
 
+- Stopped timers that kept running after a component was removed.
+  - Source: direct user request on 2026-12-28, after the unit tests failed on PR #155. Not a Figma-sourced change.
+  - Previous: the "Copied" message in `AIResponseCard` and `CodeBlock`, and the exit animation in `ToastProvider`, used timers that outlived the component. In the unit tests, a timer could end after the test page had closed, which failed the whole run although every test passed.
+  - Current: the timers stop when the component is removed. Both copy buttons share one internal hook, `useCopied`. Nothing looks different.
+  - Affects: `packages/ui/src/{composite/{AIResponseCard,Toast},primitives/CodeBlock}.tsx`, `packages/ui/src/lib/useCopied.ts` (new, with a test), and `docs/changelog.md`.
+  - Migration: none.
+  - Changeset: `.changeset/stop-leftover-timers.md` (`@lumen/ui` patch).
+
 - Stopped the visual regression check from failing at random (P1.08).
   - Source: direct user request on 2026-12-28, after PR #154 failed without a visual change. Not a Figma-sourced change.
   - Previous: Chromium sometimes redrew only part of a picture, so identical stories could differ by 11 to 23 pixels, just over the limit of 10. The two repeat captures did not always filter this out.

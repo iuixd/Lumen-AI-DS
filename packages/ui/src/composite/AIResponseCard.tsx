@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState, type ReactNode } from "react";
+import { useCallback, useState, type ReactNode } from "react";
 import type { BundledLanguage } from "shiki";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "../components/collapsible/Collapsible";
 import { Skeleton } from "../components/skeleton/Skeleton";
@@ -12,6 +12,7 @@ import {
   KeyboardArrowRightOutlinedIcon
 } from "../icons/generated";
 import { cn } from "../lib/cn";
+import { useCopied } from "../lib/useCopied";
 
 /**
  * AIResponseCard — a structured AI-generated response: title, summary
@@ -211,8 +212,7 @@ export function AIResponseCard({
   const [firstSection, ...restSections] = sections;
   const remainingCount = restSections.length;
 
-  const [copied, setCopied] = useState(false);
-  const copyResetRef = useRef<ReturnType<typeof setTimeout>>();
+  const [copied, showCopied] = useCopied();
   const [isRegenerating, setIsRegenerating] = useState(false);
 
   const handleCopy = useCallback(async () => {
@@ -225,11 +225,9 @@ export function AIResponseCard({
         // the caller's onCopy still fires below so it can offer a fallback.
       }
     }
-    setCopied(true);
-    clearTimeout(copyResetRef.current);
-    copyResetRef.current = setTimeout(() => setCopied(false), 2000);
+    showCopied();
     onCopy?.(text);
-  }, [title, model, sections, onCopy]);
+  }, [title, model, sections, onCopy, showCopied]);
 
   const handleRegenerate = useCallback(async () => {
     if (isRegenerating) return;

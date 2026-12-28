@@ -486,9 +486,15 @@ export function ToastProvider({ children, position = "bottom-right" }: ToastProv
     restoreFocus(returnFocusRef.current);
     returnFocusRef.current = null;
   }, []);
+  const exitTimersRef = useRef(new Set<ReturnType<typeof setTimeout>>());
+  useEffect(() => {
+    const timers = exitTimersRef.current;
+    return () => timers.forEach(clearTimeout);
+  }, []);
   const dismiss = useCallback((id: string) => {
     setRemovingIds((prev) => new Set(prev).add(id));
-    setTimeout(() => {
+    const timer = setTimeout(() => {
+      exitTimersRef.current.delete(timer);
       setToasts((t) => t.filter((x) => x.id !== id));
       setRemovingIds((prev) => {
         const next = new Set(prev);
@@ -496,6 +502,7 @@ export function ToastProvider({ children, position = "bottom-right" }: ToastProv
         return next;
       });
     }, motion.duration.moderate.value);
+    exitTimersRef.current.add(timer);
   }, []);
   const push = useCallback((toast: Omit<ToastItem, "id">) => {
     const id = crypto.randomUUID();
