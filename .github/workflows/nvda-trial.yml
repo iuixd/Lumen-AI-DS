@@ -14,9 +14,13 @@ concurrency:
 
 jobs:
   nvda:
-    name: NVDA
+    name: NVDA ${{ matrix.machine }}
     runs-on: windows-2025
     timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        machine: [1, 2, 3, 4, 5]
     defaults:
       run:
         working-directory: trial/nvda
@@ -31,7 +35,7 @@ jobs:
       - run: npx --no-install guidepup setup --ci
       - run: npx --no-install guidepup install nvda
       - name: Listen
-        run: node run.mjs --rounds 2
+        run: node run.mjs --rounds 4
       - name: Listen to planted faults
         if: ${{ !cancelled() }}
-        run: node run.mjs --rounds 2 --faults
+        run: node run.mjs --rounds 4 --faults

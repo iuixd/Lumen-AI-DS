@@ -10,8 +10,8 @@ export const scenarios = [
     name: "Button disabled",
     story: "primitives-button--disabled",
     ready: "#storybook-root button",
-    // A disabled button cannot take focus, so read it in browse mode.
-    steps: [{ command: "moveToNextButton", says: [/\bbutton\b/i, /unavailable/] }]
+    // A disabled button cannot take focus, so read the page from the top.
+    steps: [{ press: "Control+Home", says: [/\bbutton\b/i, /unavailable/] }]
   },
   {
     name: "Checkbox",
@@ -31,6 +31,19 @@ export const scenarios = [
       { press: "Tab", says: [/Edit profile/, /button/] },
       { press: "Enter", says: [/Edit profile/, /dialog/, /Make changes to your profile/] },
       { press: "Escape", says: [/Edit profile/, /button/], focus: "Edit profile" }
+    ]
+  },
+  {
+    name: "Dialog reading order",
+    story: "composite-dialog--default",
+    ready: "#storybook-root button",
+    // Recorded first; the expected order is the visual one.
+    steps: [
+      { press: "Tab" },
+      { press: "Enter", says: [/dialog/] },
+      { command: "toggleBetweenBrowseAndFocusMode" },
+      { press: "Control+Home" },
+      ...Array.from({ length: 6 }, () => ({ press: "ArrowDown" }))
     ]
   },
   {
