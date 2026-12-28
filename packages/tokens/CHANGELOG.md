@@ -1,5 +1,11 @@
 # @lumen/tokens
 
+## 1.2.2
+
+### Patch Changes
+
+- a1a828c: `--color-background-toaster-systeminfo-bg` is darker in the dark theme (`deep-purple.400`, was `deep-purple.300`), so white text on the solid toast reaches 4.5:1 contrast.
+
 ## 1.2.1
 
 ### Patch Changes
