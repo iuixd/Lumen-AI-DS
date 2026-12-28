@@ -1,5 +1,11 @@
 # @lumen/ui
 
+## 1.2.11
+
+### Patch Changes
+
+- 5b8a219: `AIResponseCard`, `CodeBlock`, and `ToastProvider` now stop their timers when they are removed from the page.
+
 ## 1.2.10
 
 ### Patch Changes
