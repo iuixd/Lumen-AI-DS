@@ -105,6 +105,17 @@ ${list("New", added)}
   );
 }
 
+/** Plain text for the error on the pull request page. */
+export function problemText({ result, decision }) {
+  const items = [
+    ...result.failed.map((item) => `Did not render: ${label(item)}`),
+    ...result.changed.map((item) => `Changed: ${label(item)}, ${item.pixels} pixels`),
+    ...result.removed.map((item) => `Removed: ${label(item)}`)
+  ];
+  const more = items.length > 40 ? [`and ${items.length - 40} more`] : [];
+  return [decision.reason, ...items.slice(0, 40), ...more].join("\n");
+}
+
 /** Markdown for the terminal and for GitHub's job summary. */
 export function summary({ result, decision }) {
   const group = (heading, items) =>

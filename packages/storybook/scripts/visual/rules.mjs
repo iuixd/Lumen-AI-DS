@@ -4,13 +4,20 @@ export const THEMES = ["light", "dark"];
 export const DESKTOP = { name: "desktop", width: 1280, height: 800 };
 export const PHONE = { name: "phone", width: 390, height: 844 };
 
+/**
+ * Chromium can redraw only the changed part of an area, such as after a theme
+ * switch, and keep the rest. Smooth edges then differ between identical runs by
+ * more than the tolerances below. This makes it redraw everything.
+ */
+export const BROWSER_ARGS = ["--disable-partial-raster"];
+
 /** Colour channels may differ by this much (0-255). Identical runs differ by 1. */
 export const CHANNEL_TOLERANCE = 2;
 /** A picture may have this many differing pixels, such as one uneven curve edge. */
 export const PIXEL_TOLERANCE = 10;
 
 /**
- * Chromium sometimes smooths a curve or gradient differently in identical runs.
+ * A slow or busy machine can still give an uneven picture once in a while.
  * Stories that changed are captured again this many times, and only changes that
  * appear every time are reported. A long list of changes is not noise, so it is
  * reported without the extra captures.

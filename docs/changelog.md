@@ -329,6 +329,15 @@ Use the following headings for every release:
 
 ### Changed
 
+- Stopped the visual regression check from failing at random (P1.08).
+  - Source: direct user request on 2026-12-28, after PR #154 failed without a visual change. Not a Figma-sourced change.
+  - Previous: Chromium sometimes redrew only part of a picture, so identical stories could differ by 11 to 23 pixels, just over the limit of 10. The two repeat captures did not always filter this out.
+  - Current: the check turns off partial redraw (`--disable-partial-raster`). The limits are unchanged. When the check fails, the pull request page names each story that changed, was removed, or did not render.
+  - Affects: `packages/storybook/{scripts/visual.mjs,scripts/visual/{report,rules}.mjs,scripts/github.mjs (new),scripts/a11y-behavior.mjs,scripts/behavior/rules.mjs,src/{behavior,visual}-rules.test.mjs}` and `docs/{storybook-guidelines,changelog}.md`.
+  - Migration: none.
+  - Validation: three full comparisons without a visual change, two on Linux and one on Windows, found no differences, and no story needed a repeat capture. A 1 px change to the button corner radius was reported on both systems.
+  - Changeset: none; `@lumen/storybook` is private.
+
 - Replaced the README walkthrough animation with a new branded video.
   - Source: direct user request on 2026-12-28; the user supplied the video. Not a Figma-sourced change.
   - Previous: the README and the starter prompts page showed a GIF recorded from a real app.

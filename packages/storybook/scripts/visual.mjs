@@ -24,9 +24,10 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { chromium } from "playwright";
+import { githubError } from "./github.mjs";
 import { capture, createNetwork } from "./visual/capture.mjs";
-import { compare, summary, writeReport } from "./visual/report.mjs";
-import { decide, RECHECK_LIMIT, RECHECKS } from "./visual/rules.mjs";
+import { compare, problemText, summary, writeReport } from "./visual/report.mjs";
+import { BROWSER_ARGS, decide, RECHECK_LIMIT, RECHECKS } from "./visual/rules.mjs";
 
 const { values: args } = parseArgs({
   // pnpm passes a "--" separator on to the script.
@@ -81,7 +82,7 @@ const seconds = (start) => `${Math.round((Date.now() - start) / 1000)} s`;
 
 async function check(beforeStatic, afterStatic) {
   const start = Date.now();
-  const browser = await chromium.launch();
+  const browser = await chromium.launch({ args: BROWSER_ARGS });
   try {
     const shared = {
       browser,
@@ -139,6 +140,8 @@ async function check(beforeStatic, afterStatic) {
     const decision = decide(result, process.env.VISUAL_APPROVED === "true");
     writeReport({ out, result, decision });
     finish(summary({ result, decision }), decision.ok);
+    if (process.env.GITHUB_ACTIONS && !decision.ok)
+      console.log(githubError("Visual regression", problemText({ result, decision })));
     if (result.changed.length > 0) console.log(`\nReport: ${path.join(out, "index.html")}`);
   } finally {
     await browser.close();

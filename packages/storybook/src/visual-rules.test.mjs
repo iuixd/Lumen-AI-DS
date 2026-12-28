@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { problemText } from "../scripts/visual/report.mjs";
 import { decide, isChanged, planCaptures } from "../scripts/visual/rules.mjs";
 
 const entry = (id, title, type = "story") => ({ id, title, name: "Default", type });
@@ -30,6 +31,23 @@ test("needs approval for changed and removed stories", () => {
     assert.equal(decide({ ...none, [kind]: [{}] }, false).ok, false);
     assert.equal(decide({ ...none, [kind]: [{}] }, true).ok, true);
   }
+});
+
+test("the pull request error names each story", () => {
+  const item = { title: "Primitives/Button / Default", size: "desktop", theme: "dark", pixels: 23 };
+  assert.equal(
+    problemText({
+      result: { ...none, changed: [item], removed: [item] },
+      decision: { reason: "Visual changes need a review." }
+    }),
+    [
+      "Visual changes need a review.",
+      "Changed: Primitives/Button / Default (desktop, dark), 23 pixels",
+      "Removed: Primitives/Button / Default (desktop, dark)"
+    ].join("\n")
+  );
+  const many = { ...none, changed: Array(41).fill(item) };
+  assert.match(problemText({ result: many, decision: { reason: "" } }), /\nand 1 more$/);
 });
 
 test("approval does not cover a story that fails to render", () => {
