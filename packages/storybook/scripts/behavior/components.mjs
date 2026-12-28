@@ -1,6 +1,9 @@
 /**
  * Expected keyboard and accessibility tree behavior, story by story.
  *
+ * `kind` picks the interaction in interactions.mjs. `stops` lists the controls
+ * Tab reaches when that is not all of them.
+ *
  * `controls` lists every control in the order Tab reaches it, as the browser
  * exposes it to assistive technology. A control with `disabled: true` must be
  * exposed as disabled and skipped by Tab. Check ids match the manual protocol
@@ -9,6 +12,18 @@
  */
 const button = (name, state = {}) => ({ role: "button", name, ...state });
 const checkbox = (name, state = {}) => ({ role: "checkbox", name, checked: "false", ...state });
+
+const toggle = (name, state = {}) => ({ role: "switch", name, checked: "false", ...state });
+const radio = (name, state = {}) => ({ role: "radio", name, checked: "false", ...state });
+const field = (name, state = {}) => ({ role: "textbox", name, ...state });
+const section = (name, state = {}) => button(name, { expanded: false, ...state });
+const noOverlay = (name) => ({
+  "kbd-focus-return": `${name} has no overlay or removable content.`
+});
+const HOLIDAY = "Memorial Day - Office Closed";
+const DUE = "Submission Due Tomorrow - 1:00 PM (EST)";
+const WAGE = "Critical: Min Wage Violation";
+const PAYROLL = "Payroll Submitted Successfully";
 
 export const components = [
   {
@@ -41,7 +56,7 @@ export const components = [
   {
     id: "checkbox",
     prefix: "primitives-checkbox--",
-    kind: "checkbox",
+    kind: "toggle",
     notApplicable: { "kbd-focus-return": "Checkbox has no overlay or removable content." },
     stories: {
       default: { controls: [checkbox("Accept terms")] },
@@ -117,6 +132,142 @@ export const components = [
           controls: ["Close", "Cancel", "Delete"].map((name) => button(name)),
           closedBy: ["Close", "Cancel", "Delete"]
         }
+      }
+    }
+  },
+  {
+    id: "radio-group",
+    prefix: "composite-radiogroup--",
+    kind: "radio",
+    notApplicable: noOverlay("RadioGroup"),
+    stories: {
+      default: {
+        controls: [
+          radio("Default"),
+          radio("Comfortable", { checked: "true" }),
+          radio("Compact (disabled)", { disabled: true })
+        ],
+        stops: ["Comfortable"],
+        group: "Density"
+      }
+    }
+  },
+  {
+    id: "switch",
+    prefix: "primitives-switch--",
+    kind: "toggle",
+    notApplicable: noOverlay("Switch"),
+    stories: {
+      default: { controls: [toggle("Toggle setting")] },
+      "checked-by-default": { controls: [toggle("Toggle setting", { checked: "true" })] },
+      disabled: { controls: [toggle("Toggle setting", { disabled: true })] }
+    }
+  },
+  {
+    id: "input",
+    prefix: "primitives-input--",
+    kind: "field",
+    notApplicable: noOverlay("Input"),
+    stories: {
+      default: { controls: [field("Email")] },
+      sizes: { controls: ["Small", "Medium (default)", "Large"].map((name) => field(name)) },
+      "search-variant": { controls: ["Search…", "Search…", "Search…"].map((name) => field(name)) },
+      "error-state": { controls: [field("Email", { invalid: "true", value: "invalid@" })] },
+      disabled: { controls: [field("Email", { disabled: true })] },
+      // Chromium exposes a file input as its own button.
+      "file-type": { controls: [button("Choose File")] }
+    }
+  },
+  {
+    id: "textarea",
+    prefix: "primitives-textarea--",
+    kind: "field",
+    notApplicable: noOverlay("Textarea"),
+    stories: {
+      default: { controls: [field("Type your message here.")], multiline: true },
+      disabled: { controls: [field("Type your message here.", { disabled: true })] },
+      "with-value": {
+        controls: [
+          field("Type your message here.", {
+            value: "This is some pre-filled content in the textarea."
+          })
+        ],
+        multiline: true
+      },
+      "small-viewport": { controls: [field("Type your message here.")], multiline: true }
+    }
+  },
+  {
+    id: "accordion",
+    prefix: "composite-accordion--",
+    kind: "accordion",
+    stories: {
+      default: {
+        controls: ["What is Lumen?", "Is it accessible?", "Does it support dark mode?"].map(
+          (name) => section(name)
+        )
+      },
+      "multiple-open": {
+        controls: [
+          section("First section", { expanded: true }),
+          section("Second section", { expanded: true }),
+          section("Third section")
+        ]
+      },
+      "disabled-item": {
+        controls: [
+          section("Available section"),
+          section("Unavailable section (disabled)", { disabled: true })
+        ]
+      },
+      "long-content": { controls: [section("Terms and conditions", { expanded: true })] },
+      "small-viewport": {
+        controls: ["A somewhat long question that wraps", "Second question"].map((name) =>
+          section(name)
+        )
+      }
+    }
+  },
+  {
+    id: "tooltip",
+    prefix: "primitives-tooltip--",
+    kind: "tooltip",
+    stories: {
+      default: { controls: [button("Hover me")], tooltip: "Add to library" },
+      "open-by-default": {
+        controls: [button("Hover me")],
+        tooltip: "Shown open by default for visual review."
+      }
+    }
+  },
+  {
+    // `toasts` lists the titles that each control shows.
+    id: "toast",
+    prefix: "composite-toast--",
+    kind: "toast",
+    stories: {
+      playground: {
+        controls: ["info", "warning", "error", "success", "neutral"].map((tone) =>
+          button(`Trigger ${tone}`)
+        ),
+        toasts: [[HOLIDAY], [DUE], [WAGE], [PAYROLL], [PAYROLL]]
+      },
+      "all-tones": {
+        controls: [button("Show all five tones")],
+        toasts: [[HOLIDAY, DUE, WAGE, PAYROLL, PAYROLL]]
+      },
+      "pause-on-hover": {
+        controls: [button("Trigger a pausable toast")],
+        toasts: [["Hover or focus me"]],
+        realTime: true
+      },
+      solid: {
+        controls: [button("Trigger a solid celebration toast")],
+        toasts: [["Files uploaded!"]]
+      },
+      "manual-dismiss": {
+        controls: [button("Trigger a dismissible toast")],
+        toasts: [["Dismiss me early"]]
       }
     }
   }

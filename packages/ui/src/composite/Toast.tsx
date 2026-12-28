@@ -236,6 +236,9 @@ function ToastCard({
   const accent = accentVar[tone];
   const icon = toast.icon !== undefined ? toast.icon : defaultIcon[tone];
   const isSolid = variant === "solid";
+  // A closing toast fades out before it is removed. Tab must skip it meanwhile,
+  // or focus would be lost with it.
+  const dismissTabIndex = isRemoving ? -1 : undefined;
 
   const remainingRef = useRef(durationMs);
   const startedAtRef = useRef(0);
@@ -376,6 +379,7 @@ function ToastCard({
             <button
               type="button"
               aria-label={DISMISS_LABEL}
+              tabIndex={dismissTabIndex}
               onClick={() => onDismiss(toast.id)}
               className="flex size-[var(--toast-close-size)] shrink-0 items-center justify-center text-[var(--color-neutral-white-a72)] hover:text-[var(--color-neutral-white)]"
             >
@@ -419,6 +423,7 @@ function ToastCard({
           <button
             type="button"
             aria-label={DISMISS_LABEL}
+            tabIndex={dismissTabIndex}
             onClick={() => onDismiss(toast.id)}
             className="absolute right-[var(--spacing-8)] top-[var(--spacing-8)] flex size-[var(--toast-close-size)] items-center justify-center text-[var(--color-toast-icon-default)] hover:text-[var(--color-toast-title-text)]"
           >

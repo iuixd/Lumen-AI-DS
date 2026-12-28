@@ -14,7 +14,7 @@ const meta = {
       }
     }
   },
-  args: { defaultValue: "comfortable" }
+  args: { defaultValue: "comfortable", "aria-label": "Density" }
 } satisfies Meta<typeof RadioGroup>;
 
 export default meta;

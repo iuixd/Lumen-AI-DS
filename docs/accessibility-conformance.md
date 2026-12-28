@@ -20,7 +20,7 @@ Lumen targets **WCAG 2.2 Level AA**. This report publishes the evidence behind e
 | Conformance verified | 0 of 80 |
 | Automated scan clean | 79 |
 | Automated scan with known violations | 0 |
-| Automated pass | 4 |
+| Automated pass | 11 |
 | No story scanned | 1 |
 | Components with manual runs recorded | 1 (1 runs) |
 
@@ -28,7 +28,7 @@ Lumen targets **WCAG 2.2 Level AA**. This report publishes the evidence behind e
 
 | Component | Automated scan | Automated pass | Keyboard | NVDA | VoiceOver | Conformance |
 | --- | --- | --- | --- | --- | --- | --- |
-| Accordion | Clean (5 stories) | Scan only | Not tested | Not tested | Not tested | documented |
+| Accordion | Clean (5 stories) | Pass | Not tested | Not tested | Not tested | documented |
 | AI capabilities | No story scanned | Not tested | Not tested | Not tested | Not tested | pending |
 | AIButton | Clean (3 stories) | Scan only | Not tested | Not tested | Not tested | documented |
 | AIPanel | Clean (5 stories) | Scan only | Not tested | Not tested | Not tested | documented |
@@ -70,7 +70,7 @@ Lumen targets **WCAG 2.2 Level AA**. This report publishes the evidence behind e
 | HoverCard | Clean (3 stories) | Scan only | Not tested | Not tested | Not tested | documented |
 | Icon | Clean (2 stories) | Scan only | Not tested | Not tested | Not tested | documented |
 | IconButton | Clean (5 stories) | Scan only | Not tested | Not tested | Not tested | documented |
-| Input | Clean (6 stories) | Scan only | Not tested | Not tested | Not tested | documented |
+| Input | Clean (6 stories) | Pass | Not tested | Not tested | Not tested | documented |
 | InputGroup | Clean (6 stories) | Scan only | Not tested | Not tested | Not tested | documented |
 | InputOTP | Clean (3 stories) | Scan only | Not tested | Not tested | Not tested | documented |
 | Item | Clean (4 stories) | Scan only | Not tested | Not tested | Not tested | documented |
@@ -86,7 +86,7 @@ Lumen targets **WCAG 2.2 Level AA**. This report publishes the evidence behind e
 | Popover | Clean (4 stories) | Scan only | Not tested | Not tested | Not tested | documented |
 | Progress | Clean (4 stories) | Scan only | Not tested | Not tested | Not tested | documented |
 | Radio | Clean (3 stories) | Scan only | Not tested | Not tested | Not tested | documented |
-| RadioGroup | Clean (1 stories) | Scan only | Not tested | Not tested | Not tested | documented |
+| RadioGroup | Clean (1 stories) | Pass | Not tested | Not tested | Not tested | documented |
 | Resizable | Clean (4 stories) | Scan only | Not tested | Not tested | Not tested | documented |
 | ScrollArea | Clean (3 stories) | Scan only | Not tested | Not tested | Not tested | documented |
 | SegmentedControl | Clean (5 stories) | Scan only | Not tested | Not tested | Not tested | documented |
@@ -98,16 +98,16 @@ Lumen targets **WCAG 2.2 Level AA**. This report publishes the evidence behind e
 | Slider | Clean (4 stories) | Scan only | Not tested | Not tested | Not tested | documented |
 | SplitButton | Clean (8 stories) | Scan only | Not tested | Not tested | Not tested | documented |
 | Stack | Clean (2 stories) | Scan only | Not tested | Not tested | Not tested | documented |
-| Switch | Clean (3 stories) | Scan only | Not tested | Not tested | Not tested | documented |
+| Switch | Clean (3 stories) | Pass | Not tested | Not tested | Not tested | documented |
 | Table | Clean (3 stories) | Scan only | Not tested | Not tested | Not tested | documented |
 | Tabs | Clean (1 stories) | Scan only | Not tested | Not tested | Not tested | documented |
-| Textarea | Clean (4 stories) | Scan only | Not tested | Not tested | Not tested | documented |
+| Textarea | Clean (4 stories) | Pass | Not tested | Not tested | Not tested | documented |
 | TextLink | Clean (3 stories) | Scan only | Not tested | Not tested | Not tested | documented |
 | ThemeToggle | Clean (3 stories) | Scan only | Not tested | Not tested | Not tested | documented |
-| Toast | Clean (5 stories) | Scan only | Not tested | Not tested | Not tested | documented |
+| Toast | Clean (5 stories) | Pass | Not tested | Not tested | Not tested | documented |
 | Toggle | Clean (5 stories) | Scan only | Not tested | Not tested | Not tested | documented |
 | ToggleGroup | Clean (4 stories) | Scan only | Not tested | Not tested | Not tested | documented |
-| Tooltip | Clean (2 stories) | Scan only | Not tested | Not tested | Not tested | documented |
+| Tooltip | Clean (2 stories) | Pass | Not tested | Not tested | Not tested | documented |
 
 ## Known violations outside the component registry
 

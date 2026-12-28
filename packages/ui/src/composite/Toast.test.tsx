@@ -267,6 +267,21 @@ describe("Toast", () => {
       expect(screen.getByRole("button", { name: "Last" })).toHaveFocus();
     });
 
+    it("skips a toast that is closing, so focus is not lost when it is removed", async () => {
+      const user = userEvent.setup();
+      render(<Page />, { wrapper });
+      await user.click(screen.getByRole("button", { name: "Save" }));
+      const dismiss = screen.getByRole("button", { name: "Dismiss notification" });
+      await user.tab();
+      await user.tab();
+      expect(dismiss).toHaveFocus();
+      await user.keyboard("{Enter}");
+      // Still fading out: Tab from the last control must not go back into it.
+      expect(dismiss).toBeInTheDocument();
+      await user.tab();
+      expect(dismiss).not.toHaveFocus();
+    });
+
     it("still returns focus after the user moves between toasts", async () => {
       const user = userEvent.setup();
       render(<Page />, { wrapper });

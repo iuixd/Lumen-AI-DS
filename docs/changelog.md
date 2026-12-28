@@ -38,6 +38,14 @@ Use the following headings for every release:
 
 ### Added
 
+- Extended the keyboard and accessibility tree check to seven more components (P1.09).
+  - Source: direct user request on 2026-12-28. Not a Figma-sourced change.
+  - Previous: `pnpm test:a11y:behavior` covered Button, Checkbox, Dialog, and Sheet.
+  - Current: it also covers Accordion, Input, RadioGroup, Switch, Textarea, Toast, and Tooltip: 43 stories in both themes. All 11 components pass, so the dashboard shows 11 of 80 with an automated pass. Selected text no longer counts as a focus indicator, which had hidden a missing one on Input. The RadioGroup story now names its group.
+  - Affects: `packages/storybook/{a11y-behavior.json,scripts/a11y-behavior.mjs,scripts/behavior/{components,interactions (new),page,rules}.mjs,src/conformance-dashboard.test.mjs}`, `packages/ui/src/components/radio-group/RadioGroup.stories.tsx`, `packages/ui/component-registry.json`, and `docs/{accessibility,accessibility-conformance,quality-checklist,storybook-guidelines,remediation-tracker,changelog}.md`.
+  - Migration: none.
+  - Changeset: none for the check; the fixes it led to have their own.
+
 - Added automated accessibility results to the Storybook Conformance Dashboard.
   - Source: direct user request on 2026-12-28, after the results were missing from the dashboard. Not a Figma-sourced change.
   - Previous: the dashboard did not show `automatedAccessibility`. Its "Accessibility evidence" card and "Accessibility" column show whether requirements are written, but read like test results.
@@ -576,6 +584,14 @@ Use the following headings for every release:
   - Changeset: none for the removed packages (Changesets cannot express package removal); the pending Button changeset now bumps `@lumen/ui` only.
 
 ### Fixed
+
+- Fixed focus and contrast problems in Input and Toast.
+  - Source: found by the P1.09 keyboard check; user approved on 2026-12-28. Not Figma-sourced: code is ahead of Figma (`docs/figma-sync.md` §18).
+  - Previous: an Input with an error looked the same with and without focus. A large Input only changed its border color, by 2.4:1 in the dark theme. The solid toast's title had 3.1:1 contrast in the dark theme. A closing toast could still take focus, which was lost when the toast was removed.
+  - Current: both Inputs get a ring in the focus color. The solid toast uses `deep-purple.400` in the dark theme, for 5.0:1 text and 3.4:1 close icon contrast. Tab skips a closing toast.
+  - Affects: `packages/ui/src/components/internal/{input,input-group}.tsx`, `packages/ui/src/composite/Toast.tsx`, their tests, `packages/tokens/src/semantic/color.json`, `packages/tokens/dist/**`, and `docs/{figma-sync,changelog}.md`.
+  - Migration: none.
+  - Changeset: `.changeset/input-toast-focus.md` (`@lumen/ui` patch) and `.changeset/toast-systeminfo-contrast.md` (`@lumen/tokens` patch).
 
 - Made the focus ring of Sheet's Close button stronger, and added Sheet to the keyboard check.
   - Source: direct user request on 2026-12-28, after the same change to Dialog. Not a Figma-sourced change.

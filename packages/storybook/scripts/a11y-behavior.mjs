@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Keyboard and accessibility tree check (P1.09 pilot: Button, Checkbox, Dialog, Sheet).
+ * Keyboard and accessibility tree check (P1.09).
  *
  *   pnpm test:a11y:behavior                      test storybook-static/
  *   pnpm test:a11y:behavior --filter dialog      only stories whose id contains "dialog"
@@ -25,20 +25,11 @@ import { availableParallelism } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
-import { getViolations, injectAxe } from "axe-playwright";
 import { chromium } from "playwright";
 import { automatedChecks } from "../../../scripts/registry/accessibility.mjs";
 import { components } from "./behavior/components.mjs";
-import {
-  focusChange,
-  focused,
-  openStory,
-  picture,
-  press,
-  SCALE,
-  settle,
-  tree
-} from "./behavior/page.mjs";
+import { checkTabOrder, checkTree, interactions } from "./behavior/interactions.mjs";
+import { openStory, SCALE, slowTimers, tree } from "./behavior/page.mjs";
 import { coverageProblems, isFocusVisible, missingChecks, summarize } from "./behavior/rules.mjs";
 import { serve } from "./visual/capture.mjs";
 
@@ -57,222 +48,6 @@ const staticDir = path.resolve(args.static ?? path.join(root, "storybook-static"
 const out = path.resolve(args.out ?? path.join(root, "a11y-behavior-results.json"));
 const recordPath = path.join(root, "a11y-behavior.json");
 const THEMES = ["light", "dark"];
-const WCAG_TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
-
-const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
-const list = (names) => names.map((name) => (name === "" ? "unnamed" : (name ?? "nothing"))).join(" > ");
-
-/** Compares roles, names, and states with the accessibility tree. */
-function checkTree(nodes, controls, check) {
-  const roles = new Set(controls.map(({ role }) => role));
-  const actual = nodes.filter(({ role }) => roles.has(role));
-  check(
-    "sr-role",
-    actual.length === controls.length,
-    `expected ${controls.length} controls, found ${actual.length}`
-  );
-  for (const [index, { role, name, ...state }] of controls.entries()) {
-    const node = actual[index];
-    if (!node) continue;
-    check("sr-role", node.role === role, `"${name}" has role ${node.role}, expected ${role}`);
-    check("sr-name", node.name === name, `expected name "${name}", found "${node.name}"`);
-    for (const [key, value] of Object.entries({ disabled: false, ...state }))
-      check("sr-state", node[key] === value, `"${name}" ${key} is ${node[key]}, expected ${value}`);
-  }
-}
-
-/** Compares each stop's picture with one where none of the stops has focus. */
-async function checkFocusVisible(helper, stops, unfocused, check) {
-  for (const { name, box, png } of stops) {
-    if (!box) continue;
-    const change = await focusChange(helper, unfocused.png, png, box);
-    check(
-      "kbd-focus-visible",
-      isFocusVisible({ ...change, ...box }),
-      `"${name}" focus indicator is too weak: ${Math.round(change.pixels)} pixels reach 3:1, strongest ${change.contrast}:1`
-    );
-  }
-}
-
-/** Tabs through the story in both directions, from one edge to the other. */
-async function checkTabOrder({ page, cdp, helper }, names, check) {
-  await page.locator("#before-story").focus();
-  await settle(page);
-  const unfocused = await picture(page);
-  const stops = [];
-  // One press more than expected, so an extra stop or a trap is seen.
-  for (let count = 0; count <= names.length; count++) {
-    await press(page, "Tab");
-    const name = await focused(page, cdp);
-    if (name === "after-story") break;
-    stops.push({ name, ...(await picture(page)) });
-  }
-  const forward = stops.map(({ name }) => name);
-  check("kbd-reach", same(forward, names), `Tab order: ${list(forward)}; expected ${list(names)}`);
-  check(
-    "kbd-no-trap",
-    (await focused(page, cdp)) === "after-story",
-    "Tab does not leave the story after the last control"
-  );
-  await checkFocusVisible(helper, stops, unfocused, check);
-
-  await page.locator("#after-story").focus();
-  const backward = [];
-  for (let count = 0; count <= names.length; count++) {
-    await press(page, "Shift+Tab");
-    const name = await focused(page, cdp);
-    if (name === "before-story") break;
-    backward.unshift(name);
-  }
-  check(
-    "kbd-reach",
-    same(backward, names),
-    `Shift+Tab order, reversed: ${list(backward)}; expected ${list(names)}`
-  );
-  check(
-    "kbd-no-trap",
-    (await focused(page, cdp)) === "before-story",
-    "Shift+Tab does not leave the story before the first control"
-  );
-}
-
-/** Moves focus from the start of the story to its nth control, with Tab only. */
-async function tabTo(page, index) {
-  await page.locator("#before-story").focus();
-  for (let count = 0; count <= index; count++) await press(page, "Tab");
-}
-
-async function operateButtons({ page }, names, check) {
-  await page.evaluate(() => {
-    window.clicked = [];
-    document.addEventListener("click", (event) =>
-      window.clicked.push(event.target.closest("button"))
-    );
-  });
-  for (const [index, name] of names.entries())
-    for (const key of ["Enter", "Space"]) {
-      await tabTo(page, index);
-      await page.evaluate(() => {
-        window.clicked = [];
-        window.expected = document.activeElement;
-      });
-      await press(page, key);
-      const clicks = await page.evaluate(
-        () => window.clicked.length === 1 && window.clicked[0] === window.expected
-      );
-      check("kbd-operate", clicks, `${key} does not activate "${name}" exactly once`);
-    }
-}
-
-async function operateCheckboxes({ page, cdp }, controls, check) {
-  for (const [index, { name, checked }] of controls.entries()) {
-    await tabTo(page, index);
-    const opposite = checked === "true" ? "false" : "true";
-    for (const expected of [opposite, checked]) {
-      await press(page, "Space");
-      const node = (await tree(cdp)).find((item) => item.role === "checkbox" && item.name === name);
-      check(
-        "kbd-operate",
-        node?.checked === expected,
-        `Space leaves "${name}" ${node?.checked}, expected ${expected}`
-      );
-      check(
-        "sr-state",
-        node?.checked === expected,
-        `"${name}" is exposed as ${node?.checked} after Space, expected ${expected}`
-      );
-    }
-  }
-}
-
-async function operateDialog({ page, cdp, helper }, { controls, dialog }, check) {
-  const opener = controls[0].name;
-  const names = dialog.controls.map(({ name }) => name);
-  const isOpen = async () => (await tree(cdp)).some(({ role }) => role === "dialog");
-  const open = async (key) => {
-    await tabTo(page, 0);
-    await press(page, key);
-    const opened = await isOpen();
-    check("kbd-operate", opened, `${key} on "${opener}" does not open the dialog`);
-    return opened;
-  };
-  const closed = async (how) => {
-    // Focus returns just after the dialog is removed.
-    await page.waitForTimeout(50);
-    const stillOpen = await isOpen();
-    check("kbd-operate", !stillOpen, `${how} does not close the dialog`);
-    if (stillOpen) return false;
-    const target = await focused(page, cdp);
-    check(
-      "kbd-focus-return",
-      target === opener,
-      `after ${how}, focus is on ${target ?? "nothing"}, expected "${opener}"`
-    );
-    checkTree(await tree(cdp), controls, check);
-    return true;
-  };
-
-  if (!(await open("Enter"))) return;
-  const nodes = await tree(cdp);
-  const node = nodes.find(({ role }) => role === "dialog");
-  check("sr-name", node.name === dialog.name, `dialog name is "${node.name}"`);
-  check(
-    "sr-name",
-    node.description === (dialog.description ?? ""),
-    `dialog description is "${node.description}"`
-  );
-  // Everything behind an open dialog must be hidden, so only its controls remain.
-  checkTree(nodes, dialog.controls, check);
-
-  const first = await focused(page, cdp);
-  check("kbd-reach", first === names[0], `focus starts on ${first}, expected "${names[0]}"`);
-  const stops = [{ name: first, ...(await picture(page)) }];
-  for (let count = 0; count < names.length; count++) {
-    await press(page, "Tab");
-    stops.push({ name: await focused(page, cdp), ...(await picture(page)) });
-  }
-  const forward = stops.map(({ name }) => name);
-  const loop = [...names, names[0]];
-  check("kbd-reach", same(forward, loop), `Tab in dialog: ${list(forward)}; expected ${list(loop)}`);
-  const held = await page.evaluateHandle(() => document.activeElement);
-  await held.evaluate((element) => element.blur());
-  await settle(page);
-  const unfocused = await picture(page);
-  await held.evaluate((element) => element.focus());
-  await checkFocusVisible(helper, stops.slice(0, -1), unfocused, check);
-  const backward = [];
-  for (let count = 0; count < names.length; count++) {
-    await press(page, "Shift+Tab");
-    backward.unshift(await focused(page, cdp));
-  }
-  check(
-    "kbd-reach",
-    same(backward, names),
-    `Shift+Tab in dialog, reversed: ${list(backward)}; expected ${list(names)}`
-  );
-
-  await injectAxe(page);
-  const violations = await getViolations(page, undefined, {
-    runOnly: { type: "tag", values: WCAG_TAGS }
-  });
-  check(
-    "axe-open",
-    violations.length === 0,
-    `axe on the open dialog: ${violations.map(({ id, nodes: found }) => `${id} (${found.map(({ target }) => target.join(" ")).join(", ")})`).join("; ")}`
-  );
-
-  await press(page, "Escape");
-  const escaped = await closed("Escape");
-  check("kbd-no-trap", escaped, "Escape does not release focus from the dialog");
-  if (!escaped) return;
-  for (const name of dialog.closedBy)
-    for (const key of ["Enter", "Space"]) {
-      if (!(await open(key))) return;
-      for (let count = 0; count < names.indexOf(name); count++) await press(page, "Tab");
-      await press(page, key);
-      if (!(await closed(`${key} on "${name}"`))) return;
-    }
-}
 
 async function testStory({ browser, base, helper }, component, story, expected, theme) {
   const checks = new Map();
@@ -283,16 +58,14 @@ async function testStory({ browser, base, helper }, component, story, expected, 
   };
   const context = await browser.newContext({ reducedMotion: "reduce", deviceScaleFactor: SCALE });
   try {
+    if (component.kind === "toast" && !expected.realTime) await slowTimers(context);
     const opened = await openStory(context, base, `${component.prefix}${story}`, theme);
     const session = { ...opened, helper };
     const enabled = expected.controls.filter(({ disabled }) => !disabled);
     const names = enabled.map(({ name }) => name);
     checkTree(await tree(session.cdp), expected.controls, check);
-    await checkTabOrder(session, names, check);
-    if (component.kind === "button") await operateButtons(session, names, check);
-    if (component.kind === "checkbox" && !expected.fixed)
-      await operateCheckboxes(session, enabled, check);
-    if (component.kind === "dialog") await operateDialog(session, expected, check);
+    await checkTabOrder(session, expected.stops ?? names, check);
+    await interactions[component.kind](session, expected, check);
   } catch (error) {
     check("run", false, String(error));
   } finally {
@@ -327,6 +100,8 @@ const queue = components
     )
   )
   .filter(([component, story]) => !args.filter || `${component.prefix}${story}`.includes(args.filter));
+// The one story that waits for a real timeout goes first, so it does not run alone at the end.
+queue.sort((a, b) => Number(Boolean(b[2].realTime)) - Number(Boolean(a[2].realTime)));
 const total = queue.length;
 if (total === 0) {
   console.error(`No tested story matches "${args.filter}".`);
