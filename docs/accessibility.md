@@ -1023,14 +1023,15 @@ Rules for the baseline:
 ### Keyboard and accessibility tree check in CI
 
 `pnpm test:a11y:behavior` (after `pnpm build-storybook`) tests Button,
-Checkbox, and Dialog in Chromium with real key presses, in both themes. It is
-a pilot (P1.09). It checks:
+Checkbox, Dialog, and Sheet in Chromium with real key presses, in both themes.
+It is a pilot (P1.09). It checks:
 
 - Tab and Shift+Tab order, activation keys, focus traps, and focus return;
 - that the focus indicator has at least 3:1 contrast with what was there
   before and goes around most of the control;
 - the role, name, and state that the browser exposes;
-- axe rules on the open Dialog, which the story scan sees only while closed.
+- axe rules on the open Dialog and Sheet, which the story scan sees only while
+  closed.
 
 The expected behavior of every story is in
 `packages/storybook/scripts/behavior/components.mjs`. Update it when a story of
