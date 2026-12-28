@@ -192,7 +192,8 @@ To run it faster while you work, add `--filter button` to compare only stories
 whose id contains "button".
 
 On a pull request, the `Visual regression` workflow runs the same check and
-uploads the report as the `visual-report` artifact. To accept the changes:
+uploads the report as the `visual-report` artifact. When it fails, the pull
+request page names each story that changed. To accept the changes:
 
 1. Download the report and look at every change.
 2. Add the `visual-change-approved` label. The check runs again and passes.

@@ -30,7 +30,8 @@ import { automatedChecks } from "../../../scripts/registry/accessibility.mjs";
 import { components } from "./behavior/components.mjs";
 import { checkTabOrder, checkTree, interactions } from "./behavior/interactions.mjs";
 import { openStory, SCALE, slowTimers, tree } from "./behavior/page.mjs";
-import { coverageProblems, githubError, missingChecks, summarize } from "./behavior/rules.mjs";
+import { coverageProblems, missingChecks, summarize } from "./behavior/rules.mjs";
+import { githubError } from "./github.mjs";
 import { serve } from "./visual/capture.mjs";
 
 const { values: args } = parseArgs({
@@ -176,10 +177,10 @@ if (!args.filter) {
   }
 }
 for (const problem of recordProblems) report("RECORD", problem);
-// GitHub's logs need a sign-in; errors on the pull request page do not. It shows
-// 10 per step, so repeated problems are sent once.
+// GitHub shows 10 errors per step, so repeated problems are sent once.
 if (process.env.GITHUB_ACTIONS)
-  for (const problem of new Set(errors)) console.log(githubError(problem));
+  for (const problem of new Set(errors))
+    console.log(githubError("Keyboard and accessibility tree check", problem));
 const ok = failed === 0 && coverage.length === 0 && recordProblems.length === 0;
 console.log(
   `\nBehavior check ${ok ? "passed" : "failed"}: ${total - failed} of ${total} story and theme combinations pass (${Math.round((Date.now() - start) / 1000)} s).`

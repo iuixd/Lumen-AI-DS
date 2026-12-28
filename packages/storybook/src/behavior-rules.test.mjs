@@ -2,11 +2,11 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
   coverageProblems,
-  githubError,
   isFocusVisible,
   missingChecks,
   summarize
 } from "../scripts/behavior/rules.mjs";
+import { githubError } from "../scripts/github.mjs";
 
 const components = [{ id: "button", prefix: "button--", stories: { default: {}, disabled: {} } }];
 const index = (...ids) => ({
@@ -34,7 +34,7 @@ test("every story of a tested component needs expected behavior", () => {
 
 test("a problem with several lines stays one GitHub error", () => {
   assert.equal(
-    githubError("100%\nof it"),
+    githubError("Keyboard and accessibility tree check", "100%\nof it"),
     "::error title=Keyboard and accessibility tree check::100%25%0Aof it"
   );
 });
