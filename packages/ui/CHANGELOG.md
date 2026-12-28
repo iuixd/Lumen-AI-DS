@@ -1,5 +1,11 @@
 # @lumen/ui
 
+## 1.2.6
+
+### Patch Changes
+
+- b710378: Sheet's Close button is now fully opaque while it has keyboard focus, which makes its focus ring stronger and matches Dialog.
+
 ## 1.2.5
 
 ### Patch Changes
