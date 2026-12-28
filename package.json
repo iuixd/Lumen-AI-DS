@@ -30,7 +30,7 @@
     "lint": "eslint . --ext .ts,.tsx",
     "format": "prettier --write .",
     "changeset": "changeset",
-    "version-packages": "changeset version && corepack pnpm build && corepack pnpm registry:build",
+    "version-packages": "changeset version && corepack pnpm build && corepack pnpm registry:build && node scripts/readme-versions.mjs",
     "create:react": "corepack pnpm --filter @lumen/create-app start",
     "create:react:dev": "corepack pnpm --filter @lumen/create-app dev"
   },

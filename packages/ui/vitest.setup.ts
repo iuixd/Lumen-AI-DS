@@ -1,4 +1,9 @@
 import "@testing-library/jest-dom/vitest";
+import { cleanup } from "@testing-library/react";
+import { afterEach } from "vitest";
+import { guardTimers } from "../../scripts/timer-guard.mjs";
+
+guardTimers(afterEach, cleanup);
 
 // jsdom has no layout engine and doesn't implement ResizeObserver — cmdk
 // (Command's underlying primitive) observes its list for size changes on

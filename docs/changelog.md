@@ -38,6 +38,14 @@ Use the following headings for every release:
 
 ### Added
 
+- Added a guard against leftover timers, and automatic README versions.
+  - Source: direct user request on 2026-12-28. Not a Figma-sourced change.
+  - Previous: a component could leave a timer running after it was removed, which made the unit tests fail at random (`InputOTP` on 2026-12-27, `AIResponseCard` on 2026-12-28). Each release also needed a separate pull request to update the README's install steps.
+  - Current: a test in `@lumen/ui` or `@lumen/patterns` fails every time a timer is left running, and names the code that started it. One harmless timer in `vaul` (Drawer) is allowed by name. The Version Packages pull request now updates the versions and date in the README, and `pnpm conformance:test` fails when they differ from the packages. The README installs `@lumen/ui` 1.2.11.
+  - Affects: `scripts/{timer-guard,readme-versions}.mjs` (new), `scripts/conformance/{timer-guard,readme-versions}.test.mjs` (new), `packages/{ui,patterns}/vitest.setup.ts`, root `package.json`, `README.md`, and `docs/{development-guidelines,versioning-and-releases,changelog}.md`.
+  - Migration: none.
+  - Changeset: none; no published package changes.
+
 - Added `pnpm verify`, and named failed unit tests on the pull request page.
   - Source: direct user request on 2026-12-28. Not a Figma-sourced change.
   - Previous: there was no single command for the pull request checks, so a branch could be pushed after only some of them had run. A failed unit test showed only "Process completed with exit code 1" on the pull request page, because pnpm put the package name in front of the error line and GitHub ignored it.

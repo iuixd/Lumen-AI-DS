@@ -88,6 +88,14 @@ The `version-packages` script also rebuilds `@lumen/tokens` (its
 Keep that generation in the script, tokens first: the registry build reads the
 token output, and CI validates every generated file on every PR.
 
+Last, `scripts/readme-versions.mjs` puts the new `@lumen/tokens` and `@lumen/ui`
+versions and the date in the root README's install steps. Do not update them by
+hand: `pnpm conformance:test` fails when they differ from the packages. The new
+links work once the release is published, a few minutes after the merge.
+
+You can leave the Version Packages PR open. It collects every later changeset,
+so merge it once, when you want a release.
+
 If enough product teams end up consuming this that git-dependency installs
 become a bottleneck (slow installs, no lockfile integrity hashes, awkward
 private-repo auth for CI), revisit publishing to a private registry (GitHub
