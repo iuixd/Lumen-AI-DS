@@ -3,7 +3,9 @@
 > How to test a Lumen component with a keyboard and screen readers, and how to record the results as conformance evidence.
 
 The automated scan (`pnpm test:a11y`, see `docs/accessibility.md` §21) catches
-only part of WCAG. A component's conformance becomes `verified` only after
+only part of WCAG. The keyboard check (`pnpm test:a11y:behavior`) covers more,
+and gives a component an "automated pass", but neither replaces this test. A
+component's conformance becomes `verified` only after
 people have also tested it by hand and recorded the results here. The
 published status for every component is in
 [`docs/accessibility-conformance.md`](accessibility-conformance.md).

@@ -20,9 +20,15 @@ import { resolve } from "node:path";
  *
  * A component is `verified` only when the automated scan is clean and the
  * latest run of every required manual combination passes.
+ *
+ * Automated accessibility (P1.09) is reported on its own and never changes
+ * `conformance`. It combines the axe baseline with the keyboard and
+ * accessibility tree results in packages/storybook/a11y-behavior.json, which
+ * CI keeps equal to the live check.
  */
 
 export const BASELINE_PATH = "packages/storybook/a11y-baseline.json";
+export const BEHAVIOR_PATH = "packages/storybook/a11y-behavior.json";
 export const EVIDENCE_DIR = "registry/accessibility";
 export const EVIDENCE_SCHEMA_PATH = "registry/schema/accessibility-evidence.v1.schema.json";
 export const REPORT_PATH = "docs/accessibility-conformance.md";
@@ -111,6 +117,15 @@ export const protocol = {
   ]
 };
 
+/**
+ * Checks no browser test can decide: they need a screen reader, a person, or
+ * both. Every other protocol check is automated by `pnpm test:a11y:behavior`.
+ */
+export const NOT_AUTOMATED = ["sr-announcements", "sr-reading-order"];
+export const automatedChecks = protocol.checks
+  .map((check) => check.id)
+  .filter((id) => !NOT_AUTOMATED.includes(id));
+
 const lower = (value) => String(value ?? "").toLowerCase();
 
 /** Storybook's id sanitizer, so story titles map to the ids in the baseline. */
@@ -154,6 +169,40 @@ function readBaseline(root) {
   if (!existsSync(path)) return null;
   const baseline = JSON.parse(readFileSync(path, "utf8"));
   return { violations: baseline.violations ?? {}, stories: baseline.stories ?? [] };
+}
+
+/** Automated keyboard and accessibility tree results, keyed by component id. */
+export function readBehavior(root) {
+  const path = resolve(root, BEHAVIOR_PATH);
+  return existsSync(path) ? (JSON.parse(readFileSync(path, "utf8")).components ?? {}) : {};
+}
+
+/**
+ * Automated accessibility status, separate from `conformance`:
+ * - pass: the axe scan is clean and every automated check passes or cannot apply;
+ * - fail: axe found a violation, or an automated check fails;
+ * - incomplete: some automated evidence exists, but not all of it;
+ * - not-tested: no automated evidence.
+ */
+export function automatedStatus(axe, behavior) {
+  const results = behavior?.checks ?? {};
+  const result = (id) => results[id]?.result;
+  const checks = Object.keys(results).map((id) => ({ id, ...results[id] }));
+  const complete = automatedChecks.every((id) => ["pass", "not-applicable"].includes(result(id)));
+  const failed = axe.status === "documented" || checks.some((check) => check.result === "fail");
+  const status = failed
+    ? "fail"
+    : axe.status === "verified" && complete
+      ? "pass"
+      : axe.status === "verified" || checks.length
+        ? "incomplete"
+        : "not-tested";
+  return {
+    status,
+    axe: { pending: "not-tested", documented: "fail", verified: "pass" }[axe.status],
+    checks,
+    notAutomated: NOT_AUTOMATED
+  };
 }
 
 /** Manual records keyed by component id; invalid JSON is left to the conformance check. */
@@ -215,6 +264,7 @@ export function manualStatus(record) {
 export function buildAccessibilityEvidence(root, components) {
   const baseline = readBaseline(root);
   const records = readRecords(root);
+  const behavior = readBehavior(root);
   const owned = new Set();
   const perComponent = new Map();
 
@@ -264,6 +314,7 @@ export function buildAccessibilityEvidence(root, components) {
     perComponent.set(component.id, {
       automated,
       manual,
+      automatedAccessibility: automatedStatus(automated, behavior[component.id]),
       conformance: { status, references }
     });
   }
@@ -273,6 +324,7 @@ export function buildAccessibilityEvidence(root, components) {
     perComponent,
     unowned,
     records,
+    behavior,
     report: renderReport(components, perComponent, unowned)
   };
 }
@@ -281,6 +333,13 @@ const RUN_LABELS = {
   pass: "Pass",
   fail: "Fail",
   incomplete: "Incomplete",
+  "not-tested": "Not tested"
+};
+
+const AUTOMATED_LABELS = {
+  pass: "Pass",
+  fail: "Fail",
+  incomplete: "Scan only",
   "not-tested": "Not tested"
 };
 
@@ -325,6 +384,7 @@ Lumen targets **WCAG 2.2 Level AA**. This report publishes the evidence behind e
 ## How the status is decided
 
 - **Automated scan:** axe-core runs on every Storybook story in the light and dark themes (\`pnpm test:a11y\`, WCAG 2.0, 2.1, and 2.2 A and AA rules). CI fails whenever results differ from \`${BASELINE_PATH}\`, so the violations listed here are the current ones.
+- **Automated pass:** the scan is clean, and every automated keyboard and accessibility tree check passes (\`pnpm test:a11y:behavior\`, real key presses in Chromium in both themes; results in \`${BEHAVIOR_PATH}\`). "Scan only" means the scan is clean but these checks do not cover the component yet. An automated pass never counts toward \`verified\`: it does not run a screen reader, and does not check ${NOT_AUTOMATED.map((id) => `\`${id}\``).join(" or ")}.
 - **Manual runs:** people test each component with the protocol below and record the results in \`${EVIDENCE_DIR}/<component id>.json\` (see \`docs/accessibility-testing.md\`). Only the latest run of each combination counts, and only runs of protocol ${protocol.version}.
 - **verified:** the automated scan is clean, and the latest runs of all three required combinations (${protocol.requiredRuns.map((run) => run.label).join("; ")}) pass.
 - **documented:** some evidence exists, but not all of the above.
@@ -337,20 +397,21 @@ Lumen targets **WCAG 2.2 Level AA**. This report publishes the evidence behind e
 | Conformance verified | ${count((item) => item.conformance.status === "verified")} of ${values.length} |
 | Automated scan clean | ${count((item) => item.automated.status === "verified")} |
 | Automated scan with known violations | ${count((item) => item.automated.status === "documented")} |
+| Automated pass | ${count((item) => item.automatedAccessibility.status === "pass")} |
 | No story scanned | ${count((item) => item.automated.status === "pending")} |
 | Components with manual runs recorded | ${count((item) => item.manual.status !== "pending")} (${manualRuns} runs) |
 
 ## Components
 
-| Component | Automated scan | Keyboard | NVDA | VoiceOver | Conformance |
-| --- | --- | --- | --- | --- | --- |
+| Component | Automated scan | Automated pass | Keyboard | NVDA | VoiceOver | Conformance |
+| --- | --- | --- | --- | --- | --- | --- |
 ${rows
   .map((component) => {
     const item = perComponent.get(component.id);
     const runs = item.manual.combinations.map((run) =>
       run.date ? `${RUN_LABELS[run.result]} (${run.date})` : RUN_LABELS[run.result]
     );
-    return `| ${component.name} | ${automatedCell(item.automated)} | ${runs.join(" | ")} | ${item.conformance.status} |`;
+    return `| ${component.name} | ${automatedCell(item.automated)} | ${AUTOMATED_LABELS[item.automatedAccessibility.status]} | ${runs.join(" | ")} | ${item.conformance.status} |`;
   })
   .join("\n")}
 
@@ -391,8 +452,8 @@ ${protocol.requiredRuns
 
 Checks:
 
-| Check | Category | What to confirm |
-| --- | --- | --- |
-${protocol.checks.map((check) => `| \`${check.id}\` | ${check.category} | ${check.title} |`).join("\n")}
+| Check | Category | Automated | What to confirm |
+| --- | --- | --- | --- |
+${protocol.checks.map((check) => `| \`${check.id}\` | ${check.category} | ${NOT_AUTOMATED.includes(check.id) ? "No" : "Yes"} | ${check.title} |`).join("\n")}
 `;
 }

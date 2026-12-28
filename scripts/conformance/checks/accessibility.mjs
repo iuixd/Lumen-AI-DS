@@ -1,6 +1,12 @@
 import Ajv2020 from "ajv/dist/2020.js";
 import { finding } from "../context.mjs";
-import { EVIDENCE_SCHEMA_PATH, REPORT_PATH, protocol } from "../../registry/accessibility.mjs";
+import {
+  automatedChecks,
+  BEHAVIOR_PATH,
+  EVIDENCE_SCHEMA_PATH,
+  REPORT_PATH,
+  protocol
+} from "../../registry/accessibility.mjs";
 
 export const id = "accessibility";
 export const title = "Accessibility conformance evidence";
@@ -21,6 +27,8 @@ const isRealDate = (value) => {
  *   future, and only checks of the category its assistive technology tests
  *   (keyboard checks for keyboard runs, screen-reader checks otherwise), each
  *   at most once;
+ * - the automated results (packages/storybook/a11y-behavior.json) name catalog
+ *   components and cover every automated check;
  * - the report matches what scripts/build-component-registry.mjs generates.
  *
  * Statuses themselves are derived, never written by hand: the registry check
@@ -88,6 +96,16 @@ export function run(context) {
           );
       }
     }
+  }
+
+  for (const [componentId, { checks: results = {} }] of Object.entries(
+    accessibility.behavior ?? {}
+  )) {
+    if (!catalogIds.has(componentId))
+      error(`${BEHAVIOR_PATH}: no component "${componentId}" in the catalog`, componentId);
+    for (const checkId of automatedChecks)
+      if (!results[checkId])
+        error(`${BEHAVIOR_PATH}: ${componentId} has no result for ${checkId}`, componentId);
   }
 
   if (accessibilityReport !== undefined) {

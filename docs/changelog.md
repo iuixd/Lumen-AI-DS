@@ -38,6 +38,15 @@ Use the following headings for every release:
 
 ### Added
 
+- Added an "automated pass" accessibility level, separate from `verified` (P1.09, Stage 2).
+  - Source: direct user-approved accessibility automation pilot on 2026-12-28. Not a Figma-sourced change.
+  - Previous: the keyboard and accessibility tree results were visible only in CI. The registry and the conformance report showed the axe scan and manual runs, but not these checks.
+  - Current: `pnpm test:a11y:behavior --update` records the results in `packages/storybook/a11y-behavior.json`, and the check fails when they differ. The registry (schema 1.3.0) has a new `automatedAccessibility` field for each component, and the conformance report has an "Automated pass" column. Button, Checkbox, Dialog, and Sheet pass; 75 components have a clean scan only, and 1 is not tested. `conformance`, `verified`, and the Stable rule are unchanged: 0 components are verified. `llms.txt` tells agents that an automated pass is not `verified`.
+  - Affects: `scripts/registry/{accessibility,llms}.mjs`, `scripts/build-component-registry.mjs`, `scripts/conformance/{checks/accessibility.mjs,conformance.test.mjs}`, `registry/{README.md,components/catalog.json,schema/component-registry.v1.schema.json}`, `packages/storybook/{a11y-behavior.json (new),scripts/a11y-behavior.mjs,scripts/behavior/{components,rules}.mjs,src/behavior-rules.test.mjs,public/llms.txt}`, `packages/ui/{component-registry.json,llms.txt}`, `packages/patterns/pattern-registry.json`, and `docs/{accessibility,accessibility-conformance,accessibility-testing,remediation-tracker,changelog}.md`.
+  - Migration: none. The registry field is an addition.
+  - Validation: see `docs/remediation-tracker.md` P1.09.
+  - Changeset: `.changeset/automated-accessibility.md` (`@lumen/ui` patch).
+
 - Added an automated keyboard and accessibility tree check for Button, Checkbox, and Dialog (P1.09, Stage 1).
   - Source: direct user-approved accessibility automation pilot; user decision on 2026-12-28: automated results stay separate from `verified`. Not a Figma-sourced change.
   - Previous: Tab order, key presses, focus visibility, and focus return were tested in a real browser only by hand. The axe scan saw Dialog only while it was closed.

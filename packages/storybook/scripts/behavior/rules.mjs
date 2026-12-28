@@ -30,3 +30,31 @@ export function coverageProblems(components, index) {
   }
   return problems;
 }
+
+/**
+ * Results per component across its stories and themes, for the committed
+ * record. A check fails when it fails anywhere.
+ */
+export function summarize(components, results) {
+  return Object.fromEntries(
+    components.map(({ id, notApplicable = {}, stories }) => {
+      const checks = {};
+      for (const result of results.filter((item) => item.component === id))
+        for (const [check, value] of Object.entries(result.checks))
+          if (checks[check]?.result !== "fail") checks[check] = { result: value };
+      for (const [check, notes] of Object.entries(notApplicable))
+        checks[check] ??= { result: "not-applicable", notes };
+      const sorted = Object.entries(checks).sort(([a], [b]) => a.localeCompare(b));
+      return [id, { stories: Object.keys(stories).length, checks: Object.fromEntries(sorted) }];
+    })
+  );
+}
+
+/** Automated checks that a component neither ran nor explains. */
+export function missingChecks(record, required) {
+  return Object.entries(record).flatMap(([id, { checks }]) =>
+    required
+      .filter((check) => !checks[check])
+      .map((check) => `${id}: ${check} was not checked, and has no notApplicable reason`)
+  );
+}

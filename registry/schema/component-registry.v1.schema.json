@@ -5,7 +5,7 @@
   "type": "object",
   "required": ["schemaVersion", "registryVersion", "generatedAt", "packages", "components"],
   "properties": {
-    "schemaVersion": { "const": "1.2.0" },
+    "schemaVersion": { "const": "1.3.0" },
     "registryVersion": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
     "generatedAt": { "type": "string", "format": "date" },
     "packages": { "type": "array", "items": { "$ref": "#/$defs/package" } },
@@ -137,6 +137,7 @@
         "storybook",
         "tests",
         "conformance",
+        "automatedAccessibility",
         "versioning"
       ],
       "properties": {
@@ -185,6 +186,7 @@
         "storybook": { "$ref": "#/$defs/evidenceCollection" },
         "tests": { "$ref": "#/$defs/evidenceCollection" },
         "conformance": { "$ref": "#/$defs/evidenceCollection" },
+        "automatedAccessibility": { "$ref": "#/$defs/automatedAccessibility" },
         "versioning": { "$ref": "#/$defs/versioning" }
       },
       "additionalProperties": false
@@ -245,6 +247,36 @@
       "properties": {
         "status": { "$ref": "#/$defs/evidenceStatus" },
         "references": { "type": "array", "items": { "$ref": "#/$defs/reference" } }
+      },
+      "additionalProperties": false
+    },
+    "automatedAccessibility": {
+      "description": "Automated accessibility results only. A pass is not a conformance claim; see conformance.",
+      "type": "object",
+      "required": ["status", "axe", "checks", "notAutomated"],
+      "properties": {
+        "status": { "enum": ["pass", "fail", "incomplete", "not-tested"] },
+        "axe": { "enum": ["pass", "fail", "not-tested"] },
+        "checks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "result"],
+            "properties": {
+              "id": { "type": "string", "pattern": "^[a-z]+(?:-[a-z]+)+$" },
+              "result": { "enum": ["pass", "fail", "not-applicable"] },
+              "notes": { "type": "string", "minLength": 1 }
+            },
+            "additionalProperties": false,
+            "if": { "properties": { "result": { "const": "not-applicable" } } },
+            "then": { "required": ["notes"] }
+          }
+        },
+        "notAutomated": {
+          "description": "Manual protocol checks that no automated test decides.",
+          "type": "array",
+          "items": { "type": "string" }
+        }
       },
       "additionalProperties": false
     },
