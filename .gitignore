@@ -8,6 +8,8 @@ tsc-out/
 storybook-static/
 # Per-story axe results from `pnpm test:a11y`; the committed record is a11y-baseline.json.
 packages/storybook/a11y-results/
+# Results from `pnpm test:a11y:behavior`.
+packages/storybook/a11y-behavior-results.json
 # Pictures and report from `pnpm test:visual`.
 packages/storybook/visual-results/
 

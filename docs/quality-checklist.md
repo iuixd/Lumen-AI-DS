@@ -537,6 +537,7 @@ Lumen targets WCAG 2.2 AA.
 ## Accessibility
 
 - [ ] Automated accessibility tests pass, including `pnpm test:a11y` (no violation outside `packages/storybook/a11y-baseline.json`).
+- [ ] `pnpm test:a11y:behavior` passes (Button, Checkbox, and Dialog).
 - [ ] Accessible names are tested.
 - [ ] Keyboard behavior is tested.
 - [ ] Focus behavior is tested.
