@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Keyboard and accessibility tree check (P1.09 pilot: Button, Checkbox, Dialog).
+ * Keyboard and accessibility tree check (P1.09 pilot: Button, Checkbox, Dialog, Sheet).
  *
  *   pnpm test:a11y:behavior                      test storybook-static/
  *   pnpm test:a11y:behavior --filter dialog      only stories whose id contains "dialog"
@@ -73,15 +73,11 @@ function checkTree(nodes, controls, check) {
   }
 }
 
-/** Compares each stop's picture with one where the focus is somewhere else. */
+/** Compares each stop's picture with one where none of the stops has focus. */
 async function checkFocusVisible(helper, stops, unfocused, check) {
   for (const { name, box, png } of stops) {
     if (!box) continue;
-    const distance = (other) => Math.hypot(other.box.x - box.x, other.box.y - box.y);
-    const other =
-      unfocused ??
-      stops.filter((stop) => stop.box).reduce((a, b) => (distance(b) > distance(a) ? b : a));
-    const change = await focusChange(helper, other.png, png, box);
+    const change = await focusChange(helper, unfocused.png, png, box);
     check(
       "kbd-focus-visible",
       isFocusVisible({ ...change, ...box }),
@@ -214,7 +210,7 @@ async function operateDialog({ page, cdp, helper }, { controls, dialog }, check)
   check("sr-name", node.name === dialog.name, `dialog name is "${node.name}"`);
   check(
     "sr-name",
-    node.description === dialog.description,
+    node.description === (dialog.description ?? ""),
     `dialog description is "${node.description}"`
   );
   // Everything behind an open dialog must be hidden, so only its controls remain.
@@ -230,7 +226,12 @@ async function operateDialog({ page, cdp, helper }, { controls, dialog }, check)
   const forward = stops.map(({ name }) => name);
   const loop = [...names, names[0]];
   check("kbd-reach", same(forward, loop), `Tab in dialog: ${list(forward)}; expected ${list(loop)}`);
-  await checkFocusVisible(helper, stops.slice(0, -1), null, check);
+  const held = await page.evaluateHandle(() => document.activeElement);
+  await held.evaluate((element) => element.blur());
+  await settle(page);
+  const unfocused = await picture(page);
+  await held.evaluate((element) => element.focus());
+  await checkFocusVisible(helper, stops.slice(0, -1), unfocused, check);
   const backward = [];
   for (let count = 0; count < names.length; count++) {
     await press(page, "Shift+Tab");

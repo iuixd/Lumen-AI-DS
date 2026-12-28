@@ -83,5 +83,38 @@ export const components = [
         }
       }
     }
+  },
+  {
+    id: "sheet",
+    prefix: "composite-sheet--",
+    kind: "dialog",
+    stories: {
+      right: {
+        controls: [button("Open (right)", { expanded: false })],
+        dialog: {
+          name: "Edit profile",
+          description: "Make changes to your profile here. Click save when done.",
+          controls: ["Close", "Cancel", "Save changes"].map((name) => button(name)),
+          closedBy: ["Close"]
+        }
+      },
+      left: {
+        controls: [button("Open (left)", { expanded: false })],
+        dialog: { name: "Navigation", controls: [button("Close")], closedBy: ["Close"] }
+      },
+      bottom: {
+        controls: [button("Open (bottom)", { expanded: false })],
+        dialog: { name: "Quick actions", controls: [button("Close")], closedBy: ["Close"] }
+      },
+      "open-state": {
+        controls: [button("Delete record")],
+        dialog: {
+          name: "Delete this record?",
+          description: "This action can't be undone.",
+          controls: ["Close", "Cancel", "Delete"].map((name) => button(name)),
+          closedBy: ["Close", "Cancel", "Delete"]
+        }
+      }
+    }
   }
 ];

@@ -551,6 +551,14 @@ Use the following headings for every release:
 
 ### Fixed
 
+- Made the focus ring of Sheet's Close button stronger, and added Sheet to the keyboard check.
+  - Source: direct user request on 2026-12-28, after the same change to Dialog. Not a Figma-sourced change.
+  - Previous: the button stayed at 70% opacity while focused. Its focus ring had 3.12:1 contrast in the dark theme and 4.22:1 in the light theme, just above the 3:1 that WCAG 1.4.11 requires in dark.
+  - Current: the button is fully opaque while it has keyboard focus, so the ring has 4.88:1 contrast in dark and 6.45:1 in light. `pnpm test:a11y:behavior` also tests the four Sheet stories, and measures each focus indicator in an overlay against a picture with no focus, so it works when the overlay has only one control.
+  - Affects: `packages/ui/src/components/internal/sheet.tsx`, `packages/storybook/scripts/{a11y-behavior.mjs,behavior/components.mjs}`, and `docs/{accessibility,quality-checklist,storybook-guidelines,remediation-tracker,changelog}.md`.
+  - Migration: none.
+  - Changeset: `.changeset/sheet-close-focus.md` (`@lumen/ui` patch).
+
 - Made the focus ring of Dialog's Close button easier to see.
   - Source: found by the P1.09 keyboard check; user approved on 2026-12-28. Not a Figma-sourced change.
   - Previous: the button stayed at 70% opacity while focused, which faded its focus ring to 2.6:1 contrast in the dark theme.
