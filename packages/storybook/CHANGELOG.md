@@ -1,5 +1,13 @@
 # @lumen/storybook
 
+## 0.1.12
+
+### Patch Changes
+
+- Updated dependencies [68d7af3]
+  - @lumen/ui@1.2.9
+  - @lumen/patterns@0.3.3
+
 ## 0.1.11
 
 ### Patch Changes

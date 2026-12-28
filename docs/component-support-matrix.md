@@ -9,9 +9,9 @@ This matrix is generated from the versioned component registry. Package versions
 | Package | Version | Role | Delivery |
 | --- | --- | --- | --- |
 | `@lumen/tokens` | `1.2.2` | foundations | shipped |
-| `@lumen/ui` | `1.2.8` | react | shipped |
+| `@lumen/ui` | `1.2.9` | react | shipped |
 | `@lumen/patterns` | `0.3.3` | patterns | shipped |
-| `@lumen/storybook` | `0.1.11` | documentation | internal |
+| `@lumen/storybook` | `0.1.12` | documentation | internal |
 | `@lumen/create-app` | `0.1.0` | tooling | internal |
 
 ## Component coverage
