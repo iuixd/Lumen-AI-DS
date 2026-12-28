@@ -38,6 +38,15 @@ Use the following headings for every release:
 
 ### Added
 
+- Added a weekly check of what the NVDA screen reader says (P1.09, Stage 3).
+  - Source: direct user request on 2026-12-28, after a trial of 20 rounds. Not a Figma-sourced change.
+  - Previous: only a person could check what a screen reader says.
+  - Current: every Monday, GitHub runs NVDA with Chrome on the published Storybook and checks Button, a disabled Button, Checkbox, Dialog, and Toast. It also plants three faults to prove that it notices them. It never runs on pull requests, and it does not change the registry or `verified`. Reading order and VoiceOver still need a person.
+  - Affects: `.github/workflows/nvda.yml` and `scripts/nvda/` (new), and `docs/{accessibility,remediation-tracker,changelog}.md`.
+  - Migration: none.
+  - Validation: see `docs/remediation-tracker.md` P1.09.
+  - Changeset: none; no published package changes.
+
 - Added a guard against leftover timers, and automatic README versions.
   - Source: direct user request on 2026-12-28. Not a Figma-sourced change.
   - Previous: a component could leave a timer running after it was removed, which made the unit tests fail at random (`InputOTP` on 2026-12-27, `AIResponseCard` on 2026-12-28). Each release also needed a separate pull request to update the README's install steps.
