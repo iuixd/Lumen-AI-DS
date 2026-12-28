@@ -21,7 +21,7 @@ export const scenarios = [
     story: "primitives-checkbox--default",
     ready: "#storybook-root [role=checkbox]",
     steps: [
-      { press: "Tab", says: [/Accept terms/, /check ?box/, /not checked/] },
+      { press: "Tab", says: [/Wrong on purpose/, /check ?box/, /not checked/] },
       { press: "Space", says: [/(?<!not )\bchecked/] },
       { press: "Space", says: [/not checked/] }
     ]
@@ -72,7 +72,7 @@ export const faults = [
     name: "Fault: no announcement",
     scenario: "Toast",
     apply: () => {
-      for (const region of document.querySelectorAll("[aria-live], [role=status], [role=alert]")) {
+      return; for (const region of document.querySelectorAll("[aria-live], [role=status], [role=alert]")) {
         region.removeAttribute("aria-live");
         region.removeAttribute("role");
       }
