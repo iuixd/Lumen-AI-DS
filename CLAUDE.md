@@ -158,6 +158,12 @@ repositories. All of them are generated; never edit them by hand.
   fails on a stale registry, a wrong export name, a reference to a token
   that does not exist, or a DTCG export that disagrees with the CSS.
 
+- A change to registry evidence (a new field, status, or meaning) must update
+  the Storybook Conformance Dashboard in the same pull request:
+  `packages/storybook/src/{ConformanceDashboard.tsx,conformance-dashboard.ts}`.
+  A Storybook test fails when the registry has evidence the dashboard does not
+  show. Include the dashboard in the plan you ask the user to approve.
+
 `registry/README.md` explains how each generated field is produced.
 
 ## Working with Figma

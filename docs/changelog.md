@@ -38,6 +38,14 @@ Use the following headings for every release:
 
 ### Added
 
+- Added automated accessibility results to the Storybook Conformance Dashboard.
+  - Source: direct user request on 2026-12-28, after the results were missing from the dashboard. Not a Figma-sourced change.
+  - Previous: the dashboard did not show `automatedAccessibility`. Its "Accessibility evidence" card and "Accessibility" column show whether requirements are written, but read like test results.
+  - Current: a new "Automated accessibility" card, "Automated a11y" column, and "Automated pass" filter show the results. The existing card and column are now called "Accessibility requirements" and "A11y requirements". A test fails when the registry has evidence that the dashboard neither shows nor leaves out with a reason, and `CLAUDE.md` requires a dashboard update with every change to registry evidence.
+  - Affects: `packages/storybook/src/{ConformanceDashboard.tsx,conformance-dashboard.ts,conformance-dashboard.test.mjs}`, `CLAUDE.md`, and `docs/changelog.md`.
+  - Migration: none.
+  - Changeset: none; `@lumen/storybook` is private.
+
 - Added an "automated pass" accessibility level, separate from `verified` (P1.09, Stage 2).
   - Source: direct user-approved accessibility automation pilot on 2026-12-28. Not a Figma-sourced change.
   - Previous: the keyboard and accessibility tree results were visible only in CI. The registry and the conformance report showed the axe scan and manual runs, but not these checks.

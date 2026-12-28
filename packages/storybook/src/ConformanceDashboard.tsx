@@ -16,10 +16,12 @@ import {
 } from "@lumen/ui";
 import registryJson from "../../ui/component-registry.json";
 import {
+  EVIDENCE_COLUMNS,
   filterComponents,
   summarizeRegistry,
   type ComponentRegistry,
   type DashboardFilters,
+  type AutomatedStatus,
   type EvidenceStatus
 } from "./conformance-dashboard";
 
@@ -27,16 +29,20 @@ const registry = registryJson as ComponentRegistry;
 const summary = summarizeRegistry(registry);
 
 const label: Record<string, string> = {
-  "needs-attention": "Needs attention"
+  "needs-attention": "Needs attention",
+  "automated-pass": "Automated pass",
+  incomplete: "Scan only",
+  "not-tested": "Not tested"
 };
 
 function humanize(value: string) {
   return label[value] ?? `${value.charAt(0).toUpperCase()}${value.slice(1)}`;
 }
 
-function statusTone(status: EvidenceStatus | string) {
-  if (status === "verified") return "success" as const;
-  if (status === "pending") return "warning" as const;
+function statusTone(status: EvidenceStatus | AutomatedStatus | string) {
+  if (status === "verified" || status === "pass") return "success" as const;
+  if (status === "pending" || status === "not-tested") return "warning" as const;
+  if (status === "fail") return "error" as const;
   return "gray" as const;
 }
 
@@ -100,9 +106,14 @@ export function ConformanceDashboard() {
             detail={`${summary.lifecycle.experimental ?? 0} Experimental; 0 Stable`}
           />
           <MetricCard
-            title="Accessibility evidence"
-            value={`${summary.accessibility.verified ?? 0} verified`}
-            detail={`${summary.accessibility.documented ?? 0} documented; ${summary.accessibility.pending ?? 0} pending`}
+            title="Accessibility requirements"
+            value={`${summary.total - (summary.accessibility.pending ?? 0)} of ${summary.total} written`}
+            detail={`${summary.accessibility.pending ?? 0} pending; not a test result`}
+          />
+          <MetricCard
+            title="Automated accessibility"
+            value={`${summary.automatedAccessibility.pass ?? 0} of ${summary.total} pass`}
+            detail={`${summary.automatedAccessibility.incomplete ?? 0} scan only; ${summary.automatedAccessibility["not-tested"] ?? 0} not tested; ${summary.automatedAccessibility.fail ?? 0} fail`}
           />
           <MetricCard
             title="Overall conformance"
@@ -162,7 +173,7 @@ export function ConformanceDashboard() {
           <Filter
             label="Evidence"
             value={filters.evidence}
-            options={["all", "needs-attention", "pending", "documented", "verified"]}
+            options={["all", "needs-attention", "automated-pass", "pending", "documented", "verified"]}
             onChange={(value) => setFilter("evidence", value as DashboardFilters["evidence"])}
           />
         </div>
@@ -172,10 +183,11 @@ export function ConformanceDashboard() {
               <TableRow>
                 <TableHead className="text-foreground">Component</TableHead>
                 <TableHead className="text-foreground">Lifecycle</TableHead>
-                <TableHead className="text-foreground">Accessibility</TableHead>
-                <TableHead className="text-foreground">Storybook</TableHead>
-                <TableHead className="text-foreground">Tests</TableHead>
-                <TableHead className="text-foreground">Conformance</TableHead>
+                {EVIDENCE_COLUMNS.map(({ key, label: heading }) => (
+                  <TableHead key={key} className="whitespace-nowrap text-foreground">
+                    {heading}
+                  </TableHead>
+                ))}
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -190,23 +202,16 @@ export function ConformanceDashboard() {
                   <TableCell>
                     <Status value={component.lifecycle} />
                   </TableCell>
-                  <TableCell>
-                    <Status value={component.accessibility.status} />
-                  </TableCell>
-                  <TableCell>
-                    <Status value={component.storybook.status} />
-                  </TableCell>
-                  <TableCell>
-                    <Status value={component.tests.status} />
-                  </TableCell>
-                  <TableCell>
-                    <Status value={component.conformance.status} />
-                  </TableCell>
+                  {EVIDENCE_COLUMNS.map(({ key }) => (
+                    <TableCell key={key} className="whitespace-nowrap">
+                      <Status value={component[key].status} />
+                    </TableCell>
+                  ))}
                 </TableRow>
               ))}
               {components.length === 0 && (
                 <TableRow>
-                  <TableCell colSpan={6} className="text-center">
+                  <TableCell colSpan={EVIDENCE_COLUMNS.length + 2} className="text-center">
                     No component families match these filters.
                   </TableCell>
                 </TableRow>
@@ -232,6 +237,13 @@ export function ConformanceDashboard() {
           </Definition>
           <Definition term="Verified">
             The registry references executed evidence for this dimension.
+          </Definition>
+          <Definition term="Pass (Automated a11y)">
+            The accessibility scan is clean, and every automated keyboard, role, name, and state
+            check passes. It is not a conformance claim: no screen reader was used.
+          </Definition>
+          <Definition term="Scan only (Automated a11y)">
+            The accessibility scan is clean, but the keyboard checks do not cover the component yet.
           </Definition>
         </dl>
       </section>
