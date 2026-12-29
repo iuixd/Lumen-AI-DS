@@ -1,5 +1,24 @@
 # @lumen/ui
 
+## 1.3.0
+
+### Minor Changes
+
+- de8fa26: Fix keyboard and screen reader problems that the new automated checks found.
+
+  - **Highlighted items** in DropdownMenu, ContextMenu, Menubar, Select, Command, and the AIButton menu show a focus ring; the background color alone was too weak. DropdownMenu, Menubar, Select, and Command also show it when a mouse highlights an item. Menubar and NavigationMenu triggers show one too, and Slider's ring is thicker.
+  - **Command** names its search field, shows when the field has focus, and tells a screen reader the first option. `CommandDialog` has a new `label` prop.
+  - **ContextMenu** can be reached with Tab and opened with Shift+F10 or the Menu key.
+  - **Focus no longer gets lost** when Carousel reaches an end, SideNav collapses, AIButton's menu closes after a choice, AIResponseCard regenerates, or FileUploadFlow changes step. `Modal` has a new `onCloseAutoFocus` prop for a dialog that removes its own opener. AIResponseCard's Regenerate button now uses `aria-disabled` instead of `disabled` while it loads.
+  - **SegmentedControl** also moves with the up and down arrow keys, and can be reached when nothing is selected.
+  - **DataTable** has an `aria-label` prop, and a clickable row is named by its first cell. A named Chart is a figure. AppShell's divider has a name. A disabled Slider says that it is disabled.
+
+### Patch Changes
+
+- de8fa26: Fix two accessibility problems. `FormField` now links its hint or error to the field, and exposes the field as invalid and required, so an `Input` with an error also gets its error border. This works when the field is the direct child and its `id` equals `htmlFor`; its own `aria-*` props win. `Drawer` now moves focus inside when it opens, instead of leaving it on the page behind. Pass `autoFocus={false}` to keep the old behavior.
+
+  The component registry adds written accessibility requirements for 33 components and automated accessibility results for the same 33. `automatedAccessibility.status` can now be `not-applicable`, with the reason in `notes` (schema 1.4.0).
+
 ## 1.2.11
 
 ### Patch Changes
