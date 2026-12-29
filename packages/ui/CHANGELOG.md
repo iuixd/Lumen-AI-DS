@@ -1,5 +1,11 @@
 # @lumen/ui
 
+## 1.3.1
+
+### Patch Changes
+
+- baf0e07: `HoverCard` now stays closed after Escape, until the next focus or hover. Before, a timer that focus or hover had started could open the card again.
+
 ## 1.3.0
 
 ### Minor Changes
