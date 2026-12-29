@@ -378,7 +378,7 @@ Use the following headings for every release:
   - Source: direct user request on 2026-12-29; the user approved the layout direction. Not a Figma-sourced change.
   - Previous: seven equal cards gave the readiness figures no order, the page did not say what blocks the system, and the table could not be sorted or opened.
   - Current: one readiness panel leads with overall conformance. A "Needs attention" list names what is missing for each component, and says how many wait for manual testing. The table sorts, keeps its header and first column in place, and opens a row to show its evidence with links. The page follows the width of its own pane, in both themes and in right-to-left layouts.
-  - New stories cover the expanded, filtered, no results, loading, registry error, missing data, failing, all clear, and right-to-left states. Stories with changed data say so on the page.
+  - New stories cover the expanded, filtered, no results, loading, registry error, missing data, failing, all clear, and right-to-left states. Stories with changed data say so on the page. They are on the Docs page, not in the sidebar, which lists only Docs and Overview.
   - The addon panel now opens on the right, on the Accessibility tab.
   - Affects: `packages/storybook/src/{ConformanceDashboard.tsx,ConformanceDashboard.stories.tsx,conformance-dashboard.ts,conformance-dashboard.test.mjs,conformance/* (new)}`, `packages/storybook/{tailwind.config.cjs,.storybook/manager.ts,a11y-baseline.json}`, and `docs/changelog.md`.
   - Known gaps: the page width (1240px) has no token yet, and Input's default border has less than 3:1 contrast in the light theme, so this page sets a darker one.
