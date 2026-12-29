@@ -35,8 +35,11 @@ const PALETTE_FAMILIES = [
 ];
 
 const FAMILY_NOTES: Record<string, string> = {
-  overlay: "translucent black/white steps, not a hue ramp — backs bg.hover/bg.pressed/bg.overlay."
+  overlay: "see-through layers, not a hue ramp — behind hover, pressed, and dialogs."
 };
+
+/** Still published for products that use them, but not for new work. */
+const DEPRECATED_STEPS = ["deep-purple.900-a30"];
 
 function kebabColorKey(key: string) {
   return key.replace(/[._]/g, "-");
@@ -94,7 +97,7 @@ function PalettesDemo() {
   const families = PALETTE_FAMILIES.map((family) => ({
     family,
     steps: Object.keys(colorPrimitives)
-      .filter((key) => key.startsWith(`${family}.`))
+      .filter((key) => key.startsWith(`${family}.`) && !DEPRECATED_STEPS.includes(key))
       .map((key) => key.slice(family.length + 1))
   })).filter(({ steps }) => steps.length > 0);
 

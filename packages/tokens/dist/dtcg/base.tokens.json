@@ -5587,6 +5587,24 @@
           }
         }
       },
+      "deep-purple-30": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.105882,
+            0.054902,
+            0.2
+          ],
+          "hex": "#1b0e33",
+          "alpha": 0.302
+        },
+        "$extensions": {
+          "com.lumen": {
+            "cssVariable": "--color-overlay-deep-purple-30"
+          }
+        }
+      },
       "white-6": {
         "$type": "color",
         "$value": {

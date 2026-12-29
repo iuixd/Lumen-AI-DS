@@ -8272,6 +8272,24 @@
       ]
     },
     {
+      "cssVariable": "--color-overlay-deep-purple-30",
+      "category": "color",
+      "values": {
+        "light": "#1b0e334d"
+      },
+      "tailwind": [
+        {
+          "theme": "colors",
+          "key": "overlay-deep-purple-30",
+          "classes": [
+            "bg-overlay-deep-purple-30",
+            "text-overlay-deep-purple-30",
+            "border-overlay-deep-purple-30"
+          ]
+        }
+      ]
+    },
+    {
       "cssVariable": "--color-overlay-transparent",
       "category": "color",
       "values": {

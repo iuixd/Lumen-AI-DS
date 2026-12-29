@@ -324,6 +324,7 @@ module.exports = {
   "overlay-black-50": "var(--color-overlay-black-50)",
   "overlay-black-60": "var(--color-overlay-black-60)",
   "overlay-black-70": "var(--color-overlay-black-70)",
+  "overlay-deep-purple-30": "var(--color-overlay-deep-purple-30)",
   "overlay-white-6": "var(--color-overlay-white-6)",
   "overlay-white-10": "var(--color-overlay-white-10)",
   "overlay-transparent": "var(--color-overlay-transparent)",
