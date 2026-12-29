@@ -65,10 +65,10 @@ Run both commands in your app's folder:
 
 ```bash
 corepack pnpm add -D --allow-build=esbuild tailwindcss@3.4 postcss autoprefixer
-corepack pnpm add https://github.com/iuixd/Lumen-AI-DS/releases/download/tokens-v1.2.2/lumen-tokens-1.2.2.tgz https://github.com/iuixd/Lumen-AI-DS/releases/download/ui-v1.3.1/lumen-ui-1.3.1.tgz
+corepack pnpm add https://github.com/iuixd/Lumen-AI-DS/releases/download/tokens-v1.3.0/lumen-tokens-1.3.0.tgz https://github.com/iuixd/Lumen-AI-DS/releases/download/ui-v1.3.1/lumen-ui-1.3.1.tgz
 ```
 
-The links install `@lumen/tokens` 1.2.2 and `@lumen/ui` 1.3.1, the latest versions
+The links install `@lumen/tokens` 1.3.0 and `@lumen/ui` 1.3.1, the latest versions
 on 2026-12-29. For newer versions, copy the `.tgz` links from the
 [releases page](https://github.com/iuixd/Lumen-AI-DS/releases). Do not run
 `pnpm add @lumen/ui`, because Lumen is not on the npm registry.
