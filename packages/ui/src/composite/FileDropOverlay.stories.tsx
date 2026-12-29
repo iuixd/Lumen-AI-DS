@@ -2,7 +2,9 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { FileDropOverlay, useWindowFileDrag } from "./FileDropOverlay";
 
 const meta = {
-  title: "Composite/FileDropOverlay",
+  // Keeps the address from before the groups were by purpose.
+  id: "composite-filedropoverlay",
+  title: "File upload/FileDropOverlay",
   component: FileDropOverlay,
   tags: ["autodocs"],
   parameters: {

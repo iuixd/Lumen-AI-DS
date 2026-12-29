@@ -4,7 +4,9 @@ import { FormField } from "./FormField";
 import { Input } from "../components/input/Input";
 
 const meta = {
-  title: "Composite/FormField",
+  // Keeps the address from before the groups were by purpose.
+  id: "composite-formfield",
+  title: "Forms/FormField",
   component: FormField,
   tags: ["autodocs"],
   argTypes: {

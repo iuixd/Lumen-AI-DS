@@ -2,7 +2,9 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { Textarea } from "./Textarea";
 
 const meta = {
-  title: "Primitives/Textarea",
+  // Keeps the address from before the groups were by purpose.
+  id: "primitives-textarea",
+  title: "Forms/Textarea",
   component: Textarea,
   tags: ["autodocs"],
   parameters: {

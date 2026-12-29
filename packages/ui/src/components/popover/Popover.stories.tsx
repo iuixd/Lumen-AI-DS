@@ -3,7 +3,9 @@ import { Popover, PopoverContent, PopoverTrigger } from "./Popover";
 import { Button } from "../button/Button";
 
 const meta = {
-  title: "Composite/Popover",
+  // Keeps the address from before the groups were by purpose.
+  id: "composite-popover",
+  title: "Menus and overlays/Popover",
   component: Popover,
   tags: ["autodocs"],
   parameters: {

@@ -2,7 +2,9 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { Separator } from "./Separator";
 
 const meta = {
-  title: "Primitives/Separator",
+  // Keeps the address from before the groups were by purpose.
+  id: "primitives-separator",
+  title: "Layout/Separator",
   component: Separator,
   tags: ["autodocs"],
   parameters: {

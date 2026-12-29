@@ -15,7 +15,9 @@ import {
 import { Button } from "../button/Button";
 
 const meta = {
-  title: "Composite/DropdownMenu",
+  // Keeps the address from before the groups were by purpose.
+  id: "composite-dropdownmenu",
+  title: "Menus and overlays/DropdownMenu",
   component: DropdownMenu,
   tags: ["autodocs"],
   parameters: {

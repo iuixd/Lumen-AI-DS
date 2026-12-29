@@ -2,7 +2,9 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { KPICard } from "./KPICard";
 
 const meta = {
-  title: "Primitives/KPICard",
+  // Keeps the address from before the groups were by purpose.
+  id: "primitives-kpicard",
+  title: "Data display/KPICard",
   component: KPICard,
   tags: ["autodocs"],
   parameters: {

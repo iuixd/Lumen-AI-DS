@@ -2,7 +2,9 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { LumenLogo } from "./LumenLogo";
 
 const meta = {
-  title: "Primitives/LumenLogo",
+  // Keeps the address from before the groups were by purpose.
+  id: "primitives-lumenlogo",
+  title: "Brand/LumenLogo",
   component: LumenLogo,
   tags: ["autodocs"],
   parameters: {

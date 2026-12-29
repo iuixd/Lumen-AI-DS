@@ -4,7 +4,9 @@ import type { DateRange } from "react-day-picker";
 import { Calendar } from "./Calendar";
 
 const meta = {
-  title: "Composite/Calendar",
+  // Keeps the address from before the groups were by purpose.
+  id: "composite-calendar",
+  title: "Forms/Calendar",
   component: Calendar,
   tags: ["autodocs"],
   parameters: {

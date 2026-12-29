@@ -17,7 +17,9 @@ const variants: IconButtonVariant[] = [
 const sizes: IconButtonSize[] = ["sm", "md", "lg", "xl"];
 
 const meta = {
-  title: "Primitives/IconButton",
+  // Keeps the address from before the groups were by purpose.
+  id: "primitives-iconbutton",
+  title: "Actions/IconButton",
   component: IconButton,
   tags: ["autodocs"],
   parameters: {

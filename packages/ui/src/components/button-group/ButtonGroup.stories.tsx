@@ -3,7 +3,9 @@ import { ButtonGroup, ButtonGroupSeparator, ButtonGroupText } from "./ButtonGrou
 import { Button } from "../button/Button";
 
 const meta = {
-  title: "Primitives/ButtonGroup",
+  // Keeps the address from before the groups were by purpose.
+  id: "primitives-buttongroup",
+  title: "Actions/ButtonGroup",
   component: ButtonGroup,
   tags: ["autodocs"],
   parameters: {

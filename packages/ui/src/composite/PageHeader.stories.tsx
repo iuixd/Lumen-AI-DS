@@ -4,7 +4,9 @@ import { Button } from "../components/button/Button";
 import { PlusIcon } from "../icons/generated";
 
 const meta = {
-  title: "Composite/PageHeader",
+  // Keeps the address from before the groups were by purpose.
+  id: "composite-pageheader",
+  title: "Layout/PageHeader",
   component: PageHeader,
   tags: ["autodocs"],
   parameters: {

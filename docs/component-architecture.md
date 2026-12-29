@@ -902,12 +902,20 @@ Edge cases
 
 ## Story naming
 
+Storybook groups components by what a person uses them for, not by the
+architectural level in §2. The groups are in
+`packages/storybook/.storybook/preview.tsx` (`storySort`).
+
 ```text
-Components/Primitives/Button
-Components/Composites/Form Field
-Components/Enterprise/Data Grid
-Patterns/AI Review
+Actions/Button
+Forms/FormField
+Data display/DataTable
+Patterns/CrudListPage
 ```
+
+When a component moves to another group, set `id` directly above `title` in its
+story file to the old address, such as `id: "primitives-button"`. Links, the accessibility baseline,
+and the registry use that address.
 
 ## Controls
 
@@ -1019,7 +1027,7 @@ Framework: React
 Code: Button
 Source: packages/ui/src/components/button/Button.tsx (public wrapper) /
         packages/ui/src/components/internal/button.tsx (shadcn-sourced implementation)
-Storybook: Components/Primitives/Button
+Storybook: Actions/Button
 ```
 
 P0.02 reconciled Button against Figma component set `1174:1349`: the

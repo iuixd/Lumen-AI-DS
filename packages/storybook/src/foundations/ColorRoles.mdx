@@ -1,0 +1,13 @@
+import { Meta } from "@storybook/blocks";
+import { FoundationSample } from "./FoundationSample";
+import { ColorRoles } from "../Foundations.stories";
+
+<Meta title="Foundations/Color Roles" />
+
+# Color Roles
+
+<FoundationSample of={ColorRoles} />
+
+`status.info` was corrected 2026-08-02 to alias the real evidenced `#2563EB` (uniform across
+both themes) — previously it aliased the old, stale `blue.500` (`#0E17FF`), which didn't match
+any evidenced Figma value.

@@ -2,7 +2,9 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { Table, TableBody, TableCaption, TableCell, TableFooter, TableHead, TableHeader, TableRow } from "./Table";
 
 const meta = {
-  title: "Composite/Table",
+  // Keeps the address from before the groups were by purpose.
+  id: "composite-table",
+  title: "Data display/Table",
   component: Table,
   tags: ["autodocs"],
   parameters: {

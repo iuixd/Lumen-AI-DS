@@ -12,7 +12,9 @@ import {
 import { Button } from "../button/Button";
 
 const meta = {
-  title: "Composite/Sheet",
+  // Keeps the address from before the groups were by purpose.
+  id: "composite-sheet",
+  title: "Menus and overlays/Sheet",
   component: Sheet,
   tags: ["autodocs"],
   parameters: {

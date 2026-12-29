@@ -2011,7 +2011,7 @@ Spacing/36 (height), Spacing/12, Spacing/16, Spacing/6 (gap)
 
 ## Storybook
 
-`Primitives/FilterChip`: Playground, States (Default/Selected/Disabled),
+`Forms/FilterChip`: Playground, States (Default/Selected/Disabled),
 Interactive (stateful toggle demo).
 
 ## Testing
@@ -2151,7 +2151,7 @@ Same pattern as Filter Chip: native `<button>` with `aria-pressed`,
 
 ## Storybook
 
-`Primitives/ChoiceChip`: Playground, States (Default/Selected/Disabled),
+`Forms/ChoiceChip`: Playground, States (Default/Selected/Disabled),
 SingleChoiceGroup (stateful single-selection demo).
 
 ## Testing
@@ -2593,7 +2593,7 @@ Source: `packages/ui/src/primitives/KPICard.tsx`.
 
 ## Storybook
 
-`Primitives/KPICard` — Playground, Row (three-up), WithoutDelta.
+`Data display/KPICard` — Playground, Row (three-up), WithoutDelta.
 
 ## Testing
 
@@ -2705,7 +2705,7 @@ Source: `packages/ui/src/primitives/ThemeToggle.tsx`.
 
 ## Storybook
 
-`Primitives/ThemeToggle` — Light, Dark, Interactive.
+`Actions/ThemeToggle` — Light, Dark, Interactive.
 
 ## Testing
 
@@ -2831,7 +2831,7 @@ Source: `packages/ui/src/composite/PageHeader.tsx`.
 
 ## Storybook
 
-`Composite/PageHeader` — Playground, WithoutBreadcrumbs, WithoutActions.
+`Layout/PageHeader` — Playground, WithoutBreadcrumbs, WithoutActions.
 
 ## Testing
 
@@ -3294,7 +3294,7 @@ Source: `packages/ui/src/composite/ContentState.tsx`.
 
 ## Storybook
 
-`Composite/ContentState` — Default, Playground, State: Empty, State:
+`Feedback/ContentState` — Default, Playground, State: Empty, State:
 Loading, State: Error, VariantCollection, Responsive, CustomSkeleton,
 Do / Don't.
 
@@ -3492,7 +3492,7 @@ this sync (no Figma breakpoint evidence for Toast).
 
 ## Storybook stories
 
-`Composite/Toast` — Playground (all 5 tones), AllTones (info/warning/error
+`Feedback/Toast` — Playground (all 5 tones), AllTones (info/warning/error
 stacked with distinct contextual copy), PauseOnHover, ManualDismiss.
 
 ## Tests
@@ -3737,7 +3737,7 @@ Fixed square dimensions per size, per Figma. No responsive variants.
 
 ## Storybook stories
 
-`Primitives/IconButton` — Playground, VariantCollection, Sizes, Examples,
+`Actions/IconButton` — Playground, VariantCollection, Sizes, Examples,
 Disabled.
 
 ## Tests
@@ -3918,7 +3918,7 @@ than wrapping or clipping.
 
 ## Storybook stories
 
-`Primitives/CodeBlock` — Playground (SQL, the evidenced example),
+`Data display/CodeBlock` — Playground (SQL, the evidenced example),
 TypeScript, JsonExample, Bash — demonstrating real multi-language
 tokenization, not just the one evidenced example.
 
@@ -4793,7 +4793,7 @@ Color/Border/Focus (focus ring)
 
 ## Storybook
 
-`Primitives/SegmentedControl`: Playground, Sizes (sm/md/lg), Disabled
+`Forms/SegmentedControl`: Playground, Sizes (sm/md/lg), Disabled
 (group-level and per-option).
 
 ## Testing

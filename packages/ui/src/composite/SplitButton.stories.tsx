@@ -5,7 +5,9 @@ import { PlusIcon, LmAisymbolIcon } from "../icons/generated";
 import { getAICapability, type AICapabilityId } from "../primitives/ai-capabilities";
 
 const meta = {
-  title: "Composite/SplitButton",
+  // Keeps the address from before the groups were by purpose.
+  id: "composite-splitbutton",
+  title: "Actions/SplitButton",
   component: SplitButton,
   tags: ["autodocs"],
   parameters: {

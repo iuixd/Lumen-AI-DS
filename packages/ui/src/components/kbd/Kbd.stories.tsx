@@ -2,7 +2,9 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { Kbd, KbdGroup } from "./Kbd";
 
 const meta = {
-  title: "Primitives/Kbd",
+  // Keeps the address from before the groups were by purpose.
+  id: "primitives-kbd",
+  title: "Data display/Kbd",
   component: Kbd,
   tags: ["autodocs"],
   parameters: {

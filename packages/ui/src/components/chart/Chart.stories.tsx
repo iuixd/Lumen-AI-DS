@@ -8,7 +8,9 @@ import type { ChartConfig } from "./Chart";
 // reasoning as Form's Meta — see ../form/Form.stories.tsx). Every story
 // below drives its own render fully instead.
 const meta = {
-  title: "Composite/Chart",
+  // Keeps the address from before the groups were by purpose.
+  id: "composite-chart",
+  title: "Data display/Chart",
   tags: ["autodocs"],
   parameters: {
     docs: {

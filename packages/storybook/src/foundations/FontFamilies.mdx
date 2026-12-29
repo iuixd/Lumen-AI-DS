@@ -1,0 +1,14 @@
+import { Meta } from "@storybook/blocks";
+import { FoundationSample } from "./FoundationSample";
+import { FontFamilies } from "../Foundations.stories";
+
+<Meta title="Foundations/Font Families" />
+
+# Font Families
+
+<FoundationSample of={FontFamilies} />
+
+`interface` is the default UI face and is what the samples in Typography render in.
+Individual components may override to `font-editorial` (Source Serif Pro) for specific serif
+headings (e.g. `EnterpriseLoginPage`'s hero) — that pairing is a component-level decision, not
+encoded in the generic scale tokens themselves.

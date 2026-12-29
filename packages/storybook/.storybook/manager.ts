@@ -12,6 +12,25 @@ addons.setConfig({
   // into an "Addons" menu.
   rightPanelWidth: 480,
   selectedPanel: "storybook/a11y/panel",
+  // Every group starts closed. Search still finds everything inside.
+  sidebar: {
+    // The page from before each token view had its own. Its address still works.
+    filters: { replacedPages: ({ id }) => id !== "foundations--docs" },
+    collapsedRoots: [
+      "foundations",
+      "actions",
+      "forms",
+      "file-upload",
+      "navigation",
+      "menus-and-overlays",
+      "feedback",
+      "data-display",
+      "layout",
+      "brand",
+      "ai-components",
+      "patterns"
+    ]
+  },
   theme: create({
     base: "light",
     brandTitle: "Lumen AI Design System",

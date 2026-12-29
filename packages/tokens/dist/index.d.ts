@@ -41,8 +41,8 @@ export declare const colorPrimitives: {
     readonly "primary.500-a8": "#be003c14";
     readonly "primary.500-a16": "#be003c29";
     readonly "primary.500-a24": "#be003c3d";
-    readonly "primary.500-a60": "#be003c99";
     readonly "primary.500-a40": "#be003c66";
+    readonly "primary.500-a60": "#be003c99";
     readonly "primary.500-a80": "#be003ccc";
     readonly "lumen-gray.50": "#F6F8F8";
     readonly "lumen-gray.100": "#EDF0F1";

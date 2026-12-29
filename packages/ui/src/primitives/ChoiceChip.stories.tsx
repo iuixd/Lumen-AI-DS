@@ -4,7 +4,9 @@ import { ChoiceChip } from "./ChoiceChip";
 import { getAICapability } from "./ai-capabilities";
 
 const meta = {
-  title: "Primitives/ChoiceChip",
+  // Keeps the address from before the groups were by purpose.
+  id: "primitives-choicechip",
+  title: "Forms/ChoiceChip",
   component: ChoiceChip,
   tags: ["autodocs"],
   parameters: {

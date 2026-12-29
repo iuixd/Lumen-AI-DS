@@ -3,7 +3,9 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "./Collapsib
 import { Button } from "../button/Button";
 
 const meta = {
-  title: "Primitives/Collapsible",
+  // Keeps the address from before the groups were by purpose.
+  id: "primitives-collapsible",
+  title: "Data display/Collapsible",
   component: Collapsible,
   tags: ["autodocs"],
   parameters: {

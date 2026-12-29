@@ -10,7 +10,9 @@ import {
 } from "./Pagination";
 
 const meta = {
-  title: "Composite/Pagination",
+  // Keeps the address from before the groups were by purpose.
+  id: "composite-pagination",
+  title: "Navigation/Pagination",
   component: Pagination,
   tags: ["autodocs"],
   parameters: {

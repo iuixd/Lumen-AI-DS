@@ -3,7 +3,9 @@ import { ToastProvider, useToast } from "./Toast";
 import { Button } from "../components/button/Button";
 
 const meta = {
-  title: "Composite/Toast",
+  // Keeps the address from before the groups were by purpose.
+  id: "composite-toast",
+  title: "Feedback/Toast",
   component: ToastProvider,
   tags: ["autodocs"],
   parameters: {

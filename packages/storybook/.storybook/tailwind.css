@@ -66,6 +66,17 @@ html:not([data-theme="dark"]) body {
   background: #edf0f1 !important;
 }
 
+/* The Foundations pages show wide token ramps, so they use more of the area. */
+.sbdocs-content:has(.lumen-foundation) {
+  max-width: 1240px !important;
+}
+
+/* A full page (PreviewThemeSync.tsx) is outside `.sbdocs-wrapper` and follows
+   the theme switch. `!important` beats the first-paint color in preview-head.html. */
+html[data-lumen-docs][data-theme="dark"] body {
+  background-color: var(--lumen-storybook-dark-background) !important;
+}
+
 /* Every H1 within a Docs page — the page title (`.sbdocs-title`) as well
    as any H1 authored directly in an MDX page (e.g. Introduction.mdx) —
    scoped to `.sbdocs-wrapper` so it doesn't reach into the separate

@@ -65,7 +65,9 @@ const screenHeightDecorator = (Story: () => React.JSX.Element) => (
 );
 
 const meta = {
-  title: "Layout/SideNav",
+  // Keeps the address from before the groups were by purpose.
+  id: "layout-sidenav",
+  title: "Navigation/SideNav",
   component: SideNav,
   tags: ["autodocs"],
   parameters: {

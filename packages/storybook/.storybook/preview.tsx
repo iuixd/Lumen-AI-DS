@@ -27,12 +27,28 @@ const preview: Preview = {
         method: "alphabetical",
         order: [
           "Introduction",
-          "Governance",
+          "Maturity and conformance",
           "Foundations",
-          "Primitives",
-          "AI Components",
-          "Composite",
+          [
+            "Palettes",
+            "Color Roles",
+            "Font Families",
+            "Typography",
+            "Radius",
+            "Motion",
+            "Size",
+            "Opacity"
+          ],
+          "Actions",
+          "Forms",
+          "File upload",
+          "Navigation",
+          "Menus and overlays",
+          "Feedback",
+          "Data display",
           "Layout",
+          "Brand",
+          "AI Components",
           "Patterns"
         ]
       }

@@ -16,17 +16,26 @@ const KIND_HEADINGS = [
   ["layout", "Layout"]
 ];
 
-/** Storybook's docs-page id for a CSF title, e.g. "AI Components/AIPanel" -> "ai-components-aipanel--docs". */
-export const storybookDocsId = (title) =>
-  `${title
+/**
+ * What Storybook makes a story file's address from: `id` directly above `title`,
+ * which keeps an address when the sidebar group changes, or else the title.
+ */
+export const addressSource = (source) =>
+  source.match(/\bid:\s*["'`]([^"'`]+)["'`],\s*title:/)?.[1] ??
+  source.match(/\btitle:\s*["'`]([^"'`]+)["'`]/)?.[1] ??
+  null;
+
+/** Storybook's docs-page id, e.g. "AI Components/AIPanel" -> "ai-components-aipanel--docs". */
+export const storybookDocsId = (address) =>
+  `${address
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "")}--docs`;
 
-export function storyTitle(root, reference) {
+export function storyAddress(root, reference) {
   const path = resolve(root, reference);
   if (!existsSync(path)) return null;
-  return readFileSync(path, "utf8").match(/\btitle:\s*["'`]([^"'`]+)["'`]/)?.[1] ?? null;
+  return addressSource(readFileSync(path, "utf8"));
 }
 
 export function renderLlms(root, registry, variant, patternRegistry) {
@@ -50,9 +59,10 @@ export function renderLlms(root, registry, variant, patternRegistry) {
     const react = component.implementations.react;
     const names = react.api.map((item) => item.export);
     const extra = names.filter((name) => name !== react.export);
-    const title =
-      component.storybook.references[0] && storyTitle(root, component.storybook.references[0].path);
-    const docs = title ? ` — [docs](${STORYBOOK}/?path=/docs/${storybookDocsId(title)})` : "";
+    const address =
+      component.storybook.references[0] &&
+      storyAddress(root, component.storybook.references[0].path);
+    const docs = address ? ` — [docs](${STORYBOOK}/?path=/docs/${storybookDocsId(address)})` : "";
     const parts = extra.length ? `; also ${extra.join(", ")}` : "";
     return `- \`${react.export}\` (${component.id})${parts}${docs}`;
   };

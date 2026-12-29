@@ -10,7 +10,9 @@ import {
 } from "./Breadcrumb";
 
 const meta = {
-  title: "Composite/Breadcrumb",
+  // Keeps the address from before the groups were by purpose.
+  id: "composite-breadcrumb",
+  title: "Navigation/Breadcrumb",
   component: Breadcrumb,
   tags: ["autodocs"],
   parameters: {

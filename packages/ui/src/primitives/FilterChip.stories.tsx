@@ -3,7 +3,9 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { FilterChip } from "./FilterChip";
 
 const meta = {
-  title: "Primitives/FilterChip",
+  // Keeps the address from before the groups were by purpose.
+  id: "primitives-filterchip",
+  title: "Forms/FilterChip",
   component: FilterChip,
   tags: ["autodocs"],
   parameters: {

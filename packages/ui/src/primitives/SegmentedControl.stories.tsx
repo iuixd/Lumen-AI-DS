@@ -3,7 +3,9 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { SegmentedControl, SegmentedControlOption } from "./SegmentedControl";
 
 const meta = {
-  title: "Primitives/SegmentedControl",
+  // Keeps the address from before the groups were by purpose.
+  id: "primitives-segmentedcontrol",
+  title: "Forms/SegmentedControl",
   component: SegmentedControl,
   tags: ["autodocs"],
   parameters: {

@@ -10,7 +10,9 @@ import {
 } from "./ContextMenu";
 
 const meta = {
-  title: "Composite/ContextMenu",
+  // Keeps the address from before the groups were by purpose.
+  id: "composite-contextmenu",
+  title: "Menus and overlays/ContextMenu",
   component: ContextMenu,
   tags: ["autodocs"],
   parameters: {

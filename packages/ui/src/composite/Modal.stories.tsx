@@ -4,7 +4,9 @@ import { Modal } from "./Modal";
 import { Button } from "../components/button/Button";
 
 const meta = {
-  title: "Composite/Modal",
+  // Keeps the address from before the groups were by purpose.
+  id: "composite-modal",
+  title: "Menus and overlays/Modal",
   component: Modal,
   tags: ["autodocs"],
   parameters: {

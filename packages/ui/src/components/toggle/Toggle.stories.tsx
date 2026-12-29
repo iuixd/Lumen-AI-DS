@@ -3,7 +3,9 @@ import { Toggle } from "./Toggle";
 import { BoldIcon } from "../../icons/generated/BoldIcon";
 
 const meta = {
-  title: "Primitives/Toggle",
+  // Keeps the address from before the groups were by purpose.
+  id: "primitives-toggle",
+  title: "Actions/Toggle",
   component: Toggle,
   tags: ["autodocs"],
   parameters: {

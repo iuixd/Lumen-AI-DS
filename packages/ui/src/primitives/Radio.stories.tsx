@@ -2,7 +2,9 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { Radio } from "./Radio";
 
 const meta = {
-  title: "Primitives/Radio",
+  // Keeps the address from before the groups were by purpose.
+  id: "primitives-radio",
+  title: "Forms/Radio",
   component: Radio,
   tags: ["autodocs"],
   argTypes: {

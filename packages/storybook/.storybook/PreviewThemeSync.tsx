@@ -1,6 +1,8 @@
 import { useEffect, useRef, type PropsWithChildren } from "react";
-import { DocsContainer, type DocsContainerProps } from "@storybook/blocks";
+import { DocsContainer, DocsContext, type DocsContainerProps } from "@storybook/blocks";
+import { addons } from "storybook/internal/preview-api";
 
+const SET_GLOBALS = "setGlobals";
 const GLOBALS_UPDATED = "globalsUpdated";
 const STORY_ARGS_UPDATED = "storyArgsUpdated";
 
@@ -13,12 +15,25 @@ interface StoryArgsUpdatedPayload {
   args?: Record<string, unknown>;
 }
 
+/** Pages that fill the whole area, without Storybook's Docs layout and text styles. */
+const FULL_PAGES = ["maturity-and-conformance--docs"];
+const isFullPage = () =>
+  FULL_PAGES.includes(new URLSearchParams(window.location.search).get("id") ?? "");
+
+// A page without stories has no story context to read the theme from, so keep
+// the last one that Storybook announced.
+let lastTheme: unknown;
+for (const event of [SET_GLOBALS, GLOBALS_UPDATED])
+  addons.getChannel().on(event, ({ globals }: GlobalsEventPayload) => {
+    lastTheme = globals?.theme;
+  });
+
 function themeFromContext(context: DocsContainerProps["context"]): unknown {
   try {
     const { story } = context.resolveOf("story", ["story"]);
     return context.getStoryContext(story).globals.theme;
   } catch {
-    return undefined;
+    return lastTheme;
   }
 }
 
@@ -168,12 +183,15 @@ const ARGS_RELOAD_DEBOUNCE_MS = 500;
 /** Mirrors Storybook's theme global onto the outer Docs document and every embedded preview iframe. */
 export const PreviewThemeSync = ({ children, context }: PropsWithChildren<DocsContainerProps>) => {
   const themeRef = useRef<string | undefined>(undefined);
+  const fullPage = isFullPage();
 
   useEffect(() => {
     const applyTheme = (theme: unknown) => {
       if (theme === "light" || theme === "dark") {
         themeRef.current = theme;
         document.documentElement.setAttribute("data-preview-theme", theme);
+        // Lumen's own components are on the page itself here, so they need the theme.
+        if (fullPage) document.documentElement.setAttribute("data-theme", theme);
         applyThemeToAllIframes(theme);
       }
     };
@@ -184,8 +202,11 @@ export const PreviewThemeSync = ({ children, context }: PropsWithChildren<DocsCo
 
     const handleGlobals = (payload: GlobalsEventPayload) => applyTheme(payload.globals?.theme);
     context.channel.on(GLOBALS_UPDATED, handleGlobals);
-    return () => context.channel.off(GLOBALS_UPDATED, handleGlobals);
-  }, [context]);
+    return () => {
+      context.channel.off(GLOBALS_UPDATED, handleGlobals);
+      if (fullPage) document.documentElement.removeAttribute("data-theme");
+    };
+  }, [context, fullPage]);
 
   useEffect(() => {
     let debounceTimer: number | undefined;
@@ -220,5 +241,6 @@ export const PreviewThemeSync = ({ children, context }: PropsWithChildren<DocsCo
     return () => observer.disconnect();
   }, []);
 
+  if (fullPage) return <DocsContext.Provider value={context}>{children}</DocsContext.Provider>;
   return <DocsContainer context={context}>{children}</DocsContainer>;
 };

@@ -3,7 +3,9 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { FileUploadProgressList, type FileUploadFile } from "./FileUploadProgressList";
 
 const meta = {
-  title: "Composite/FileUploadProgressList",
+  // Keeps the address from before the groups were by purpose.
+  id: "composite-fileuploadprogresslist",
+  title: "File upload/FileUploadProgressList",
   component: FileUploadProgressList,
   parameters: {
     layout: "centered",

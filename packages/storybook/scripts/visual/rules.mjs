@@ -28,8 +28,12 @@ export const RECHECK_LIMIT = 40;
 /** The label that a reviewer adds to accept the changes in a pull request. */
 export const APPROVAL_LABEL = "visual-change-approved";
 
-/** Full-page stories are captured at phone width too. */
-const PHONE_SECTIONS = ["Layout", "Patterns"];
+/**
+ * Full-page stories are captured at phone width too. This reads the address and
+ * not the title, because a component keeps its address when its sidebar group
+ * changes (SideNav is in Navigation, for example).
+ */
+const PHONE_ADDRESS = /^(layout|patterns)-/;
 /** Shows generated counts and versions, which change without a visual change. */
 const SKIPPED_SECTIONS = ["Governance"];
 
@@ -46,7 +50,7 @@ export function planCaptures(index) {
   return Object.values(index.entries)
     .filter((entry) => entry.type === "story" && !SKIPPED_SECTIONS.includes(section(entry.title)))
     .flatMap((entry) => {
-      const sizes = PHONE_SECTIONS.includes(section(entry.title)) ? [DESKTOP, PHONE] : [DESKTOP];
+      const sizes = PHONE_ADDRESS.test(entry.id) ? [DESKTOP, PHONE] : [DESKTOP];
       return sizes.map((size) => ({
         id: entry.id,
         title: `${entry.title} / ${entry.name}`,

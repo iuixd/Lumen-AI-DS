@@ -2,7 +2,9 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "./Tabs";
 
 const meta = {
-  title: "Composite/Tabs",
+  // Keeps the address from before the groups were by purpose.
+  id: "composite-tabs",
+  title: "Navigation/Tabs",
   component: Tabs,
   tags: ["autodocs"],
   parameters: {

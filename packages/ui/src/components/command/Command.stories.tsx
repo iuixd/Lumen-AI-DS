@@ -14,7 +14,9 @@ import {
 import { Button } from "../button/Button";
 
 const meta = {
-  title: "Composite/Command",
+  // Keeps the address from before the groups were by purpose.
+  id: "composite-command",
+  title: "Navigation/Command",
   component: Command,
   tags: ["autodocs"],
   parameters: {

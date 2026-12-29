@@ -126,16 +126,17 @@ export const EvidenceTable = forwardRef<
   const headers = { sort, onSort };
 
   return (
-    // One scroll area for both directions, so the header and the first column
-    // can both stay in place. Lumen's Table adds its own scrolling wrapper,
-    // which would stop the header from sticking, so only its parts are used.
+    // The page scrolls, not the table. In a narrow pane the table still scrolls
+    // sideways, which stops the header from sticking. In a wide pane it fits, and
+    // "clip" rounds the corners without becoming a scroll area. Lumen's Table
+    // always adds a scrolling wrapper, so only its parts are used.
     <div
       ref={ref}
       role="region"
       aria-label="Component evidence table"
       tabIndex={-1}
       className={cn(
-        "max-h-[calc(100dvh-var(--spacing-96))] scroll-pt-[var(--spacing-44)] overflow-auto rounded-[var(--radius-lg)] border border-[var(--color-border-default)]",
+        "overflow-x-auto pane-desktop:overflow-clip rounded-[var(--radius-lg)] border border-[var(--color-border-default)]",
         SURFACE,
         "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)]"
       )}

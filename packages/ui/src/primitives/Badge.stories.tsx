@@ -2,7 +2,9 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { Badge, badgeStatuses } from "./Badge";
 
 const meta = {
-  title: "Primitives/Badge",
+  // Keeps the address from before the groups were by purpose.
+  id: "primitives-badge",
+  title: "Data display/Badge",
   component: Badge,
   tags: ["autodocs"],
   argTypes: {

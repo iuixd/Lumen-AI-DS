@@ -2,7 +2,9 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { CodeBlock } from "./CodeBlock";
 
 const meta = {
-  title: "Primitives/CodeBlock",
+  // Keeps the address from before the groups were by purpose.
+  id: "primitives-codeblock",
+  title: "Data display/CodeBlock",
   component: CodeBlock,
   tags: ["autodocs"],
   parameters: {
