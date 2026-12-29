@@ -42,7 +42,7 @@ const meta = {
     },
     controls: { disable: true }
   },
-  args: { columns, data: rows, rowKey: (row) => row.id }
+  args: { columns, data: rows, rowKey: (row) => row.id, "aria-label": "Invoices" }
 } satisfies Meta<typeof DataTable<Invoice>>;
 
 export default meta;
@@ -56,6 +56,7 @@ export const RowClickable: Story = {
       columns={columns}
       data={rows}
       rowKey={(row) => row.id}
+      aria-label="Invoices"
       onRowClick={(row) => alert(`Open ${row.id}`)}
     />
   )
@@ -67,6 +68,7 @@ export const Empty: Story = {
       columns={columns}
       data={[]}
       rowKey={(row) => row.id}
+      aria-label="Invoices"
       emptyState={
         <EmptyState
           title="No invoices yet"

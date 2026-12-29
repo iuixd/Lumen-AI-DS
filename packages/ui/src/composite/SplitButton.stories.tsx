@@ -146,8 +146,8 @@ export const Loading: Story = {
  * keyboard navigation, hover, and click-outside behavior lives here as an
  * example, not as new shared component surface.
  *
- * Keyboard: ArrowDown/ArrowUp on the trigger opens the menu and focuses the
- * first/last item; within the menu, ArrowDown/ArrowUp move (wrapping),
+ * Keyboard: Enter, Space, and ArrowDown on the trigger open the menu and focus
+ * the first item, ArrowUp the last; within the menu, ArrowDown/ArrowUp move (wrapping),
  * Home/End jump to the first/last item, Enter/Space selects the focused
  * item, and Escape closes and returns focus to the trigger. Hovering an
  * item moves real DOM focus to it, so keyboard and pointer share one
@@ -240,7 +240,10 @@ function AiCapabilityMenu({
   return (
     <div ref={containerRef} className="relative inline-block">
       {trigger({
-        onDropdownClick: () => setOpen((o) => !o),
+        onDropdownClick: () => {
+          setOpen((o) => !o);
+          if (!open) requestAnimationFrame(() => focusItem(0));
+        },
         dropdownButtonProps: { onKeyDown: handleTriggerKeyDown },
         dropdownLabel: "More AI actions"
       })}
@@ -248,7 +251,7 @@ function AiCapabilityMenu({
         <div
           role="menu"
           aria-label="More AI actions"
-          className="absolute left-0 top-full z-10 mt-[var(--spacing-6)] min-w-[var(--spacing-120)] rounded-lg border border-[var(--color-border-default)] bg-neutral-white py-[var(--spacing-6)] shadow-lg"
+          className="absolute left-0 top-full z-10 mt-[var(--spacing-6)] min-w-[var(--spacing-120)] rounded-lg border border-[var(--color-border-default)] bg-[var(--color-background-default)] py-[var(--spacing-6)] shadow-lg"
         >
           {items.map((id, index) => {
             const capability = getAICapability(id)!;
@@ -262,7 +265,7 @@ function AiCapabilityMenu({
                 type="button"
                 role="menuitem"
                 tabIndex={-1}
-                className="flex w-full items-center gap-[var(--spacing-8)] px-[var(--spacing-16)] py-[var(--spacing-8)] text-left text-button-md text-[var(--color-text-body)] outline-none hover:bg-[var(--color-background-subtle)] focus:bg-[var(--color-background-subtle)]"
+                className="flex w-full items-center gap-[var(--spacing-8)] px-[var(--spacing-16)] py-[var(--spacing-8)] text-left text-button-md text-[var(--color-text-body)] outline-none hover:bg-[var(--color-background-subtle)] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--color-border-focus)] focus:bg-[var(--color-background-subtle)]"
                 onClick={() => close(true)}
                 onMouseEnter={(e) => e.currentTarget.focus()}
                 onKeyDown={(e) => handleItemKeyDown(e, index)}

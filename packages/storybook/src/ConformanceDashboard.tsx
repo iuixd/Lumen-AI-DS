@@ -32,7 +32,8 @@ const label: Record<string, string> = {
   "needs-attention": "Needs attention",
   "automated-pass": "Automated pass",
   incomplete: "Scan only",
-  "not-tested": "Not tested"
+  "not-tested": "Not tested",
+  "not-applicable": "Not applicable"
 };
 
 function humanize(value: string) {
@@ -112,8 +113,8 @@ export function ConformanceDashboard() {
           />
           <MetricCard
             title="Automated accessibility"
-            value={`${summary.automatedAccessibility.pass ?? 0} of ${summary.total} pass`}
-            detail={`${summary.automatedAccessibility.incomplete ?? 0} scan only; ${summary.automatedAccessibility["not-tested"] ?? 0} not tested; ${summary.automatedAccessibility.fail ?? 0} fail`}
+            value={`${summary.automatedAccessibility.pass ?? 0} of ${summary.total - (summary.automatedAccessibility["not-applicable"] ?? 0)} pass`}
+            detail={`${summary.automatedAccessibility.incomplete ?? 0} scan only; ${summary.automatedAccessibility["not-tested"] ?? 0} not tested; ${summary.automatedAccessibility.fail ?? 0} fail; ${summary.automatedAccessibility["not-applicable"] ?? 0} not applicable`}
           />
           <MetricCard
             title="Overall conformance"
@@ -173,7 +174,14 @@ export function ConformanceDashboard() {
           <Filter
             label="Evidence"
             value={filters.evidence}
-            options={["all", "needs-attention", "automated-pass", "pending", "documented", "verified"]}
+            options={[
+              "all",
+              "needs-attention",
+              "automated-pass",
+              "pending",
+              "documented",
+              "verified"
+            ]}
             onChange={(value) => setFilter("evidence", value as DashboardFilters["evidence"])}
           />
         </div>
@@ -244,6 +252,9 @@ export function ConformanceDashboard() {
           </Definition>
           <Definition term="Scan only (Automated a11y)">
             The accessibility scan is clean, but the keyboard checks do not cover the component yet.
+          </Definition>
+          <Definition term="Not applicable (Automated a11y)">
+            The entry is data with no user interface, so it is not counted in the total.
           </Definition>
         </dl>
       </section>

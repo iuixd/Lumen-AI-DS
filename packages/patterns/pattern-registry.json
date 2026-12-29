@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-12-28",
+  "generatedAt": "2026-12-29",
   "package": {
     "name": "@lumen/patterns",
     "version": "0.3.3"
@@ -9,7 +9,7 @@
     "package": "@lumen/ui",
     "path": "@lumen/ui/component-registry.json",
     "version": "1.2.11",
-    "registryVersion": "1.4.0"
+    "registryVersion": "1.5.0"
   },
   "peerDependencies": {
     "@lumen/tokens": "^1.2.0",

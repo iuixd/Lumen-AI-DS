@@ -161,4 +161,32 @@ describe("Command", () => {
     await userEvent.type(screen.getByPlaceholderText("Search..."), "item");
     expect(container.querySelector("[cmdk-separator]")).not.toBeInTheDocument();
   });
+
+  it("names its search field, with a default that a label replaces", () => {
+    const { rerender } = render(<BasicCommand />);
+    expect(screen.getByRole("combobox", { name: "Command menu" })).toBeInTheDocument();
+    rerender(
+      <Command label="Find a record">
+        <CommandInput />
+      </Command>
+    );
+    expect(screen.getByRole("combobox", { name: "Find a record" })).toBeInTheDocument();
+  });
+
+  it("tells screen readers the first option before any arrow key", () => {
+    render(<BasicCommand />);
+    const first = screen.getAllByRole("option")[0];
+    expect(first).toHaveAttribute("aria-selected", "true");
+    expect(screen.getByRole("combobox")).toHaveAttribute("aria-activedescendant", first.id);
+  });
+
+  it("names the dialog and its search field with one label", () => {
+    render(
+      <CommandDialog open label="Find a record">
+        <CommandInput />
+      </CommandDialog>
+    );
+    const dialog = screen.getByRole("dialog", { name: "Find a record" });
+    expect(within(dialog).getByRole("combobox", { name: "Find a record" })).toBeInTheDocument();
+  });
 });

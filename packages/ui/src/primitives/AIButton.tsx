@@ -351,10 +351,14 @@ export const AIButton = forwardRef<HTMLButtonElement, AIButtonProps>(
                     type="button"
                     role="menuitem"
                     tabIndex={-1}
-                    className="flex w-full items-center gap-[var(--spacing-10)] overflow-hidden px-[var(--spacing-16)] py-[var(--spacing-8)] text-left font-interface text-ai-menu-item text-[var(--color-app-shell-text-secondary)] outline-none hover:bg-[var(--color-background-subtle)] focus:bg-[var(--color-background-subtle)]"
+                    className="flex w-full items-center gap-[var(--spacing-10)] overflow-hidden px-[var(--spacing-16)] py-[var(--spacing-8)] text-left font-interface text-ai-menu-item text-[var(--color-app-shell-text-secondary)] outline-none hover:bg-[var(--color-background-subtle)] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--color-border-focus)] focus:bg-[var(--color-background-subtle)]"
                     onClick={() => {
-                      onDropdownOptionSelect?.(option);
                       setMenuOpen(false);
+                      // The focused item is about to be removed.
+                      splitRootRef.current
+                        ?.querySelector<HTMLButtonElement>('[aria-haspopup="menu"]')
+                        ?.focus();
+                      onDropdownOptionSelect?.(option);
                     }}
                     onKeyDown={(event) => handleMenuItemKeyDown(event, index)}
                   >

@@ -97,7 +97,30 @@ function Flow({ onProjectCreated, dropzoneProps, renderStep = defaultRenderStep 
   const selectedFilesRef = useRef<File[]>([]);
   const progressTimerRef = useRef<ReturnType<typeof setInterval>>();
   const toastedRef = useRef(false);
+  const contentRef = useRef<HTMLDivElement>(null);
+  const removedRef = useRef(false);
   const { push } = useToast();
+
+  /** The new step's heading says where the user is now. */
+  const focusHeading = useCallback(() => {
+    const heading = contentRef.current?.querySelector<HTMLElement>("h1, h2, h3");
+    if (!heading) return;
+    heading.tabIndex = -1;
+    heading.focus({ preventScroll: true });
+  }, []);
+
+  // A new step removes or disables the control that led to it, and its focus.
+  const shownRef = useRef({ step, createPhase });
+  useEffect(() => {
+    const shown = shownRef.current;
+    if (shown.step === step && shown.createPhase === createPhase) return;
+    shownRef.current = { step, createPhase };
+    const raf = requestAnimationFrame(() => {
+      const active = document.activeElement;
+      if (!active || active === document.body || active.matches(":disabled")) focusHeading();
+    });
+    return () => cancelAnimationFrame(raf);
+  }, [step, createPhase, focusHeading]);
 
   const handleFilesSelected = useCallback((newFiles: File[]) => {
     if (newFiles.length === 0) return;
@@ -165,6 +188,7 @@ function Flow({ onProjectCreated, dropzoneProps, renderStep = defaultRenderStep 
     if (!confirmRemoveId) return;
     const idToRemove = confirmRemoveId;
     setConfirmRemoveId(null);
+    removedRef.current = true;
     const remaining = files.filter((f) => f.id !== idToRemove);
     // Deleting the last file would leave an empty, action-less progress
     // card — go back to the upload step instead.
@@ -192,11 +216,11 @@ function Flow({ onProjectCreated, dropzoneProps, renderStep = defaultRenderStep 
 
   const content =
     step === "upload" ? (
-      <div className="w-full max-w-[500px]">
+      <div ref={contentRef} className="w-full max-w-[500px]">
         <FileUploadDropzone {...dropzoneProps} onFilesSelected={handleFilesSelected} dropOverlay="none" />
       </div>
     ) : (
-      <div className="w-full max-w-[538px] rounded-[var(--radius-2xl)] border border-[var(--color-border-default)] bg-[var(--color-background-default)] p-[var(--spacing-40)]">
+      <div ref={contentRef} className="w-full max-w-[538px] rounded-[var(--radius-2xl)] border border-[var(--color-border-default)] bg-[var(--color-background-default)] p-[var(--spacing-40)]">
         <FileUploadProgressList
           files={files}
           onRemoveFile={setConfirmRemoveId}
@@ -220,6 +244,13 @@ function Flow({ onProjectCreated, dropzoneProps, renderStep = defaultRenderStep 
         open={fileToRemove !== undefined}
         onOpenChange={(open) => {
           if (!open) setConfirmRemoveId(null);
+        }}
+        onCloseAutoFocus={(event) => {
+          // The button that opened the dialog went away with its file.
+          if (!removedRef.current) return;
+          removedRef.current = false;
+          event.preventDefault();
+          focusHeading();
         }}
         title="Remove file?"
         description={

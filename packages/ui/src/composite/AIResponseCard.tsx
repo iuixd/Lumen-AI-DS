@@ -330,9 +330,10 @@ export function AIResponseCard({
                   type="button"
                   aria-label="Regenerate response"
                   aria-busy={isRegenerating || undefined}
-                  disabled={isRegenerating}
+                  // Not `disabled`, which would drop keyboard focus while it loads.
+                  aria-disabled={isRegenerating || undefined}
                   onClick={handleRegenerate}
-                  className="text-[var(--color-icon-default)] disabled:opacity-50"
+                  className="text-[var(--color-icon-default)] aria-disabled:opacity-50"
                 >
                   {isRegenerating ? (
                     <span

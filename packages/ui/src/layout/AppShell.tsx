@@ -189,7 +189,7 @@ export function AppShell({
             >
               {mainContent}
             </ResizablePanel>
-            <ResizableHandle className="bg-[var(--color-app-shell-border-default)]" />
+            <ResizableHandle aria-label="Resize assistant panel" className="bg-[var(--color-app-shell-border-default)]" />
             <ResizablePanel
               defaultSize={21}
               minSize={ASSISTANT_MIN_WIDTH}

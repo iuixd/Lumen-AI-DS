@@ -5,7 +5,7 @@
   "type": "object",
   "required": ["schemaVersion", "registryVersion", "generatedAt", "packages", "components"],
   "properties": {
-    "schemaVersion": { "const": "1.3.0" },
+    "schemaVersion": { "const": "1.4.0" },
     "registryVersion": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
     "generatedAt": { "type": "string", "format": "date" },
     "packages": { "type": "array", "items": { "$ref": "#/$defs/package" } },
@@ -255,7 +255,12 @@
       "type": "object",
       "required": ["status", "axe", "checks", "notAutomated"],
       "properties": {
-        "status": { "enum": ["pass", "fail", "incomplete", "not-tested"] },
+        "status": { "enum": ["pass", "fail", "incomplete", "not-tested", "not-applicable"] },
+        "notes": {
+          "description": "Why the automated checks cannot apply; only with not-applicable.",
+          "type": "string",
+          "minLength": 1
+        },
         "axe": { "enum": ["pass", "fail", "not-tested"] },
         "checks": {
           "type": "array",
@@ -278,7 +283,10 @@
           "items": { "type": "string" }
         }
       },
-      "additionalProperties": false
+      "additionalProperties": false,
+      "if": { "properties": { "status": { "const": "not-applicable" } } },
+      "then": { "required": ["notes"] },
+      "else": { "properties": { "notes": false } }
     },
     "versioning": {
       "type": "object",

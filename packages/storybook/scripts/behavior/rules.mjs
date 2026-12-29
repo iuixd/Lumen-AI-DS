@@ -19,6 +19,31 @@ export function isFocusVisible({ pixels, width, height }) {
   return pixels >= 2 * (width + height) * MIN_OUTLINE_SHARE;
 }
 
+/** Roles a user can operate. A story must list every one that it exposes. */
+const INTERACTIVE = new Set(
+  "button link checkbox radio switch textbox searchbox combobox listbox option slider spinbutton tab menuitem menuitemcheckbox menuitemradio treeitem".split(
+    " "
+  )
+);
+
+/** Controls the browser exposes that the expectations do not mention. */
+export function unexpectedControls(nodes, controls) {
+  const expected = new Set(controls.map(({ role }) => role));
+  return nodes.filter(({ role }) => INTERACTIVE.has(role) && !expected.has(role));
+}
+
+/** Components without expectations, and expectations without a component. */
+export function untestedProblems(ids, tested) {
+  return [
+    ...ids
+      .filter((id) => !tested.includes(id))
+      .map((id) => `${id}: has no expected behavior in scripts/behavior/`),
+    ...tested
+      .filter((id) => !ids.includes(id))
+      .map((id) => `${id}: is not a component with a user interface`)
+  ];
+}
+
 /** Differences between the stories tested and the stories that exist. */
 export function coverageProblems(components, index) {
   const problems = [];

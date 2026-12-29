@@ -52,4 +52,11 @@ describe("Slider", () => {
     expect(screen.getByRole("slider", { name: "Lowest" })).toBeInTheDocument();
     expect(screen.getByRole("slider", { name: "Highest" })).toBeInTheDocument();
   });
+
+  it("tells screen readers that a disabled slider is disabled", () => {
+    const { rerender } = render(<Slider defaultValue={[40]} disabled />);
+    expect(screen.getByRole("slider")).toHaveAttribute("aria-disabled", "true");
+    rerender(<Slider defaultValue={[40]} />);
+    expect(screen.getByRole("slider")).not.toHaveAttribute("aria-disabled");
+  });
 });

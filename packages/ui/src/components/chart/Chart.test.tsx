@@ -45,4 +45,20 @@ describe("Chart", () => {
 
     expect(screen.getByTestId("chart-root")).toHaveAttribute("data-chart");
   });
+
+  it("is a figure when it has a name", () => {
+    const chart = (
+      <BarChart data={data}>
+        <Bar dataKey="revenue" />
+      </BarChart>
+    );
+    const { rerender } = render(
+      <Chart config={config} aria-label="Revenue by channel">
+        {chart}
+      </Chart>
+    );
+    expect(screen.getByRole("figure", { name: "Revenue by channel" })).toBeInTheDocument();
+    rerender(<Chart config={config}>{chart}</Chart>);
+    expect(screen.queryByRole("figure")).not.toBeInTheDocument();
+  });
 });

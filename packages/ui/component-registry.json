@@ -1,7 +1,7 @@
 {
-  "schemaVersion": "1.3.0",
-  "registryVersion": "1.4.0",
-  "generatedAt": "2026-12-28",
+  "schemaVersion": "1.4.0",
+  "registryVersion": "1.5.0",
+  "generatedAt": "2026-12-29",
   "packages": [
     {
       "name": "@lumen/tokens",
@@ -136,14 +136,24 @@
         ]
       },
       "accessibility": {
-        "status": "pending",
-        "semantics": [],
-        "keyboard": [],
-        "focus": [],
-        "naming": [],
+        "status": "documented",
+        "semantics": [
+          "Each header is a button with aria-expanded; its open content is a region named by the header."
+        ],
+        "keyboard": [
+          "Enter and Space open and close a section.",
+          "Up and down arrow keys, Home, and End move between headers."
+        ],
+        "focus": [
+          "A focus ring with at least 3:1 contrast shows on keyboard focus.",
+          "Pressing it keeps focus on it."
+        ],
+        "naming": [
+          "The header text names the button and its region."
+        ],
         "announcements": [],
         "wcag": [
-          "WCAG 2.2 AA target; component-specific conformance evidence pending."
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
         ]
       },
       "implementations": {
@@ -496,6 +506,7 @@
           "--color-app-shell-text-secondary",
           "--color-background-default",
           "--color-background-subtle",
+          "--color-border-focus",
           "--color-button-destructive-bg",
           "--color-button-destructive-hover-bg",
           "--color-button-destructive-on-action",
@@ -563,14 +574,31 @@
         ]
       },
       "accessibility": {
-        "status": "pending",
-        "semantics": [],
-        "keyboard": [],
-        "focus": [],
-        "naming": [],
-        "announcements": [],
+        "status": "documented",
+        "semantics": [
+          "A button. With split, a group of a main button and a menu button with aria-expanded.",
+          "disabled and isLoading set aria-disabled or aria-busy, and stop the action."
+        ],
+        "keyboard": [
+          "Enter and Space activate it.",
+          "Enter, Space, and the down arrow key open the menu on its first item; the up arrow key opens it on the last.",
+          "Arrow keys move between items and wrap; Home and End go to the first and last.",
+          "Enter and Space choose an item; Escape closes the menu."
+        ],
+        "focus": [
+          "A focus ring with at least 3:1 contrast shows on keyboard focus.",
+          "A ring marks the item that has keyboard focus; the background color alone is too weak.",
+          "Focus returns to the menu button after Escape or a choice."
+        ],
+        "naming": [
+          "The visible label names it. iconOnly needs aria-label.",
+          "dropdownLabel names the menu button and the menu."
+        ],
+        "announcements": [
+          "Announce the result of the AI action where it appears; the button does not."
+        ],
         "wcag": [
-          "WCAG 2.2 AA target; component-specific conformance evidence pending."
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
         ]
       },
       "implementations": {
@@ -709,9 +737,46 @@
         ]
       },
       "automatedAccessibility": {
-        "status": "incomplete",
+        "status": "pass",
         "axe": "pass",
-        "checks": [],
+        "checks": [
+          {
+            "id": "axe-open",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-focus-return",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-focus-visible",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-no-trap",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-operate",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-reach",
+            "result": "pass"
+          },
+          {
+            "id": "sr-name",
+            "result": "pass"
+          },
+          {
+            "id": "sr-role",
+            "result": "pass"
+          },
+          {
+            "id": "sr-state",
+            "result": "pass"
+          }
+        ],
         "notAutomated": [
           "sr-announcements",
           "sr-reading-order"
@@ -809,13 +874,14 @@
         "references": []
       },
       "automatedAccessibility": {
-        "status": "not-tested",
+        "status": "not-applicable",
         "axe": "not-tested",
         "checks": [],
         "notAutomated": [
           "sr-announcements",
           "sr-reading-order"
-        ]
+        ],
+        "notes": "A list of data with no user interface. A component that shows it is tested on its own."
       },
       "versioning": {
         "introduced": null,
@@ -954,14 +1020,25 @@
         ]
       },
       "accessibility": {
-        "status": "pending",
-        "semantics": [],
-        "keyboard": [],
-        "focus": [],
-        "naming": [],
-        "announcements": [],
+        "status": "documented",
+        "semantics": [
+          "The conversation is a log; the composer is a form."
+        ],
+        "keyboard": [
+          "Tab reaches every action, then the message field and Send message.",
+          "Enter in the message field sends it."
+        ],
+        "focus": [
+          "A focus ring with at least 3:1 contrast shows on keyboard focus."
+        ],
+        "naming": [
+          "The log is named Conversation, and the field Message."
+        ],
+        "announcements": [
+          "New messages are announced politely, without moving focus."
+        ],
         "wcag": [
-          "WCAG 2.2 AA target; component-specific conformance evidence pending."
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
         ]
       },
       "implementations": {
@@ -1061,9 +1138,43 @@
         ]
       },
       "automatedAccessibility": {
-        "status": "incomplete",
+        "status": "pass",
         "axe": "pass",
-        "checks": [],
+        "checks": [
+          {
+            "id": "kbd-focus-return",
+            "result": "not-applicable",
+            "notes": "AI panel has no overlay or removable content."
+          },
+          {
+            "id": "kbd-focus-visible",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-no-trap",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-operate",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-reach",
+            "result": "pass"
+          },
+          {
+            "id": "sr-name",
+            "result": "pass"
+          },
+          {
+            "id": "sr-role",
+            "result": "pass"
+          },
+          {
+            "id": "sr-state",
+            "result": "pass"
+          }
+        ],
         "notAutomated": [
           "sr-announcements",
           "sr-reading-order"
@@ -1216,14 +1327,26 @@
         "aliases": []
       },
       "accessibility": {
-        "status": "pending",
-        "semantics": [],
-        "keyboard": [],
-        "focus": [],
-        "naming": [],
-        "announcements": [],
+        "status": "documented",
+        "semantics": [
+          "Lists, tables, and code keep their own roles.",
+          "More sections open from a button with aria-expanded."
+        ],
+        "keyboard": [
+          "Tab reaches every action; Enter and Space activate it."
+        ],
+        "focus": [
+          "A focus ring with at least 3:1 contrast shows on keyboard focus.",
+          "Regenerate response keeps focus while a new response loads."
+        ],
+        "naming": [
+          "Icon buttons are named Copy response and Regenerate response."
+        ],
+        "announcements": [
+          "The new response is not announced; add a live region in the product when it matters."
+        ],
         "wcag": [
-          "WCAG 2.2 AA target; component-specific conformance evidence pending."
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
         ]
       },
       "implementations": {
@@ -1342,9 +1465,42 @@
         ]
       },
       "automatedAccessibility": {
-        "status": "incomplete",
+        "status": "pass",
         "axe": "pass",
-        "checks": [],
+        "checks": [
+          {
+            "id": "kbd-focus-return",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-focus-visible",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-no-trap",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-operate",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-reach",
+            "result": "pass"
+          },
+          {
+            "id": "sr-name",
+            "result": "pass"
+          },
+          {
+            "id": "sr-role",
+            "result": "pass"
+          },
+          {
+            "id": "sr-state",
+            "result": "pass"
+          }
+        ],
         "notAutomated": [
           "sr-announcements",
           "sr-reading-order"
@@ -1411,14 +1567,24 @@
         ]
       },
       "accessibility": {
-        "status": "pending",
-        "semantics": [],
-        "keyboard": [],
-        "focus": [],
-        "naming": [],
-        "announcements": [],
+        "status": "documented",
+        "semantics": [
+          "The root has the alert role; AlertTitle is a heading."
+        ],
+        "keyboard": [
+          "Alert has no keyboard behavior; Tab passes it by."
+        ],
+        "focus": [
+          "Alert takes no focus."
+        ],
+        "naming": [
+          "State the meaning in text; color and icon only support it."
+        ],
+        "announcements": [
+          "An alert added after the page loads is announced at once. Use it only for urgent messages; use Toast for the rest."
+        ],
         "wcag": [
-          "WCAG 2.2 AA target; component-specific conformance evidence pending."
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
         ]
       },
       "implementations": {
@@ -1513,9 +1679,46 @@
         ]
       },
       "automatedAccessibility": {
-        "status": "incomplete",
+        "status": "pass",
         "axe": "pass",
-        "checks": [],
+        "checks": [
+          {
+            "id": "kbd-focus-return",
+            "result": "not-applicable",
+            "notes": "Alert has no overlay or removable content."
+          },
+          {
+            "id": "kbd-focus-visible",
+            "result": "not-applicable",
+            "notes": "Alert takes no focus."
+          },
+          {
+            "id": "kbd-no-trap",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-operate",
+            "result": "not-applicable",
+            "notes": "Alert has nothing to operate."
+          },
+          {
+            "id": "kbd-reach",
+            "result": "pass"
+          },
+          {
+            "id": "sr-name",
+            "result": "pass"
+          },
+          {
+            "id": "sr-role",
+            "result": "pass"
+          },
+          {
+            "id": "sr-state",
+            "result": "not-applicable",
+            "notes": "Alert has no state to expose."
+          }
+        ],
         "notAutomated": [
           "sr-announcements",
           "sr-reading-order"
@@ -1666,14 +1869,26 @@
         "aliases": []
       },
       "accessibility": {
-        "status": "pending",
-        "semantics": [],
-        "keyboard": [],
-        "focus": [],
-        "naming": [],
+        "status": "documented",
+        "semantics": [
+          "Has banner, navigation, main, and contentinfo landmarks.",
+          "Only the layout for the current width is exposed."
+        ],
+        "keyboard": [
+          "Tab follows the visual order: header, navigation, content, assistant, footer.",
+          "Arrow keys on the divider change the width of the assistant panel."
+        ],
+        "focus": [
+          "A focus ring with at least 3:1 contrast shows on keyboard focus.",
+          "Navigation returns focus as SideNav does."
+        ],
+        "naming": [
+          "Each section label names its navigation landmark.",
+          "The divider is named Resize assistant panel."
+        ],
         "announcements": [],
         "wcag": [
-          "WCAG 2.2 AA target; component-specific conformance evidence pending."
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
         ]
       },
       "implementations": {
@@ -1833,9 +2048,43 @@
         ]
       },
       "automatedAccessibility": {
-        "status": "incomplete",
+        "status": "pass",
         "axe": "pass",
-        "checks": [],
+        "checks": [
+          {
+            "id": "kbd-focus-return",
+            "result": "not-applicable",
+            "notes": "SideNav and Drawer return focus, and are tested on their own."
+          },
+          {
+            "id": "kbd-focus-visible",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-no-trap",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-operate",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-reach",
+            "result": "pass"
+          },
+          {
+            "id": "sr-name",
+            "result": "pass"
+          },
+          {
+            "id": "sr-role",
+            "result": "pass"
+          },
+          {
+            "id": "sr-state",
+            "result": "pass"
+          }
+        ],
         "notAutomated": [
           "sr-announcements",
           "sr-reading-order"
@@ -1895,14 +2144,22 @@
         "aliases": []
       },
       "accessibility": {
-        "status": "pending",
-        "semantics": [],
-        "keyboard": [],
-        "focus": [],
-        "naming": [],
+        "status": "documented",
+        "semantics": [
+          "Adds no role; its content keeps its own."
+        ],
+        "keyboard": [
+          "AspectRatio has no keyboard behavior; controls inside it keep their own, in reading order."
+        ],
+        "focus": [
+          "AspectRatio takes no focus; controls inside it keep their own focus indicator."
+        ],
+        "naming": [
+          "Give an image inside it alternative text."
+        ],
         "announcements": [],
         "wcag": [
-          "WCAG 2.2 AA target; component-specific conformance evidence pending."
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
         ]
       },
       "implementations": {
@@ -1984,9 +2241,46 @@
         ]
       },
       "automatedAccessibility": {
-        "status": "incomplete",
+        "status": "pass",
         "axe": "pass",
-        "checks": [],
+        "checks": [
+          {
+            "id": "kbd-focus-return",
+            "result": "not-applicable",
+            "notes": "AspectRatio has no overlay or removable content."
+          },
+          {
+            "id": "kbd-focus-visible",
+            "result": "not-applicable",
+            "notes": "AspectRatio takes no focus."
+          },
+          {
+            "id": "kbd-no-trap",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-operate",
+            "result": "not-applicable",
+            "notes": "AspectRatio has nothing to operate."
+          },
+          {
+            "id": "kbd-reach",
+            "result": "pass"
+          },
+          {
+            "id": "sr-name",
+            "result": "pass"
+          },
+          {
+            "id": "sr-role",
+            "result": "pass"
+          },
+          {
+            "id": "sr-state",
+            "result": "not-applicable",
+            "notes": "AspectRatio has no state to expose."
+          }
+        ],
         "notAutomated": [
           "sr-announcements",
           "sr-reading-order"
@@ -2044,14 +2338,23 @@
         ]
       },
       "accessibility": {
-        "status": "pending",
-        "semantics": [],
-        "keyboard": [],
-        "focus": [],
-        "naming": [],
+        "status": "documented",
+        "semantics": [
+          "AvatarImage is an image; AvatarFallback is plain text."
+        ],
+        "keyboard": [
+          "Avatar has no keyboard behavior; Tab passes it by."
+        ],
+        "focus": [
+          "Avatar takes no focus."
+        ],
+        "naming": [
+          "Set alt on AvatarImage to the person's name, or to an empty string when the name is next to it.",
+          "The fallback is read as written, so show the full name nearby when it is only initials."
+        ],
         "announcements": [],
         "wcag": [
-          "WCAG 2.2 AA target; component-specific conformance evidence pending."
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
         ]
       },
       "implementations": {
@@ -2177,9 +2480,46 @@
         ]
       },
       "automatedAccessibility": {
-        "status": "incomplete",
+        "status": "pass",
         "axe": "pass",
-        "checks": [],
+        "checks": [
+          {
+            "id": "kbd-focus-return",
+            "result": "not-applicable",
+            "notes": "Avatar has no overlay or removable content."
+          },
+          {
+            "id": "kbd-focus-visible",
+            "result": "not-applicable",
+            "notes": "Avatar takes no focus."
+          },
+          {
+            "id": "kbd-no-trap",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-operate",
+            "result": "not-applicable",
+            "notes": "Avatar has nothing to operate."
+          },
+          {
+            "id": "kbd-reach",
+            "result": "pass"
+          },
+          {
+            "id": "sr-name",
+            "result": "pass"
+          },
+          {
+            "id": "sr-role",
+            "result": "pass"
+          },
+          {
+            "id": "sr-state",
+            "result": "not-applicable",
+            "notes": "Avatar has no state to expose."
+          }
+        ],
         "notAutomated": [
           "sr-announcements",
           "sr-reading-order"
@@ -2297,14 +2637,24 @@
         "aliases": []
       },
       "accessibility": {
-        "status": "pending",
-        "semantics": [],
-        "keyboard": [],
-        "focus": [],
-        "naming": [],
-        "announcements": [],
+        "status": "documented",
+        "semantics": [
+          "Plain text with no role; the status dot is decorative."
+        ],
+        "keyboard": [
+          "Badge has no keyboard behavior; Tab passes it by."
+        ],
+        "focus": [
+          "Badge takes no focus."
+        ],
+        "naming": [
+          "State the status in the label; color alone does not reach every user."
+        ],
+        "announcements": [
+          "Badge does not announce changes; put a changing one in a live region."
+        ],
         "wcag": [
-          "WCAG 2.2 AA target; component-specific conformance evidence pending."
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
         ]
       },
       "implementations": {
@@ -2400,9 +2750,46 @@
         ]
       },
       "automatedAccessibility": {
-        "status": "incomplete",
+        "status": "pass",
         "axe": "pass",
-        "checks": [],
+        "checks": [
+          {
+            "id": "kbd-focus-return",
+            "result": "not-applicable",
+            "notes": "Badge has no overlay or removable content."
+          },
+          {
+            "id": "kbd-focus-visible",
+            "result": "not-applicable",
+            "notes": "Badge takes no focus."
+          },
+          {
+            "id": "kbd-no-trap",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-operate",
+            "result": "not-applicable",
+            "notes": "Badge has nothing to operate."
+          },
+          {
+            "id": "kbd-reach",
+            "result": "pass"
+          },
+          {
+            "id": "sr-name",
+            "result": "pass"
+          },
+          {
+            "id": "sr-role",
+            "result": "pass"
+          },
+          {
+            "id": "sr-state",
+            "result": "not-applicable",
+            "notes": "Badge has no state to expose."
+          }
+        ],
         "notAutomated": [
           "sr-announcements",
           "sr-reading-order"
@@ -2463,14 +2850,24 @@
         ]
       },
       "accessibility": {
-        "status": "pending",
-        "semantics": [],
-        "keyboard": [],
-        "focus": [],
-        "naming": [],
+        "status": "documented",
+        "semantics": [
+          "A navigation landmark with an ordered list of links.",
+          "Separators and the ellipsis are hidden from assistive technology.",
+          "The current page has aria-current=\"page\" and is exposed as a disabled link."
+        ],
+        "keyboard": [
+          "Tab reaches every link except the current page; Enter follows a link."
+        ],
+        "focus": [
+          "Links keep a visible focus indicator."
+        ],
+        "naming": [
+          "The landmark is named \"breadcrumb\"; pass aria-label to translate it."
+        ],
         "announcements": [],
         "wcag": [
-          "WCAG 2.2 AA target; component-specific conformance evidence pending."
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
         ]
       },
       "implementations": {
@@ -2615,9 +3012,43 @@
         ]
       },
       "automatedAccessibility": {
-        "status": "incomplete",
+        "status": "pass",
         "axe": "pass",
-        "checks": [],
+        "checks": [
+          {
+            "id": "kbd-focus-return",
+            "result": "not-applicable",
+            "notes": "Breadcrumb has no overlay or removable content."
+          },
+          {
+            "id": "kbd-focus-visible",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-no-trap",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-operate",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-reach",
+            "result": "pass"
+          },
+          {
+            "id": "sr-name",
+            "result": "pass"
+          },
+          {
+            "id": "sr-role",
+            "result": "pass"
+          },
+          {
+            "id": "sr-state",
+            "result": "pass"
+          }
+        ],
         "notAutomated": [
           "sr-announcements",
           "sr-reading-order"
@@ -3014,14 +3445,22 @@
         ]
       },
       "accessibility": {
-        "status": "pending",
-        "semantics": [],
-        "keyboard": [],
-        "focus": [],
-        "naming": [],
+        "status": "documented",
+        "semantics": [
+          "The root has the group role."
+        ],
+        "keyboard": [
+          "Every button is a Tab stop, in order; there are no arrow keys."
+        ],
+        "focus": [
+          "Each button keeps its own focus indicator."
+        ],
+        "naming": [
+          "Pass aria-label or aria-labelledby to name the group."
+        ],
         "announcements": [],
         "wcag": [
-          "WCAG 2.2 AA target; component-specific conformance evidence pending."
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
         ]
       },
       "implementations": {
@@ -3146,9 +3585,43 @@
         ]
       },
       "automatedAccessibility": {
-        "status": "incomplete",
+        "status": "pass",
         "axe": "pass",
-        "checks": [],
+        "checks": [
+          {
+            "id": "kbd-focus-return",
+            "result": "not-applicable",
+            "notes": "ButtonGroup has no overlay or removable content."
+          },
+          {
+            "id": "kbd-focus-visible",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-no-trap",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-operate",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-reach",
+            "result": "pass"
+          },
+          {
+            "id": "sr-name",
+            "result": "pass"
+          },
+          {
+            "id": "sr-role",
+            "result": "pass"
+          },
+          {
+            "id": "sr-state",
+            "result": "pass"
+          }
+        ],
         "notAutomated": [
           "sr-announcements",
           "sr-reading-order"
@@ -3722,14 +4195,27 @@
         ]
       },
       "accessibility": {
-        "status": "pending",
-        "semantics": [],
-        "keyboard": [],
-        "focus": [],
-        "naming": [],
-        "announcements": [],
+        "status": "documented",
+        "semantics": [
+          "The month is a grid; each day is a button in a cell with aria-selected."
+        ],
+        "keyboard": [
+          "Tab reaches the month buttons, then one day.",
+          "Arrow keys move by day and week, Home and End within the week, Page Up and Page Down by month.",
+          "Enter and Space choose the day."
+        ],
+        "focus": [
+          "A focus ring with at least 3:1 contrast shows on keyboard focus.",
+          "Focus stays on the chosen day."
+        ],
+        "naming": [
+          "Each day has its full date, and says today and selected."
+        ],
+        "announcements": [
+          "A live region announces the month when it changes."
+        ],
         "wcag": [
-          "WCAG 2.2 AA target; component-specific conformance evidence pending."
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
         ]
       },
       "implementations": {
@@ -4232,9 +4718,43 @@
         ]
       },
       "automatedAccessibility": {
-        "status": "incomplete",
+        "status": "pass",
         "axe": "pass",
-        "checks": [],
+        "checks": [
+          {
+            "id": "kbd-focus-return",
+            "result": "not-applicable",
+            "notes": "Calendar has no overlay or removable content."
+          },
+          {
+            "id": "kbd-focus-visible",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-no-trap",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-operate",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-reach",
+            "result": "pass"
+          },
+          {
+            "id": "sr-name",
+            "result": "pass"
+          },
+          {
+            "id": "sr-role",
+            "result": "pass"
+          },
+          {
+            "id": "sr-state",
+            "result": "pass"
+          }
+        ],
         "notAutomated": [
           "sr-announcements",
           "sr-reading-order"
@@ -4293,14 +4813,22 @@
         ]
       },
       "accessibility": {
-        "status": "pending",
-        "semantics": [],
-        "keyboard": [],
-        "focus": [],
-        "naming": [],
+        "status": "documented",
+        "semantics": [
+          "Adds no role; CardTitle is plain text, not a heading."
+        ],
+        "keyboard": [
+          "Card has no keyboard behavior; controls inside it keep their own, in reading order."
+        ],
+        "focus": [
+          "Card takes no focus; controls inside it keep their own focus indicator."
+        ],
+        "naming": [
+          "Put a heading element inside CardTitle when the card starts a section of the page."
+        ],
         "announcements": [],
         "wcag": [
-          "WCAG 2.2 AA target; component-specific conformance evidence pending."
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
         ]
       },
       "implementations": {
@@ -4417,9 +4945,43 @@
         ]
       },
       "automatedAccessibility": {
-        "status": "incomplete",
+        "status": "pass",
         "axe": "pass",
-        "checks": [],
+        "checks": [
+          {
+            "id": "kbd-focus-return",
+            "result": "not-applicable",
+            "notes": "Card has no overlay or removable content."
+          },
+          {
+            "id": "kbd-focus-visible",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-no-trap",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-operate",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-reach",
+            "result": "pass"
+          },
+          {
+            "id": "sr-name",
+            "result": "pass"
+          },
+          {
+            "id": "sr-role",
+            "result": "pass"
+          },
+          {
+            "id": "sr-state",
+            "result": "pass"
+          }
+        ],
         "notAutomated": [
           "sr-announcements",
           "sr-reading-order"
@@ -4555,14 +5117,25 @@
         "aliases": []
       },
       "accessibility": {
-        "status": "pending",
-        "semantics": [],
-        "keyboard": [],
-        "focus": [],
-        "naming": [],
-        "announcements": [],
+        "status": "documented",
+        "semantics": [
+          "A region with the role description carousel; each slide is a group."
+        ],
+        "keyboard": [
+          "Enter and Space on the buttons, and the left and right arrow keys, move one slide."
+        ],
+        "focus": [
+          "A focus ring with at least 3:1 contrast shows on keyboard focus.",
+          "At the first and last slide, focus moves to the other button."
+        ],
+        "naming": [
+          "Pass aria-label to Carousel, and a position such as 1 of 5 to each slide."
+        ],
+        "announcements": [
+          "The new slide is not announced; its name is read when it is reached."
+        ],
         "wcag": [
-          "WCAG 2.2 AA target; component-specific conformance evidence pending."
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
         ]
       },
       "implementations": {
@@ -4738,9 +5311,42 @@
         ]
       },
       "automatedAccessibility": {
-        "status": "incomplete",
+        "status": "pass",
         "axe": "pass",
-        "checks": [],
+        "checks": [
+          {
+            "id": "kbd-focus-return",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-focus-visible",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-no-trap",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-operate",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-reach",
+            "result": "pass"
+          },
+          {
+            "id": "sr-name",
+            "result": "pass"
+          },
+          {
+            "id": "sr-role",
+            "result": "pass"
+          },
+          {
+            "id": "sr-state",
+            "result": "pass"
+          }
+        ],
         "notAutomated": [
           "sr-announcements",
           "sr-reading-order"
@@ -4811,14 +5417,23 @@
         ]
       },
       "accessibility": {
-        "status": "pending",
-        "semantics": [],
-        "keyboard": [],
-        "focus": [],
-        "naming": [],
+        "status": "documented",
+        "semantics": [
+          "A figure when it has a name. Its axis and legend text is exposed; the drawn values are not."
+        ],
+        "keyboard": [
+          "A chart has no keyboard behavior; Tab passes it by."
+        ],
+        "focus": [
+          "A chart takes no focus."
+        ],
+        "naming": [
+          "Pass aria-label or aria-labelledby.",
+          "Offer the same data as a table: values are only in the drawing and in its tooltip."
+        ],
         "announcements": [],
         "wcag": [
-          "WCAG 2.2 AA target; component-specific conformance evidence pending."
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
         ]
       },
       "implementations": {
@@ -5212,9 +5827,46 @@
         ]
       },
       "automatedAccessibility": {
-        "status": "incomplete",
+        "status": "pass",
         "axe": "pass",
-        "checks": [],
+        "checks": [
+          {
+            "id": "kbd-focus-return",
+            "result": "not-applicable",
+            "notes": "Chart has no overlay or removable content."
+          },
+          {
+            "id": "kbd-focus-visible",
+            "result": "not-applicable",
+            "notes": "Chart takes no focus."
+          },
+          {
+            "id": "kbd-no-trap",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-operate",
+            "result": "not-applicable",
+            "notes": "Chart has nothing to operate."
+          },
+          {
+            "id": "kbd-reach",
+            "result": "pass"
+          },
+          {
+            "id": "sr-name",
+            "result": "pass"
+          },
+          {
+            "id": "sr-role",
+            "result": "pass"
+          },
+          {
+            "id": "sr-state",
+            "result": "not-applicable",
+            "notes": "Chart has no state to expose."
+          }
+        ],
         "notAutomated": [
           "sr-announcements",
           "sr-reading-order"
@@ -5352,14 +6004,23 @@
         "aliases": []
       },
       "accessibility": {
-        "status": "pending",
-        "semantics": [],
-        "keyboard": [],
-        "focus": [],
-        "naming": [],
+        "status": "documented",
+        "semantics": [
+          "Has the checkbox role with checked, unchecked, or mixed state."
+        ],
+        "keyboard": [
+          "Space changes it."
+        ],
+        "focus": [
+          "A focus ring with at least 3:1 contrast shows on keyboard focus.",
+          "Pressing it keeps focus on it."
+        ],
+        "naming": [
+          "Use a visible label tied with htmlFor, or aria-label."
+        ],
         "announcements": [],
         "wcag": [
-          "WCAG 2.2 AA target; component-specific conformance evidence pending."
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
         ]
       },
       "implementations": {
@@ -5608,14 +6269,24 @@
         "aliases": []
       },
       "accessibility": {
-        "status": "pending",
-        "semantics": [],
-        "keyboard": [],
-        "focus": [],
-        "naming": [],
+        "status": "documented",
+        "semantics": [
+          "A toggle button with aria-pressed.",
+          "For one choice out of several, prefer Radio or SegmentedControl, which expose the group."
+        ],
+        "keyboard": [
+          "Enter and Space toggle it."
+        ],
+        "focus": [
+          "A focus ring with at least 3:1 contrast shows on keyboard focus.",
+          "A disabled chip uses aria-disabled and can still be reached and read."
+        ],
+        "naming": [
+          "The visible label names it."
+        ],
         "announcements": [],
         "wcag": [
-          "WCAG 2.2 AA target; component-specific conformance evidence pending."
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
         ]
       },
       "implementations": {
@@ -5710,9 +6381,43 @@
         ]
       },
       "automatedAccessibility": {
-        "status": "incomplete",
+        "status": "pass",
         "axe": "pass",
-        "checks": [],
+        "checks": [
+          {
+            "id": "kbd-focus-return",
+            "result": "not-applicable",
+            "notes": "Choice chip has no overlay or removable content."
+          },
+          {
+            "id": "kbd-focus-visible",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-no-trap",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-operate",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-reach",
+            "result": "pass"
+          },
+          {
+            "id": "sr-name",
+            "result": "pass"
+          },
+          {
+            "id": "sr-role",
+            "result": "pass"
+          },
+          {
+            "id": "sr-state",
+            "result": "pass"
+          }
+        ],
         "notAutomated": [
           "sr-announcements",
           "sr-reading-order"
@@ -5832,14 +6537,26 @@
         ]
       },
       "accessibility": {
-        "status": "pending",
-        "semantics": [],
-        "keyboard": [],
-        "focus": [],
-        "naming": [],
-        "announcements": [],
+        "status": "documented",
+        "semantics": [
+          "The code is in a named group."
+        ],
+        "keyboard": [
+          "Enter and Space on Copy code copy it.",
+          "Code that overflows is a Tab stop, and the arrow keys scroll it."
+        ],
+        "focus": [
+          "A focus ring with at least 3:1 contrast shows on keyboard focus.",
+          "Pressing it keeps focus on it."
+        ],
+        "naming": [
+          "The file name or language names the group."
+        ],
+        "announcements": [
+          "Copy code is renamed Copied for a moment; that is not announced."
+        ],
         "wcag": [
-          "WCAG 2.2 AA target; component-specific conformance evidence pending."
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
         ]
       },
       "implementations": {
@@ -5960,9 +6677,42 @@
         ]
       },
       "automatedAccessibility": {
-        "status": "incomplete",
+        "status": "pass",
         "axe": "pass",
-        "checks": [],
+        "checks": [
+          {
+            "id": "kbd-focus-return",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-focus-visible",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-no-trap",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-operate",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-reach",
+            "result": "pass"
+          },
+          {
+            "id": "sr-name",
+            "result": "pass"
+          },
+          {
+            "id": "sr-role",
+            "result": "pass"
+          },
+          {
+            "id": "sr-state",
+            "result": "pass"
+          }
+        ],
         "notAutomated": [
           "sr-announcements",
           "sr-reading-order"
@@ -6043,14 +6793,22 @@
         "aliases": []
       },
       "accessibility": {
-        "status": "pending",
-        "semantics": [],
-        "keyboard": [],
-        "focus": [],
-        "naming": [],
+        "status": "documented",
+        "semantics": [
+          "The trigger is a button with aria-expanded and aria-controls."
+        ],
+        "keyboard": [
+          "Enter and Space show and hide the content."
+        ],
+        "focus": [
+          "Focus stays on the trigger."
+        ],
+        "naming": [
+          "Keep the trigger's name the same in both states; aria-expanded carries the state."
+        ],
         "announcements": [],
         "wcag": [
-          "WCAG 2.2 AA target; component-specific conformance evidence pending."
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
         ]
       },
       "implementations": {
@@ -6197,9 +6955,42 @@
         ]
       },
       "automatedAccessibility": {
-        "status": "incomplete",
+        "status": "pass",
         "axe": "pass",
-        "checks": [],
+        "checks": [
+          {
+            "id": "kbd-focus-return",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-focus-visible",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-no-trap",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-operate",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-reach",
+            "result": "pass"
+          },
+          {
+            "id": "sr-name",
+            "result": "pass"
+          },
+          {
+            "id": "sr-role",
+            "result": "pass"
+          },
+          {
+            "id": "sr-state",
+            "result": "pass"
+          }
+        ],
         "notAutomated": [
           "sr-announcements",
           "sr-reading-order"
@@ -6358,14 +7149,27 @@
         ]
       },
       "accessibility": {
-        "status": "pending",
-        "semantics": [],
-        "keyboard": [],
-        "focus": [],
-        "naming": [],
-        "announcements": [],
+        "status": "documented",
+        "semantics": [
+          "The search field is a combobox that controls a listbox; aria-activedescendant points to the current option."
+        ],
+        "keyboard": [
+          "Arrow keys, Home, and End move through the options while focus stays in the field.",
+          "Enter runs the current option.",
+          "In CommandDialog, Escape closes it."
+        ],
+        "focus": [
+          "The field shows a line, and the current option a ring, with at least 3:1 contrast.",
+          "CommandDialog returns focus to the opener."
+        ],
+        "naming": [
+          "label names the field, and the dialog in CommandDialog. The default is Command menu."
+        ],
+        "announcements": [
+          "CommandEmpty is announced politely."
+        ],
         "wcag": [
-          "WCAG 2.2 AA target; component-specific conformance evidence pending."
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
         ]
       },
       "implementations": {
@@ -6472,6 +7276,12 @@
                   "required": false,
                   "description": "",
                   "origin": "@radix-ui/react-dialog"
+                },
+                {
+                  "name": "label",
+                  "type": "string",
+                  "required": false,
+                  "description": "Names the dialog and its search field for screen readers."
                 },
                 {
                   "name": "modal",
@@ -6775,9 +7585,46 @@
         ]
       },
       "automatedAccessibility": {
-        "status": "incomplete",
+        "status": "pass",
         "axe": "pass",
-        "checks": [],
+        "checks": [
+          {
+            "id": "axe-open",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-focus-return",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-focus-visible",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-no-trap",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-operate",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-reach",
+            "result": "pass"
+          },
+          {
+            "id": "sr-name",
+            "result": "pass"
+          },
+          {
+            "id": "sr-role",
+            "result": "pass"
+          },
+          {
+            "id": "sr-state",
+            "result": "pass"
+          }
+        ],
         "notAutomated": [
           "sr-announcements",
           "sr-reading-order"
@@ -6842,14 +7689,22 @@
         "aliases": []
       },
       "accessibility": {
-        "status": "pending",
-        "semantics": [],
-        "keyboard": [],
-        "focus": [],
-        "naming": [],
+        "status": "documented",
+        "semantics": [
+          "Adds no role; it only sets the width of its content."
+        ],
+        "keyboard": [
+          "Container has no keyboard behavior; controls inside it keep their own, in reading order."
+        ],
+        "focus": [
+          "Container takes no focus; controls inside it keep their own focus indicator."
+        ],
+        "naming": [
+          "Use a landmark element inside or around it when the area needs a name."
+        ],
         "announcements": [],
         "wcag": [
-          "WCAG 2.2 AA target; component-specific conformance evidence pending."
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
         ]
       },
       "implementations": {
@@ -6926,9 +7781,46 @@
         ]
       },
       "automatedAccessibility": {
-        "status": "incomplete",
+        "status": "pass",
         "axe": "pass",
-        "checks": [],
+        "checks": [
+          {
+            "id": "kbd-focus-return",
+            "result": "not-applicable",
+            "notes": "Container has no overlay or removable content."
+          },
+          {
+            "id": "kbd-focus-visible",
+            "result": "not-applicable",
+            "notes": "Container takes no focus."
+          },
+          {
+            "id": "kbd-no-trap",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-operate",
+            "result": "not-applicable",
+            "notes": "Container has nothing to operate."
+          },
+          {
+            "id": "kbd-reach",
+            "result": "pass"
+          },
+          {
+            "id": "sr-name",
+            "result": "pass"
+          },
+          {
+            "id": "sr-role",
+            "result": "pass"
+          },
+          {
+            "id": "sr-state",
+            "result": "not-applicable",
+            "notes": "Container has no state to expose."
+          }
+        ],
         "notAutomated": [
           "sr-announcements",
           "sr-reading-order"
@@ -7077,14 +7969,24 @@
         "aliases": []
       },
       "accessibility": {
-        "status": "pending",
-        "semantics": [],
-        "keyboard": [],
-        "focus": [],
-        "naming": [],
-        "announcements": [],
+        "status": "documented",
+        "semantics": [
+          "Empty is a region, loading a status with aria-busy, and error an alert."
+        ],
+        "keyboard": [
+          "Enter and Space activate its actions."
+        ],
+        "focus": [
+          "A focus ring with at least 3:1 contrast shows on keyboard focus."
+        ],
+        "naming": [
+          "The title names the empty region; loadingLabel names the loading status."
+        ],
+        "announcements": [
+          "Loading is announced politely, and an error at once."
+        ],
         "wcag": [
-          "WCAG 2.2 AA target; component-specific conformance evidence pending."
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
         ]
       },
       "implementations": {
@@ -7197,9 +8099,43 @@
         ]
       },
       "automatedAccessibility": {
-        "status": "incomplete",
+        "status": "pass",
         "axe": "pass",
-        "checks": [],
+        "checks": [
+          {
+            "id": "kbd-focus-return",
+            "result": "not-applicable",
+            "notes": "Content state has no overlay or removable content."
+          },
+          {
+            "id": "kbd-focus-visible",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-no-trap",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-operate",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-reach",
+            "result": "pass"
+          },
+          {
+            "id": "sr-name",
+            "result": "pass"
+          },
+          {
+            "id": "sr-role",
+            "result": "pass"
+          },
+          {
+            "id": "sr-state",
+            "result": "pass"
+          }
+        ],
         "notAutomated": [
           "sr-announcements",
           "sr-reading-order"
@@ -7280,6 +8216,7 @@
           "--color-background-nav-active",
           "--color-background-raised",
           "--color-border-default",
+          "--color-border-focus",
           "--color-text-body",
           "--color-text-muted",
           "--color-text-title",
@@ -7300,18 +8237,32 @@
           "--muted-foreground",
           "--popover",
           "--popover-foreground",
-          "--radius"
+          "--radius",
+          "--ring"
         ]
       },
       "accessibility": {
-        "status": "pending",
-        "semantics": [],
-        "keyboard": [],
-        "focus": [],
-        "naming": [],
+        "status": "documented",
+        "semantics": [
+          "Has the menu role, with menuitem, menuitemcheckbox, or menuitemradio items."
+        ],
+        "keyboard": [
+          "Tab reaches the trigger; Shift+F10 and the Menu key open the menu.",
+          "Arrow keys move between items; Home and End go to the first and last.",
+          "Enter and Space choose an item; Escape closes the menu."
+        ],
+        "focus": [
+          "A focus ring with at least 3:1 contrast shows on keyboard focus.",
+          "A ring marks the item that has keyboard focus; the background color alone is too weak.",
+          "Focus returns to the trigger when the menu closes."
+        ],
+        "naming": [
+          "The trigger's text names it. With asChild, use a child that takes focus.",
+          "Offer the same actions elsewhere: nothing shows that the menu exists."
+        ],
         "announcements": [],
         "wcag": [
-          "WCAG 2.2 AA target; component-specific conformance evidence pending."
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
         ]
       },
       "implementations": {
@@ -8032,9 +8983,46 @@
         ]
       },
       "automatedAccessibility": {
-        "status": "incomplete",
+        "status": "pass",
         "axe": "pass",
-        "checks": [],
+        "checks": [
+          {
+            "id": "axe-open",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-focus-return",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-focus-visible",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-no-trap",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-operate",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-reach",
+            "result": "pass"
+          },
+          {
+            "id": "sr-name",
+            "result": "pass"
+          },
+          {
+            "id": "sr-role",
+            "result": "pass"
+          },
+          {
+            "id": "sr-state",
+            "result": "pass"
+          }
+        ],
         "notAutomated": [
           "sr-announcements",
           "sr-reading-order"
@@ -8084,6 +9072,12 @@
           "description": ""
         },
         {
+          "name": "aria-label",
+          "type": "string",
+          "required": false,
+          "description": "Names the table for screen readers."
+        },
+        {
           "name": "emptyState",
           "type": "ReactNode",
           "required": false,
@@ -8125,14 +9119,24 @@
         ]
       },
       "accessibility": {
-        "status": "pending",
-        "semantics": [],
-        "keyboard": [],
-        "focus": [],
-        "naming": [],
+        "status": "documented",
+        "semantics": [
+          "A native table with column headers.",
+          "A clickable row keeps the row role, so a screen reader does not call it a button; put a link or button in the first cell when that matters."
+        ],
+        "keyboard": [
+          "With onRowClick, Tab reaches each row, and Enter and Space open it."
+        ],
+        "focus": [
+          "A focus ring with at least 3:1 contrast shows on keyboard focus."
+        ],
+        "naming": [
+          "Pass aria-label to name the table.",
+          "The first cell names a clickable row."
+        ],
         "announcements": [],
         "wcag": [
-          "WCAG 2.2 AA target; component-specific conformance evidence pending."
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
         ]
       },
       "implementations": {
@@ -8162,6 +9166,12 @@
                   "type": "(row: T) => string",
                   "required": true,
                   "description": ""
+                },
+                {
+                  "name": "aria-label",
+                  "type": "string",
+                  "required": false,
+                  "description": "Names the table for screen readers."
                 },
                 {
                   "name": "emptyState",
@@ -8207,8 +9217,13 @@
         ]
       },
       "tests": {
-        "status": "pending",
-        "references": []
+        "status": "verified",
+        "references": [
+          {
+            "path": "packages/ui/src/composite/DataTable.test.tsx",
+            "status": "verified"
+          }
+        ]
       },
       "conformance": {
         "status": "documented",
@@ -8220,9 +9235,44 @@
         ]
       },
       "automatedAccessibility": {
-        "status": "incomplete",
+        "status": "pass",
         "axe": "pass",
-        "checks": [],
+        "checks": [
+          {
+            "id": "kbd-focus-return",
+            "result": "not-applicable",
+            "notes": "Data table has no overlay or removable content."
+          },
+          {
+            "id": "kbd-focus-visible",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-no-trap",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-operate",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-reach",
+            "result": "pass"
+          },
+          {
+            "id": "sr-name",
+            "result": "pass"
+          },
+          {
+            "id": "sr-role",
+            "result": "pass"
+          },
+          {
+            "id": "sr-state",
+            "result": "not-applicable",
+            "notes": "Data table has no state to expose."
+          }
+        ],
         "notAutomated": [
           "sr-announcements",
           "sr-reading-order"
@@ -8331,14 +9381,24 @@
         ]
       },
       "accessibility": {
-        "status": "pending",
-        "semantics": [],
-        "keyboard": [],
-        "focus": [],
-        "naming": [],
+        "status": "documented",
+        "semantics": [
+          "Has the dialog role; content behind it is hidden from assistive technology."
+        ],
+        "keyboard": [
+          "Tab and Shift+Tab stay inside while it is open.",
+          "Escape closes it."
+        ],
+        "focus": [
+          "Focus moves inside when it opens.",
+          "Focus returns to the opener when it closes."
+        ],
+        "naming": [
+          "DialogTitle is required and names it; DialogDescription describes it."
+        ],
         "announcements": [],
         "wcag": [
-          "WCAG 2.2 AA target; component-specific conformance evidence pending."
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
         ]
       },
       "implementations": {
@@ -8962,14 +10022,25 @@
         ]
       },
       "accessibility": {
-        "status": "pending",
-        "semantics": [],
-        "keyboard": [],
-        "focus": [],
-        "naming": [],
+        "status": "documented",
+        "semantics": [
+          "Has the dialog role; content behind it is hidden from assistive technology."
+        ],
+        "keyboard": [
+          "Tab and Shift+Tab stay inside while it is open.",
+          "Escape closes it.",
+          "Dragging has a keyboard alternative: Escape, and a DrawerClose button."
+        ],
+        "focus": [
+          "Focus moves inside when it opens, and returns to the opener when it closes.",
+          "Pass autoFocus={false} only if the product moves focus inside itself."
+        ],
+        "naming": [
+          "DrawerTitle is required and names the dialog; DrawerDescription describes it."
+        ],
         "announcements": [],
         "wcag": [
-          "WCAG 2.2 AA target; component-specific conformance evidence pending."
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
         ]
       },
       "implementations": {
@@ -9455,9 +10526,46 @@
         ]
       },
       "automatedAccessibility": {
-        "status": "incomplete",
+        "status": "pass",
         "axe": "pass",
-        "checks": [],
+        "checks": [
+          {
+            "id": "axe-open",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-focus-return",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-focus-visible",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-no-trap",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-operate",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-reach",
+            "result": "pass"
+          },
+          {
+            "id": "sr-name",
+            "result": "pass"
+          },
+          {
+            "id": "sr-role",
+            "result": "pass"
+          },
+          {
+            "id": "sr-state",
+            "result": "pass"
+          }
+        ],
         "notAutomated": [
           "sr-announcements",
           "sr-reading-order"
@@ -9545,6 +10653,7 @@
           "--color-background-nav-active",
           "--color-background-raised",
           "--color-background-subtle",
+          "--color-border-focus",
           "--color-text-body",
           "--color-text-muted",
           "--color-text-title",
@@ -9564,18 +10673,32 @@
           "--muted-foreground",
           "--popover",
           "--popover-foreground",
-          "--radius"
+          "--radius",
+          "--ring"
         ]
       },
       "accessibility": {
-        "status": "pending",
-        "semantics": [],
-        "keyboard": [],
-        "focus": [],
-        "naming": [],
+        "status": "documented",
+        "semantics": [
+          "The trigger is a button with aria-haspopup and aria-expanded.",
+          "Items are menuitem, menuitemcheckbox, or menuitemradio, with their checked state."
+        ],
+        "keyboard": [
+          "Enter, Space, and the down arrow key open it.",
+          "Arrow keys move between items; Home and End go to the first and last.",
+          "Enter and Space choose an item; Escape closes the menu."
+        ],
+        "focus": [
+          "A focus ring with at least 3:1 contrast shows on keyboard focus.",
+          "A ring marks the item that has keyboard focus; the background color alone is too weak.",
+          "Focus returns to the opener when it closes."
+        ],
+        "naming": [
+          "The trigger names the menu."
+        ],
         "announcements": [],
         "wcag": [
-          "WCAG 2.2 AA target; component-specific conformance evidence pending."
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
         ]
       },
       "implementations": {
@@ -10318,9 +11441,46 @@
         ]
       },
       "automatedAccessibility": {
-        "status": "incomplete",
+        "status": "pass",
         "axe": "pass",
-        "checks": [],
+        "checks": [
+          {
+            "id": "axe-open",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-focus-return",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-focus-visible",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-no-trap",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-operate",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-reach",
+            "result": "pass"
+          },
+          {
+            "id": "sr-name",
+            "result": "pass"
+          },
+          {
+            "id": "sr-role",
+            "result": "pass"
+          },
+          {
+            "id": "sr-state",
+            "result": "pass"
+          }
+        ],
         "notAutomated": [
           "sr-announcements",
           "sr-reading-order"
@@ -10428,14 +11588,25 @@
         ]
       },
       "accessibility": {
-        "status": "pending",
-        "semantics": [],
-        "keyboard": [],
-        "focus": [],
-        "naming": [],
-        "announcements": [],
+        "status": "documented",
+        "semantics": [
+          "Title and description are paragraphs."
+        ],
+        "keyboard": [
+          "The action, when present, keeps its own keyboard behavior."
+        ],
+        "focus": [
+          "EmptyState takes no focus; controls inside it keep their own focus indicator."
+        ],
+        "naming": [
+          "The title says what is missing; the action's label says what it does.",
+          "An icon only supports the title; keep it hidden from assistive technology."
+        ],
+        "announcements": [
+          "EmptyState is not announced by itself; put results that change in a live region."
+        ],
         "wcag": [
-          "WCAG 2.2 AA target; component-specific conformance evidence pending."
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
         ]
       },
       "implementations": {
@@ -10529,9 +11700,43 @@
         ]
       },
       "automatedAccessibility": {
-        "status": "incomplete",
+        "status": "pass",
         "axe": "pass",
-        "checks": [],
+        "checks": [
+          {
+            "id": "kbd-focus-return",
+            "result": "not-applicable",
+            "notes": "EmptyState has no overlay or removable content."
+          },
+          {
+            "id": "kbd-focus-visible",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-no-trap",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-operate",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-reach",
+            "result": "pass"
+          },
+          {
+            "id": "sr-name",
+            "result": "pass"
+          },
+          {
+            "id": "sr-role",
+            "result": "pass"
+          },
+          {
+            "id": "sr-state",
+            "result": "pass"
+          }
+        ],
         "notAutomated": [
           "sr-announcements",
           "sr-reading-order"
@@ -10607,14 +11812,22 @@
         "aliases": []
       },
       "accessibility": {
-        "status": "pending",
-        "semantics": [],
-        "keyboard": [],
-        "focus": [],
-        "naming": [],
+        "status": "documented",
+        "semantics": [
+          "Shows a message while files are dragged; it is hidden from assistive technology the rest of the time."
+        ],
+        "keyboard": [
+          "Dragging needs a pointer, so always offer a file button as well, as FileUploadDropzone does."
+        ],
+        "focus": [
+          "The overlay takes no focus."
+        ],
+        "naming": [
+          "Its text says what happens when the files are dropped."
+        ],
         "announcements": [],
         "wcag": [
-          "WCAG 2.2 AA target; component-specific conformance evidence pending."
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
         ]
       },
       "implementations": {
@@ -10684,9 +11897,46 @@
         ]
       },
       "automatedAccessibility": {
-        "status": "incomplete",
+        "status": "pass",
         "axe": "pass",
-        "checks": [],
+        "checks": [
+          {
+            "id": "kbd-focus-return",
+            "result": "not-applicable",
+            "notes": "File drop overlay has no overlay or removable content."
+          },
+          {
+            "id": "kbd-focus-visible",
+            "result": "not-applicable",
+            "notes": "File drop overlay takes no focus."
+          },
+          {
+            "id": "kbd-no-trap",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-operate",
+            "result": "not-applicable",
+            "notes": "File drop overlay has nothing to operate."
+          },
+          {
+            "id": "kbd-reach",
+            "result": "pass"
+          },
+          {
+            "id": "sr-name",
+            "result": "pass"
+          },
+          {
+            "id": "sr-role",
+            "result": "pass"
+          },
+          {
+            "id": "sr-state",
+            "result": "not-applicable",
+            "notes": "File drop overlay has no state to expose."
+          }
+        ],
         "notAutomated": [
           "sr-announcements",
           "sr-reading-order"
@@ -10829,14 +12079,24 @@
         "aliases": []
       },
       "accessibility": {
-        "status": "pending",
-        "semantics": [],
-        "keyboard": [],
-        "focus": [],
-        "naming": [],
-        "announcements": [],
+        "status": "documented",
+        "semantics": [
+          "A native file input inside its label."
+        ],
+        "keyboard": [
+          "Enter and Space open the file picker, which replaces dragging."
+        ],
+        "focus": [
+          "The dropzone shows a ring with at least 3:1 contrast while its input has focus."
+        ],
+        "naming": [
+          "The input is named Upload files; the heading and helper text are visible."
+        ],
+        "announcements": [
+          "The product announces the chosen files; FileUploadFlow does."
+        ],
         "wcag": [
-          "WCAG 2.2 AA target; component-specific conformance evidence pending."
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
         ]
       },
       "implementations": {
@@ -10959,9 +12219,43 @@
         ]
       },
       "automatedAccessibility": {
-        "status": "incomplete",
+        "status": "pass",
         "axe": "pass",
-        "checks": [],
+        "checks": [
+          {
+            "id": "kbd-focus-return",
+            "result": "not-applicable",
+            "notes": "File upload dropzone has no overlay or removable content."
+          },
+          {
+            "id": "kbd-focus-visible",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-no-trap",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-operate",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-reach",
+            "result": "pass"
+          },
+          {
+            "id": "sr-name",
+            "result": "pass"
+          },
+          {
+            "id": "sr-role",
+            "result": "pass"
+          },
+          {
+            "id": "sr-state",
+            "result": "pass"
+          }
+        ],
         "notAutomated": [
           "sr-announcements",
           "sr-reading-order"
@@ -11039,14 +12333,25 @@
         "aliases": []
       },
       "accessibility": {
-        "status": "pending",
-        "semantics": [],
-        "keyboard": [],
-        "focus": [],
-        "naming": [],
-        "announcements": [],
+        "status": "documented",
+        "semantics": [
+          "Each step has a heading; the confirmation is a dialog."
+        ],
+        "keyboard": [
+          "Every step works with Tab, Enter, and Space alone."
+        ],
+        "focus": [
+          "A focus ring with at least 3:1 contrast shows on keyboard focus.",
+          "When a step replaces the focused control, focus moves to the new step's heading."
+        ],
+        "naming": [
+          "Every remove button includes the name of its file."
+        ],
+        "announcements": [
+          "Progress is announced politely, and a failure at once."
+        ],
         "wcag": [
-          "WCAG 2.2 AA target; component-specific conformance evidence pending."
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
         ]
       },
       "implementations": {
@@ -11133,9 +12438,42 @@
         ]
       },
       "automatedAccessibility": {
-        "status": "incomplete",
+        "status": "pass",
         "axe": "pass",
-        "checks": [],
+        "checks": [
+          {
+            "id": "kbd-focus-return",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-focus-visible",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-no-trap",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-operate",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-reach",
+            "result": "pass"
+          },
+          {
+            "id": "sr-name",
+            "result": "pass"
+          },
+          {
+            "id": "sr-role",
+            "result": "pass"
+          },
+          {
+            "id": "sr-state",
+            "result": "pass"
+          }
+        ],
         "notAutomated": [
           "sr-announcements",
           "sr-reading-order"
@@ -11305,14 +12643,27 @@
         "aliases": []
       },
       "accessibility": {
-        "status": "pending",
-        "semantics": [],
-        "keyboard": [],
-        "focus": [],
-        "naming": [],
-        "announcements": [],
+        "status": "documented",
+        "semantics": [
+          "A heading, one row per file, and a status with aria-busy.",
+          "A failure is an alert."
+        ],
+        "keyboard": [
+          "Tab reaches Retry and Remove for each file, then the actions.",
+          "Enter and Space activate them."
+        ],
+        "focus": [
+          "A focus ring with at least 3:1 contrast shows on keyboard focus.",
+          "The product decides where focus goes after a file is removed."
+        ],
+        "naming": [
+          "Retry and Remove include the name of the file."
+        ],
+        "announcements": [
+          "The state of the whole upload is announced politely, and a failure at once."
+        ],
         "wcag": [
-          "WCAG 2.2 AA target; component-specific conformance evidence pending."
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
         ]
       },
       "implementations": {
@@ -11451,9 +12802,43 @@
         ]
       },
       "automatedAccessibility": {
-        "status": "incomplete",
+        "status": "pass",
         "axe": "pass",
-        "checks": [],
+        "checks": [
+          {
+            "id": "kbd-focus-return",
+            "result": "not-applicable",
+            "notes": "The product removes the file, so it also decides where focus goes."
+          },
+          {
+            "id": "kbd-focus-visible",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-no-trap",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-operate",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-reach",
+            "result": "pass"
+          },
+          {
+            "id": "sr-name",
+            "result": "pass"
+          },
+          {
+            "id": "sr-role",
+            "result": "pass"
+          },
+          {
+            "id": "sr-state",
+            "result": "pass"
+          }
+        ],
         "notAutomated": [
           "sr-announcements",
           "sr-reading-order"
@@ -11543,14 +12928,25 @@
         "aliases": []
       },
       "accessibility": {
-        "status": "pending",
-        "semantics": [],
-        "keyboard": [],
-        "focus": [],
-        "naming": [],
-        "announcements": [],
+        "status": "documented",
+        "semantics": [
+          "A toggle button with aria-pressed."
+        ],
+        "keyboard": [
+          "Enter and Space toggle it."
+        ],
+        "focus": [
+          "A focus ring with at least 3:1 contrast shows on keyboard focus.",
+          "A disabled chip uses aria-disabled and can still be reached and read."
+        ],
+        "naming": [
+          "The visible label names it."
+        ],
+        "announcements": [
+          "The product announces the new number of results."
+        ],
         "wcag": [
-          "WCAG 2.2 AA target; component-specific conformance evidence pending."
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
         ]
       },
       "implementations": {
@@ -11644,9 +13040,43 @@
         ]
       },
       "automatedAccessibility": {
-        "status": "incomplete",
+        "status": "pass",
         "axe": "pass",
-        "checks": [],
+        "checks": [
+          {
+            "id": "kbd-focus-return",
+            "result": "not-applicable",
+            "notes": "Filter chip has no overlay or removable content."
+          },
+          {
+            "id": "kbd-focus-visible",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-no-trap",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-operate",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-reach",
+            "result": "pass"
+          },
+          {
+            "id": "sr-name",
+            "result": "pass"
+          },
+          {
+            "id": "sr-role",
+            "result": "pass"
+          },
+          {
+            "id": "sr-state",
+            "result": "pass"
+          }
+        ],
         "notAutomated": [
           "sr-announcements",
           "sr-reading-order"
@@ -11734,14 +13164,23 @@
         "aliases": []
       },
       "accessibility": {
-        "status": "pending",
-        "semantics": [],
-        "keyboard": [],
-        "focus": [],
-        "naming": [],
+        "status": "documented",
+        "semantics": [
+          "A footer element, which is the contentinfo landmark at page level; use one per page.",
+          "Links are anchors; the status dot is decorative."
+        ],
+        "keyboard": [
+          "Tab reaches the links in order; Enter follows a link."
+        ],
+        "focus": [
+          "Links keep a visible focus indicator."
+        ],
+        "naming": [
+          "statusLabel states the status in text; color only supports it."
+        ],
         "announcements": [],
         "wcag": [
-          "WCAG 2.2 AA target; component-specific conformance evidence pending."
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
         ]
       },
       "implementations": {
@@ -11834,9 +13273,43 @@
         ]
       },
       "automatedAccessibility": {
-        "status": "incomplete",
+        "status": "pass",
         "axe": "pass",
-        "checks": [],
+        "checks": [
+          {
+            "id": "kbd-focus-return",
+            "result": "not-applicable",
+            "notes": "Footer has no overlay or removable content."
+          },
+          {
+            "id": "kbd-focus-visible",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-no-trap",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-operate",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-reach",
+            "result": "pass"
+          },
+          {
+            "id": "sr-name",
+            "result": "pass"
+          },
+          {
+            "id": "sr-role",
+            "result": "pass"
+          },
+          {
+            "id": "sr-state",
+            "result": "pass"
+          }
+        ],
         "notAutomated": [
           "sr-announcements",
           "sr-reading-order"
@@ -12026,14 +13499,25 @@
         ]
       },
       "accessibility": {
-        "status": "pending",
-        "semantics": [],
-        "keyboard": [],
-        "focus": [],
-        "naming": [],
-        "announcements": [],
+        "status": "documented",
+        "semantics": [
+          "FormControl ties the field to its label, description, and error."
+        ],
+        "keyboard": [
+          "Tab reaches each field; Enter in a field submits the form."
+        ],
+        "focus": [
+          "A focus ring with at least 3:1 contrast shows on keyboard focus.",
+          "A failed submit moves focus to the first field with an error."
+        ],
+        "naming": [
+          "FormLabel names the field; FormDescription and FormMessage describe it."
+        ],
+        "announcements": [
+          "The error is read with the field; aria-invalid marks it."
+        ],
         "wcag": [
-          "WCAG 2.2 AA target; component-specific conformance evidence pending."
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
         ]
       },
       "implementations": {
@@ -12358,9 +13842,42 @@
         ]
       },
       "automatedAccessibility": {
-        "status": "incomplete",
+        "status": "pass",
         "axe": "pass",
-        "checks": [],
+        "checks": [
+          {
+            "id": "kbd-focus-return",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-focus-visible",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-no-trap",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-operate",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-reach",
+            "result": "pass"
+          },
+          {
+            "id": "sr-name",
+            "result": "pass"
+          },
+          {
+            "id": "sr-role",
+            "result": "pass"
+          },
+          {
+            "id": "sr-state",
+            "result": "pass"
+          }
+        ],
         "notAutomated": [
           "sr-announcements",
           "sr-reading-order"
@@ -12453,14 +13970,26 @@
         "aliases": []
       },
       "accessibility": {
-        "status": "pending",
-        "semantics": [],
-        "keyboard": [],
-        "focus": [],
-        "naming": [],
-        "announcements": [],
+        "status": "documented",
+        "semantics": [
+          "A label element is linked to the field through htmlFor.",
+          "The child whose id equals htmlFor gets aria-describedby for the hint or error, aria-invalid for an error, and aria-required when required.",
+          "A field nested in another element does not get these; set them on the field."
+        ],
+        "keyboard": [
+          "FormField has no keyboard behavior; the field keeps its own."
+        ],
+        "focus": [
+          "Focus stays on the field when an error appears."
+        ],
+        "naming": [
+          "The label names the field. A required field also has \" *\" in its name."
+        ],
+        "announcements": [
+          "The error has the alert role, so it is announced when it appears."
+        ],
         "wcag": [
-          "WCAG 2.2 AA target; component-specific conformance evidence pending."
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
         ]
       },
       "implementations": {
@@ -12541,8 +14070,13 @@
         ]
       },
       "tests": {
-        "status": "pending",
-        "references": []
+        "status": "verified",
+        "references": [
+          {
+            "path": "packages/ui/src/composite/FormField.test.tsx",
+            "status": "verified"
+          }
+        ]
       },
       "conformance": {
         "status": "documented",
@@ -12554,9 +14088,43 @@
         ]
       },
       "automatedAccessibility": {
-        "status": "incomplete",
+        "status": "pass",
         "axe": "pass",
-        "checks": [],
+        "checks": [
+          {
+            "id": "kbd-focus-return",
+            "result": "not-applicable",
+            "notes": "FormField has no overlay or removable content."
+          },
+          {
+            "id": "kbd-focus-visible",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-no-trap",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-operate",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-reach",
+            "result": "pass"
+          },
+          {
+            "id": "sr-name",
+            "result": "pass"
+          },
+          {
+            "id": "sr-role",
+            "result": "pass"
+          },
+          {
+            "id": "sr-state",
+            "result": "pass"
+          }
+        ],
         "notAutomated": [
           "sr-announcements",
           "sr-reading-order"
@@ -12630,14 +14198,22 @@
         "aliases": []
       },
       "accessibility": {
-        "status": "pending",
-        "semantics": [],
-        "keyboard": [],
-        "focus": [],
-        "naming": [],
+        "status": "documented",
+        "semantics": [
+          "Adds no role; it is a layout, not a data grid."
+        ],
+        "keyboard": [
+          "Grid has no keyboard behavior; controls inside it keep their own, in reading order."
+        ],
+        "focus": [
+          "Grid takes no focus; controls inside it keep their own focus indicator."
+        ],
+        "naming": [
+          "Keep the source order equal to the visual order."
+        ],
         "announcements": [],
         "wcag": [
-          "WCAG 2.2 AA target; component-specific conformance evidence pending."
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
         ]
       },
       "implementations": {
@@ -12721,9 +14297,46 @@
         ]
       },
       "automatedAccessibility": {
-        "status": "incomplete",
+        "status": "pass",
         "axe": "pass",
-        "checks": [],
+        "checks": [
+          {
+            "id": "kbd-focus-return",
+            "result": "not-applicable",
+            "notes": "Grid has no overlay or removable content."
+          },
+          {
+            "id": "kbd-focus-visible",
+            "result": "not-applicable",
+            "notes": "Grid takes no focus."
+          },
+          {
+            "id": "kbd-no-trap",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-operate",
+            "result": "not-applicable",
+            "notes": "Grid has nothing to operate."
+          },
+          {
+            "id": "kbd-reach",
+            "result": "pass"
+          },
+          {
+            "id": "sr-name",
+            "result": "pass"
+          },
+          {
+            "id": "sr-role",
+            "result": "pass"
+          },
+          {
+            "id": "sr-state",
+            "result": "not-applicable",
+            "notes": "Grid has no state to expose."
+          }
+        ],
         "notAutomated": [
           "sr-announcements",
           "sr-reading-order"
@@ -12820,14 +14433,24 @@
         ]
       },
       "accessibility": {
-        "status": "pending",
-        "semantics": [],
-        "keyboard": [],
-        "focus": [],
-        "naming": [],
+        "status": "documented",
+        "semantics": [
+          "Extra information about its trigger, which stays a link."
+        ],
+        "keyboard": [
+          "Focus shows the card, and Escape hides it."
+        ],
+        "focus": [
+          "A focus ring with at least 3:1 contrast shows on keyboard focus.",
+          "Focus stays on the trigger."
+        ],
+        "naming": [
+          "The trigger's own text names it.",
+          "Put nothing in the card that is not also reachable elsewhere: it is not announced."
+        ],
         "announcements": [],
         "wcag": [
-          "WCAG 2.2 AA target; component-specific conformance evidence pending."
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
         ]
       },
       "implementations": {
@@ -13081,9 +14704,46 @@
         ]
       },
       "automatedAccessibility": {
-        "status": "incomplete",
+        "status": "pass",
         "axe": "pass",
-        "checks": [],
+        "checks": [
+          {
+            "id": "axe-open",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-focus-return",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-focus-visible",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-no-trap",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-operate",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-reach",
+            "result": "pass"
+          },
+          {
+            "id": "sr-name",
+            "result": "pass"
+          },
+          {
+            "id": "sr-role",
+            "result": "pass"
+          },
+          {
+            "id": "sr-state",
+            "result": "pass"
+          }
+        ],
         "notAutomated": [
           "sr-announcements",
           "sr-reading-order"
@@ -13135,14 +14795,22 @@
         "aliases": []
       },
       "accessibility": {
-        "status": "pending",
-        "semantics": [],
-        "keyboard": [],
-        "focus": [],
-        "naming": [],
+        "status": "documented",
+        "semantics": [
+          "An SVG that is not exposed to assistive technology by default."
+        ],
+        "keyboard": [
+          "Icon has no keyboard behavior; Tab passes it by."
+        ],
+        "focus": [
+          "Icon takes no focus."
+        ],
+        "naming": [
+          "Name the control or text next to the icon. When an icon alone has a meaning, pass aria-hidden={false}, role=\"img\", and aria-label."
+        ],
         "announcements": [],
         "wcag": [
-          "WCAG 2.2 AA target; component-specific conformance evidence pending."
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
         ]
       },
       "implementations": {
@@ -13216,9 +14884,43 @@
         ]
       },
       "automatedAccessibility": {
-        "status": "incomplete",
+        "status": "pass",
         "axe": "pass",
-        "checks": [],
+        "checks": [
+          {
+            "id": "kbd-focus-return",
+            "result": "not-applicable",
+            "notes": "Icon has no overlay or removable content."
+          },
+          {
+            "id": "kbd-focus-visible",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-no-trap",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-operate",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-reach",
+            "result": "pass"
+          },
+          {
+            "id": "sr-name",
+            "result": "pass"
+          },
+          {
+            "id": "sr-role",
+            "result": "pass"
+          },
+          {
+            "id": "sr-state",
+            "result": "pass"
+          }
+        ],
         "notAutomated": [
           "sr-announcements",
           "sr-reading-order"
@@ -13329,14 +15031,23 @@
         "aliases": []
       },
       "accessibility": {
-        "status": "pending",
-        "semantics": [],
-        "keyboard": [],
-        "focus": [],
-        "naming": [],
+        "status": "documented",
+        "semantics": [
+          "A native button element."
+        ],
+        "keyboard": [
+          "Enter and Space activate it.",
+          "A disabled button is skipped by Tab."
+        ],
+        "focus": [
+          "A focus ring with at least 3:1 contrast shows on keyboard focus."
+        ],
+        "naming": [
+          "aria-label is required, because there is no visible text; it says what the button does."
+        ],
         "announcements": [],
         "wcag": [
-          "WCAG 2.2 AA target; component-specific conformance evidence pending."
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
         ]
       },
       "implementations": {
@@ -13425,9 +15136,43 @@
         ]
       },
       "automatedAccessibility": {
-        "status": "incomplete",
+        "status": "pass",
         "axe": "pass",
-        "checks": [],
+        "checks": [
+          {
+            "id": "kbd-focus-return",
+            "result": "not-applicable",
+            "notes": "IconButton has no overlay or removable content."
+          },
+          {
+            "id": "kbd-focus-visible",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-no-trap",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-operate",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-reach",
+            "result": "pass"
+          },
+          {
+            "id": "sr-name",
+            "result": "pass"
+          },
+          {
+            "id": "sr-role",
+            "result": "pass"
+          },
+          {
+            "id": "sr-state",
+            "result": "pass"
+          }
+        ],
         "notAutomated": [
           "sr-announcements",
           "sr-reading-order"
@@ -13517,14 +15262,23 @@
         ]
       },
       "accessibility": {
-        "status": "pending",
-        "semantics": [],
-        "keyboard": [],
-        "focus": [],
-        "naming": [],
+        "status": "documented",
+        "semantics": [
+          "A native input."
+        ],
+        "keyboard": [
+          "Has the browser's own editing keys."
+        ],
+        "focus": [
+          "The border changes by at least 3:1 on focus."
+        ],
+        "naming": [
+          "Use FormField or a label tied with htmlFor. A placeholder is not a name.",
+          "Set aria-invalid with an error, and point aria-describedby at its text."
+        ],
         "announcements": [],
         "wcag": [
-          "WCAG 2.2 AA target; component-specific conformance evidence pending."
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
         ]
       },
       "implementations": {
@@ -13791,14 +15545,22 @@
         ]
       },
       "accessibility": {
-        "status": "pending",
-        "semantics": [],
-        "keyboard": [],
-        "focus": [],
-        "naming": [],
+        "status": "documented",
+        "semantics": [
+          "A group with one field and its buttons or text."
+        ],
+        "keyboard": [
+          "Tab reaches the field and each button."
+        ],
+        "focus": [
+          "The whole group shows the focus of its field."
+        ],
+        "naming": [
+          "The field needs its own label; icon buttons need aria-label."
+        ],
         "announcements": [],
         "wcag": [
-          "WCAG 2.2 AA target; component-specific conformance evidence pending."
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
         ]
       },
       "implementations": {
@@ -14120,14 +15882,23 @@
         ]
       },
       "accessibility": {
-        "status": "pending",
-        "semantics": [],
-        "keyboard": [],
-        "focus": [],
-        "naming": [],
+        "status": "documented",
+        "semantics": [
+          "One text field drawn as separate slots."
+        ],
+        "keyboard": [
+          "Typing fills the slots; Backspace removes the last digit.",
+          "A code can be pasted."
+        ],
+        "focus": [
+          "The slot for the next digit shows a ring with at least 3:1 contrast."
+        ],
+        "naming": [
+          "Pass aria-label or a label that says what the code is."
+        ],
         "announcements": [],
         "wcag": [
-          "WCAG 2.2 AA target; component-specific conformance evidence pending."
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
         ]
       },
       "implementations": {
@@ -14310,9 +16081,43 @@
         ]
       },
       "automatedAccessibility": {
-        "status": "incomplete",
+        "status": "pass",
         "axe": "pass",
-        "checks": [],
+        "checks": [
+          {
+            "id": "kbd-focus-return",
+            "result": "not-applicable",
+            "notes": "One-time code input has no overlay or removable content."
+          },
+          {
+            "id": "kbd-focus-visible",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-no-trap",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-operate",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-reach",
+            "result": "pass"
+          },
+          {
+            "id": "sr-name",
+            "result": "pass"
+          },
+          {
+            "id": "sr-role",
+            "result": "pass"
+          },
+          {
+            "id": "sr-state",
+            "result": "pass"
+          }
+        ],
         "notAutomated": [
           "sr-announcements",
           "sr-reading-order"
@@ -14395,14 +16200,22 @@
         ]
       },
       "accessibility": {
-        "status": "pending",
-        "semantics": [],
-        "keyboard": [],
-        "focus": [],
-        "naming": [],
+        "status": "documented",
+        "semantics": [
+          "Inside ItemGroup, a list, each Item is a list item; elsewhere it adds no role."
+        ],
+        "keyboard": [
+          "Item has no keyboard behavior; with asChild it keeps that of its link or button. Its actions follow in reading order."
+        ],
+        "focus": [
+          "With asChild, the row shows a focus indicator."
+        ],
+        "naming": [
+          "Name each action so it makes sense without the row, or include the row's title."
+        ],
         "announcements": [],
         "wcag": [
-          "WCAG 2.2 AA target; component-specific conformance evidence pending."
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
         ]
       },
       "implementations": {
@@ -14610,9 +16423,43 @@
         ]
       },
       "automatedAccessibility": {
-        "status": "incomplete",
+        "status": "pass",
         "axe": "pass",
-        "checks": [],
+        "checks": [
+          {
+            "id": "kbd-focus-return",
+            "result": "not-applicable",
+            "notes": "Item has no overlay or removable content."
+          },
+          {
+            "id": "kbd-focus-visible",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-no-trap",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-operate",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-reach",
+            "result": "pass"
+          },
+          {
+            "id": "sr-name",
+            "result": "pass"
+          },
+          {
+            "id": "sr-role",
+            "result": "pass"
+          },
+          {
+            "id": "sr-state",
+            "result": "pass"
+          }
+        ],
         "notAutomated": [
           "sr-announcements",
           "sr-reading-order"
@@ -14669,14 +16516,22 @@
         ]
       },
       "accessibility": {
-        "status": "pending",
-        "semantics": [],
-        "keyboard": [],
-        "focus": [],
-        "naming": [],
+        "status": "documented",
+        "semantics": [
+          "Uses the kbd element, which is read as plain text."
+        ],
+        "keyboard": [
+          "Kbd only shows a shortcut; the product implements it."
+        ],
+        "focus": [
+          "Kbd takes no focus."
+        ],
+        "naming": [
+          "Write out keys whose symbol may be read wrongly, such as Command for ⌘."
+        ],
         "announcements": [],
         "wcag": [
-          "WCAG 2.2 AA target; component-specific conformance evidence pending."
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
         ]
       },
       "implementations": {
@@ -14753,9 +16608,46 @@
         ]
       },
       "automatedAccessibility": {
-        "status": "incomplete",
+        "status": "pass",
         "axe": "pass",
-        "checks": [],
+        "checks": [
+          {
+            "id": "kbd-focus-return",
+            "result": "not-applicable",
+            "notes": "Kbd has no overlay or removable content."
+          },
+          {
+            "id": "kbd-focus-visible",
+            "result": "not-applicable",
+            "notes": "Kbd takes no focus."
+          },
+          {
+            "id": "kbd-no-trap",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-operate",
+            "result": "not-applicable",
+            "notes": "Kbd has nothing to operate."
+          },
+          {
+            "id": "kbd-reach",
+            "result": "pass"
+          },
+          {
+            "id": "sr-name",
+            "result": "pass"
+          },
+          {
+            "id": "sr-role",
+            "result": "pass"
+          },
+          {
+            "id": "sr-state",
+            "result": "not-applicable",
+            "notes": "Kbd has no state to expose."
+          }
+        ],
         "notAutomated": [
           "sr-announcements",
           "sr-reading-order"
@@ -14849,14 +16741,23 @@
         "aliases": []
       },
       "accessibility": {
-        "status": "pending",
-        "semantics": [],
-        "keyboard": [],
-        "focus": [],
-        "naming": [],
+        "status": "documented",
+        "semantics": [
+          "Label, value, and change are paragraphs in reading order."
+        ],
+        "keyboard": [
+          "KPICard has no keyboard behavior; Tab passes it by."
+        ],
+        "focus": [
+          "KPICard takes no focus."
+        ],
+        "naming": [
+          "The label names the value.",
+          "State the direction of a change in words when the symbol alone carries it."
+        ],
         "announcements": [],
         "wcag": [
-          "WCAG 2.2 AA target; component-specific conformance evidence pending."
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
         ]
       },
       "implementations": {
@@ -14949,9 +16850,46 @@
         ]
       },
       "automatedAccessibility": {
-        "status": "incomplete",
+        "status": "pass",
         "axe": "pass",
-        "checks": [],
+        "checks": [
+          {
+            "id": "kbd-focus-return",
+            "result": "not-applicable",
+            "notes": "KPICard has no overlay or removable content."
+          },
+          {
+            "id": "kbd-focus-visible",
+            "result": "not-applicable",
+            "notes": "KPICard takes no focus."
+          },
+          {
+            "id": "kbd-no-trap",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-operate",
+            "result": "not-applicable",
+            "notes": "KPICard has nothing to operate."
+          },
+          {
+            "id": "kbd-reach",
+            "result": "pass"
+          },
+          {
+            "id": "sr-name",
+            "result": "pass"
+          },
+          {
+            "id": "sr-role",
+            "result": "pass"
+          },
+          {
+            "id": "sr-state",
+            "result": "not-applicable",
+            "notes": "KPICard has no state to expose."
+          }
+        ],
         "notAutomated": [
           "sr-announcements",
           "sr-reading-order"
@@ -15008,14 +16946,22 @@
         "aliases": []
       },
       "accessibility": {
-        "status": "pending",
-        "semantics": [],
-        "keyboard": [],
-        "focus": [],
-        "naming": [],
+        "status": "documented",
+        "semantics": [
+          "A native label element."
+        ],
+        "keyboard": [
+          "Label has no keyboard behavior; Tab passes it by."
+        ],
+        "focus": [
+          "Label takes no focus."
+        ],
+        "naming": [
+          "Link it to its field with htmlFor, or wrap the field."
+        ],
         "announcements": [],
         "wcag": [
-          "WCAG 2.2 AA target; component-specific conformance evidence pending."
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
         ]
       },
       "implementations": {
@@ -15091,9 +17037,43 @@
         ]
       },
       "automatedAccessibility": {
-        "status": "incomplete",
+        "status": "pass",
         "axe": "pass",
-        "checks": [],
+        "checks": [
+          {
+            "id": "kbd-focus-return",
+            "result": "not-applicable",
+            "notes": "Label has no overlay or removable content."
+          },
+          {
+            "id": "kbd-focus-visible",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-no-trap",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-operate",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-reach",
+            "result": "pass"
+          },
+          {
+            "id": "sr-name",
+            "result": "pass"
+          },
+          {
+            "id": "sr-role",
+            "result": "pass"
+          },
+          {
+            "id": "sr-state",
+            "result": "pass"
+          }
+        ],
         "notAutomated": [
           "sr-announcements",
           "sr-reading-order"
@@ -15146,14 +17126,22 @@
         "aliases": []
       },
       "accessibility": {
-        "status": "pending",
-        "semantics": [],
-        "keyboard": [],
-        "focus": [],
-        "naming": [],
+        "status": "documented",
+        "semantics": [
+          "An image."
+        ],
+        "keyboard": [
+          "LumenLogo has no keyboard behavior; Tab passes it by."
+        ],
+        "focus": [
+          "LumenLogo takes no focus."
+        ],
+        "naming": [
+          "Named \"Lumen\" by default. Pass an empty title when the name is already next to it."
+        ],
         "announcements": [],
         "wcag": [
-          "WCAG 2.2 AA target; component-specific conformance evidence pending."
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
         ]
       },
       "implementations": {
@@ -15229,9 +17217,46 @@
         ]
       },
       "automatedAccessibility": {
-        "status": "incomplete",
+        "status": "pass",
         "axe": "pass",
-        "checks": [],
+        "checks": [
+          {
+            "id": "kbd-focus-return",
+            "result": "not-applicable",
+            "notes": "LumenLogo has no overlay or removable content."
+          },
+          {
+            "id": "kbd-focus-visible",
+            "result": "not-applicable",
+            "notes": "LumenLogo takes no focus."
+          },
+          {
+            "id": "kbd-no-trap",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-operate",
+            "result": "not-applicable",
+            "notes": "LumenLogo has nothing to operate."
+          },
+          {
+            "id": "kbd-reach",
+            "result": "pass"
+          },
+          {
+            "id": "sr-name",
+            "result": "pass"
+          },
+          {
+            "id": "sr-role",
+            "result": "pass"
+          },
+          {
+            "id": "sr-state",
+            "result": "not-applicable",
+            "notes": "LumenLogo has no state to expose."
+          }
+        ],
         "notAutomated": [
           "sr-announcements",
           "sr-reading-order"
@@ -15320,6 +17345,7 @@
           "--color-background-nav-active",
           "--color-background-raised",
           "--color-border-default",
+          "--color-border-focus",
           "--color-text-body",
           "--color-text-muted",
           "--color-text-title",
@@ -15341,18 +17367,32 @@
           "--muted-foreground",
           "--popover",
           "--popover-foreground",
-          "--radius"
+          "--radius",
+          "--ring"
         ]
       },
       "accessibility": {
-        "status": "pending",
-        "semantics": [],
-        "keyboard": [],
-        "focus": [],
-        "naming": [],
+        "status": "documented",
+        "semantics": [
+          "Has the menubar role; each menu item with a menu has aria-expanded."
+        ],
+        "keyboard": [
+          "One Tab stop. Left and right arrow keys, Home, and End move between menus.",
+          "Enter, Space, and the down arrow key open a menu; the right arrow key opens a submenu, and the left one closes it.",
+          "Arrow keys move between items; Home and End go to the first and last.",
+          "Enter and Space choose an item; Escape closes the menu."
+        ],
+        "focus": [
+          "A focus ring with at least 3:1 contrast shows on keyboard focus.",
+          "A ring marks the item that has keyboard focus; the background color alone is too weak.",
+          "Focus returns to the opener when it closes."
+        ],
+        "naming": [
+          "Each trigger's text names its menu."
+        ],
         "announcements": [],
         "wcag": [
-          "WCAG 2.2 AA target; component-specific conformance evidence pending."
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
         ]
       },
       "implementations": {
@@ -16127,9 +18167,46 @@
         ]
       },
       "automatedAccessibility": {
-        "status": "incomplete",
+        "status": "pass",
         "axe": "pass",
-        "checks": [],
+        "checks": [
+          {
+            "id": "axe-open",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-focus-return",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-focus-visible",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-no-trap",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-operate",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-reach",
+            "result": "pass"
+          },
+          {
+            "id": "sr-name",
+            "result": "pass"
+          },
+          {
+            "id": "sr-role",
+            "result": "pass"
+          },
+          {
+            "id": "sr-state",
+            "result": "pass"
+          }
+        ],
         "notAutomated": [
           "sr-announcements",
           "sr-reading-order"
@@ -16195,6 +18272,12 @@
           "type": "ReactNode",
           "required": false,
           "description": "Supporting copy below the title. Omit for a title-only modal."
+        },
+        {
+          "name": "onCloseAutoFocus",
+          "type": "((event: Event) => void)",
+          "required": false,
+          "description": "Focus returns to the control that opened the modal. When an action removes that control, call `event.preventDefault()` here and move focus yourself."
         }
       ],
       "slots": [],
@@ -16239,14 +18322,23 @@
         ]
       },
       "accessibility": {
-        "status": "pending",
-        "semantics": [],
-        "keyboard": [],
-        "focus": [],
-        "naming": [],
+        "status": "documented",
+        "semantics": [
+          "Has the dialog role; content behind it is hidden from assistive technology."
+        ],
+        "keyboard": [
+          "Tab and Shift+Tab stay inside while it is open.",
+          "Escape closes it."
+        ],
+        "focus": [
+          "Focus moves inside when it opens, and returns to the opener when it closes."
+        ],
+        "naming": [
+          "title names the dialog, and description describes it."
+        ],
         "announcements": [],
         "wcag": [
-          "WCAG 2.2 AA target; component-specific conformance evidence pending."
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
         ]
       },
       "implementations": {
@@ -16294,6 +18386,12 @@
                   "type": "ReactNode",
                   "required": false,
                   "description": "Supporting copy below the title. Omit for a title-only modal."
+                },
+                {
+                  "name": "onCloseAutoFocus",
+                  "type": "((event: Event) => void)",
+                  "required": false,
+                  "description": "Focus returns to the control that opened the modal. When an action removes that control, call `event.preventDefault()` here and move focus yourself."
                 }
               ],
               "inherits": []
@@ -16345,9 +18443,46 @@
         ]
       },
       "automatedAccessibility": {
-        "status": "incomplete",
+        "status": "pass",
         "axe": "pass",
-        "checks": [],
+        "checks": [
+          {
+            "id": "axe-open",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-focus-return",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-focus-visible",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-no-trap",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-operate",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-reach",
+            "result": "pass"
+          },
+          {
+            "id": "sr-name",
+            "result": "pass"
+          },
+          {
+            "id": "sr-role",
+            "result": "pass"
+          },
+          {
+            "id": "sr-state",
+            "result": "pass"
+          }
+        ],
         "notAutomated": [
           "sr-announcements",
           "sr-reading-order"
@@ -16450,6 +18585,7 @@
           "--color-background-nav-active",
           "--color-background-raised",
           "--color-border-default",
+          "--color-border-focus",
           "--color-text-body",
           "--color-text-title",
           "--radius-lg",
@@ -16465,18 +18601,29 @@
           "--border",
           "--popover",
           "--popover-foreground",
-          "--radius"
+          "--radius",
+          "--ring"
         ]
       },
       "accessibility": {
-        "status": "pending",
-        "semantics": [],
-        "keyboard": [],
-        "focus": [],
-        "naming": [],
+        "status": "documented",
+        "semantics": [
+          "A navigation landmark with a list of links; a section opens from a button with aria-expanded."
+        ],
+        "keyboard": [
+          "Enter and Space open a section, and Tab goes through its links.",
+          "Escape closes it."
+        ],
+        "focus": [
+          "A focus ring with at least 3:1 contrast shows on keyboard focus.",
+          "Escape returns focus to the section's button."
+        ],
+        "naming": [
+          "The landmark is named Main; pass aria-label when a page has several."
+        ],
         "announcements": [],
         "wcag": [
-          "WCAG 2.2 AA target; component-specific conformance evidence pending."
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
         ]
       },
       "implementations": {
@@ -16805,9 +18952,46 @@
         ]
       },
       "automatedAccessibility": {
-        "status": "incomplete",
+        "status": "pass",
         "axe": "pass",
-        "checks": [],
+        "checks": [
+          {
+            "id": "axe-open",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-focus-return",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-focus-visible",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-no-trap",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-operate",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-reach",
+            "result": "pass"
+          },
+          {
+            "id": "sr-name",
+            "result": "pass"
+          },
+          {
+            "id": "sr-role",
+            "result": "pass"
+          },
+          {
+            "id": "sr-state",
+            "result": "pass"
+          }
+        ],
         "notAutomated": [
           "sr-announcements",
           "sr-reading-order"
@@ -16906,14 +19090,23 @@
         "aliases": []
       },
       "accessibility": {
-        "status": "pending",
-        "semantics": [],
-        "keyboard": [],
-        "focus": [],
-        "naming": [],
+        "status": "documented",
+        "semantics": [
+          "The title is the h1 of the page; use one PageHeader per page.",
+          "Breadcrumbs are a navigation landmark, and the current page has aria-current=\"page\"."
+        ],
+        "keyboard": [
+          "Tab reaches the breadcrumb links, then the actions."
+        ],
+        "focus": [
+          "Links and actions keep a visible focus indicator."
+        ],
+        "naming": [
+          "The landmark is named \"Breadcrumb\"."
+        ],
         "announcements": [],
         "wcag": [
-          "WCAG 2.2 AA target; component-specific conformance evidence pending."
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
         ]
       },
       "implementations": {
@@ -17006,9 +19199,43 @@
         ]
       },
       "automatedAccessibility": {
-        "status": "incomplete",
+        "status": "pass",
         "axe": "pass",
-        "checks": [],
+        "checks": [
+          {
+            "id": "kbd-focus-return",
+            "result": "not-applicable",
+            "notes": "PageHeader has no overlay or removable content."
+          },
+          {
+            "id": "kbd-focus-visible",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-no-trap",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-operate",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-reach",
+            "result": "pass"
+          },
+          {
+            "id": "sr-name",
+            "result": "pass"
+          },
+          {
+            "id": "sr-role",
+            "result": "pass"
+          },
+          {
+            "id": "sr-state",
+            "result": "pass"
+          }
+        ],
         "notAutomated": [
           "sr-announcements",
           "sr-reading-order"
@@ -17118,14 +19345,24 @@
         "aliases": []
       },
       "accessibility": {
-        "status": "pending",
-        "semantics": [],
-        "keyboard": [],
-        "focus": [],
-        "naming": [],
-        "announcements": [],
+        "status": "documented",
+        "semantics": [
+          "A navigation landmark with a list of links; the current page has aria-current=\"page\"."
+        ],
+        "keyboard": [
+          "Tab reaches every link in order; Enter follows it."
+        ],
+        "focus": [
+          "Links keep a visible focus indicator."
+        ],
+        "naming": [
+          "The landmark is named \"pagination\"; previous and next links have full names."
+        ],
+        "announcements": [
+          "Changing pages is not announced; move focus to the results, or announce them in a live region."
+        ],
         "wcag": [
-          "WCAG 2.2 AA target; component-specific conformance evidence pending."
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
         ]
       },
       "implementations": {
@@ -17298,9 +19535,43 @@
         ]
       },
       "automatedAccessibility": {
-        "status": "incomplete",
+        "status": "pass",
         "axe": "pass",
-        "checks": [],
+        "checks": [
+          {
+            "id": "kbd-focus-return",
+            "result": "not-applicable",
+            "notes": "Pagination has no overlay or removable content."
+          },
+          {
+            "id": "kbd-focus-visible",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-no-trap",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-operate",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-reach",
+            "result": "pass"
+          },
+          {
+            "id": "sr-name",
+            "result": "pass"
+          },
+          {
+            "id": "sr-role",
+            "result": "pass"
+          },
+          {
+            "id": "sr-state",
+            "result": "pass"
+          }
+        ],
         "notAutomated": [
           "sr-announcements",
           "sr-reading-order"
@@ -17390,14 +19661,23 @@
         ]
       },
       "accessibility": {
-        "status": "pending",
-        "semantics": [],
-        "keyboard": [],
-        "focus": [],
-        "naming": [],
+        "status": "documented",
+        "semantics": [
+          "Has the dialog role; the trigger has aria-expanded."
+        ],
+        "keyboard": [
+          "Enter and Space open it; Escape closes it."
+        ],
+        "focus": [
+          "Focus moves inside when it opens.",
+          "Focus returns to the opener when it closes."
+        ],
+        "naming": [
+          "Pass aria-label or aria-labelledby to PopoverContent."
+        ],
         "announcements": [],
         "wcag": [
-          "WCAG 2.2 AA target; component-specific conformance evidence pending."
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
         ]
       },
       "implementations": {
@@ -17690,9 +19970,46 @@
         ]
       },
       "automatedAccessibility": {
-        "status": "incomplete",
+        "status": "pass",
         "axe": "pass",
-        "checks": [],
+        "checks": [
+          {
+            "id": "axe-open",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-focus-return",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-focus-visible",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-no-trap",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-operate",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-reach",
+            "result": "pass"
+          },
+          {
+            "id": "sr-name",
+            "result": "pass"
+          },
+          {
+            "id": "sr-role",
+            "result": "pass"
+          },
+          {
+            "id": "sr-state",
+            "result": "pass"
+          }
+        ],
         "notAutomated": [
           "sr-announcements",
           "sr-reading-order"
@@ -17773,14 +20090,24 @@
         ]
       },
       "accessibility": {
-        "status": "pending",
-        "semantics": [],
-        "keyboard": [],
-        "focus": [],
-        "naming": [],
-        "announcements": [],
+        "status": "documented",
+        "semantics": [
+          "Has the progressbar role with its current value."
+        ],
+        "keyboard": [
+          "Progress has no keyboard behavior; Tab passes it by."
+        ],
+        "focus": [
+          "Progress takes no focus."
+        ],
+        "naming": [
+          "Pass aria-label or aria-labelledby; it has no visible label of its own."
+        ],
+        "announcements": [
+          "Changes in value are not announced; announce completion in a live region."
+        ],
         "wcag": [
-          "WCAG 2.2 AA target; component-specific conformance evidence pending."
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
         ]
       },
       "implementations": {
@@ -17876,9 +20203,45 @@
         ]
       },
       "automatedAccessibility": {
-        "status": "incomplete",
+        "status": "pass",
         "axe": "pass",
-        "checks": [],
+        "checks": [
+          {
+            "id": "kbd-focus-return",
+            "result": "not-applicable",
+            "notes": "Progress has no overlay or removable content."
+          },
+          {
+            "id": "kbd-focus-visible",
+            "result": "not-applicable",
+            "notes": "Progress takes no focus."
+          },
+          {
+            "id": "kbd-no-trap",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-operate",
+            "result": "not-applicable",
+            "notes": "Progress has nothing to operate."
+          },
+          {
+            "id": "kbd-reach",
+            "result": "pass"
+          },
+          {
+            "id": "sr-name",
+            "result": "pass"
+          },
+          {
+            "id": "sr-role",
+            "result": "pass"
+          },
+          {
+            "id": "sr-state",
+            "result": "pass"
+          }
+        ],
         "notAutomated": [
           "sr-announcements",
           "sr-reading-order"
@@ -17975,14 +20338,25 @@
         "aliases": []
       },
       "accessibility": {
-        "status": "pending",
-        "semantics": [],
-        "keyboard": [],
-        "focus": [],
-        "naming": [],
+        "status": "documented",
+        "semantics": [
+          "A native radio input with a label element.",
+          "Wrap related radios in a fieldset, or an element with the radiogroup role."
+        ],
+        "keyboard": [
+          "Tab reaches the selected radio; arrow keys move and select within one name.",
+          "Space selects a focused radio."
+        ],
+        "focus": [
+          "A focus ring with at least 3:1 contrast shows on keyboard focus."
+        ],
+        "naming": [
+          "label names each radio; the group needs its own name.",
+          "invalid only changes the color. Set aria-invalid on the group, and show the error in text."
+        ],
         "announcements": [],
         "wcag": [
-          "WCAG 2.2 AA target; component-specific conformance evidence pending."
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
         ]
       },
       "implementations": {
@@ -18069,9 +20443,43 @@
         ]
       },
       "automatedAccessibility": {
-        "status": "incomplete",
+        "status": "pass",
         "axe": "pass",
-        "checks": [],
+        "checks": [
+          {
+            "id": "kbd-focus-return",
+            "result": "not-applicable",
+            "notes": "Radio has no overlay or removable content."
+          },
+          {
+            "id": "kbd-focus-visible",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-no-trap",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-operate",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-reach",
+            "result": "pass"
+          },
+          {
+            "id": "sr-name",
+            "result": "pass"
+          },
+          {
+            "id": "sr-role",
+            "result": "pass"
+          },
+          {
+            "id": "sr-state",
+            "result": "pass"
+          }
+        ],
         "notAutomated": [
           "sr-announcements",
           "sr-reading-order"
@@ -18207,14 +20615,22 @@
         "aliases": []
       },
       "accessibility": {
-        "status": "pending",
-        "semantics": [],
-        "keyboard": [],
-        "focus": [],
-        "naming": [],
+        "status": "documented",
+        "semantics": [
+          "Has the radiogroup role with radio items."
+        ],
+        "keyboard": [
+          "Tab reaches the selected item; arrow keys move, select, and wrap."
+        ],
+        "focus": [
+          "A focus ring with at least 3:1 contrast shows on keyboard focus."
+        ],
+        "naming": [
+          "Pass aria-label or aria-labelledby to the group; each item needs a label."
+        ],
         "announcements": [],
         "wcag": [
-          "WCAG 2.2 AA target; component-specific conformance evidence pending."
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
         ]
       },
       "implementations": {
@@ -18551,14 +20967,22 @@
         ]
       },
       "accessibility": {
-        "status": "pending",
-        "semantics": [],
-        "keyboard": [],
-        "focus": [],
-        "naming": [],
+        "status": "documented",
+        "semantics": [
+          "Each divider is a separator with its value and limits."
+        ],
+        "keyboard": [
+          "Arrow keys move a divider; Home and End go to its limits."
+        ],
+        "focus": [
+          "A focus ring with at least 3:1 contrast shows on keyboard focus."
+        ],
+        "naming": [
+          "Pass aria-label to each ResizableHandle, such as Resize sidebar."
+        ],
         "announcements": [],
         "wcag": [
-          "WCAG 2.2 AA target; component-specific conformance evidence pending."
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
         ]
       },
       "implementations": {
@@ -18807,9 +21231,43 @@
         ]
       },
       "automatedAccessibility": {
-        "status": "incomplete",
+        "status": "pass",
         "axe": "pass",
-        "checks": [],
+        "checks": [
+          {
+            "id": "kbd-focus-return",
+            "result": "not-applicable",
+            "notes": "Resizable has no overlay or removable content."
+          },
+          {
+            "id": "kbd-focus-visible",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-no-trap",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-operate",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-reach",
+            "result": "pass"
+          },
+          {
+            "id": "sr-name",
+            "result": "pass"
+          },
+          {
+            "id": "sr-role",
+            "result": "pass"
+          },
+          {
+            "id": "sr-state",
+            "result": "pass"
+          }
+        ],
         "notAutomated": [
           "sr-announcements",
           "sr-reading-order"
@@ -18888,14 +21346,23 @@
         ]
       },
       "accessibility": {
-        "status": "pending",
-        "semantics": [],
-        "keyboard": [],
-        "focus": [],
-        "naming": [],
+        "status": "documented",
+        "semantics": [
+          "A named scroll area is a group."
+        ],
+        "keyboard": [
+          "It is a Tab stop when its content overflows and holds nothing to focus; the arrow keys scroll it."
+        ],
+        "focus": [
+          "A focus ring with at least 3:1 contrast shows on keyboard focus."
+        ],
+        "naming": [
+          "Pass aria-label or aria-labelledby.",
+          "For sideways content, add ScrollBar with orientation set to horizontal; without it the content cannot scroll."
+        ],
         "announcements": [],
         "wcag": [
-          "WCAG 2.2 AA target; component-specific conformance evidence pending."
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
         ]
       },
       "implementations": {
@@ -19023,9 +21490,44 @@
         ]
       },
       "automatedAccessibility": {
-        "status": "incomplete",
+        "status": "pass",
         "axe": "pass",
-        "checks": [],
+        "checks": [
+          {
+            "id": "kbd-focus-return",
+            "result": "not-applicable",
+            "notes": "Scroll area has no overlay or removable content."
+          },
+          {
+            "id": "kbd-focus-visible",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-no-trap",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-operate",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-reach",
+            "result": "pass"
+          },
+          {
+            "id": "sr-name",
+            "result": "pass"
+          },
+          {
+            "id": "sr-role",
+            "result": "pass"
+          },
+          {
+            "id": "sr-state",
+            "result": "not-applicable",
+            "notes": "Scroll area has no state to expose."
+          }
+        ],
         "notAutomated": [
           "sr-announcements",
           "sr-reading-order"
@@ -19147,14 +21649,23 @@
         "aliases": []
       },
       "accessibility": {
-        "status": "pending",
-        "semantics": [],
-        "keyboard": [],
-        "focus": [],
-        "naming": [],
+        "status": "documented",
+        "semantics": [
+          "Has the radiogroup role with radio options."
+        ],
+        "keyboard": [
+          "Tab reaches the selected option, or the first one when none is selected.",
+          "Arrow keys on both axes move, select, and wrap."
+        ],
+        "focus": [
+          "A focus ring with at least 3:1 contrast shows on keyboard focus."
+        ],
+        "naming": [
+          "Pass aria-label to the group; the visible text names each option."
+        ],
         "announcements": [],
         "wcag": [
-          "WCAG 2.2 AA target; component-specific conformance evidence pending."
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
         ]
       },
       "implementations": {
@@ -19290,9 +21801,43 @@
         ]
       },
       "automatedAccessibility": {
-        "status": "incomplete",
+        "status": "pass",
         "axe": "pass",
-        "checks": [],
+        "checks": [
+          {
+            "id": "kbd-focus-return",
+            "result": "not-applicable",
+            "notes": "Segmented control has no overlay or removable content."
+          },
+          {
+            "id": "kbd-focus-visible",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-no-trap",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-operate",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-reach",
+            "result": "pass"
+          },
+          {
+            "id": "sr-name",
+            "result": "pass"
+          },
+          {
+            "id": "sr-role",
+            "result": "pass"
+          },
+          {
+            "id": "sr-state",
+            "result": "pass"
+          }
+        ],
         "notAutomated": [
           "sr-announcements",
           "sr-reading-order"
@@ -19462,14 +22007,25 @@
         ]
       },
       "accessibility": {
-        "status": "pending",
-        "semantics": [],
-        "keyboard": [],
-        "focus": [],
-        "naming": [],
+        "status": "documented",
+        "semantics": [
+          "The trigger is a combobox with aria-expanded; the list is a listbox."
+        ],
+        "keyboard": [
+          "Enter, Space, and the up and down arrow keys open the list.",
+          "Arrow keys, Home, End, and typing move in it; Enter and Space choose; Escape closes it."
+        ],
+        "focus": [
+          "A focus ring with at least 3:1 contrast shows on keyboard focus.",
+          "A ring marks the option that has keyboard focus; the background color alone is too weak.",
+          "Focus returns to the opener when it closes."
+        ],
+        "naming": [
+          "Use a label tied with htmlFor, or aria-label on the trigger. A placeholder is not a name."
+        ],
         "announcements": [],
         "wcag": [
-          "WCAG 2.2 AA target; component-specific conformance evidence pending."
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
         ]
       },
       "implementations": {
@@ -19926,9 +22482,42 @@
         ]
       },
       "automatedAccessibility": {
-        "status": "incomplete",
+        "status": "pass",
         "axe": "pass",
-        "checks": [],
+        "checks": [
+          {
+            "id": "kbd-focus-return",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-focus-visible",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-no-trap",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-operate",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-reach",
+            "result": "pass"
+          },
+          {
+            "id": "sr-name",
+            "result": "pass"
+          },
+          {
+            "id": "sr-role",
+            "result": "pass"
+          },
+          {
+            "id": "sr-state",
+            "result": "pass"
+          }
+        ],
         "notAutomated": [
           "sr-announcements",
           "sr-reading-order"
@@ -19999,14 +22588,22 @@
         ]
       },
       "accessibility": {
-        "status": "pending",
-        "semantics": [],
-        "keyboard": [],
-        "focus": [],
-        "naming": [],
+        "status": "documented",
+        "semantics": [
+          "Decorative by default and not exposed. Pass decorative={false} to expose the separator role."
+        ],
+        "keyboard": [
+          "Separator has no keyboard behavior; Tab passes it by."
+        ],
+        "focus": [
+          "Separator takes no focus."
+        ],
+        "naming": [
+          "Use headings, not separators, to name sections."
+        ],
         "announcements": [],
         "wcag": [
-          "WCAG 2.2 AA target; component-specific conformance evidence pending."
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
         ]
       },
       "implementations": {
@@ -20095,9 +22692,46 @@
         ]
       },
       "automatedAccessibility": {
-        "status": "incomplete",
+        "status": "pass",
         "axe": "pass",
-        "checks": [],
+        "checks": [
+          {
+            "id": "kbd-focus-return",
+            "result": "not-applicable",
+            "notes": "Separator has no overlay or removable content."
+          },
+          {
+            "id": "kbd-focus-visible",
+            "result": "not-applicable",
+            "notes": "Separator takes no focus."
+          },
+          {
+            "id": "kbd-no-trap",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-operate",
+            "result": "not-applicable",
+            "notes": "Separator has nothing to operate."
+          },
+          {
+            "id": "kbd-reach",
+            "result": "pass"
+          },
+          {
+            "id": "sr-name",
+            "result": "pass"
+          },
+          {
+            "id": "sr-role",
+            "result": "pass"
+          },
+          {
+            "id": "sr-state",
+            "result": "not-applicable",
+            "notes": "Separator has no state to expose."
+          }
+        ],
         "notAutomated": [
           "sr-announcements",
           "sr-reading-order"
@@ -20199,14 +22833,24 @@
         ]
       },
       "accessibility": {
-        "status": "pending",
-        "semantics": [],
-        "keyboard": [],
-        "focus": [],
-        "naming": [],
+        "status": "documented",
+        "semantics": [
+          "Has the dialog role; content behind it is hidden from assistive technology."
+        ],
+        "keyboard": [
+          "Tab and Shift+Tab stay inside while it is open.",
+          "Escape closes it."
+        ],
+        "focus": [
+          "Focus moves inside when it opens.",
+          "Focus returns to the opener when it closes."
+        ],
+        "naming": [
+          "SheetTitle is required and names it; SheetDescription describes it."
+        ],
         "announcements": [],
         "wcag": [
-          "WCAG 2.2 AA target; component-specific conformance evidence pending."
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
         ]
       },
       "implementations": {
@@ -20716,14 +23360,24 @@
         ]
       },
       "accessibility": {
-        "status": "pending",
-        "semantics": [],
-        "keyboard": [],
-        "focus": [],
-        "naming": [],
+        "status": "documented",
+        "semantics": [
+          "Links in navigation landmarks; aria-current marks the current page."
+        ],
+        "keyboard": [
+          "Tab reaches each link, then the button that collapses or expands it."
+        ],
+        "focus": [
+          "A focus ring with at least 3:1 contrast shows on keyboard focus.",
+          "After a key press, focus moves to the button that replaces the pressed one."
+        ],
+        "naming": [
+          "The first landmark is named Primary, the others by their section label.",
+          "Icons keep their link names when it is collapsed."
+        ],
         "announcements": [],
         "wcag": [
-          "WCAG 2.2 AA target; component-specific conformance evidence pending."
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
         ]
       },
       "implementations": {
@@ -20828,9 +23482,42 @@
         ]
       },
       "automatedAccessibility": {
-        "status": "incomplete",
+        "status": "pass",
         "axe": "pass",
-        "checks": [],
+        "checks": [
+          {
+            "id": "kbd-focus-return",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-focus-visible",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-no-trap",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-operate",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-reach",
+            "result": "pass"
+          },
+          {
+            "id": "sr-name",
+            "result": "pass"
+          },
+          {
+            "id": "sr-role",
+            "result": "pass"
+          },
+          {
+            "id": "sr-state",
+            "result": "pass"
+          }
+        ],
         "notAutomated": [
           "sr-announcements",
           "sr-reading-order"
@@ -20881,14 +23568,24 @@
         ]
       },
       "accessibility": {
-        "status": "pending",
-        "semantics": [],
-        "keyboard": [],
-        "focus": [],
-        "naming": [],
-        "announcements": [],
+        "status": "documented",
+        "semantics": [
+          "Decorative and not exposed."
+        ],
+        "keyboard": [
+          "Skeleton has no keyboard behavior; Tab passes it by."
+        ],
+        "focus": [
+          "Skeleton takes no focus."
+        ],
+        "naming": [
+          "The region being loaded carries the name, not the skeleton."
+        ],
+        "announcements": [
+          "Mark the region with aria-busy, and say in a live region that it is loading."
+        ],
         "wcag": [
-          "WCAG 2.2 AA target; component-specific conformance evidence pending."
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
         ]
       },
       "implementations": {
@@ -20955,9 +23652,47 @@
         ]
       },
       "automatedAccessibility": {
-        "status": "incomplete",
+        "status": "pass",
         "axe": "pass",
-        "checks": [],
+        "checks": [
+          {
+            "id": "kbd-focus-return",
+            "result": "not-applicable",
+            "notes": "Skeleton has no overlay or removable content."
+          },
+          {
+            "id": "kbd-focus-visible",
+            "result": "not-applicable",
+            "notes": "Skeleton takes no focus."
+          },
+          {
+            "id": "kbd-no-trap",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-operate",
+            "result": "not-applicable",
+            "notes": "Skeleton has nothing to operate."
+          },
+          {
+            "id": "kbd-reach",
+            "result": "pass"
+          },
+          {
+            "id": "sr-name",
+            "result": "not-applicable",
+            "notes": "Skeleton is decorative; the loading region around it carries the message."
+          },
+          {
+            "id": "sr-role",
+            "result": "pass"
+          },
+          {
+            "id": "sr-state",
+            "result": "not-applicable",
+            "notes": "Skeleton is decorative; the loading region around it is marked as busy."
+          }
+        ],
         "notAutomated": [
           "sr-announcements",
           "sr-reading-order"
@@ -21125,14 +23860,22 @@
         ]
       },
       "accessibility": {
-        "status": "pending",
-        "semantics": [],
-        "keyboard": [],
-        "focus": [],
-        "naming": [],
+        "status": "documented",
+        "semantics": [
+          "Each thumb has the slider role with its value and limits; a disabled one has aria-disabled."
+        ],
+        "keyboard": [
+          "Arrow keys change the value by one step, Page Up and Page Down by ten, and Home and End go to the limits."
+        ],
+        "focus": [
+          "A focus ring with at least 3:1 contrast shows on keyboard focus."
+        ],
+        "naming": [
+          "Pass aria-label. With several thumbs it names the group, and thumbLabels each thumb."
+        ],
         "announcements": [],
         "wcag": [
-          "WCAG 2.2 AA target; component-specific conformance evidence pending."
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
         ]
       },
       "implementations": {
@@ -21311,9 +24054,43 @@
         ]
       },
       "automatedAccessibility": {
-        "status": "incomplete",
+        "status": "pass",
         "axe": "pass",
-        "checks": [],
+        "checks": [
+          {
+            "id": "kbd-focus-return",
+            "result": "not-applicable",
+            "notes": "Slider has no overlay or removable content."
+          },
+          {
+            "id": "kbd-focus-visible",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-no-trap",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-operate",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-reach",
+            "result": "pass"
+          },
+          {
+            "id": "sr-name",
+            "result": "pass"
+          },
+          {
+            "id": "sr-role",
+            "result": "pass"
+          },
+          {
+            "id": "sr-state",
+            "result": "pass"
+          }
+        ],
         "notAutomated": [
           "sr-announcements",
           "sr-reading-order"
@@ -21486,14 +24263,24 @@
         ]
       },
       "accessibility": {
-        "status": "pending",
-        "semantics": [],
-        "keyboard": [],
-        "focus": [],
-        "naming": [],
+        "status": "documented",
+        "semantics": [
+          "Two buttons; the second has aria-haspopup."
+        ],
+        "keyboard": [
+          "Tab reaches both; Enter and Space activate them.",
+          "The product renders the menu and its keys. Use DropdownMenu, or follow the AI story."
+        ],
+        "focus": [
+          "A focus ring with at least 3:1 contrast shows on keyboard focus.",
+          "The product returns focus to the menu button when the menu closes."
+        ],
+        "naming": [
+          "The label names the first button, and dropdownLabel the second."
+        ],
         "announcements": [],
         "wcag": [
-          "WCAG 2.2 AA target; component-specific conformance evidence pending."
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
         ]
       },
       "implementations": {
@@ -21637,9 +24424,46 @@
         ]
       },
       "automatedAccessibility": {
-        "status": "incomplete",
+        "status": "pass",
         "axe": "pass",
-        "checks": [],
+        "checks": [
+          {
+            "id": "axe-open",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-focus-return",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-focus-visible",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-no-trap",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-operate",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-reach",
+            "result": "pass"
+          },
+          {
+            "id": "sr-name",
+            "result": "pass"
+          },
+          {
+            "id": "sr-role",
+            "result": "pass"
+          },
+          {
+            "id": "sr-state",
+            "result": "pass"
+          }
+        ],
         "notAutomated": [
           "sr-announcements",
           "sr-reading-order"
@@ -21733,14 +24557,22 @@
         "aliases": []
       },
       "accessibility": {
-        "status": "pending",
-        "semantics": [],
-        "keyboard": [],
-        "focus": [],
-        "naming": [],
+        "status": "documented",
+        "semantics": [
+          "Adds no role; it only arranges its content."
+        ],
+        "keyboard": [
+          "Stack has no keyboard behavior; controls inside it keep their own, in reading order."
+        ],
+        "focus": [
+          "Stack takes no focus; controls inside it keep their own focus indicator."
+        ],
+        "naming": [
+          "Keep the source order equal to the visual order."
+        ],
         "announcements": [],
         "wcag": [
-          "WCAG 2.2 AA target; component-specific conformance evidence pending."
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
         ]
       },
       "implementations": {
@@ -21844,9 +24676,46 @@
         ]
       },
       "automatedAccessibility": {
-        "status": "incomplete",
+        "status": "pass",
         "axe": "pass",
-        "checks": [],
+        "checks": [
+          {
+            "id": "kbd-focus-return",
+            "result": "not-applicable",
+            "notes": "Stack has no overlay or removable content."
+          },
+          {
+            "id": "kbd-focus-visible",
+            "result": "not-applicable",
+            "notes": "Stack takes no focus."
+          },
+          {
+            "id": "kbd-no-trap",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-operate",
+            "result": "not-applicable",
+            "notes": "Stack has nothing to operate."
+          },
+          {
+            "id": "kbd-reach",
+            "result": "pass"
+          },
+          {
+            "id": "sr-name",
+            "result": "pass"
+          },
+          {
+            "id": "sr-role",
+            "result": "pass"
+          },
+          {
+            "id": "sr-state",
+            "result": "not-applicable",
+            "notes": "Stack has no state to expose."
+          }
+        ],
         "notAutomated": [
           "sr-announcements",
           "sr-reading-order"
@@ -21938,14 +24807,23 @@
         ]
       },
       "accessibility": {
-        "status": "pending",
-        "semantics": [],
-        "keyboard": [],
-        "focus": [],
-        "naming": [],
+        "status": "documented",
+        "semantics": [
+          "Has the switch role with its checked state."
+        ],
+        "keyboard": [
+          "Space and Enter change it."
+        ],
+        "focus": [
+          "A focus ring with at least 3:1 contrast shows on keyboard focus.",
+          "Pressing it keeps focus on it."
+        ],
+        "naming": [
+          "Use a visible label tied with htmlFor, or aria-label."
+        ],
         "announcements": [],
         "wcag": [
-          "WCAG 2.2 AA target; component-specific conformance evidence pending."
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
         ]
       },
       "implementations": {
@@ -22139,14 +25017,23 @@
         ]
       },
       "accessibility": {
-        "status": "pending",
-        "semantics": [],
-        "keyboard": [],
-        "focus": [],
-        "naming": [],
+        "status": "documented",
+        "semantics": [
+          "Native table elements; TableHead is a column header."
+        ],
+        "keyboard": [
+          "Table has no keyboard behavior; Tab passes it by."
+        ],
+        "focus": [
+          "Table takes no focus."
+        ],
+        "naming": [
+          "Name the table with TableCaption, aria-label, or aria-labelledby.",
+          "A selected row is only colored; expose the selection with a checkbox or aria-selected in a grid."
+        ],
         "announcements": [],
         "wcag": [
-          "WCAG 2.2 AA target; component-specific conformance evidence pending."
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
         ]
       },
       "implementations": {
@@ -22285,9 +25172,46 @@
         ]
       },
       "automatedAccessibility": {
-        "status": "incomplete",
+        "status": "pass",
         "axe": "pass",
-        "checks": [],
+        "checks": [
+          {
+            "id": "kbd-focus-return",
+            "result": "not-applicable",
+            "notes": "Table has no overlay or removable content."
+          },
+          {
+            "id": "kbd-focus-visible",
+            "result": "not-applicable",
+            "notes": "Table takes no focus."
+          },
+          {
+            "id": "kbd-no-trap",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-operate",
+            "result": "not-applicable",
+            "notes": "Table has nothing to operate."
+          },
+          {
+            "id": "kbd-reach",
+            "result": "pass"
+          },
+          {
+            "id": "sr-name",
+            "result": "pass"
+          },
+          {
+            "id": "sr-role",
+            "result": "pass"
+          },
+          {
+            "id": "sr-state",
+            "result": "not-applicable",
+            "notes": "Table has no state to expose."
+          }
+        ],
         "notAutomated": [
           "sr-announcements",
           "sr-reading-order"
@@ -22400,14 +25324,23 @@
         ]
       },
       "accessibility": {
-        "status": "pending",
-        "semantics": [],
-        "keyboard": [],
-        "focus": [],
-        "naming": [],
+        "status": "documented",
+        "semantics": [
+          "A tablist with tabs; the selected tab controls its tabpanel."
+        ],
+        "keyboard": [
+          "Tab reaches the selected tab, then its panel.",
+          "Arrow keys move, select, wrap, and skip disabled tabs; Home and End go to the first and last."
+        ],
+        "focus": [
+          "A focus ring with at least 3:1 contrast shows on keyboard focus."
+        ],
+        "naming": [
+          "Pass aria-label to TabsList; each tab names its panel."
+        ],
         "announcements": [],
         "wcag": [
-          "WCAG 2.2 AA target; component-specific conformance evidence pending."
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
         ]
       },
       "implementations": {
@@ -22607,9 +25540,43 @@
         ]
       },
       "automatedAccessibility": {
-        "status": "incomplete",
+        "status": "pass",
         "axe": "pass",
-        "checks": [],
+        "checks": [
+          {
+            "id": "kbd-focus-return",
+            "result": "not-applicable",
+            "notes": "Tabs has no overlay or removable content."
+          },
+          {
+            "id": "kbd-focus-visible",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-no-trap",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-operate",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-reach",
+            "result": "pass"
+          },
+          {
+            "id": "sr-name",
+            "result": "pass"
+          },
+          {
+            "id": "sr-role",
+            "result": "pass"
+          },
+          {
+            "id": "sr-state",
+            "result": "pass"
+          }
+        ],
         "notAutomated": [
           "sr-announcements",
           "sr-reading-order"
@@ -22668,14 +25635,23 @@
         ]
       },
       "accessibility": {
-        "status": "pending",
-        "semantics": [],
-        "keyboard": [],
-        "focus": [],
-        "naming": [],
+        "status": "documented",
+        "semantics": [
+          "A native anchor; use it to navigate, and a Button to act."
+        ],
+        "keyboard": [
+          "Tab reaches it and Enter follows it."
+        ],
+        "focus": [
+          "A focus ring with at least 3:1 contrast shows on keyboard focus."
+        ],
+        "naming": [
+          "The text makes sense out of context.",
+          "Keep the underline inside running text, where color alone must not mark a link."
+        ],
         "announcements": [],
         "wcag": [
-          "WCAG 2.2 AA target; component-specific conformance evidence pending."
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
         ]
       },
       "implementations": {
@@ -22751,9 +25727,43 @@
         ]
       },
       "automatedAccessibility": {
-        "status": "incomplete",
+        "status": "pass",
         "axe": "pass",
-        "checks": [],
+        "checks": [
+          {
+            "id": "kbd-focus-return",
+            "result": "not-applicable",
+            "notes": "TextLink has no overlay or removable content."
+          },
+          {
+            "id": "kbd-focus-visible",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-no-trap",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-operate",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-reach",
+            "result": "pass"
+          },
+          {
+            "id": "sr-name",
+            "result": "pass"
+          },
+          {
+            "id": "sr-role",
+            "result": "pass"
+          },
+          {
+            "id": "sr-state",
+            "result": "pass"
+          }
+        ],
         "notAutomated": [
           "sr-announcements",
           "sr-reading-order"
@@ -22815,14 +25825,23 @@
         ]
       },
       "accessibility": {
-        "status": "pending",
-        "semantics": [],
-        "keyboard": [],
-        "focus": [],
-        "naming": [],
+        "status": "documented",
+        "semantics": [
+          "A native textarea."
+        ],
+        "keyboard": [
+          "Has the browser's own editing keys; Enter adds a line."
+        ],
+        "focus": [
+          "The border changes by at least 3:1 on focus."
+        ],
+        "naming": [
+          "Use FormField or a label tied with htmlFor. A placeholder is not a name.",
+          "Set aria-invalid with an error, and point aria-describedby at its text."
+        ],
         "announcements": [],
         "wcag": [
-          "WCAG 2.2 AA target; component-specific conformance evidence pending."
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
         ]
       },
       "implementations": {
@@ -22981,14 +26000,22 @@
         "aliases": []
       },
       "accessibility": {
-        "status": "pending",
-        "semantics": [],
-        "keyboard": [],
-        "focus": [],
-        "naming": [],
+        "status": "documented",
+        "semantics": [
+          "A native checkbox with the switch role; its icons are decorative."
+        ],
+        "keyboard": [
+          "Space switches it."
+        ],
+        "focus": [
+          "A focus ring with at least 3:1 contrast shows on keyboard focus."
+        ],
+        "naming": [
+          "Named \"Toggle dark theme\" by default; pass aria-label to translate it."
+        ],
         "announcements": [],
         "wcag": [
-          "WCAG 2.2 AA target; component-specific conformance evidence pending."
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
         ]
       },
       "implementations": {
@@ -23056,9 +26083,43 @@
         ]
       },
       "automatedAccessibility": {
-        "status": "incomplete",
+        "status": "pass",
         "axe": "pass",
-        "checks": [],
+        "checks": [
+          {
+            "id": "kbd-focus-return",
+            "result": "not-applicable",
+            "notes": "ThemeToggle has no overlay or removable content."
+          },
+          {
+            "id": "kbd-focus-visible",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-no-trap",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-operate",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-reach",
+            "result": "pass"
+          },
+          {
+            "id": "sr-name",
+            "result": "pass"
+          },
+          {
+            "id": "sr-role",
+            "result": "pass"
+          },
+          {
+            "id": "sr-state",
+            "result": "pass"
+          }
+        ],
         "notAutomated": [
           "sr-announcements",
           "sr-reading-order"
@@ -23154,14 +26215,26 @@
         "aliases": []
       },
       "accessibility": {
-        "status": "pending",
-        "semantics": [],
-        "keyboard": [],
-        "focus": [],
-        "naming": [],
-        "announcements": [],
+        "status": "documented",
+        "semantics": [
+          "Toasts appear in one status region that is always on the page."
+        ],
+        "keyboard": [
+          "Tab reaches Dismiss notification after the page's own controls; Enter and Space dismiss it."
+        ],
+        "focus": [
+          "A new toast does not take focus.",
+          "Dismissing returns focus to where it was.",
+          "A toast stays while it has focus."
+        ],
+        "naming": [
+          "The title is the message; use words, not only the color."
+        ],
+        "announcements": [
+          "Each toast is announced politely."
+        ],
         "wcag": [
-          "WCAG 2.2 AA target; component-specific conformance evidence pending."
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
         ]
       },
       "implementations": {
@@ -23383,14 +26456,24 @@
         ]
       },
       "accessibility": {
-        "status": "pending",
-        "semantics": [],
-        "keyboard": [],
-        "focus": [],
-        "naming": [],
+        "status": "documented",
+        "semantics": [
+          "A native button with aria-pressed."
+        ],
+        "keyboard": [
+          "Enter and Space switch it on and off.",
+          "A disabled toggle is skipped by Tab."
+        ],
+        "focus": [
+          "A focus ring with at least 3:1 contrast shows on keyboard focus."
+        ],
+        "naming": [
+          "Keep the same name in both states; aria-pressed carries the state.",
+          "aria-label is required when it shows only an icon, and must include any visible text."
+        ],
         "announcements": [],
         "wcag": [
-          "WCAG 2.2 AA target; component-specific conformance evidence pending."
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
         ]
       },
       "implementations": {
@@ -23501,9 +26584,43 @@
         ]
       },
       "automatedAccessibility": {
-        "status": "incomplete",
+        "status": "pass",
         "axe": "pass",
-        "checks": [],
+        "checks": [
+          {
+            "id": "kbd-focus-return",
+            "result": "not-applicable",
+            "notes": "Toggle has no overlay or removable content."
+          },
+          {
+            "id": "kbd-focus-visible",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-no-trap",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-operate",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-reach",
+            "result": "pass"
+          },
+          {
+            "id": "sr-name",
+            "result": "pass"
+          },
+          {
+            "id": "sr-role",
+            "result": "pass"
+          },
+          {
+            "id": "sr-state",
+            "result": "pass"
+          }
+        ],
         "notAutomated": [
           "sr-announcements",
           "sr-reading-order"
@@ -23652,14 +26769,22 @@
         ]
       },
       "accessibility": {
-        "status": "pending",
-        "semantics": [],
-        "keyboard": [],
-        "focus": [],
-        "naming": [],
+        "status": "documented",
+        "semantics": [
+          "With type multiple, a toolbar of toggle buttons; with type single, a radiogroup."
+        ],
+        "keyboard": [
+          "One Tab stop. Arrow keys, Home, and End move; Space and Enter change an item."
+        ],
+        "focus": [
+          "A focus ring with at least 3:1 contrast shows on keyboard focus."
+        ],
+        "naming": [
+          "Pass aria-label to the group; icon items need aria-label."
+        ],
         "announcements": [],
         "wcag": [
-          "WCAG 2.2 AA target; component-specific conformance evidence pending."
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
         ]
       },
       "implementations": {
@@ -23851,9 +26976,43 @@
         ]
       },
       "automatedAccessibility": {
-        "status": "incomplete",
+        "status": "pass",
         "axe": "pass",
-        "checks": [],
+        "checks": [
+          {
+            "id": "kbd-focus-return",
+            "result": "not-applicable",
+            "notes": "Toggle group has no overlay or removable content."
+          },
+          {
+            "id": "kbd-focus-visible",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-no-trap",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-operate",
+            "result": "pass"
+          },
+          {
+            "id": "kbd-reach",
+            "result": "pass"
+          },
+          {
+            "id": "sr-name",
+            "result": "pass"
+          },
+          {
+            "id": "sr-role",
+            "result": "pass"
+          },
+          {
+            "id": "sr-state",
+            "result": "pass"
+          }
+        ],
         "notAutomated": [
           "sr-announcements",
           "sr-reading-order"
@@ -23950,14 +27109,22 @@
         ]
       },
       "accessibility": {
-        "status": "pending",
-        "semantics": [],
-        "keyboard": [],
-        "focus": [],
-        "naming": [],
+        "status": "documented",
+        "semantics": [
+          "Has the tooltip role and describes its trigger."
+        ],
+        "keyboard": [
+          "Keyboard focus shows it; Escape hides it."
+        ],
+        "focus": [
+          "Focus stays on the trigger."
+        ],
+        "naming": [
+          "A tooltip adds a description, not a name: an icon button still needs aria-label."
+        ],
         "announcements": [],
         "wcag": [
-          "WCAG 2.2 AA target; component-specific conformance evidence pending."
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
         ]
       },
       "implementations": {

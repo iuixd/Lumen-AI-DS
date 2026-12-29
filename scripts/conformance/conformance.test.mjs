@@ -603,6 +603,10 @@ describe("accessibility evidence", () => {
     assert.equal(automatedStatus(clean, undefined).status, "incomplete");
     assert.equal(automatedStatus({ status: "pending" }, behavior()).status, "incomplete");
     assert.equal(automatedStatus({ status: "pending" }, undefined).status, "not-tested");
+    const data = automatedStatus({ status: "pending" }, undefined, "Only data.");
+    assert.deepEqual([data.status, data.notes], ["not-applicable", "Only data."]);
+    // The reason never hides evidence that exists.
+    assert.equal(automatedStatus({ status: "documented" }, undefined, "Only data.").status, "fail");
     assert.equal(automatedStatus({ status: "documented" }, behavior()).status, "fail");
     assert.equal(
       automatedStatus(clean, behavior({ "kbd-reach": { result: "fail" } })).status,

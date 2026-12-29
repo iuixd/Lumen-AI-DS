@@ -21,7 +21,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   render: () => (
-    <ButtonGroup>
+    <ButtonGroup aria-label="Alignment">
       <Button variant="outline">Left</Button>
       <Button variant="outline">Middle</Button>
       <Button variant="outline">Right</Button>
@@ -31,7 +31,7 @@ export const Default: Story = {
 
 export const WithSeparatorAndText: Story = {
   render: () => (
-    <ButtonGroup>
+    <ButtonGroup aria-label="Link">
       <Button variant="outline">Copy</Button>
       <ButtonGroupSeparator />
       <ButtonGroupText>Read-only</ButtonGroupText>
@@ -41,7 +41,7 @@ export const WithSeparatorAndText: Story = {
 
 export const Vertical: Story = {
   render: () => (
-    <ButtonGroup orientation="vertical">
+    <ButtonGroup orientation="vertical" aria-label="Position">
       <Button variant="outline">Top</Button>
       <Button variant="outline">Bottom</Button>
     </ButtonGroup>

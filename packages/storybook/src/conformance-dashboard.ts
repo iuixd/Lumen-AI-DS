@@ -1,5 +1,5 @@
 export type EvidenceStatus = "pending" | "documented" | "verified";
-export type AutomatedStatus = "pass" | "incomplete" | "not-tested" | "fail";
+export type AutomatedStatus = "pass" | "incomplete" | "not-tested" | "fail" | "not-applicable";
 export type Lifecycle = "experimental" | "beta" | "stable" | "deprecated";
 
 export interface RegistryComponent {

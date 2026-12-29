@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { act, fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { FileUploadFlow } from "./FileUploadFlow";
 
@@ -115,5 +115,21 @@ describe("FileUploadFlow", () => {
       expect(screen.getByRole("alert")).toHaveTextContent("Network error");
       expect(screen.getByRole("button", { name: "Try again" })).toBeInTheDocument();
     });
+  });
+
+  it("moves focus to the heading of the step that replaces the focused control", async () => {
+    render(<FileUploadFlow />);
+    screen.getByLabelText("Upload files").focus();
+    selectFiles([makeFile("one.pdf"), makeFile("two.pdf")]);
+    const progress = await screen.findByRole("heading", { name: "Uploading files" });
+    await waitFor(() => expect(progress).toHaveFocus());
+
+    for (const name of ["one.pdf", "two.pdf"]) {
+      screen.getByRole("button", { name: `Remove ${name}` }).focus();
+      await userEvent.keyboard("{Enter}");
+      await userEvent.click(screen.getByRole("button", { name: "Remove file" }));
+      await waitFor(() => expect(screen.getByRole("heading")).toHaveFocus());
+    }
+    expect(screen.getByRole("heading")).toHaveTextContent("Start by uploading");
   });
 });

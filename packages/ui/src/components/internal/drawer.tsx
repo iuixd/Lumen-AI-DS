@@ -15,6 +15,9 @@ import { cn } from "../../lib/cn"
  * - `text-lg font-semibold`/`text-sm` replaced with `title-sm`/`body-sm`,
  *   matching Sheet's own Title/Description precedent exactly
  *
+ * - `autoFocus` is on by default: `vaul` leaves focus on the opener, behind
+ *   the open drawer, where Tab moves through the hidden page
+ *
  * Not re-audited 2026-08-05 when `Dialog`'s own overlay was corrected to a
  * Figma-sourced purple-tinted scrim (`--color-modal-overlay`) and the
  * unused `Modal` composite was retired — this component's overlay remains
@@ -23,8 +26,13 @@ import { cn } from "../../lib/cn"
  * oversight.
  */
 
-const Drawer = ({ shouldScaleBackground = true, ...props }: React.ComponentProps<typeof DrawerPrimitive.Root>) => (
-  <DrawerPrimitive.Root shouldScaleBackground={shouldScaleBackground} {...props} />
+const Drawer = ({
+  shouldScaleBackground = true,
+  autoFocus = true,
+  ...props
+}: React.ComponentProps<typeof DrawerPrimitive.Root>) => (
+  // eslint-disable-next-line jsx-a11y/no-autofocus -- moves focus into an open dialog, as WAI-ARIA requires
+  <DrawerPrimitive.Root shouldScaleBackground={shouldScaleBackground} autoFocus={autoFocus} {...props} />
 )
 Drawer.displayName = "Drawer"
 

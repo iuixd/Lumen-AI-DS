@@ -39,7 +39,7 @@ const twoSeriesConfig: ChartConfig = {
 
 export const Default: Story = {
   render: () => (
-    <Chart config={twoSeriesConfig} className="h-[300px] w-full">
+    <Chart aria-label="Monthly desktop and mobile sessions" config={twoSeriesConfig} className="h-[300px] w-full">
       <LineChart data={monthlyData}>
         <CartesianGrid vertical={false} />
         <XAxis dataKey="month" tickLine={false} axisLine={false} tickMargin={8} />
@@ -80,7 +80,7 @@ const sixSeriesConfig: ChartConfig = {
  */
 export const CategoricalPalette: Story = {
   render: () => (
-    <Chart config={sixSeriesConfig} className="h-[300px] w-full">
+    <Chart aria-label="Revenue by channel" config={sixSeriesConfig} className="h-[300px] w-full">
       <BarChart data={revenueByChannel} layout="vertical" margin={{ left: 16 }}>
         <CartesianGrid horizontal={false} />
         <XAxis type="number" hide />

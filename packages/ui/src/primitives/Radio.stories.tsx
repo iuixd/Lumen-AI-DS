@@ -21,7 +21,7 @@ export const Playground: Story = {};
 export const Group: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
-    <div className="flex flex-col gap-2">
+    <div role="radiogroup" aria-label="Plan" className="flex flex-col gap-2">
       <Radio name="plan-group" value="free" label="Free" defaultChecked />
       <Radio name="plan-group" value="pro" label="Pro" />
       <Radio name="plan-group" value="enterprise" label="Enterprise" />

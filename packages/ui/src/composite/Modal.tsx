@@ -48,12 +48,25 @@ export interface ModalProps {
    */
   actions?: ReactNode;
   className?: string;
+  /**
+   * Focus returns to the control that opened the modal. When an action removes
+   * that control, call `event.preventDefault()` here and move focus yourself.
+   */
+  onCloseAutoFocus?: (event: Event) => void;
 }
 
-export function Modal({ open, onOpenChange, title, description, actions, className }: ModalProps) {
+export function Modal({
+  open,
+  onOpenChange,
+  title,
+  description,
+  actions,
+  className,
+  onCloseAutoFocus
+}: ModalProps) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className={className}>
+      <DialogContent className={className} onCloseAutoFocus={onCloseAutoFocus}>
         <DialogHeader>
           <DialogTitle>{title}</DialogTitle>
           {description && <DialogDescription>{description}</DialogDescription>}

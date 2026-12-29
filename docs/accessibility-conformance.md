@@ -20,7 +20,8 @@ Lumen targets **WCAG 2.2 Level AA**. This report publishes the evidence behind e
 | Conformance verified | 0 of 80 |
 | Automated scan clean | 79 |
 | Automated scan with known violations | 0 |
-| Automated pass | 12 |
+| Automated pass | 79 of 79 |
+| Automated checks not applicable (no user interface) | 1 |
 | No story scanned | 1 |
 | Components with manual runs recorded | 1 (1 runs) |
 
@@ -29,84 +30,84 @@ Lumen targets **WCAG 2.2 Level AA**. This report publishes the evidence behind e
 | Component | Automated scan | Automated pass | Keyboard | NVDA | VoiceOver | Conformance |
 | --- | --- | --- | --- | --- | --- | --- |
 | Accordion | Clean (5 stories) | Pass | Not tested | Not tested | Not tested | documented |
-| AI capabilities | No story scanned | Not tested | Not tested | Not tested | Not tested | pending |
-| AIButton | Clean (3 stories) | Scan only | Not tested | Not tested | Not tested | documented |
-| AIPanel | Clean (5 stories) | Scan only | Not tested | Not tested | Not tested | documented |
-| AIResponseCard | Clean (4 stories) | Scan only | Not tested | Not tested | Not tested | documented |
-| Alert | Clean (4 stories) | Scan only | Not tested | Not tested | Not tested | documented |
-| AppShell | Clean (6 stories) | Scan only | Not tested | Not tested | Not tested | documented |
-| AspectRatio | Clean (2 stories) | Scan only | Not tested | Not tested | Not tested | documented |
-| Avatar | Clean (2 stories) | Scan only | Not tested | Not tested | Not tested | documented |
-| Badge | Clean (3 stories) | Scan only | Not tested | Not tested | Not tested | documented |
-| Breadcrumb | Clean (3 stories) | Scan only | Not tested | Not tested | Not tested | documented |
+| AI capabilities | No story scanned | Not applicable | Not tested | Not tested | Not tested | pending |
+| AIButton | Clean (3 stories) | Pass | Not tested | Not tested | Not tested | documented |
+| AIPanel | Clean (5 stories) | Pass | Not tested | Not tested | Not tested | documented |
+| AIResponseCard | Clean (4 stories) | Pass | Not tested | Not tested | Not tested | documented |
+| Alert | Clean (4 stories) | Pass | Not tested | Not tested | Not tested | documented |
+| AppShell | Clean (6 stories) | Pass | Not tested | Not tested | Not tested | documented |
+| AspectRatio | Clean (2 stories) | Pass | Not tested | Not tested | Not tested | documented |
+| Avatar | Clean (2 stories) | Pass | Not tested | Not tested | Not tested | documented |
+| Badge | Clean (3 stories) | Pass | Not tested | Not tested | Not tested | documented |
+| Breadcrumb | Clean (3 stories) | Pass | Not tested | Not tested | Not tested | documented |
 | Button | Clean (5 stories) | Pass | Pass (2026-12-27) | Not tested | Not tested | documented |
-| ButtonGroup | Clean (3 stories) | Scan only | Not tested | Not tested | Not tested | documented |
-| Calendar | Clean (3 stories) | Scan only | Not tested | Not tested | Not tested | documented |
-| Card | Clean (2 stories) | Scan only | Not tested | Not tested | Not tested | documented |
-| Carousel | Clean (2 stories) | Scan only | Not tested | Not tested | Not tested | documented |
-| Chart | Clean (3 stories) | Scan only | Not tested | Not tested | Not tested | documented |
+| ButtonGroup | Clean (3 stories) | Pass | Not tested | Not tested | Not tested | documented |
+| Calendar | Clean (3 stories) | Pass | Not tested | Not tested | Not tested | documented |
+| Card | Clean (2 stories) | Pass | Not tested | Not tested | Not tested | documented |
+| Carousel | Clean (2 stories) | Pass | Not tested | Not tested | Not tested | documented |
+| Chart | Clean (3 stories) | Pass | Not tested | Not tested | Not tested | documented |
 | Checkbox | Clean (6 stories) | Pass | Not tested | Not tested | Not tested | documented |
-| ChoiceChip | Clean (4 stories) | Scan only | Not tested | Not tested | Not tested | documented |
-| CodeBlock | Clean (7 stories) | Scan only | Not tested | Not tested | Not tested | documented |
-| Collapsible | Clean (2 stories) | Scan only | Not tested | Not tested | Not tested | documented |
-| Command | Clean (7 stories) | Scan only | Not tested | Not tested | Not tested | documented |
-| Container | Clean (1 stories) | Scan only | Not tested | Not tested | Not tested | documented |
-| ContentState | Clean (9 stories) | Scan only | Not tested | Not tested | Not tested | documented |
-| ContextMenu | Clean (1 stories) | Scan only | Not tested | Not tested | Not tested | documented |
-| DataTable | Clean (3 stories) | Scan only | Not tested | Not tested | Not tested | documented |
+| ChoiceChip | Clean (4 stories) | Pass | Not tested | Not tested | Not tested | documented |
+| CodeBlock | Clean (7 stories) | Pass | Not tested | Not tested | Not tested | documented |
+| Collapsible | Clean (2 stories) | Pass | Not tested | Not tested | Not tested | documented |
+| Command | Clean (7 stories) | Pass | Not tested | Not tested | Not tested | documented |
+| Container | Clean (1 stories) | Pass | Not tested | Not tested | Not tested | documented |
+| ContentState | Clean (9 stories) | Pass | Not tested | Not tested | Not tested | documented |
+| ContextMenu | Clean (1 stories) | Pass | Not tested | Not tested | Not tested | documented |
+| DataTable | Clean (3 stories) | Pass | Not tested | Not tested | Not tested | documented |
 | Dialog | Clean (2 stories) | Pass | Not tested | Not tested | Not tested | documented |
-| Drawer | Clean (1 stories) | Scan only | Not tested | Not tested | Not tested | documented |
-| DropdownMenu | Clean (4 stories) | Scan only | Not tested | Not tested | Not tested | documented |
-| EmptyState | Clean (2 stories) | Scan only | Not tested | Not tested | Not tested | documented |
-| FileDropOverlay | Clean (2 stories) | Scan only | Not tested | Not tested | Not tested | documented |
-| FileUploadDropzone | Clean (5 stories) | Scan only | Not tested | Not tested | Not tested | documented |
-| FileUploadFlow | Clean (2 stories) | Scan only | Not tested | Not tested | Not tested | documented |
-| FileUploadProgressList | Clean (6 stories) | Scan only | Not tested | Not tested | Not tested | documented |
-| FilterChip | Clean (3 stories) | Scan only | Not tested | Not tested | Not tested | documented |
-| Footer | Clean (2 stories) | Scan only | Not tested | Not tested | Not tested | documented |
-| Form | Clean (2 stories) | Scan only | Not tested | Not tested | Not tested | documented |
-| FormField | Clean (2 stories) | Scan only | Not tested | Not tested | Not tested | documented |
-| Grid | Clean (1 stories) | Scan only | Not tested | Not tested | Not tested | documented |
-| HoverCard | Clean (3 stories) | Scan only | Not tested | Not tested | Not tested | documented |
-| Icon | Clean (2 stories) | Scan only | Not tested | Not tested | Not tested | documented |
-| IconButton | Clean (5 stories) | Scan only | Not tested | Not tested | Not tested | documented |
+| Drawer | Clean (1 stories) | Pass | Not tested | Not tested | Not tested | documented |
+| DropdownMenu | Clean (4 stories) | Pass | Not tested | Not tested | Not tested | documented |
+| EmptyState | Clean (2 stories) | Pass | Not tested | Not tested | Not tested | documented |
+| FileDropOverlay | Clean (2 stories) | Pass | Not tested | Not tested | Not tested | documented |
+| FileUploadDropzone | Clean (5 stories) | Pass | Not tested | Not tested | Not tested | documented |
+| FileUploadFlow | Clean (2 stories) | Pass | Not tested | Not tested | Not tested | documented |
+| FileUploadProgressList | Clean (6 stories) | Pass | Not tested | Not tested | Not tested | documented |
+| FilterChip | Clean (3 stories) | Pass | Not tested | Not tested | Not tested | documented |
+| Footer | Clean (2 stories) | Pass | Not tested | Not tested | Not tested | documented |
+| Form | Clean (2 stories) | Pass | Not tested | Not tested | Not tested | documented |
+| FormField | Clean (2 stories) | Pass | Not tested | Not tested | Not tested | documented |
+| Grid | Clean (1 stories) | Pass | Not tested | Not tested | Not tested | documented |
+| HoverCard | Clean (3 stories) | Pass | Not tested | Not tested | Not tested | documented |
+| Icon | Clean (2 stories) | Pass | Not tested | Not tested | Not tested | documented |
+| IconButton | Clean (5 stories) | Pass | Not tested | Not tested | Not tested | documented |
 | Input | Clean (6 stories) | Pass | Not tested | Not tested | Not tested | documented |
 | InputGroup | Clean (6 stories) | Pass | Not tested | Not tested | Not tested | documented |
-| InputOTP | Clean (3 stories) | Scan only | Not tested | Not tested | Not tested | documented |
-| Item | Clean (4 stories) | Scan only | Not tested | Not tested | Not tested | documented |
-| Kbd | Clean (3 stories) | Scan only | Not tested | Not tested | Not tested | documented |
-| KPICard | Clean (3 stories) | Scan only | Not tested | Not tested | Not tested | documented |
-| Label | Clean (3 stories) | Scan only | Not tested | Not tested | Not tested | documented |
-| LumenLogo | Clean (3 stories) | Scan only | Not tested | Not tested | Not tested | documented |
-| Menubar | Clean (3 stories) | Scan only | Not tested | Not tested | Not tested | documented |
-| Modal | Clean (3 stories) | Scan only | Not tested | Not tested | Not tested | documented |
-| NavigationMenu | Clean (1 stories) | Scan only | Not tested | Not tested | Not tested | documented |
-| PageHeader | Clean (3 stories) | Scan only | Not tested | Not tested | Not tested | documented |
-| Pagination | Clean (1 stories) | Scan only | Not tested | Not tested | Not tested | documented |
-| Popover | Clean (4 stories) | Scan only | Not tested | Not tested | Not tested | documented |
-| Progress | Clean (4 stories) | Scan only | Not tested | Not tested | Not tested | documented |
-| Radio | Clean (3 stories) | Scan only | Not tested | Not tested | Not tested | documented |
+| InputOTP | Clean (3 stories) | Pass | Not tested | Not tested | Not tested | documented |
+| Item | Clean (4 stories) | Pass | Not tested | Not tested | Not tested | documented |
+| Kbd | Clean (3 stories) | Pass | Not tested | Not tested | Not tested | documented |
+| KPICard | Clean (3 stories) | Pass | Not tested | Not tested | Not tested | documented |
+| Label | Clean (3 stories) | Pass | Not tested | Not tested | Not tested | documented |
+| LumenLogo | Clean (3 stories) | Pass | Not tested | Not tested | Not tested | documented |
+| Menubar | Clean (3 stories) | Pass | Not tested | Not tested | Not tested | documented |
+| Modal | Clean (3 stories) | Pass | Not tested | Not tested | Not tested | documented |
+| NavigationMenu | Clean (1 stories) | Pass | Not tested | Not tested | Not tested | documented |
+| PageHeader | Clean (3 stories) | Pass | Not tested | Not tested | Not tested | documented |
+| Pagination | Clean (1 stories) | Pass | Not tested | Not tested | Not tested | documented |
+| Popover | Clean (4 stories) | Pass | Not tested | Not tested | Not tested | documented |
+| Progress | Clean (4 stories) | Pass | Not tested | Not tested | Not tested | documented |
+| Radio | Clean (3 stories) | Pass | Not tested | Not tested | Not tested | documented |
 | RadioGroup | Clean (1 stories) | Pass | Not tested | Not tested | Not tested | documented |
-| Resizable | Clean (4 stories) | Scan only | Not tested | Not tested | Not tested | documented |
-| ScrollArea | Clean (3 stories) | Scan only | Not tested | Not tested | Not tested | documented |
-| SegmentedControl | Clean (5 stories) | Scan only | Not tested | Not tested | Not tested | documented |
-| Select | Clean (3 stories) | Scan only | Not tested | Not tested | Not tested | documented |
-| Separator | Clean (2 stories) | Scan only | Not tested | Not tested | Not tested | documented |
+| Resizable | Clean (4 stories) | Pass | Not tested | Not tested | Not tested | documented |
+| ScrollArea | Clean (3 stories) | Pass | Not tested | Not tested | Not tested | documented |
+| SegmentedControl | Clean (5 stories) | Pass | Not tested | Not tested | Not tested | documented |
+| Select | Clean (3 stories) | Pass | Not tested | Not tested | Not tested | documented |
+| Separator | Clean (2 stories) | Pass | Not tested | Not tested | Not tested | documented |
 | Sheet | Clean (4 stories) | Pass | Not tested | Not tested | Not tested | documented |
-| SideNav | Clean (5 stories) | Scan only | Not tested | Not tested | Not tested | documented |
-| Skeleton | Clean (2 stories) | Scan only | Not tested | Not tested | Not tested | documented |
-| Slider | Clean (4 stories) | Scan only | Not tested | Not tested | Not tested | documented |
-| SplitButton | Clean (8 stories) | Scan only | Not tested | Not tested | Not tested | documented |
-| Stack | Clean (2 stories) | Scan only | Not tested | Not tested | Not tested | documented |
+| SideNav | Clean (5 stories) | Pass | Not tested | Not tested | Not tested | documented |
+| Skeleton | Clean (2 stories) | Pass | Not tested | Not tested | Not tested | documented |
+| Slider | Clean (4 stories) | Pass | Not tested | Not tested | Not tested | documented |
+| SplitButton | Clean (8 stories) | Pass | Not tested | Not tested | Not tested | documented |
+| Stack | Clean (2 stories) | Pass | Not tested | Not tested | Not tested | documented |
 | Switch | Clean (3 stories) | Pass | Not tested | Not tested | Not tested | documented |
-| Table | Clean (3 stories) | Scan only | Not tested | Not tested | Not tested | documented |
-| Tabs | Clean (1 stories) | Scan only | Not tested | Not tested | Not tested | documented |
+| Table | Clean (3 stories) | Pass | Not tested | Not tested | Not tested | documented |
+| Tabs | Clean (1 stories) | Pass | Not tested | Not tested | Not tested | documented |
 | Textarea | Clean (5 stories) | Pass | Not tested | Not tested | Not tested | documented |
-| TextLink | Clean (3 stories) | Scan only | Not tested | Not tested | Not tested | documented |
-| ThemeToggle | Clean (3 stories) | Scan only | Not tested | Not tested | Not tested | documented |
+| TextLink | Clean (3 stories) | Pass | Not tested | Not tested | Not tested | documented |
+| ThemeToggle | Clean (3 stories) | Pass | Not tested | Not tested | Not tested | documented |
 | Toast | Clean (5 stories) | Pass | Not tested | Not tested | Not tested | documented |
-| Toggle | Clean (5 stories) | Scan only | Not tested | Not tested | Not tested | documented |
-| ToggleGroup | Clean (4 stories) | Scan only | Not tested | Not tested | Not tested | documented |
+| Toggle | Clean (5 stories) | Pass | Not tested | Not tested | Not tested | documented |
+| ToggleGroup | Clean (4 stories) | Pass | Not tested | Not tested | Not tested | documented |
 | Tooltip | Clean (2 stories) | Pass | Not tested | Not tested | Not tested | documented |
 
 ## Known violations outside the component registry

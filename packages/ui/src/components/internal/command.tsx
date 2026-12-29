@@ -7,7 +7,7 @@ import { Command as CommandPrimitive, useCommandState } from "cmdk"
 import { SearchIcon } from "../../icons/generated/SearchIcon"
 
 import { cn } from "../../lib/cn"
-import { Dialog, DialogContent } from "./dialog"
+import { Dialog, DialogContent, DialogTitle } from "./dialog"
 
 /**
  * Adapted from shadcn/ui's Command (new-york style) — internal to
@@ -41,9 +41,10 @@ const CommandStatusContext = React.createContext<HTMLElement | null | undefined>
 const Command = React.forwardRef<
   React.ElementRef<typeof CommandPrimitive>,
   React.ComponentPropsWithoutRef<typeof CommandPrimitive>
->(({ className, ...props }, ref) => (
+>(({ className, label = "Command menu", ...props }, ref) => (
   <CommandPrimitive
     ref={ref}
+    label={label}
     className={cn(
       "flex h-full w-full flex-col overflow-hidden rounded-md bg-popover text-popover-foreground",
       className
@@ -53,11 +54,19 @@ const Command = React.forwardRef<
 ))
 Command.displayName = CommandPrimitive.displayName
 
-const CommandDialog = ({ children, ...props }: DialogProps) => {
+const CommandDialog = ({
+  children,
+  label = "Command menu",
+  ...props
+}: DialogProps & {
+  /** Names the dialog and its search field for screen readers. */
+  label?: string
+}) => {
   return (
     <Dialog {...props}>
       <DialogContent className="overflow-hidden p-0">
-        <Command className="[&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:text-muted-foreground [&_[cmdk-group]:not([hidden])_~[cmdk-group]]:pt-0 [&_[cmdk-group]]:px-2 [&_[cmdk-input-wrapper]_svg]:h-5 [&_[cmdk-input-wrapper]_svg]:w-5 [&_[cmdk-input]]:h-12 [&_[cmdk-item]]:px-2 [&_[cmdk-item]]:py-3 [&_[cmdk-item]_svg]:h-5 [&_[cmdk-item]_svg]:w-5">
+        <DialogTitle className="sr-only">{label}</DialogTitle>
+        <Command label={label} className="[&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:text-muted-foreground [&_[cmdk-group]:not([hidden])_~[cmdk-group]]:pt-0 [&_[cmdk-group]]:px-2 [&_[cmdk-input-wrapper]_svg]:h-5 [&_[cmdk-input-wrapper]_svg]:w-5 [&_[cmdk-input]]:h-12 [&_[cmdk-item]]:px-2 [&_[cmdk-item]]:py-3 [&_[cmdk-item]_svg]:h-5 [&_[cmdk-item]_svg]:w-5">
           {children}
         </Command>
       </DialogContent>
@@ -65,14 +74,38 @@ const CommandDialog = ({ children, ...props }: DialogProps) => {
   )
 }
 
+/**
+ * cmdk selects the first option by itself, but tells a screen reader only after
+ * an arrow key. Enter would then run a command that was never announced.
+ */
+function useFirstOption(ref: React.ForwardedRef<HTMLInputElement>) {
+  const inputRef = React.useRef<HTMLInputElement>(null)
+  const announced = useCommandState((state) => state.selectedItemId)
+  useCommandState((state) => state.value)
+  React.useImperativeHandle(ref, () => inputRef.current as HTMLInputElement)
+  React.useEffect(() => {
+    if (announced) return
+    const input = inputRef.current
+    const option = input
+      ?.closest("[cmdk-root]")
+      ?.querySelector('[cmdk-item][aria-selected="true"]')
+    if (option?.id) input?.setAttribute("aria-activedescendant", option.id)
+    else input?.removeAttribute("aria-activedescendant")
+  })
+  return inputRef
+}
+
 const CommandInput = React.forwardRef<
   React.ElementRef<typeof CommandPrimitive.Input>,
   React.ComponentPropsWithoutRef<typeof CommandPrimitive.Input>
 >(({ className, ...props }, ref) => (
-  <div className="flex items-center border-b px-3" cmdk-input-wrapper="">
+  <div
+    className="flex items-center border-b px-3 has-[:focus-visible]:border-ring has-[:focus-visible]:shadow-[inset_0_-2px_0_0_var(--color-border-focus)]"
+    cmdk-input-wrapper=""
+  >
     <SearchIcon className="mr-2 h-4 w-4 shrink-0 opacity-50" />
     <CommandPrimitive.Input
-      ref={ref}
+      ref={useFirstOption(ref)}
       className={cn(
         "flex h-10 w-full rounded-md bg-transparent py-3 text-input-md outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50",
         className
@@ -163,7 +196,7 @@ const CommandItem = React.forwardRef<
   <CommandPrimitive.Item
     ref={ref}
     className={cn(
-      "relative flex cursor-default gap-2 select-none items-center rounded-sm px-2 py-1.5 text-body-sm outline-none data-[disabled=true]:pointer-events-none data-[selected=true]:bg-accent data-[selected=true]:text-accent-foreground data-[disabled=true]:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+      "relative flex cursor-default gap-2 select-none items-center rounded-sm px-2 py-1.5 text-body-sm outline-none data-[disabled=true]:pointer-events-none data-[selected=true]:bg-accent [[cmdk-root]:has([cmdk-input]:focus-visible)_&[data-selected=true]]:ring-2 [[cmdk-root]:has([cmdk-input]:focus-visible)_&[data-selected=true]]:ring-inset [[cmdk-root]:has([cmdk-input]:focus-visible)_&[data-selected=true]]:ring-ring data-[selected=true]:text-accent-foreground data-[disabled=true]:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
       className
     )}
     {...props}
@@ -179,7 +212,7 @@ const CommandShortcut = ({
   return (
     <span
       className={cn(
-        "ml-auto text-label-sm tracking-widest text-muted-foreground",
+        "ml-auto text-label-sm tracking-widest text-muted-foreground [[data-selected=true]>&]:text-accent-foreground",
         className
       )}
       {...props}

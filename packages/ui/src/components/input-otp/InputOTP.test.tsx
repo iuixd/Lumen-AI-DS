@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { InputOTP, InputOTPGroup, InputOTPSlot } from "./InputOTP";
 import * as PublicExports from "../../index";
@@ -44,5 +44,21 @@ describe("InputOTP", () => {
   it("can be disabled", () => {
     render(<BasicOTP disabled />);
     expect(screen.getByRole("textbox")).toBeDisabled();
+  });
+
+  it("marks the slot that receives the next digit", async () => {
+    const { container } = render(
+      <InputOTP maxLength={2} aria-label="Code">
+        <InputOTPGroup>
+          <InputOTPSlot index={0} />
+          <InputOTPSlot index={1} />
+        </InputOTPGroup>
+      </InputOTP>
+    );
+    expect(container.querySelector('[data-active="true"]')).not.toBeInTheDocument();
+    await userEvent.tab();
+    await waitFor(() =>
+      expect(container.querySelectorAll('[data-active="true"]')).toHaveLength(1)
+    );
   });
 });

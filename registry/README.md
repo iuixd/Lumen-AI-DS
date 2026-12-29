@@ -104,7 +104,8 @@ published report, `docs/accessibility-conformance.md`.
 combines the axe baseline with `packages/storybook/a11y-behavior.json`, the
 keyboard and accessibility tree results from `pnpm test:a11y:behavior` (P1.09).
 Its status is `pass`, `fail`, `incomplete` (clean scan, but the other checks do
-not cover the component yet), or `not-tested`. `notAutomated` lists the checks
+not cover the component yet), `not-tested`, or `not-applicable` (the entry has no
+user interface; the catalog's `noInterface` gives the reason, copied to `notes`). `notAutomated` lists the checks
 that only a person with a screen reader can decide.
 
 A component's

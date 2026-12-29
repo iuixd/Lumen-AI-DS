@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { describe, expect, it, vi } from "vitest";
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
@@ -196,6 +197,33 @@ describe("SideNav", () => {
       const label = screen.getByText("Admin");
       expect(label).toHaveClass("text-[var(--color-app-shell-text-secondary)]");
       expect(label).not.toHaveClass("text-[var(--color-app-shell-text-tertiary)]");
+    } finally {
+      restore();
+    }
+  });
+
+  it("moves focus to the opposite button after a key press, but not after a click", async () => {
+    const restore = mockDesktop(true);
+    try {
+      const Demo = () => {
+        const [expanded, setExpanded] = useState(true);
+        return (
+          <SideNav
+            nav={nav}
+            expanded={expanded}
+            onCollapse={() => setExpanded(false)}
+            onExpand={() => setExpanded(true)}
+          />
+        );
+      };
+      render(<Demo />);
+      screen.getByRole("button", { name: "Collapse" }).focus();
+      await userEvent.keyboard("{Enter}");
+      expect(screen.getByRole("button", { name: "Expand navigation" })).toHaveFocus();
+      await userEvent.keyboard("{Enter}");
+      expect(screen.getByRole("button", { name: "Collapse" })).toHaveFocus();
+      await userEvent.click(screen.getByRole("button", { name: "Collapse" }));
+      expect(screen.getByRole("button", { name: "Expand navigation" })).not.toHaveFocus();
     } finally {
       restore();
     }
