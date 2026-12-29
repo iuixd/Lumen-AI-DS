@@ -27,7 +27,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Multiple: Story = {
   render: () => (
-    <ToggleGroup type="multiple">
+    <ToggleGroup type="multiple" aria-label="Text style">
       <ToggleGroupItem value="bold" aria-label="Toggle bold">
         <BoldIcon className="h-4 w-4" />
       </ToggleGroupItem>
@@ -43,7 +43,7 @@ export const Multiple: Story = {
 
 export const Single: Story = {
   render: () => (
-    <ToggleGroup type="single" defaultValue="left">
+    <ToggleGroup type="single" defaultValue="left" aria-label="Alignment">
       <ToggleGroupItem value="left" aria-label="Align left">
         Left
       </ToggleGroupItem>
@@ -59,7 +59,7 @@ export const Single: Story = {
 
 export const Outline: Story = {
   render: () => (
-    <ToggleGroup type="multiple" variant="outline">
+    <ToggleGroup type="multiple" variant="outline" aria-label="Text style">
       <ToggleGroupItem value="bold" aria-label="Toggle bold">
         <BoldIcon className="h-4 w-4" />
       </ToggleGroupItem>
@@ -72,7 +72,7 @@ export const Outline: Story = {
 
 export const DisabledItem: Story = {
   render: () => (
-    <ToggleGroup type="multiple">
+    <ToggleGroup type="multiple" aria-label="Text style">
       <ToggleGroupItem value="bold" aria-label="Toggle bold">
         <BoldIcon className="h-4 w-4" />
       </ToggleGroupItem>

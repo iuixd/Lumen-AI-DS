@@ -1,12 +1,13 @@
 /** What a user does with each kind of component, using only the keyboard. */
 import { getViolations, injectAxe } from "axe-playwright";
 import { focusChange, focused, picture, press, settle, tree } from "./page.mjs";
-import { isFocusVisible } from "./rules.mjs";
+import { isFocusVisible, unexpectedControls } from "./rules.mjs";
+import { widgets } from "./widgets.mjs";
 
 const WCAG_TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
-const enabled = (controls) => controls.filter(({ disabled }) => !disabled);
-const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
-const list = (names) =>
+export const enabled = (controls) => controls.filter(({ disabled }) => !disabled);
+export const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+export const list = (names) =>
   names.map((name) => (name === "" ? "unnamed" : (name ?? "nothing"))).join(" > ");
 
 /** Compares roles, names, and states with the accessibility tree. */
@@ -28,11 +29,87 @@ export function checkTree(nodes, controls, check) {
   }
 }
 
+/** Nodes that only group or lay out others. They say nothing by themselves. */
+const SILENT = new Set(["RootWebArea", "generic", "none", "InlineTextBox", "LineBreak"]);
+
+/**
+ * Compares what cannot be operated: `content` lists every node of its roles,
+ * `text` the words a screen reader can reach, in order, `current` the item marked
+ * as the current page, `hidden` roles that must not be exposed, and `silent` a
+ * story that must expose nothing at all.
+ */
+export async function checkContent({ page }, nodes, expected, check) {
+  const { controls, content = [], text, current, silent, hidden = [] } = expected;
+  const extra = unexpectedControls(nodes, [...controls, ...content]);
+  check(
+    "sr-role",
+    extra.length === 0,
+    `unexpected controls: ${extra.map(({ role, name }) => `${role} "${name}"`).join(", ")}`
+  );
+  const roles = new Set(content.map(({ role }) => role));
+  const actual = nodes.filter(({ role }) => roles.has(role));
+  if (content.length)
+    check(
+      "sr-role",
+      same(
+        actual.map(({ role }) => role),
+        content.map(({ role }) => role)
+      ),
+      `exposes ${list(actual.map(({ role }) => role))}; expected ${list(content.map(({ role }) => role))}`
+    );
+  for (const [index, { role, name, ...state }] of content.entries()) {
+    const node = actual[index];
+    if (!node) continue;
+    if (name !== undefined)
+      check("sr-name", node.name === name, `${role} is named "${node.name}", expected "${name}"`);
+    for (const [key, value] of Object.entries(state))
+      check(
+        "sr-state",
+        node[key] === value,
+        `${role} "${node.name}" ${key} is ${node[key]}, expected ${value}`
+      );
+  }
+  if (text) {
+    const words = nodes
+      .filter(({ role }) => role === "StaticText")
+      .map(({ name }) => name.trim())
+      .filter(Boolean);
+    let from = 0;
+    for (const item of text) {
+      const at = words.indexOf(item, from);
+      check("sr-name", at >= 0, `the text "${item}" is not exposed, or is out of order`);
+      if (at >= 0) from = at + 1;
+    }
+  }
+  if (current) {
+    const marked = await page
+      .locator('#storybook-root [aria-current="page"]')
+      .evaluateAll((items) =>
+        items.map((item) => item.getAttribute("aria-label") ?? item.textContent.trim())
+      );
+    check(
+      "sr-state",
+      same(marked, [current]),
+      `current page: ${list(marked)}; expected ${current}`
+    );
+  }
+  for (const { role } of nodes.filter((node) => hidden.includes(node.role)))
+    check("sr-role", false, `a decorative ${role} is exposed`);
+  if (silent) {
+    const heard = nodes.filter(({ role }) => !SILENT.has(role));
+    check(
+      "sr-role",
+      heard.length === 0,
+      `decorative content is exposed: ${heard.map(({ role, name }) => `${role} "${name}"`).join(", ")}`
+    );
+  }
+}
+
 /** Compares each stop's picture with one where none of the stops has focus. */
-async function checkFocusVisible(helper, stops, unfocused, check) {
-  for (const { name, box, png } of stops) {
+export async function checkFocusVisible(helper, stops, unfocused, check) {
+  for (const { name, box, ...focus } of stops) {
     if (!box) continue;
-    const change = await focusChange(helper, unfocused.png, png, box);
+    const change = await focusChange(helper, unfocused, focus, box);
     check(
       "kbd-focus-visible",
       isFocusVisible({ ...change, ...box }),
@@ -42,17 +119,17 @@ async function checkFocusVisible(helper, stops, unfocused, check) {
 }
 
 /** Tabs through the story in both directions, from one edge to the other. */
-export async function checkTabOrder({ page, cdp, helper }, names, check) {
+export async function checkTabOrder({ page, cdp, helper }, names, check, indicator) {
   await page.locator("#before-story").focus();
   await settle(page);
-  const unfocused = await picture(page);
+  const unfocused = await picture(page, { area: null });
   const stops = [];
   // One press more than expected, so an extra stop or a trap is seen.
   for (let count = 0; count <= names.length; count++) {
     await press(page, "Tab");
     const name = await focused(page, cdp);
     if (name === "after-story") break;
-    stops.push({ name, ...(await picture(page)) });
+    stops.push({ name, ...(await picture(page, { indicator })) });
   }
   const forward = stops.map(({ name }) => name);
   check("kbd-reach", same(forward, names), `Tab order: ${list(forward)}; expected ${list(names)}`);
@@ -84,22 +161,74 @@ export async function checkTabOrder({ page, cdp, helper }, names, check) {
 }
 
 /** Moves focus from the start of the story to its nth control, with Tab only. */
-async function tabTo(page, index) {
+export async function tabTo(page, index) {
   await page.locator("#before-story").focus();
   for (let count = 0; count <= index; count++) await press(page, "Tab");
 }
 
-async function operateButtons({ page }, { controls }, check) {
-  await page.evaluate(() => {
-    window.clicked = [];
-    document.addEventListener("click", (event) =>
-      window.clicked.push(event.target.closest("button"))
-    );
+/**
+ * Like tabTo, but goes on from the last control when it still has focus, so a
+ * story with many controls does not start again for every key.
+ */
+const lastStep = new WeakMap();
+async function stepTo(page, index) {
+  const last = lastStep.get(page);
+  const kept =
+    last &&
+    index >= last.index &&
+    (await last.element.evaluate((element) => element === document.activeElement));
+  if (kept) for (let at = last.index; at < index; at++) await press(page, "Tab");
+  else await tabTo(page, index);
+  lastStep.set(page, {
+    index,
+    element: await page.evaluateHandle(() => document.activeElement)
   });
-  // Only the buttons: a field next to one is tested by operateFields.
-  for (const [index, { role, name }] of enabled(controls).entries())
-    for (const key of role === "button" ? ["Enter", "Space"] : []) {
-      await tabTo(page, index);
+}
+
+/**
+ * The controls that Tab stops at, in order. `stops` lists their names when some
+ * enabled ones are skipped (inside a menu or a tab list) or a disabled one is not.
+ */
+export function tabStops({ controls, stops }) {
+  if (!stops) return enabled(controls);
+  const left = [...controls];
+  return stops.map((name) => {
+    const at = left.findIndex((control) => control.name === name);
+    return at < 0 ? { name } : left.splice(at, 1)[0];
+  });
+}
+
+/** Keys that activate each role. A link does not react to Space. */
+const ACTIVATE = { button: ["Enter", "Space"], link: ["Enter"] };
+
+/**
+ * `only` limits it to some controls. `isolated` stops each click before the page
+ * reacts, for a story where one button changes the others.
+ */
+export async function operateButtons(
+  { page, isolated },
+  { controls, stops, menus = [], only = controls },
+  check
+) {
+  await page.evaluate((alone) => {
+    window.clicked = [];
+    const record = (event) => {
+      const link = event.target.closest("a[href]");
+      // Stay on the story: only the activation is tested, not the address.
+      if (link || alone) event.preventDefault();
+      if (alone) event.stopImmediatePropagation();
+      window.clicked.push(link ?? event.target.closest("button"));
+    };
+    window.addEventListener("click", record, alone);
+  }, Boolean(isolated));
+  // Only buttons and links: a field next to one is tested by operateFields.
+  for (const [index, control] of tabStops({ controls, stops }).entries()) {
+    const { role, name, disabled } = control;
+    // A menu opens on the key press itself; see operateMenus.
+    if (disabled || !only.includes(control) || menus.some(({ opener }) => opener === name))
+      continue;
+    for (const key of ACTIVATE[role] ?? []) {
+      await stepTo(page, index);
       await page.evaluate(() => {
         window.clicked = [];
         window.expected = document.activeElement;
@@ -110,33 +239,42 @@ async function operateButtons({ page }, { controls }, check) {
       );
       check("kbd-operate", clicks, `${key} does not activate "${name}" exactly once`);
     }
+  }
 }
 
-async function operateToggles({ page, cdp }, { controls, fixed }, check) {
+export async function operateToggles({ page, cdp }, { controls, stops, fixed }, check) {
   if (fixed) return;
-  for (const [index, { role, name, checked }] of enabled(controls).entries()) {
-    await tabTo(page, index);
-    const opposite = checked === "true" ? "false" : "true";
-    for (const expected of [opposite, checked]) {
-      await press(page, "Space");
-      const node = (await tree(cdp)).find((item) => item.role === role && item.name === name);
-      check(
-        "kbd-operate",
-        node?.checked === expected,
-        `Space leaves "${name}" ${node?.checked}, expected ${expected}`
-      );
-      check(
-        "sr-state",
-        node?.checked === expected,
-        `"${name}" is exposed as ${node?.checked} after Space, expected ${expected}`
-      );
-    }
+  for (const [index, { role, name, disabled, ...states }] of tabStops({
+    controls,
+    stops
+  }).entries()) {
+    // A toggle button is pressed, and is also activated with Enter.
+    const state = role === "button" ? "pressed" : "checked";
+    const before = states[state];
+    if (before === undefined || role === "radio" || disabled) continue;
+    await stepTo(page, index);
+    const opposite = before === "true" ? "false" : "true";
+    for (const key of role === "button" ? ["Space", "Enter"] : ["Space"])
+      for (const expected of [opposite, before]) {
+        await press(page, key);
+        const node = (await tree(cdp)).find((item) => item.role === role && item.name === name);
+        check(
+          "kbd-operate",
+          node?.[state] === expected,
+          `${key} leaves "${name}" ${node?.[state]}, expected ${expected}`
+        );
+        check(
+          "sr-state",
+          node?.[state] === expected,
+          `"${name}" is exposed as ${node?.[state]} after ${key}, expected ${expected}`
+        );
+      }
   }
 }
 
 async function operateDialog({ page, cdp, helper }, { controls, dialog }, check) {
   const opener = controls[0].name;
-  const names = dialog.controls.map(({ name }) => name);
+  const names = dialog.stops ?? dialog.controls.map(({ name }) => name);
   const isOpen = async () => (await tree(cdp)).some(({ role }) => role === "dialog");
   const open = async (key) => {
     await tabTo(page, 0);
@@ -146,9 +284,12 @@ async function operateDialog({ page, cdp, helper }, { controls, dialog }, check)
     return opened;
   };
   const closed = async (how) => {
-    // Focus returns just after the dialog is removed.
-    await page.waitForTimeout(50);
-    const stillOpen = await isOpen();
+    // Focus returns just after the dialog is removed. A drawer slides out first.
+    let stillOpen = true;
+    for (let wait = 0; stillOpen && wait < 40; wait++) {
+      await page.waitForTimeout(50);
+      stillOpen = await isOpen();
+    }
     check("kbd-operate", !stillOpen, `${how} does not close the dialog`);
     if (stillOpen) return false;
     const target = await focused(page, cdp);
@@ -190,7 +331,7 @@ async function operateDialog({ page, cdp, helper }, { controls, dialog }, check)
   const held = await page.evaluateHandle(() => document.activeElement);
   await held.evaluate((element) => element.blur());
   await settle(page);
-  const unfocused = await picture(page);
+  const unfocused = await picture(page, { area: null });
   await held.evaluate((element) => element.focus());
   await checkFocusVisible(helper, stops.slice(0, -1), unfocused, check);
   const backward = [];
@@ -219,12 +360,51 @@ async function operateDialog({ page, cdp, helper }, { controls, dialog }, check)
     }
 }
 
-/** axe on content that the story scan (`pnpm test:a11y`) sees only while closed. */
-async function checkAxe(page, what, check) {
+/**
+ * A story that is open from the start: checks what is inside, then closes it with
+ * Escape, so the other checks can begin from the closed control.
+ */
+export async function closeFirst({ page, cdp }, { controls, menus, options }, check) {
+  const nodes = await tree(cdp);
+  const items = options ?? menus[0].items;
+  const roles = new Set(items.map(({ role }) => role));
+  checkTree(
+    nodes.filter(({ role }) => roles.has(role)),
+    items,
+    check
+  );
+  await press(page, "Escape");
+  await page.waitForTimeout(100);
+  const target = await focused(page, cdp);
+  const [{ name }] = controls;
+  check("kbd-focus-return", target === name, `after Escape, focus is on ${target ?? "nothing"}`);
+}
+
+/**
+ * `falseAlarms` lists selectors per axe rule. They are the ones the story scan
+ * exempts as well; docs/accessibility.md explains each.
+ *
+ * axe on content that the story scan (`pnpm test:a11y`) sees only while closed. */
+export async function checkAxe(page, what, check, falseAlarms = {}) {
   await injectAxe(page);
-  const violations = await getViolations(page, undefined, {
+  const found = await getViolations(page, undefined, {
     runOnly: { type: "tag", values: WCAG_TAGS }
   });
+  const violations = [];
+  for (const { id, nodes } of found) {
+    const real = [];
+    for (const node of nodes) {
+      const known = await page.evaluate(
+        ([target, selector]) => document.querySelector(target)?.matches(selector),
+        [
+          node.target.join(" "),
+          ["#before-story", "#after-story", ...(falseAlarms[id] ?? [])].join()
+        ]
+      );
+      if (!known) real.push(node);
+    }
+    if (real.length) violations.push({ id, nodes: real });
+  }
   check(
     "axe-open",
     violations.length === 0,
@@ -233,12 +413,12 @@ async function checkAxe(page, what, check) {
 }
 
 /** Compares the focused control with the same view after it loses focus. */
-async function checkFocusedNow({ page, helper }, name, check) {
+export async function checkFocusedNow({ page, helper }, name, check) {
   const focus = await picture(page);
   const held = await page.evaluateHandle(() => document.activeElement);
   await held.evaluate((element) => element.blur());
   await settle(page);
-  const unfocused = await picture(page);
+  const unfocused = await picture(page, { area: focus.box });
   await held.evaluate((element) => element.focus());
   await settle(page);
   await checkFocusVisible(helper, [{ name, ...focus }], unfocused, check);
@@ -281,6 +461,48 @@ async function operateRadios(session, { controls, group, stops }, check) {
   }
 }
 
+/** Radios that are not in one group: Space selects each one. */
+async function operateSingleRadios({ page, cdp }, { controls }, check) {
+  for (const [index, { name, checked }] of enabled(controls).entries()) {
+    if (checked === "true") continue;
+    await stepTo(page, index);
+    await press(page, "Space");
+    const node = (await tree(cdp)).find((item) => item.role === "radio" && item.focused);
+    const selected = node?.name === name && node.checked === "true";
+    check("kbd-operate", selected, `Space does not select "${name}"`);
+    check("sr-state", selected, `"${name}" is not exposed as selected after Space`);
+  }
+}
+
+/** One button shows and hides its content, and keeps focus. */
+async function operateDisclosure({ page, cdp }, { controls, panel }, check) {
+  const [{ name, expanded }] = controls;
+  await tabTo(page, 0);
+  for (const key of ["Enter", "Space"])
+    for (const open of [!expanded, expanded]) {
+      await press(page, key);
+      const nodes = await tree(cdp);
+      const node = nodes.find((item) => item.role === "button" && item.name === name);
+      const shown = nodes.some((item) => item.role === "StaticText" && item.name === panel);
+      check(
+        "kbd-operate",
+        shown === open,
+        `${key} leaves the content ${shown ? "shown" : "hidden"}`
+      );
+      check(
+        "sr-state",
+        node?.expanded === open,
+        `"${name}" expanded is ${node?.expanded} after ${key}, expected ${open}`
+      );
+      const target = await focused(page, cdp);
+      check(
+        "kbd-focus-return",
+        target === name,
+        `after ${key}, focus is on ${target ?? "nothing"}`
+      );
+    }
+}
+
 /** Buttons next to a field work, and so does the field. */
 async function operateInputGroup(session, expected, check) {
   await operateButtons(session, expected, check);
@@ -288,8 +510,9 @@ async function operateInputGroup(session, expected, check) {
 }
 
 /** Typing reaches the field, and its new value is exposed. */
-async function operateFields({ page, cdp }, { controls, multiline }, check) {
-  for (const [index, { role, name }] of enabled(controls).entries()) {
+export async function operateFields({ page, cdp }, { controls, stops, multiline }, check) {
+  for (const [index, { role, name }] of tabStops({ controls, stops }).entries()) {
+    if (!["button", "textbox", "searchbox"].includes(role)) continue;
     await tabTo(page, index);
     if (role === "button") {
       if (await page.evaluate(() => document.activeElement.type !== "file")) continue;
@@ -466,10 +689,13 @@ async function operateToast(session, { controls, toasts, realTime }, check) {
 
 /** By `kind` in components.mjs. */
 export const interactions = {
+  ...widgets,
   button: operateButtons,
   toggle: operateToggles,
   dialog: operateDialog,
-  radio: operateRadios,
+  radio: (session, expected, check) =>
+    (expected.group ? operateRadios : operateSingleRadios)(session, expected, check),
+  disclosure: operateDisclosure,
   field: operateFields,
   "input-group": operateInputGroup,
   accordion: operateAccordion,

@@ -63,8 +63,10 @@ const Slider = React.forwardRef<
       {values.map((_, index) => (
         <SliderPrimitive.Thumb
           key={index}
+          // Radix only skips a disabled thumb; it does not tell a screen reader.
+          aria-disabled={props.disabled || undefined}
           {...thumbName(index)}
-          className="block h-4 w-4 rounded-full border border-primary bg-background shadow transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50"
+          className="block h-4 w-4 rounded-full border border-primary bg-background shadow transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50"
         />
       ))}
     </SliderPrimitive.Root>

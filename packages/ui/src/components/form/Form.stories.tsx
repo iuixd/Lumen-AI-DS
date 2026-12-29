@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import type { Meta, StoryObj } from "@storybook/react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -81,9 +82,10 @@ export const WithValidationError: Story = {
     });
 
     // Trigger validation once on mount so the error is visible without user interaction.
-    if (!form.formState.isSubmitted) {
-      form.trigger();
-    }
+    const { trigger } = form;
+    useEffect(() => {
+      void trigger();
+    }, [trigger]);
 
     return (
       <Form {...form}>

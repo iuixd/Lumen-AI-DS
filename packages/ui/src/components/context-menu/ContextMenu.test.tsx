@@ -57,4 +57,31 @@ describe("ContextMenu", () => {
     await userEvent.click(screen.getByText("Back"));
     expect(onSelect).toHaveBeenCalled();
   });
+
+  it("can be reached with Tab, so the keyboard can open it", async () => {
+    render(
+      <ContextMenu>
+        <ContextMenuTrigger>Right-click area</ContextMenuTrigger>
+      </ContextMenu>
+    );
+    await userEvent.tab();
+    expect(screen.getByText("Right-click area")).toHaveFocus();
+  });
+
+  it("adds no Tab stop when it is disabled or its child is the trigger", () => {
+    render(
+      <>
+        <ContextMenu>
+          <ContextMenuTrigger disabled>Disabled area</ContextMenuTrigger>
+        </ContextMenu>
+        <ContextMenu>
+          <ContextMenuTrigger asChild>
+            <p>Own element</p>
+          </ContextMenuTrigger>
+        </ContextMenu>
+      </>
+    );
+    expect(screen.getByText("Disabled area")).not.toHaveAttribute("tabindex");
+    expect(screen.getByText("Own element")).not.toHaveAttribute("tabindex");
+  });
 });

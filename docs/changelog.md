@@ -38,6 +38,26 @@ Use the following headings for every release:
 
 ### Added
 
+- Extended the automated accessibility check to the last 34 components, and wrote the requirements of every component (P1.09).
+  - Source: direct user request on 2026-12-29; steps 3 and 4 of the plan below. Not a Figma-sourced change.
+  - Previous: 45 of 79 components had an automated pass, and 34 had written requirements.
+  - Current: all 79 have both (538 story and theme combinations). The check now knows the keys of menus, tabs, sliders, calendars, and other widgets, and fails for a component without expected behavior. No component is `verified`: that still needs a person with a screen reader.
+  - Fixed on the way, in behavior: focus was lost in `Carousel`, `SideNav`, `AIButton`, `AIResponseCard`, and `FileUploadFlow`; `ContextMenu` could not be opened from the keyboard; `SegmentedControl` ignored the up and down arrow keys, and Tab when nothing was selected; `Command`, clickable `DataTable` rows, `Chart`, and AppShell's divider had no name; a disabled `Slider` was not exposed as disabled.
+  - Fixed on the way, in appearance: a focus ring on highlighted items in menus, `Select`, and `Command`; a focus line under the `Command` search field; focus rings on `Menubar` and `NavigationMenu` triggers; a thicker ring on `Slider`; readable shortcuts on a highlighted item in the dark theme; and SideNav's ring is no longer covered by the next item. Figma does not have these yet.
+  - Stories: several gained names for their groups. `Form` / With Validation Error no longer renders without end, `ScrollArea` / Horizontal can scroll, and the example menu in `SplitButton` / AI opens on its first item and follows the dark theme.
+  - Affects: `packages/ui/src/{components/internal/{carousel,chart,command,context-menu,dropdown-menu,input-otp,menubar,navigation-menu,select,slider}.tsx,composite/{AIResponseCard,DataTable,FileUploadFlow,Modal}.tsx,layout/{AppShell,SideNav}.tsx,primitives/{AIButton,SegmentedControl}.tsx}` with their tests and stories, `packages/storybook/{a11y-behavior.json,scripts/a11y-behavior.mjs,scripts/behavior/{widgets,widget-components}.mjs (new),src/*.test.mjs}`, `registry/components/catalog.json`, the generated registries, and `docs/{accessibility,accessibility-conformance,component-support-matrix,quality-checklist,storybook-guidelines,remediation-tracker,changelog}.md`.
+  - Migration: a test that expects AIResponseCard's Regenerate button to be `disabled` while it loads should check `aria-disabled`.
+  - Changeset: `.changeset/keyboard-widgets-accessibility.md` (`@lumen/ui` minor).
+
+- Extended the automated accessibility check to 33 more components, and wrote their requirements (P1.09).
+  - Source: direct user request on 2026-12-29 to bring every component to an automated pass, in four steps; these are steps 1 and 2. Not a Figma-sourced change.
+  - Previous: 12 of 80 components had an automated pass, and only Button had written accessibility requirements.
+  - Current: 45 of 79 components have an automated pass (22 with nothing of their own to operate, and 11 with simple behavior), and 34 have written requirements. AI capabilities is data with no user interface, so it is "not applicable" and no longer counted. The registry schema is 1.4.0.
+  - Fixed on the way: `FormField` did not link its hint or error to the field, or expose it as invalid or required; a field with an error now also shows its error border. `Drawer` left focus on the page behind when it opened. The Radio, ButtonGroup, and Table stories now name their groups and tables.
+  - Affects: `packages/ui/src/{composite/{FormField.tsx,FormField.test.tsx (new)},components/internal/drawer.tsx,components/drawer/Drawer.test.tsx}`, three story files, `packages/storybook/{a11y-behavior.json,scripts/a11y-behavior.mjs,scripts/behavior/*,src/{ConformanceDashboard.tsx,conformance-dashboard.ts,*.test.mjs}}`, `registry/{README.md,components/catalog.json,schema/component-registry.v1.schema.json}`, `scripts/{build-component-registry.mjs,registry/accessibility.mjs,conformance/conformance.test.mjs}`, the generated registries, and `docs/{accessibility,accessibility-conformance,component-support-matrix,quality-checklist,storybook-guidelines,remediation-tracker,changelog}.md`.
+  - Migration: none for most products. Pass `autoFocus={false}` to `Drawer` if your product moves focus itself.
+  - Changeset: `.changeset/form-field-drawer-accessibility.md` (`@lumen/ui` patch).
+
 - Added a weekly check of what the NVDA screen reader says (P1.09, Stage 3).
   - Source: direct user request on 2026-12-28, after a trial of 20 rounds. Not a Figma-sourced change.
   - Previous: only a person could check what a screen reader says.

@@ -179,13 +179,33 @@ const CarouselItem = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLD
 )
 CarouselItem.displayName = "CarouselItem"
 
+/**
+ * At either end the pressed button becomes disabled, and the browser would drop
+ * its focus. Moves it to the opposite button, so the arrow keys keep working.
+ */
+function useKeepFocus(ref: React.ForwardedRef<HTMLButtonElement>, disabled: boolean, opposite: string) {
+  const buttonRef = React.useRef<HTMLButtonElement>(null)
+  React.useImperativeHandle(ref, () => buttonRef.current as HTMLButtonElement)
+  React.useEffect(() => {
+    const button = buttonRef.current
+    if (!disabled || !button || document.activeElement !== button) return
+    button
+      .closest('[aria-roledescription="carousel"]')
+      ?.querySelector<HTMLButtonElement>(`[data-carousel="${opposite}"]:not(:disabled)`)
+      ?.focus()
+  }, [disabled, opposite])
+  return buttonRef
+}
+
 const CarouselPrevious = React.forwardRef<HTMLButtonElement, React.ComponentProps<typeof Button>>(
   ({ className, variant = "outline", size = "icon", ...props }, ref) => {
     const { orientation, scrollPrev, canScrollPrev } = useCarousel()
+    const buttonRef = useKeepFocus(ref, !canScrollPrev, "next")
 
     return (
       <Button
-        ref={ref}
+        ref={buttonRef}
+        data-carousel="previous"
         variant={variant}
         size={size}
         className={cn(
@@ -208,10 +228,12 @@ CarouselPrevious.displayName = "CarouselPrevious"
 const CarouselNext = React.forwardRef<HTMLButtonElement, React.ComponentProps<typeof Button>>(
   ({ className, variant = "outline", size = "icon", ...props }, ref) => {
     const { orientation, scrollNext, canScrollNext } = useCarousel()
+    const buttonRef = useKeepFocus(ref, !canScrollNext, "previous")
 
     return (
       <Button
-        ref={ref}
+        ref={buttonRef}
+        data-carousel="next"
         variant={variant}
         size={size}
         className={cn(

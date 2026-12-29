@@ -4,8 +4,12 @@ import {
   coverageProblems,
   isFocusVisible,
   missingChecks,
-  summarize
+  summarize,
+  unexpectedControls,
+  untestedProblems
 } from "../scripts/behavior/rules.mjs";
+import { checkContent } from "../scripts/behavior/interactions.mjs";
+import { readingOrder } from "../scripts/behavior/page.mjs";
 import { githubError } from "../../../scripts/github.mjs";
 
 const components = [{ id: "button", prefix: "button--", stories: { default: {}, disabled: {} } }];
@@ -30,6 +34,55 @@ test("every story of a tested component needs expected behavior", () => {
     /"new" has no expected behavior/
   );
   assert.match(coverageProblems(components, index("button--default"))[0], /"disabled" no longer/);
+});
+
+test("every component is tested, and every test has a component", () => {
+  assert.deepEqual(untestedProblems(["button", "tabs"], ["button", "tabs"]), []);
+  assert.match(untestedProblems(["button", "new"], ["button"])[0], /new: has no expected/);
+  assert.match(untestedProblems(["button"], ["button", "gone"])[0], /gone: is not a component/);
+});
+
+test("a control that no expectation mentions is reported", () => {
+  const nodes = [{ role: "StaticText" }, { role: "button" }, { role: "link" }];
+  assert.deepEqual(unexpectedControls(nodes, [{ role: "button" }]), [{ role: "link" }]);
+  assert.deepEqual(unexpectedControls(nodes.slice(0, 1), []), []);
+});
+
+test("content that is exposed wrongly is reported", async () => {
+  const failures = async (nodes, expected) => {
+    const failed = [];
+    await checkContent({}, nodes, { controls: [], ...expected }, (id, ok) => ok || failed.push(id));
+    return failed;
+  };
+  const line = { role: "separator", name: "" };
+  const words = [
+    { role: "StaticText", name: "One" },
+    { role: "StaticText", name: "Two" }
+  ];
+  const bar = { role: "progressbar", name: "Upload", value: 40 };
+  assert.deepEqual(await failures([{ role: "generic", name: "" }], { silent: true }), []);
+  assert.deepEqual(await failures([line], { silent: true }), ["sr-role"]);
+  assert.deepEqual(await failures([line], { hidden: ["separator"] }), ["sr-role"]);
+  assert.deepEqual(await failures([{ role: "link", name: "New" }], {}), ["sr-role"]);
+  assert.deepEqual(await failures(words, { text: ["One", "Two"] }), []);
+  assert.deepEqual(await failures(words, { text: ["Two", "One"] }), ["sr-name"]);
+  assert.deepEqual(await failures([bar], { content: [bar] }), []);
+  assert.deepEqual(await failures([bar], { content: [{ ...bar, name: "Load" }] }), ["sr-name"]);
+  assert.deepEqual(await failures([bar], { content: [{ ...bar, value: 50 }] }), ["sr-state"]);
+  assert.deepEqual(await failures([], { content: [bar] }), ["sr-role"]);
+});
+
+test("nodes are read parent first, then each child with its own content", () => {
+  const nodes = [
+    { nodeId: "1", childIds: ["2", "3"] },
+    { nodeId: "2", parentId: "1", childIds: ["4"] },
+    { nodeId: "3", parentId: "1" },
+    { nodeId: "4", parentId: "2" }
+  ];
+  assert.deepEqual(
+    readingOrder(nodes).map(({ nodeId }) => nodeId),
+    ["1", "2", "4", "3"]
+  );
 });
 
 test("a problem with several lines stays one GitHub error", () => {

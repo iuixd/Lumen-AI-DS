@@ -58,7 +58,7 @@ export const Default: Story = {
 
 export const SelectedRow: Story = {
   render: () => (
-    <Table>
+    <Table aria-label="Invoices">
       <TableHeader>
         <TableRow>
           <TableHead>Invoice</TableHead>
@@ -81,7 +81,7 @@ export const SelectedRow: Story = {
 
 export const EmptyState: Story = {
   render: () => (
-    <Table>
+    <Table aria-label="Invoices">
       <TableHeader>
         <TableRow>
           <TableHead>Invoice</TableHead>

@@ -10,6 +10,8 @@ export const SCALE = 2;
 const NO_MOTION =
   "*, *::before, *::after { transition-duration: 0s !important; transition-delay: 0s !important; animation-duration: 0s !important; animation-delay: 0s !important; }";
 
+const PHOTO = '<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96"/>';
+
 /** Tab selects the text in a field. That highlight is not a focus indicator. */
 const NO_SELECTION =
   "::selection { background: transparent !important; color: inherit !important; }";
@@ -29,14 +31,23 @@ export const slowTimers = (context) =>
     Date.now = () => start + Math.round((now() - start) / 20);
   });
 
-/** `slowdown` runs the page that many times slower, like a busy machine. */
-export async function openStory(context, base, id, theme, slowdown = 1) {
+/**
+ * `slowdown` runs the page that many times slower, like a busy machine. `now` is
+ * the date and time that the story sees.
+ */
+export async function openStory(context, base, id, theme, { slowdown = 1, now } = {}) {
   const page = await context.newPage();
-  // Only the story itself: web fonts and photos do not affect these checks. Font
-  // stylesheets get an empty answer, because Storybook stops when one fails.
+  // A calendar shows the current month, so its story needs a fixed date.
+  if (now) await page.clock.setFixedTime(new Date(now));
+  // Only the story itself: web fonts do not affect these checks. Photos become an
+  // empty picture, so their names can be checked; ".invalid" addresses still fail.
+  // Font stylesheets get an empty answer, because Storybook stops when one fails.
   await page.route("**/*", (route) => {
     const request = route.request();
-    if (new URL(request.url()).hostname === "127.0.0.1") return route.continue();
+    const { hostname } = new URL(request.url());
+    if (hostname === "127.0.0.1") return route.continue();
+    if (request.resourceType() === "image" && !hostname.endsWith(".invalid"))
+      return route.fulfill({ contentType: "image/svg+xml", body: PHOTO });
     return request.resourceType() === "stylesheet"
       ? route.fulfill({ contentType: "text/css", body: "" })
       : route.abort();
@@ -102,10 +113,23 @@ export async function press(page, key) {
   await settle(page);
 }
 
+/** Chromium lists nodes level by level. A screen reader meets them in this order. */
+export function readingOrder(nodes) {
+  const byId = new Map(nodes.map((node) => [node.nodeId, node]));
+  const ordered = [];
+  const visit = (node) => {
+    if (!node) return;
+    ordered.push(node);
+    for (const id of node.childIds ?? []) visit(byId.get(id));
+  };
+  for (const node of nodes) if (!byId.has(node.parentId)) visit(node);
+  return ordered;
+}
+
 /** What the browser exposes to assistive technology, without ignored nodes. */
 export async function tree(cdp) {
   const { nodes } = await cdp.send("Accessibility.getFullAXTree");
-  return nodes
+  return readingOrder(nodes)
     .filter((node) => !node.ignored)
     .map((node) => {
       const property = (name) => node.properties?.find((item) => item.name === name)?.value.value;
@@ -117,6 +141,11 @@ export async function tree(cdp) {
         disabled: property("disabled") ?? false,
         expanded: property("expanded"),
         invalid: property("invalid"),
+        pressed: property("pressed"),
+        selected: property("selected"),
+        popup: property("hasPopup"),
+        required: property("required"),
+        level: property("level"),
         value: node.value?.value,
         focused: property("focused") ?? false
       };
@@ -132,14 +161,35 @@ export async function focused(page, cdp) {
   return node ? node.name : null;
 }
 
-export async function picture(page) {
-  const box = await page.evaluate(() => {
-    const element = document.activeElement;
-    if (!element || element === document.body) return null;
+/** The part of the window around `box`, or all of it when there is none. */
+function clipAround(box, { width, height }) {
+  if (!box) return { x: 0, y: 0, width, height };
+  const x = Math.max(0, Math.floor(box.x - PADDING));
+  const y = Math.max(0, Math.floor(box.y - PADDING));
+  const right = Math.min(width, Math.ceil(box.x + box.width + PADDING) + 1);
+  const bottom = Math.min(height, Math.ceil(box.y + box.height + PADDING) + 1);
+  // Outside the window there is nothing to see, and nothing to crop.
+  return right > x && bottom > y
+    ? { x, y, width: right - x, height: bottom - y }
+    : { x: 0, y: 0, width, height };
+}
+
+/**
+ * The focused element's place and a picture of it, which is only that part of the
+ * window unless `area` says otherwise. `indicator` selects what shows focus when
+ * it is not the focused element itself. `area: null` is the whole window.
+ */
+export async function picture(page, { indicator, area } = {}) {
+  const box = await page.evaluate((selector) => {
+    const active = document.activeElement;
+    if (!active || active === document.body) return null;
+    const element = (selector && document.querySelector(selector)) || active;
     const { x, y, width, height } = element.getBoundingClientRect();
     return { x, y, width, height };
-  });
-  return { box, png: (await page.screenshot({ caret: "hide" })).toString("base64") };
+  }, indicator);
+  const clip = clipAround(area === undefined ? box : area, page.viewportSize());
+  const png = await page.screenshot({ caret: "hide", clip });
+  return { box, x: clip.x, y: clip.y, png: png.toString("base64") };
 }
 
 /** Area around `box`, in CSS pixels, that differs by at least MIN_CONTRAST between two pictures. */
@@ -150,13 +200,13 @@ export function focusChange(helper, before, after, box) {
       const y = Math.max(0, Math.floor((box.y - padding) * scale));
       const width = Math.ceil((box.width + 2 * padding) * scale);
       const height = Math.ceil((box.height + 2 * padding) * scale);
-      const read = async (png) => {
+      const read = async ({ png, x: left, y: top }) => {
         const image = new Image();
         image.src = `data:image/png;base64,${png}`;
         await image.decode();
         const canvas = new OffscreenCanvas(width, height);
         const drawing = canvas.getContext("2d");
-        drawing.drawImage(image, -x, -y);
+        drawing.drawImage(image, left * scale - x, top * scale - y);
         return drawing.getImageData(0, 0, width, height).data;
       };
       const linear = (value) =>

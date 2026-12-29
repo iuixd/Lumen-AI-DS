@@ -1,179 +1,882 @@
 {
-  "schemaVersion": "1.3.0",
-  "registryVersion": "1.4.0",
+  "schemaVersion": "1.4.0",
+  "registryVersion": "1.5.0",
   "components": [
-    { "id": "ai-button", "name": "AIButton", "kind": "primitive", "module": "primitives/AIButton" },
+    {
+      "id": "ai-button",
+      "name": "AIButton",
+      "kind": "primitive",
+      "module": "primitives/AIButton",
+      "accessibility": {
+        "status": "documented",
+        "semantics": [
+          "A button. With split, a group of a main button and a menu button with aria-expanded.",
+          "disabled and isLoading set aria-disabled or aria-busy, and stop the action."
+        ],
+        "keyboard": [
+          "Enter and Space activate it.",
+          "Enter, Space, and the down arrow key open the menu on its first item; the up arrow key opens it on the last.",
+          "Arrow keys move between items and wrap; Home and End go to the first and last.",
+          "Enter and Space choose an item; Escape closes the menu."
+        ],
+        "focus": [
+          "A focus ring with at least 3:1 contrast shows on keyboard focus.",
+          "A ring marks the item that has keyboard focus; the background color alone is too weak.",
+          "Focus returns to the menu button after Escape or a choice."
+        ],
+        "naming": [
+          "The visible label names it. iconOnly needs aria-label.",
+          "dropdownLabel names the menu button and the menu."
+        ],
+        "announcements": [
+          "Announce the result of the AI action where it appears; the button does not."
+        ],
+        "wcag": [
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
+        ]
+      }
+    },
     {
       "id": "icon-button",
       "name": "IconButton",
       "kind": "primitive",
-      "module": "primitives/IconButton"
+      "module": "primitives/IconButton",
+      "accessibility": {
+        "status": "documented",
+        "semantics": ["A native button element."],
+        "keyboard": ["Enter and Space activate it.", "A disabled button is skipped by Tab."],
+        "focus": ["A focus ring with at least 3:1 contrast shows on keyboard focus."],
+        "naming": [
+          "aria-label is required, because there is no visible text; it says what the button does."
+        ],
+        "announcements": [],
+        "wcag": [
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
+        ]
+      }
     },
     {
       "id": "code-block",
       "name": "CodeBlock",
       "kind": "primitive",
-      "module": "primitives/CodeBlock"
+      "module": "primitives/CodeBlock",
+      "accessibility": {
+        "status": "documented",
+        "semantics": ["The code is in a named group."],
+        "keyboard": [
+          "Enter and Space on Copy code copy it.",
+          "Code that overflows is a Tab stop, and the arrow keys scroll it."
+        ],
+        "focus": [
+          "A focus ring with at least 3:1 contrast shows on keyboard focus.",
+          "Pressing it keeps focus on it."
+        ],
+        "naming": ["The file name or language names the group."],
+        "announcements": ["Copy code is renamed Copied for a moment; that is not announced."],
+        "wcag": [
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
+        ]
+      }
     },
     {
       "id": "ai-capabilities",
       "name": "AI capabilities",
       "kind": "primitive",
       "module": "primitives/ai-capabilities",
-      "export": "aiCapabilities"
+      "export": "aiCapabilities",
+      "noInterface": "A list of data with no user interface. A component that shows it is tested on its own."
     },
-    { "id": "text-link", "name": "TextLink", "kind": "primitive", "module": "primitives/TextLink" },
-    { "id": "badge", "name": "Badge", "kind": "primitive", "module": "primitives/Badge" },
+    {
+      "id": "text-link",
+      "name": "TextLink",
+      "kind": "primitive",
+      "module": "primitives/TextLink",
+      "accessibility": {
+        "status": "documented",
+        "semantics": ["A native anchor; use it to navigate, and a Button to act."],
+        "keyboard": ["Tab reaches it and Enter follows it."],
+        "focus": ["A focus ring with at least 3:1 contrast shows on keyboard focus."],
+        "naming": [
+          "The text makes sense out of context.",
+          "Keep the underline inside running text, where color alone must not mark a link."
+        ],
+        "announcements": [],
+        "wcag": [
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
+        ]
+      }
+    },
+    {
+      "id": "badge",
+      "name": "Badge",
+      "kind": "primitive",
+      "module": "primitives/Badge",
+      "accessibility": {
+        "status": "documented",
+        "semantics": ["Plain text with no role; the status dot is decorative."],
+        "keyboard": ["Badge has no keyboard behavior; Tab passes it by."],
+        "focus": ["Badge takes no focus."],
+        "naming": ["State the status in the label; color alone does not reach every user."],
+        "announcements": ["Badge does not announce changes; put a changing one in a live region."],
+        "wcag": [
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
+        ]
+      }
+    },
     {
       "id": "filter-chip",
       "name": "FilterChip",
       "kind": "primitive",
-      "module": "primitives/FilterChip"
+      "module": "primitives/FilterChip",
+      "accessibility": {
+        "status": "documented",
+        "semantics": ["A toggle button with aria-pressed."],
+        "keyboard": ["Enter and Space toggle it."],
+        "focus": [
+          "A focus ring with at least 3:1 contrast shows on keyboard focus.",
+          "A disabled chip uses aria-disabled and can still be reached and read."
+        ],
+        "naming": ["The visible label names it."],
+        "announcements": ["The product announces the new number of results."],
+        "wcag": [
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
+        ]
+      }
     },
     {
       "id": "choice-chip",
       "name": "ChoiceChip",
       "kind": "primitive",
-      "module": "primitives/ChoiceChip"
+      "module": "primitives/ChoiceChip",
+      "accessibility": {
+        "status": "documented",
+        "semantics": [
+          "A toggle button with aria-pressed.",
+          "For one choice out of several, prefer Radio or SegmentedControl, which expose the group."
+        ],
+        "keyboard": ["Enter and Space toggle it."],
+        "focus": [
+          "A focus ring with at least 3:1 contrast shows on keyboard focus.",
+          "A disabled chip uses aria-disabled and can still be reached and read."
+        ],
+        "naming": ["The visible label names it."],
+        "announcements": [],
+        "wcag": [
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
+        ]
+      }
     },
     {
       "id": "segmented-control",
       "name": "SegmentedControl",
       "kind": "primitive",
-      "module": "primitives/SegmentedControl"
+      "module": "primitives/SegmentedControl",
+      "accessibility": {
+        "status": "documented",
+        "semantics": ["Has the radiogroup role with radio options."],
+        "keyboard": [
+          "Tab reaches the selected option, or the first one when none is selected.",
+          "Arrow keys on both axes move, select, and wrap."
+        ],
+        "focus": ["A focus ring with at least 3:1 contrast shows on keyboard focus."],
+        "naming": ["Pass aria-label to the group; the visible text names each option."],
+        "announcements": [],
+        "wcag": [
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
+        ]
+      }
     },
-    { "id": "radio", "name": "Radio", "kind": "primitive", "module": "primitives/Radio" },
-    { "id": "icon", "name": "Icon", "kind": "primitive", "module": "primitives/Icon" },
+    {
+      "id": "radio",
+      "name": "Radio",
+      "kind": "primitive",
+      "module": "primitives/Radio",
+      "accessibility": {
+        "status": "documented",
+        "semantics": [
+          "A native radio input with a label element.",
+          "Wrap related radios in a fieldset, or an element with the radiogroup role."
+        ],
+        "keyboard": [
+          "Tab reaches the selected radio; arrow keys move and select within one name.",
+          "Space selects a focused radio."
+        ],
+        "focus": ["A focus ring with at least 3:1 contrast shows on keyboard focus."],
+        "naming": [
+          "label names each radio; the group needs its own name.",
+          "invalid only changes the color. Set aria-invalid on the group, and show the error in text."
+        ],
+        "announcements": [],
+        "wcag": [
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
+        ]
+      }
+    },
+    {
+      "id": "icon",
+      "name": "Icon",
+      "kind": "primitive",
+      "module": "primitives/Icon",
+      "accessibility": {
+        "status": "documented",
+        "semantics": ["An SVG that is not exposed to assistive technology by default."],
+        "keyboard": ["Icon has no keyboard behavior; Tab passes it by."],
+        "focus": ["Icon takes no focus."],
+        "naming": [
+          "Name the control or text next to the icon. When an icon alone has a meaning, pass aria-hidden={false}, role=\"img\", and aria-label."
+        ],
+        "announcements": [],
+        "wcag": [
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
+        ]
+      }
+    },
     {
       "id": "theme-toggle",
       "name": "ThemeToggle",
       "kind": "primitive",
-      "module": "primitives/ThemeToggle"
+      "module": "primitives/ThemeToggle",
+      "accessibility": {
+        "status": "documented",
+        "semantics": ["A native checkbox with the switch role; its icons are decorative."],
+        "keyboard": ["Space switches it."],
+        "focus": ["A focus ring with at least 3:1 contrast shows on keyboard focus."],
+        "naming": ["Named \"Toggle dark theme\" by default; pass aria-label to translate it."],
+        "announcements": [],
+        "wcag": [
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
+        ]
+      }
     },
-    { "id": "kpi-card", "name": "KPICard", "kind": "primitive", "module": "primitives/KPICard" },
+    {
+      "id": "kpi-card",
+      "name": "KPICard",
+      "kind": "primitive",
+      "module": "primitives/KPICard",
+      "accessibility": {
+        "status": "documented",
+        "semantics": ["Label, value, and change are paragraphs in reading order."],
+        "keyboard": ["KPICard has no keyboard behavior; Tab passes it by."],
+        "focus": ["KPICard takes no focus."],
+        "naming": [
+          "The label names the value.",
+          "State the direction of a change in words when the symbol alone carries it."
+        ],
+        "announcements": [],
+        "wcag": [
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
+        ]
+      }
+    },
     {
       "id": "lumen-logo",
       "name": "LumenLogo",
       "kind": "primitive",
-      "module": "primitives/LumenLogo"
+      "module": "primitives/LumenLogo",
+      "accessibility": {
+        "status": "documented",
+        "semantics": ["An image."],
+        "keyboard": ["LumenLogo has no keyboard behavior; Tab passes it by."],
+        "focus": ["LumenLogo takes no focus."],
+        "naming": [
+          "Named \"Lumen\" by default. Pass an empty title when the name is already next to it."
+        ],
+        "announcements": [],
+        "wcag": [
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
+        ]
+      }
     },
     {
       "id": "command",
       "name": "Command",
       "kind": "component",
-      "module": "components/command/Command"
+      "module": "components/command/Command",
+      "accessibility": {
+        "status": "documented",
+        "semantics": [
+          "The search field is a combobox that controls a listbox; aria-activedescendant points to the current option."
+        ],
+        "keyboard": [
+          "Arrow keys, Home, and End move through the options while focus stays in the field.",
+          "Enter runs the current option.",
+          "In CommandDialog, Escape closes it."
+        ],
+        "focus": [
+          "The field shows a line, and the current option a ring, with at least 3:1 contrast.",
+          "CommandDialog returns focus to the opener."
+        ],
+        "naming": [
+          "label names the field, and the dialog in CommandDialog. The default is Command menu."
+        ],
+        "announcements": ["CommandEmpty is announced politely."],
+        "wcag": [
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
+        ]
+      }
     },
     {
       "id": "accordion",
       "name": "Accordion",
       "kind": "component",
-      "module": "components/accordion/Accordion"
+      "module": "components/accordion/Accordion",
+      "accessibility": {
+        "status": "documented",
+        "semantics": [
+          "Each header is a button with aria-expanded; its open content is a region named by the header."
+        ],
+        "keyboard": [
+          "Enter and Space open and close a section.",
+          "Up and down arrow keys, Home, and End move between headers."
+        ],
+        "focus": [
+          "A focus ring with at least 3:1 contrast shows on keyboard focus.",
+          "Pressing it keeps focus on it."
+        ],
+        "naming": ["The header text names the button and its region."],
+        "announcements": [],
+        "wcag": [
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
+        ]
+      }
     },
-    { "id": "alert", "name": "Alert", "kind": "component", "module": "components/alert/Alert" },
+    {
+      "id": "alert",
+      "name": "Alert",
+      "kind": "component",
+      "module": "components/alert/Alert",
+      "accessibility": {
+        "status": "documented",
+        "semantics": ["The root has the alert role; AlertTitle is a heading."],
+        "keyboard": ["Alert has no keyboard behavior; Tab passes it by."],
+        "focus": ["Alert takes no focus."],
+        "naming": ["State the meaning in text; color and icon only support it."],
+        "announcements": [
+          "An alert added after the page loads is announced at once. Use it only for urgent messages; use Toast for the rest."
+        ],
+        "wcag": [
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
+        ]
+      }
+    },
     {
       "id": "separator",
       "name": "Separator",
       "kind": "component",
-      "module": "components/separator/Separator"
+      "module": "components/separator/Separator",
+      "accessibility": {
+        "status": "documented",
+        "semantics": [
+          "Decorative by default and not exposed. Pass decorative={false} to expose the separator role."
+        ],
+        "keyboard": ["Separator has no keyboard behavior; Tab passes it by."],
+        "focus": ["Separator takes no focus."],
+        "naming": ["Use headings, not separators, to name sections."],
+        "announcements": [],
+        "wcag": [
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
+        ]
+      }
     },
     {
       "id": "skeleton",
       "name": "Skeleton",
       "kind": "component",
-      "module": "components/skeleton/Skeleton"
+      "module": "components/skeleton/Skeleton",
+      "accessibility": {
+        "status": "documented",
+        "semantics": ["Decorative and not exposed."],
+        "keyboard": ["Skeleton has no keyboard behavior; Tab passes it by."],
+        "focus": ["Skeleton takes no focus."],
+        "naming": ["The region being loaded carries the name, not the skeleton."],
+        "announcements": [
+          "Mark the region with aria-busy, and say in a live region that it is loading."
+        ],
+        "wcag": [
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
+        ]
+      }
     },
     {
       "id": "progress",
       "name": "Progress",
       "kind": "component",
-      "module": "components/progress/Progress"
+      "module": "components/progress/Progress",
+      "accessibility": {
+        "status": "documented",
+        "semantics": ["Has the progressbar role with its current value."],
+        "keyboard": ["Progress has no keyboard behavior; Tab passes it by."],
+        "focus": ["Progress takes no focus."],
+        "naming": ["Pass aria-label or aria-labelledby; it has no visible label of its own."],
+        "announcements": [
+          "Changes in value are not announced; announce completion in a live region."
+        ],
+        "wcag": [
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
+        ]
+      }
     },
     {
       "id": "aspect-ratio",
       "name": "AspectRatio",
       "kind": "component",
-      "module": "components/aspect-ratio/AspectRatio"
+      "module": "components/aspect-ratio/AspectRatio",
+      "accessibility": {
+        "status": "documented",
+        "semantics": ["Adds no role; its content keeps its own."],
+        "keyboard": [
+          "AspectRatio has no keyboard behavior; controls inside it keep their own, in reading order."
+        ],
+        "focus": ["AspectRatio takes no focus; controls inside it keep their own focus indicator."],
+        "naming": ["Give an image inside it alternative text."],
+        "announcements": [],
+        "wcag": [
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
+        ]
+      }
     },
-    { "id": "kbd", "name": "Kbd", "kind": "component", "module": "components/kbd/Kbd" },
+    {
+      "id": "kbd",
+      "name": "Kbd",
+      "kind": "component",
+      "module": "components/kbd/Kbd",
+      "accessibility": {
+        "status": "documented",
+        "semantics": ["Uses the kbd element, which is read as plain text."],
+        "keyboard": ["Kbd only shows a shortcut; the product implements it."],
+        "focus": ["Kbd takes no focus."],
+        "naming": ["Write out keys whose symbol may be read wrongly, such as Command for ⌘."],
+        "announcements": [],
+        "wcag": [
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
+        ]
+      }
+    },
     {
       "id": "popover",
       "name": "Popover",
       "kind": "component",
-      "module": "components/popover/Popover"
+      "module": "components/popover/Popover",
+      "accessibility": {
+        "status": "documented",
+        "semantics": ["Has the dialog role; the trigger has aria-expanded."],
+        "keyboard": ["Enter and Space open it; Escape closes it."],
+        "focus": [
+          "Focus moves inside when it opens.",
+          "Focus returns to the opener when it closes."
+        ],
+        "naming": ["Pass aria-label or aria-labelledby to PopoverContent."],
+        "announcements": [],
+        "wcag": [
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
+        ]
+      }
     },
     {
       "id": "dropdown-menu",
       "name": "DropdownMenu",
       "kind": "component",
-      "module": "components/dropdown-menu/DropdownMenu"
+      "module": "components/dropdown-menu/DropdownMenu",
+      "accessibility": {
+        "status": "documented",
+        "semantics": [
+          "The trigger is a button with aria-haspopup and aria-expanded.",
+          "Items are menuitem, menuitemcheckbox, or menuitemradio, with their checked state."
+        ],
+        "keyboard": [
+          "Enter, Space, and the down arrow key open it.",
+          "Arrow keys move between items; Home and End go to the first and last.",
+          "Enter and Space choose an item; Escape closes the menu."
+        ],
+        "focus": [
+          "A focus ring with at least 3:1 contrast shows on keyboard focus.",
+          "A ring marks the item that has keyboard focus; the background color alone is too weak.",
+          "Focus returns to the opener when it closes."
+        ],
+        "naming": ["The trigger names the menu."],
+        "announcements": [],
+        "wcag": [
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
+        ]
+      }
     },
-    { "id": "sheet", "name": "Sheet", "kind": "component", "module": "components/sheet/Sheet" },
+    {
+      "id": "sheet",
+      "name": "Sheet",
+      "kind": "component",
+      "module": "components/sheet/Sheet",
+      "accessibility": {
+        "status": "documented",
+        "semantics": [
+          "Has the dialog role; content behind it is hidden from assistive technology."
+        ],
+        "keyboard": ["Tab and Shift+Tab stay inside while it is open.", "Escape closes it."],
+        "focus": [
+          "Focus moves inside when it opens.",
+          "Focus returns to the opener when it closes."
+        ],
+        "naming": ["SheetTitle is required and names it; SheetDescription describes it."],
+        "announcements": [],
+        "wcag": [
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
+        ]
+      }
+    },
     {
       "id": "scroll-area",
       "name": "ScrollArea",
       "kind": "component",
-      "module": "components/scroll-area/ScrollArea"
+      "module": "components/scroll-area/ScrollArea",
+      "accessibility": {
+        "status": "documented",
+        "semantics": ["A named scroll area is a group."],
+        "keyboard": [
+          "It is a Tab stop when its content overflows and holds nothing to focus; the arrow keys scroll it."
+        ],
+        "focus": ["A focus ring with at least 3:1 contrast shows on keyboard focus."],
+        "naming": [
+          "Pass aria-label or aria-labelledby.",
+          "For sideways content, add ScrollBar with orientation set to horizontal; without it the content cannot scroll."
+        ],
+        "announcements": [],
+        "wcag": [
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
+        ]
+      }
     },
     {
       "id": "hover-card",
       "name": "HoverCard",
       "kind": "component",
-      "module": "components/hover-card/HoverCard"
+      "module": "components/hover-card/HoverCard",
+      "accessibility": {
+        "status": "documented",
+        "semantics": ["Extra information about its trigger, which stays a link."],
+        "keyboard": ["Focus shows the card, and Escape hides it."],
+        "focus": [
+          "A focus ring with at least 3:1 contrast shows on keyboard focus.",
+          "Focus stays on the trigger."
+        ],
+        "naming": [
+          "The trigger's own text names it.",
+          "Put nothing in the card that is not also reachable elsewhere: it is not announced."
+        ],
+        "announcements": [],
+        "wcag": [
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
+        ]
+      }
     },
-    { "id": "slider", "name": "Slider", "kind": "component", "module": "components/slider/Slider" },
+    {
+      "id": "slider",
+      "name": "Slider",
+      "kind": "component",
+      "module": "components/slider/Slider",
+      "accessibility": {
+        "status": "documented",
+        "semantics": [
+          "Each thumb has the slider role with its value and limits; a disabled one has aria-disabled."
+        ],
+        "keyboard": [
+          "Arrow keys change the value by one step, Page Up and Page Down by ten, and Home and End go to the limits."
+        ],
+        "focus": ["A focus ring with at least 3:1 contrast shows on keyboard focus."],
+        "naming": [
+          "Pass aria-label. With several thumbs it names the group, and thumbLabels each thumb."
+        ],
+        "announcements": [],
+        "wcag": [
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
+        ]
+      }
+    },
     {
       "id": "textarea",
       "name": "Textarea",
       "kind": "component",
-      "module": "components/textarea/Textarea"
+      "module": "components/textarea/Textarea",
+      "accessibility": {
+        "status": "documented",
+        "semantics": ["A native textarea."],
+        "keyboard": ["Has the browser's own editing keys; Enter adds a line."],
+        "focus": ["The border changes by at least 3:1 on focus."],
+        "naming": [
+          "Use FormField or a label tied with htmlFor. A placeholder is not a name.",
+          "Set aria-invalid with an error, and point aria-describedby at its text."
+        ],
+        "announcements": [],
+        "wcag": [
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
+        ]
+      }
     },
-    { "id": "toggle", "name": "Toggle", "kind": "component", "module": "components/toggle/Toggle" },
+    {
+      "id": "toggle",
+      "name": "Toggle",
+      "kind": "component",
+      "module": "components/toggle/Toggle",
+      "accessibility": {
+        "status": "documented",
+        "semantics": ["A native button with aria-pressed."],
+        "keyboard": [
+          "Enter and Space switch it on and off.",
+          "A disabled toggle is skipped by Tab."
+        ],
+        "focus": ["A focus ring with at least 3:1 contrast shows on keyboard focus."],
+        "naming": [
+          "Keep the same name in both states; aria-pressed carries the state.",
+          "aria-label is required when it shows only an icon, and must include any visible text."
+        ],
+        "announcements": [],
+        "wcag": [
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
+        ]
+      }
+    },
     {
       "id": "input-otp",
       "name": "InputOTP",
       "kind": "component",
-      "module": "components/input-otp/InputOTP"
+      "module": "components/input-otp/InputOTP",
+      "accessibility": {
+        "status": "documented",
+        "semantics": ["One text field drawn as separate slots."],
+        "keyboard": [
+          "Typing fills the slots; Backspace removes the last digit.",
+          "A code can be pasted."
+        ],
+        "focus": ["The slot for the next digit shows a ring with at least 3:1 contrast."],
+        "naming": ["Pass aria-label or a label that says what the code is."],
+        "announcements": [],
+        "wcag": [
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
+        ]
+      }
     },
     {
       "id": "context-menu",
       "name": "ContextMenu",
       "kind": "component",
-      "module": "components/context-menu/ContextMenu"
+      "module": "components/context-menu/ContextMenu",
+      "accessibility": {
+        "status": "documented",
+        "semantics": [
+          "Has the menu role, with menuitem, menuitemcheckbox, or menuitemradio items."
+        ],
+        "keyboard": [
+          "Tab reaches the trigger; Shift+F10 and the Menu key open the menu.",
+          "Arrow keys move between items; Home and End go to the first and last.",
+          "Enter and Space choose an item; Escape closes the menu."
+        ],
+        "focus": [
+          "A focus ring with at least 3:1 contrast shows on keyboard focus.",
+          "A ring marks the item that has keyboard focus; the background color alone is too weak.",
+          "Focus returns to the trigger when the menu closes."
+        ],
+        "naming": [
+          "The trigger's text names it. With asChild, use a child that takes focus.",
+          "Offer the same actions elsewhere: nothing shows that the menu exists."
+        ],
+        "announcements": [],
+        "wcag": [
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
+        ]
+      }
     },
     {
       "id": "breadcrumb",
       "name": "Breadcrumb",
       "kind": "component",
-      "module": "components/breadcrumb/Breadcrumb"
+      "module": "components/breadcrumb/Breadcrumb",
+      "accessibility": {
+        "status": "documented",
+        "semantics": [
+          "A navigation landmark with an ordered list of links.",
+          "Separators and the ellipsis are hidden from assistive technology.",
+          "The current page has aria-current=\"page\" and is exposed as a disabled link."
+        ],
+        "keyboard": ["Tab reaches every link except the current page; Enter follows a link."],
+        "focus": ["Links keep a visible focus indicator."],
+        "naming": ["The landmark is named \"breadcrumb\"; pass aria-label to translate it."],
+        "announcements": [],
+        "wcag": [
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
+        ]
+      }
     },
-    { "id": "drawer", "name": "Drawer", "kind": "component", "module": "components/drawer/Drawer" },
+    {
+      "id": "drawer",
+      "name": "Drawer",
+      "kind": "component",
+      "module": "components/drawer/Drawer",
+      "accessibility": {
+        "status": "documented",
+        "semantics": [
+          "Has the dialog role; content behind it is hidden from assistive technology."
+        ],
+        "keyboard": [
+          "Tab and Shift+Tab stay inside while it is open.",
+          "Escape closes it.",
+          "Dragging has a keyboard alternative: Escape, and a DrawerClose button."
+        ],
+        "focus": [
+          "Focus moves inside when it opens, and returns to the opener when it closes.",
+          "Pass autoFocus={false} only if the product moves focus inside itself."
+        ],
+        "naming": ["DrawerTitle is required and names the dialog; DrawerDescription describes it."],
+        "announcements": [],
+        "wcag": [
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
+        ]
+      }
+    },
     {
       "id": "carousel",
       "name": "Carousel",
       "kind": "component",
-      "module": "components/carousel/Carousel"
+      "module": "components/carousel/Carousel",
+      "accessibility": {
+        "status": "documented",
+        "semantics": ["A region with the role description carousel; each slide is a group."],
+        "keyboard": [
+          "Enter and Space on the buttons, and the left and right arrow keys, move one slide."
+        ],
+        "focus": [
+          "A focus ring with at least 3:1 contrast shows on keyboard focus.",
+          "At the first and last slide, focus moves to the other button."
+        ],
+        "naming": ["Pass aria-label to Carousel, and a position such as 1 of 5 to each slide."],
+        "announcements": ["The new slide is not announced; its name is read when it is reached."],
+        "wcag": [
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
+        ]
+      }
     },
-    { "id": "item", "name": "Item", "kind": "component", "module": "components/item/Item" },
+    {
+      "id": "item",
+      "name": "Item",
+      "kind": "component",
+      "module": "components/item/Item",
+      "accessibility": {
+        "status": "documented",
+        "semantics": [
+          "Inside ItemGroup, a list, each Item is a list item; elsewhere it adds no role."
+        ],
+        "keyboard": [
+          "Item has no keyboard behavior; with asChild it keeps that of its link or button. Its actions follow in reading order."
+        ],
+        "focus": ["With asChild, the row shows a focus indicator."],
+        "naming": [
+          "Name each action so it makes sense without the row, or include the row's title."
+        ],
+        "announcements": [],
+        "wcag": [
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
+        ]
+      }
+    },
     {
       "id": "collapsible",
       "name": "Collapsible",
       "kind": "component",
-      "module": "components/collapsible/Collapsible"
+      "module": "components/collapsible/Collapsible",
+      "accessibility": {
+        "status": "documented",
+        "semantics": ["The trigger is a button with aria-expanded and aria-controls."],
+        "keyboard": ["Enter and Space show and hide the content."],
+        "focus": ["Focus stays on the trigger."],
+        "naming": [
+          "Keep the trigger's name the same in both states; aria-expanded carries the state."
+        ],
+        "announcements": [],
+        "wcag": [
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
+        ]
+      }
     },
-    { "id": "label", "name": "Label", "kind": "component", "module": "components/label/Label" },
+    {
+      "id": "label",
+      "name": "Label",
+      "kind": "component",
+      "module": "components/label/Label",
+      "accessibility": {
+        "status": "documented",
+        "semantics": ["A native label element."],
+        "keyboard": ["Label has no keyboard behavior; Tab passes it by."],
+        "focus": ["Label takes no focus."],
+        "naming": ["Link it to its field with htmlFor, or wrap the field."],
+        "announcements": [],
+        "wcag": [
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
+        ]
+      }
+    },
     {
       "id": "toggle-group",
       "name": "ToggleGroup",
       "kind": "component",
-      "module": "components/toggle-group/ToggleGroup"
+      "module": "components/toggle-group/ToggleGroup",
+      "accessibility": {
+        "status": "documented",
+        "semantics": [
+          "With type multiple, a toolbar of toggle buttons; with type single, a radiogroup."
+        ],
+        "keyboard": [
+          "One Tab stop. Arrow keys, Home, and End move; Space and Enter change an item."
+        ],
+        "focus": ["A focus ring with at least 3:1 contrast shows on keyboard focus."],
+        "naming": ["Pass aria-label to the group; icon items need aria-label."],
+        "announcements": [],
+        "wcag": [
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
+        ]
+      }
     },
     {
       "id": "navigation-menu",
       "name": "NavigationMenu",
       "kind": "component",
-      "module": "components/navigation-menu/NavigationMenu"
+      "module": "components/navigation-menu/NavigationMenu",
+      "accessibility": {
+        "status": "documented",
+        "semantics": [
+          "A navigation landmark with a list of links; a section opens from a button with aria-expanded."
+        ],
+        "keyboard": [
+          "Enter and Space open a section, and Tab goes through its links.",
+          "Escape closes it."
+        ],
+        "focus": [
+          "A focus ring with at least 3:1 contrast shows on keyboard focus.",
+          "Escape returns focus to the section's button."
+        ],
+        "naming": ["The landmark is named Main; pass aria-label when a page has several."],
+        "announcements": [],
+        "wcag": [
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
+        ]
+      }
     },
-    { "id": "form", "name": "Form", "kind": "component", "module": "components/form/Form" },
+    {
+      "id": "form",
+      "name": "Form",
+      "kind": "component",
+      "module": "components/form/Form",
+      "accessibility": {
+        "status": "documented",
+        "semantics": ["FormControl ties the field to its label, description, and error."],
+        "keyboard": ["Tab reaches each field; Enter in a field submits the form."],
+        "focus": [
+          "A focus ring with at least 3:1 contrast shows on keyboard focus.",
+          "A failed submit moves focus to the first field with an error."
+        ],
+        "naming": ["FormLabel names the field; FormDescription and FormMessage describe it."],
+        "announcements": ["The error is read with the field; aria-invalid marks it."],
+        "wcag": [
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
+        ]
+      }
+    },
     {
       "id": "button",
       "name": "Button",
@@ -256,171 +959,811 @@
         ]
       }
     },
-    { "id": "card", "name": "Card", "kind": "component", "module": "components/card/Card" },
-    { "id": "tabs", "name": "Tabs", "kind": "component", "module": "components/tabs/Tabs" },
-    { "id": "input", "name": "Input", "kind": "component", "module": "components/input/Input" },
+    {
+      "id": "card",
+      "name": "Card",
+      "kind": "component",
+      "module": "components/card/Card",
+      "accessibility": {
+        "status": "documented",
+        "semantics": ["Adds no role; CardTitle is plain text, not a heading."],
+        "keyboard": [
+          "Card has no keyboard behavior; controls inside it keep their own, in reading order."
+        ],
+        "focus": ["Card takes no focus; controls inside it keep their own focus indicator."],
+        "naming": [
+          "Put a heading element inside CardTitle when the card starts a section of the page."
+        ],
+        "announcements": [],
+        "wcag": [
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
+        ]
+      }
+    },
+    {
+      "id": "tabs",
+      "name": "Tabs",
+      "kind": "component",
+      "module": "components/tabs/Tabs",
+      "accessibility": {
+        "status": "documented",
+        "semantics": ["A tablist with tabs; the selected tab controls its tabpanel."],
+        "keyboard": [
+          "Tab reaches the selected tab, then its panel.",
+          "Arrow keys move, select, wrap, and skip disabled tabs; Home and End go to the first and last."
+        ],
+        "focus": ["A focus ring with at least 3:1 contrast shows on keyboard focus."],
+        "naming": ["Pass aria-label to TabsList; each tab names its panel."],
+        "announcements": [],
+        "wcag": [
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
+        ]
+      }
+    },
+    {
+      "id": "input",
+      "name": "Input",
+      "kind": "component",
+      "module": "components/input/Input",
+      "accessibility": {
+        "status": "documented",
+        "semantics": ["A native input."],
+        "keyboard": ["Has the browser's own editing keys."],
+        "focus": ["The border changes by at least 3:1 on focus."],
+        "naming": [
+          "Use FormField or a label tied with htmlFor. A placeholder is not a name.",
+          "Set aria-invalid with an error, and point aria-describedby at its text."
+        ],
+        "announcements": [],
+        "wcag": [
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
+        ]
+      }
+    },
     {
       "id": "pagination",
       "name": "Pagination",
       "kind": "component",
-      "module": "components/pagination/Pagination"
+      "module": "components/pagination/Pagination",
+      "accessibility": {
+        "status": "documented",
+        "semantics": [
+          "A navigation landmark with a list of links; the current page has aria-current=\"page\"."
+        ],
+        "keyboard": ["Tab reaches every link in order; Enter follows it."],
+        "focus": ["Links keep a visible focus indicator."],
+        "naming": [
+          "The landmark is named \"pagination\"; previous and next links have full names."
+        ],
+        "announcements": [
+          "Changing pages is not announced; move focus to the results, or announce them in a live region."
+        ],
+        "wcag": [
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
+        ]
+      }
     },
     {
       "id": "dialog",
       "name": "Dialog",
       "kind": "component",
       "module": "components/dialog/Dialog",
-      "figmaNodes": ["1737:4152"]
+      "figmaNodes": ["1737:4152"],
+      "accessibility": {
+        "status": "documented",
+        "semantics": [
+          "Has the dialog role; content behind it is hidden from assistive technology."
+        ],
+        "keyboard": ["Tab and Shift+Tab stay inside while it is open.", "Escape closes it."],
+        "focus": [
+          "Focus moves inside when it opens.",
+          "Focus returns to the opener when it closes."
+        ],
+        "naming": ["DialogTitle is required and names it; DialogDescription describes it."],
+        "announcements": [],
+        "wcag": [
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
+        ]
+      }
     },
     {
       "id": "radio-group",
       "name": "RadioGroup",
       "kind": "component",
-      "module": "components/radio-group/RadioGroup"
+      "module": "components/radio-group/RadioGroup",
+      "accessibility": {
+        "status": "documented",
+        "semantics": ["Has the radiogroup role with radio items."],
+        "keyboard": ["Tab reaches the selected item; arrow keys move, select, and wrap."],
+        "focus": ["A focus ring with at least 3:1 contrast shows on keyboard focus."],
+        "naming": ["Pass aria-label or aria-labelledby to the group; each item needs a label."],
+        "announcements": [],
+        "wcag": [
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
+        ]
+      }
     },
-    { "id": "table", "name": "Table", "kind": "component", "module": "components/table/Table" },
+    {
+      "id": "table",
+      "name": "Table",
+      "kind": "component",
+      "module": "components/table/Table",
+      "accessibility": {
+        "status": "documented",
+        "semantics": ["Native table elements; TableHead is a column header."],
+        "keyboard": ["Table has no keyboard behavior; Tab passes it by."],
+        "focus": ["Table takes no focus."],
+        "naming": [
+          "Name the table with TableCaption, aria-label, or aria-labelledby.",
+          "A selected row is only colored; expose the selection with a checkbox or aria-selected in a grid."
+        ],
+        "announcements": [],
+        "wcag": [
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
+        ]
+      }
+    },
     {
       "id": "calendar",
       "name": "Calendar",
       "kind": "component",
-      "module": "components/calendar/Calendar"
+      "module": "components/calendar/Calendar",
+      "accessibility": {
+        "status": "documented",
+        "semantics": ["The month is a grid; each day is a button in a cell with aria-selected."],
+        "keyboard": [
+          "Tab reaches the month buttons, then one day.",
+          "Arrow keys move by day and week, Home and End within the week, Page Up and Page Down by month.",
+          "Enter and Space choose the day."
+        ],
+        "focus": [
+          "A focus ring with at least 3:1 contrast shows on keyboard focus.",
+          "Focus stays on the chosen day."
+        ],
+        "naming": ["Each day has its full date, and says today and selected."],
+        "announcements": ["A live region announces the month when it changes."],
+        "wcag": [
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
+        ]
+      }
     },
-    { "id": "chart", "name": "Chart", "kind": "component", "module": "components/chart/Chart" },
-    { "id": "avatar", "name": "Avatar", "kind": "component", "module": "components/avatar/Avatar" },
+    {
+      "id": "chart",
+      "name": "Chart",
+      "kind": "component",
+      "module": "components/chart/Chart",
+      "accessibility": {
+        "status": "documented",
+        "semantics": [
+          "A figure when it has a name. Its axis and legend text is exposed; the drawn values are not."
+        ],
+        "keyboard": ["A chart has no keyboard behavior; Tab passes it by."],
+        "focus": ["A chart takes no focus."],
+        "naming": [
+          "Pass aria-label or aria-labelledby.",
+          "Offer the same data as a table: values are only in the drawing and in its tooltip."
+        ],
+        "announcements": [],
+        "wcag": [
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
+        ]
+      }
+    },
+    {
+      "id": "avatar",
+      "name": "Avatar",
+      "kind": "component",
+      "module": "components/avatar/Avatar",
+      "accessibility": {
+        "status": "documented",
+        "semantics": ["AvatarImage is an image; AvatarFallback is plain text."],
+        "keyboard": ["Avatar has no keyboard behavior; Tab passes it by."],
+        "focus": ["Avatar takes no focus."],
+        "naming": [
+          "Set alt on AvatarImage to the person's name, or to an empty string when the name is next to it.",
+          "The fallback is read as written, so show the full name nearby when it is only initials."
+        ],
+        "announcements": [],
+        "wcag": [
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
+        ]
+      }
+    },
     {
       "id": "tooltip",
       "name": "Tooltip",
       "kind": "component",
-      "module": "components/tooltip/Tooltip"
+      "module": "components/tooltip/Tooltip",
+      "accessibility": {
+        "status": "documented",
+        "semantics": ["Has the tooltip role and describes its trigger."],
+        "keyboard": ["Keyboard focus shows it; Escape hides it."],
+        "focus": ["Focus stays on the trigger."],
+        "naming": [
+          "A tooltip adds a description, not a name: an icon button still needs aria-label."
+        ],
+        "announcements": [],
+        "wcag": [
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
+        ]
+      }
     },
-    { "id": "select", "name": "Select", "kind": "component", "module": "components/select/Select" },
-    { "id": "switch", "name": "Switch", "kind": "component", "module": "components/switch/Switch" },
+    {
+      "id": "select",
+      "name": "Select",
+      "kind": "component",
+      "module": "components/select/Select",
+      "accessibility": {
+        "status": "documented",
+        "semantics": ["The trigger is a combobox with aria-expanded; the list is a listbox."],
+        "keyboard": [
+          "Enter, Space, and the up and down arrow keys open the list.",
+          "Arrow keys, Home, End, and typing move in it; Enter and Space choose; Escape closes it."
+        ],
+        "focus": [
+          "A focus ring with at least 3:1 contrast shows on keyboard focus.",
+          "A ring marks the option that has keyboard focus; the background color alone is too weak.",
+          "Focus returns to the opener when it closes."
+        ],
+        "naming": [
+          "Use a label tied with htmlFor, or aria-label on the trigger. A placeholder is not a name."
+        ],
+        "announcements": [],
+        "wcag": [
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
+        ]
+      }
+    },
+    {
+      "id": "switch",
+      "name": "Switch",
+      "kind": "component",
+      "module": "components/switch/Switch",
+      "accessibility": {
+        "status": "documented",
+        "semantics": ["Has the switch role with its checked state."],
+        "keyboard": ["Space and Enter change it."],
+        "focus": [
+          "A focus ring with at least 3:1 contrast shows on keyboard focus.",
+          "Pressing it keeps focus on it."
+        ],
+        "naming": ["Use a visible label tied with htmlFor, or aria-label."],
+        "announcements": [],
+        "wcag": [
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
+        ]
+      }
+    },
     {
       "id": "checkbox",
       "name": "Checkbox",
       "kind": "component",
-      "module": "components/checkbox/Checkbox"
+      "module": "components/checkbox/Checkbox",
+      "accessibility": {
+        "status": "documented",
+        "semantics": ["Has the checkbox role with checked, unchecked, or mixed state."],
+        "keyboard": ["Space changes it."],
+        "focus": [
+          "A focus ring with at least 3:1 contrast shows on keyboard focus.",
+          "Pressing it keeps focus on it."
+        ],
+        "naming": ["Use a visible label tied with htmlFor, or aria-label."],
+        "announcements": [],
+        "wcag": [
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
+        ]
+      }
     },
     {
       "id": "button-group",
       "name": "ButtonGroup",
       "kind": "component",
-      "module": "components/button-group/ButtonGroup"
+      "module": "components/button-group/ButtonGroup",
+      "accessibility": {
+        "status": "documented",
+        "semantics": ["The root has the group role."],
+        "keyboard": ["Every button is a Tab stop, in order; there are no arrow keys."],
+        "focus": ["Each button keeps its own focus indicator."],
+        "naming": ["Pass aria-label or aria-labelledby to name the group."],
+        "announcements": [],
+        "wcag": [
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
+        ]
+      }
     },
     {
       "id": "menubar",
       "name": "Menubar",
       "kind": "component",
-      "module": "components/menubar/Menubar"
+      "module": "components/menubar/Menubar",
+      "accessibility": {
+        "status": "documented",
+        "semantics": ["Has the menubar role; each menu item with a menu has aria-expanded."],
+        "keyboard": [
+          "One Tab stop. Left and right arrow keys, Home, and End move between menus.",
+          "Enter, Space, and the down arrow key open a menu; the right arrow key opens a submenu, and the left one closes it.",
+          "Arrow keys move between items; Home and End go to the first and last.",
+          "Enter and Space choose an item; Escape closes the menu."
+        ],
+        "focus": [
+          "A focus ring with at least 3:1 contrast shows on keyboard focus.",
+          "A ring marks the item that has keyboard focus; the background color alone is too weak.",
+          "Focus returns to the opener when it closes."
+        ],
+        "naming": ["Each trigger's text names its menu."],
+        "announcements": [],
+        "wcag": [
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
+        ]
+      }
     },
     {
       "id": "resizable",
       "name": "Resizable",
       "kind": "component",
       "module": "components/resizable/Resizable",
-      "export": "ResizablePanelGroup"
+      "export": "ResizablePanelGroup",
+      "accessibility": {
+        "status": "documented",
+        "semantics": ["Each divider is a separator with its value and limits."],
+        "keyboard": ["Arrow keys move a divider; Home and End go to its limits."],
+        "focus": ["A focus ring with at least 3:1 contrast shows on keyboard focus."],
+        "naming": ["Pass aria-label to each ResizableHandle, such as Resize sidebar."],
+        "announcements": [],
+        "wcag": [
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
+        ]
+      }
     },
     {
       "id": "input-group",
       "name": "InputGroup",
       "kind": "component",
-      "module": "components/input-group/InputGroup"
+      "module": "components/input-group/InputGroup",
+      "accessibility": {
+        "status": "documented",
+        "semantics": ["A group with one field and its buttons or text."],
+        "keyboard": ["Tab reaches the field and each button."],
+        "focus": ["The whole group shows the focus of its field."],
+        "naming": ["The field needs its own label; icon buttons need aria-label."],
+        "announcements": [],
+        "wcag": [
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
+        ]
+      }
     },
     {
       "id": "modal",
       "name": "Modal",
       "kind": "composite",
       "module": "composite/Modal",
-      "figmaNodes": ["1737:4152"]
+      "figmaNodes": ["1737:4152"],
+      "accessibility": {
+        "status": "documented",
+        "semantics": [
+          "Has the dialog role; content behind it is hidden from assistive technology."
+        ],
+        "keyboard": ["Tab and Shift+Tab stay inside while it is open.", "Escape closes it."],
+        "focus": ["Focus moves inside when it opens, and returns to the opener when it closes."],
+        "naming": ["title names the dialog, and description describes it."],
+        "announcements": [],
+        "wcag": [
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
+        ]
+      }
     },
     {
       "id": "data-table",
       "name": "DataTable",
       "kind": "composite",
-      "module": "composite/DataTable"
+      "module": "composite/DataTable",
+      "accessibility": {
+        "status": "documented",
+        "semantics": [
+          "A native table with column headers.",
+          "A clickable row keeps the row role, so a screen reader does not call it a button; put a link or button in the first cell when that matters."
+        ],
+        "keyboard": ["With onRowClick, Tab reaches each row, and Enter and Space open it."],
+        "focus": ["A focus ring with at least 3:1 contrast shows on keyboard focus."],
+        "naming": ["Pass aria-label to name the table.", "The first cell names a clickable row."],
+        "announcements": [],
+        "wcag": [
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
+        ]
+      }
     },
     {
       "id": "form-field",
       "name": "FormField",
       "kind": "composite",
-      "module": "composite/FormField"
+      "module": "composite/FormField",
+      "accessibility": {
+        "status": "documented",
+        "semantics": [
+          "A label element is linked to the field through htmlFor.",
+          "The child whose id equals htmlFor gets aria-describedby for the hint or error, aria-invalid for an error, and aria-required when required.",
+          "A field nested in another element does not get these; set them on the field."
+        ],
+        "keyboard": ["FormField has no keyboard behavior; the field keeps its own."],
+        "focus": ["Focus stays on the field when an error appears."],
+        "naming": ["The label names the field. A required field also has \" *\" in its name."],
+        "announcements": ["The error has the alert role, so it is announced when it appears."],
+        "wcag": [
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
+        ]
+      }
     },
     {
       "id": "empty-state",
       "name": "EmptyState",
       "kind": "composite",
-      "module": "composite/EmptyState"
+      "module": "composite/EmptyState",
+      "accessibility": {
+        "status": "documented",
+        "semantics": ["Title and description are paragraphs."],
+        "keyboard": ["The action, when present, keeps its own keyboard behavior."],
+        "focus": ["EmptyState takes no focus; controls inside it keep their own focus indicator."],
+        "naming": [
+          "The title says what is missing; the action's label says what it does.",
+          "An icon only supports the title; keep it hidden from assistive technology."
+        ],
+        "announcements": [
+          "EmptyState is not announced by itself; put results that change in a live region."
+        ],
+        "wcag": [
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
+        ]
+      }
     },
     {
       "id": "content-state",
       "name": "ContentState",
       "kind": "composite",
       "module": "composite/ContentState",
-      "figmaNodes": ["1174:1355"]
+      "figmaNodes": ["1174:1355"],
+      "accessibility": {
+        "status": "documented",
+        "semantics": ["Empty is a region, loading a status with aria-busy, and error an alert."],
+        "keyboard": ["Enter and Space activate its actions."],
+        "focus": ["A focus ring with at least 3:1 contrast shows on keyboard focus."],
+        "naming": ["The title names the empty region; loadingLabel names the loading status."],
+        "announcements": ["Loading is announced politely, and an error at once."],
+        "wcag": [
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
+        ]
+      }
     },
     {
       "id": "toast",
       "name": "Toast",
       "kind": "composite",
       "module": "composite/Toast",
-      "export": "ToastProvider"
+      "export": "ToastProvider",
+      "accessibility": {
+        "status": "documented",
+        "semantics": ["Toasts appear in one status region that is always on the page."],
+        "keyboard": [
+          "Tab reaches Dismiss notification after the page's own controls; Enter and Space dismiss it."
+        ],
+        "focus": [
+          "A new toast does not take focus.",
+          "Dismissing returns focus to where it was.",
+          "A toast stays while it has focus."
+        ],
+        "naming": ["The title is the message; use words, not only the color."],
+        "announcements": ["Each toast is announced politely."],
+        "wcag": [
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
+        ]
+      }
     },
     {
       "id": "split-button",
       "name": "SplitButton",
       "kind": "composite",
-      "module": "composite/SplitButton"
+      "module": "composite/SplitButton",
+      "accessibility": {
+        "status": "documented",
+        "semantics": ["Two buttons; the second has aria-haspopup."],
+        "keyboard": [
+          "Tab reaches both; Enter and Space activate them.",
+          "The product renders the menu and its keys. Use DropdownMenu, or follow the AI story."
+        ],
+        "focus": [
+          "A focus ring with at least 3:1 contrast shows on keyboard focus.",
+          "The product returns focus to the menu button when the menu closes."
+        ],
+        "naming": ["The label names the first button, and dropdownLabel the second."],
+        "announcements": [],
+        "wcag": [
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
+        ]
+      }
     },
     {
       "id": "page-header",
       "name": "PageHeader",
       "kind": "composite",
-      "module": "composite/PageHeader"
+      "module": "composite/PageHeader",
+      "accessibility": {
+        "status": "documented",
+        "semantics": [
+          "The title is the h1 of the page; use one PageHeader per page.",
+          "Breadcrumbs are a navigation landmark, and the current page has aria-current=\"page\"."
+        ],
+        "keyboard": ["Tab reaches the breadcrumb links, then the actions."],
+        "focus": ["Links and actions keep a visible focus indicator."],
+        "naming": ["The landmark is named \"Breadcrumb\"."],
+        "announcements": [],
+        "wcag": [
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
+        ]
+      }
     },
     {
       "id": "ai-panel",
       "name": "AIPanel",
       "kind": "composite",
       "module": "composite/AIPanel",
-      "figmaNodes": ["1079:3141"]
+      "figmaNodes": ["1079:3141"],
+      "accessibility": {
+        "status": "documented",
+        "semantics": ["The conversation is a log; the composer is a form."],
+        "keyboard": [
+          "Tab reaches every action, then the message field and Send message.",
+          "Enter in the message field sends it."
+        ],
+        "focus": ["A focus ring with at least 3:1 contrast shows on keyboard focus."],
+        "naming": ["The log is named Conversation, and the field Message."],
+        "announcements": ["New messages are announced politely, without moving focus."],
+        "wcag": [
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
+        ]
+      }
     },
     {
       "id": "ai-response-card",
       "name": "AIResponseCard",
       "kind": "composite",
-      "module": "composite/AIResponseCard"
+      "module": "composite/AIResponseCard",
+      "accessibility": {
+        "status": "documented",
+        "semantics": [
+          "Lists, tables, and code keep their own roles.",
+          "More sections open from a button with aria-expanded."
+        ],
+        "keyboard": ["Tab reaches every action; Enter and Space activate it."],
+        "focus": [
+          "A focus ring with at least 3:1 contrast shows on keyboard focus.",
+          "Regenerate response keeps focus while a new response loads."
+        ],
+        "naming": ["Icon buttons are named Copy response and Regenerate response."],
+        "announcements": [
+          "The new response is not announced; add a live region in the product when it matters."
+        ],
+        "wcag": [
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
+        ]
+      }
     },
     {
       "id": "file-upload-dropzone",
       "name": "FileUploadDropzone",
       "kind": "composite",
       "module": "composite/FileUploadDropzone",
-      "figmaNodes": ["1874:591"]
+      "figmaNodes": ["1874:591"],
+      "accessibility": {
+        "status": "documented",
+        "semantics": ["A native file input inside its label."],
+        "keyboard": ["Enter and Space open the file picker, which replaces dragging."],
+        "focus": [
+          "The dropzone shows a ring with at least 3:1 contrast while its input has focus."
+        ],
+        "naming": ["The input is named Upload files; the heading and helper text are visible."],
+        "announcements": ["The product announces the chosen files; FileUploadFlow does."],
+        "wcag": [
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
+        ]
+      }
     },
     {
       "id": "file-drop-overlay",
       "name": "FileDropOverlay",
       "kind": "composite",
       "module": "composite/FileDropOverlay",
-      "figmaNodes": ["1565:3375"]
+      "figmaNodes": ["1565:3375"],
+      "accessibility": {
+        "status": "documented",
+        "semantics": [
+          "Shows a message while files are dragged; it is hidden from assistive technology the rest of the time."
+        ],
+        "keyboard": [
+          "Dragging needs a pointer, so always offer a file button as well, as FileUploadDropzone does."
+        ],
+        "focus": ["The overlay takes no focus."],
+        "naming": ["Its text says what happens when the files are dropped."],
+        "announcements": [],
+        "wcag": [
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
+        ]
+      }
     },
     {
       "id": "file-upload-flow",
       "name": "FileUploadFlow",
       "kind": "composite",
-      "module": "composite/FileUploadFlow"
+      "module": "composite/FileUploadFlow",
+      "accessibility": {
+        "status": "documented",
+        "semantics": ["Each step has a heading; the confirmation is a dialog."],
+        "keyboard": ["Every step works with Tab, Enter, and Space alone."],
+        "focus": [
+          "A focus ring with at least 3:1 contrast shows on keyboard focus.",
+          "When a step replaces the focused control, focus moves to the new step's heading."
+        ],
+        "naming": ["Every remove button includes the name of its file."],
+        "announcements": ["Progress is announced politely, and a failure at once."],
+        "wcag": [
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
+        ]
+      }
     },
     {
       "id": "file-upload-progress-list",
       "name": "FileUploadProgressList",
       "kind": "composite",
-      "module": "composite/FileUploadProgressList"
+      "module": "composite/FileUploadProgressList",
+      "accessibility": {
+        "status": "documented",
+        "semantics": [
+          "A heading, one row per file, and a status with aria-busy.",
+          "A failure is an alert."
+        ],
+        "keyboard": [
+          "Tab reaches Retry and Remove for each file, then the actions.",
+          "Enter and Space activate them."
+        ],
+        "focus": [
+          "A focus ring with at least 3:1 contrast shows on keyboard focus.",
+          "The product decides where focus goes after a file is removed."
+        ],
+        "naming": ["Retry and Remove include the name of the file."],
+        "announcements": [
+          "The state of the whole upload is announced politely, and a failure at once."
+        ],
+        "wcag": [
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
+        ]
+      }
     },
-    { "id": "container", "name": "Container", "kind": "layout", "module": "layout/Container" },
-    { "id": "stack", "name": "Stack", "kind": "layout", "module": "layout/Stack" },
-    { "id": "grid", "name": "Grid", "kind": "layout", "module": "layout/Grid" },
-    { "id": "side-nav", "name": "SideNav", "kind": "layout", "module": "layout/SideNav" },
-    { "id": "app-shell", "name": "AppShell", "kind": "layout", "module": "layout/AppShell" },
-    { "id": "footer", "name": "Footer", "kind": "layout", "module": "layout/Footer" }
+    {
+      "id": "container",
+      "name": "Container",
+      "kind": "layout",
+      "module": "layout/Container",
+      "accessibility": {
+        "status": "documented",
+        "semantics": ["Adds no role; it only sets the width of its content."],
+        "keyboard": [
+          "Container has no keyboard behavior; controls inside it keep their own, in reading order."
+        ],
+        "focus": ["Container takes no focus; controls inside it keep their own focus indicator."],
+        "naming": ["Use a landmark element inside or around it when the area needs a name."],
+        "announcements": [],
+        "wcag": [
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
+        ]
+      }
+    },
+    {
+      "id": "stack",
+      "name": "Stack",
+      "kind": "layout",
+      "module": "layout/Stack",
+      "accessibility": {
+        "status": "documented",
+        "semantics": ["Adds no role; it only arranges its content."],
+        "keyboard": [
+          "Stack has no keyboard behavior; controls inside it keep their own, in reading order."
+        ],
+        "focus": ["Stack takes no focus; controls inside it keep their own focus indicator."],
+        "naming": ["Keep the source order equal to the visual order."],
+        "announcements": [],
+        "wcag": [
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
+        ]
+      }
+    },
+    {
+      "id": "grid",
+      "name": "Grid",
+      "kind": "layout",
+      "module": "layout/Grid",
+      "accessibility": {
+        "status": "documented",
+        "semantics": ["Adds no role; it is a layout, not a data grid."],
+        "keyboard": [
+          "Grid has no keyboard behavior; controls inside it keep their own, in reading order."
+        ],
+        "focus": ["Grid takes no focus; controls inside it keep their own focus indicator."],
+        "naming": ["Keep the source order equal to the visual order."],
+        "announcements": [],
+        "wcag": [
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
+        ]
+      }
+    },
+    {
+      "id": "side-nav",
+      "name": "SideNav",
+      "kind": "layout",
+      "module": "layout/SideNav",
+      "accessibility": {
+        "status": "documented",
+        "semantics": ["Links in navigation landmarks; aria-current marks the current page."],
+        "keyboard": ["Tab reaches each link, then the button that collapses or expands it."],
+        "focus": [
+          "A focus ring with at least 3:1 contrast shows on keyboard focus.",
+          "After a key press, focus moves to the button that replaces the pressed one."
+        ],
+        "naming": [
+          "The first landmark is named Primary, the others by their section label.",
+          "Icons keep their link names when it is collapsed."
+        ],
+        "announcements": [],
+        "wcag": [
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
+        ]
+      }
+    },
+    {
+      "id": "app-shell",
+      "name": "AppShell",
+      "kind": "layout",
+      "module": "layout/AppShell",
+      "accessibility": {
+        "status": "documented",
+        "semantics": [
+          "Has banner, navigation, main, and contentinfo landmarks.",
+          "Only the layout for the current width is exposed."
+        ],
+        "keyboard": [
+          "Tab follows the visual order: header, navigation, content, assistant, footer.",
+          "Arrow keys on the divider change the width of the assistant panel."
+        ],
+        "focus": [
+          "A focus ring with at least 3:1 contrast shows on keyboard focus.",
+          "Navigation returns focus as SideNav does."
+        ],
+        "naming": [
+          "Each section label names its navigation landmark.",
+          "The divider is named Resize assistant panel."
+        ],
+        "announcements": [],
+        "wcag": [
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
+        ]
+      }
+    },
+    {
+      "id": "footer",
+      "name": "Footer",
+      "kind": "layout",
+      "module": "layout/Footer",
+      "accessibility": {
+        "status": "documented",
+        "semantics": [
+          "A footer element, which is the contentinfo landmark at page level; use one per page.",
+          "Links are anchors; the status dot is decorative."
+        ],
+        "keyboard": ["Tab reaches the links in order; Enter follows a link."],
+        "focus": ["Links keep a visible focus indicator."],
+        "naming": ["statusLabel states the status in text; color only supports it."],
+        "announcements": [],
+        "wcag": [
+          "WCAG 2.2 AA target; automated and manual conformance evidence remains tracked separately."
+        ]
+      }
+    }
   ]
 }

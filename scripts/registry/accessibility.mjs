@@ -182,9 +182,10 @@ export function readBehavior(root) {
  * - pass: the axe scan is clean and every automated check passes or cannot apply;
  * - fail: axe found a violation, or an automated check fails;
  * - incomplete: some automated evidence exists, but not all of it;
- * - not-tested: no automated evidence.
+ * - not-tested: no automated evidence;
+ * - not-applicable: the entry has no user interface; `noInterface` says why.
  */
-export function automatedStatus(axe, behavior) {
+export function automatedStatus(axe, behavior, noInterface) {
   const results = behavior?.checks ?? {};
   const result = (id) => results[id]?.result;
   const checks = Object.keys(results).map((id) => ({ id, ...results[id] }));
@@ -196,12 +197,15 @@ export function automatedStatus(axe, behavior) {
       ? "pass"
       : axe.status === "verified" || checks.length
         ? "incomplete"
-        : "not-tested";
+        : noInterface
+          ? "not-applicable"
+          : "not-tested";
   return {
     status,
     axe: { pending: "not-tested", documented: "fail", verified: "pass" }[axe.status],
     checks,
-    notAutomated: NOT_AUTOMATED
+    notAutomated: NOT_AUTOMATED,
+    ...(status === "not-applicable" && { notes: noInterface })
   };
 }
 
@@ -261,7 +265,7 @@ export function manualStatus(record) {
  * Per-component automated and manual evidence, the registry `conformance`
  * collection, and the published report.
  */
-export function buildAccessibilityEvidence(root, components) {
+export function buildAccessibilityEvidence(root, components, noInterface = {}) {
   const baseline = readBaseline(root);
   const records = readRecords(root);
   const behavior = readBehavior(root);
@@ -314,7 +318,11 @@ export function buildAccessibilityEvidence(root, components) {
     perComponent.set(component.id, {
       automated,
       manual,
-      automatedAccessibility: automatedStatus(automated, behavior[component.id]),
+      automatedAccessibility: automatedStatus(
+        automated,
+        behavior[component.id],
+        noInterface[component.id]
+      ),
       conformance: { status, references }
     });
   }
@@ -340,7 +348,8 @@ const AUTOMATED_LABELS = {
   pass: "Pass",
   fail: "Fail",
   incomplete: "Scan only",
-  "not-tested": "Not tested"
+  "not-tested": "Not tested",
+  "not-applicable": "Not applicable"
 };
 
 function automatedCell(automated) {
@@ -397,7 +406,8 @@ Lumen targets **WCAG 2.2 Level AA**. This report publishes the evidence behind e
 | Conformance verified | ${count((item) => item.conformance.status === "verified")} of ${values.length} |
 | Automated scan clean | ${count((item) => item.automated.status === "verified")} |
 | Automated scan with known violations | ${count((item) => item.automated.status === "documented")} |
-| Automated pass | ${count((item) => item.automatedAccessibility.status === "pass")} |
+| Automated pass | ${count((item) => item.automatedAccessibility.status === "pass")} of ${count((item) => item.automatedAccessibility.status !== "not-applicable")} |
+| Automated checks not applicable (no user interface) | ${count((item) => item.automatedAccessibility.status === "not-applicable")} |
 | No story scanned | ${count((item) => item.automated.status === "pending")} |
 | Components with manual runs recorded | ${count((item) => item.manual.status !== "pending")} (${manualRuns} runs) |
 

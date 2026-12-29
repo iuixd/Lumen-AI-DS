@@ -29,4 +29,18 @@ describe("Drawer", () => {
     await userEvent.click(screen.getByText("Open"));
     expect(screen.getByText("Edit profile")).toBeInTheDocument();
   });
+
+  it("moves focus into the drawer when it opens", async () => {
+    render(
+      <Drawer>
+        <DrawerTrigger>Open</DrawerTrigger>
+        <DrawerContent>
+          <DrawerTitle>Edit profile</DrawerTitle>
+          <button>Save changes</button>
+        </DrawerContent>
+      </Drawer>
+    );
+    await userEvent.click(screen.getByText("Open"));
+    expect(screen.getByRole("button", { name: "Save changes" })).toHaveFocus();
+  });
 });

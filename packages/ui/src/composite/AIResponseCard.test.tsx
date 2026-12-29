@@ -156,7 +156,7 @@ describe("AIResponseCard", () => {
       expect(onRegenerate).toHaveBeenCalledTimes(1);
     });
 
-    it("shows a spinner and disables itself while an async onRegenerate is pending", async () => {
+    it("shows a spinner and marks itself disabled while an async onRegenerate is pending", async () => {
       const user = userEvent.setup();
       let resolvePending: () => void = () => {};
       const onRegenerate = vi.fn(
@@ -166,11 +166,11 @@ describe("AIResponseCard", () => {
 
       const button = screen.getByRole("button", { name: "Regenerate response" });
       await user.click(button);
-      expect(button).toBeDisabled();
+      expect(button).toHaveAttribute("aria-disabled", "true");
       expect(button).toHaveAttribute("aria-busy", "true");
 
       resolvePending();
-      await waitFor(() => expect(button).not.toBeDisabled());
+      await waitFor(() => expect(button).not.toHaveAttribute("aria-disabled"));
       expect(button).not.toHaveAttribute("aria-busy");
     });
 
@@ -234,5 +234,23 @@ describe("AIResponseCard", () => {
         timeout: 2000
       });
     });
+  });
+
+  it("keeps focus on Regenerate, and ignores it, while a response loads", async () => {
+    let finish = () => {};
+    const onRegenerate = vi.fn(() => new Promise<void>((resolve) => (finish = resolve)));
+    render(<AIResponseCard sections={baseSections} onRegenerate={onRegenerate} />);
+    const button = screen.getByRole("button", { name: "Regenerate response" });
+    button.focus();
+    await userEvent.keyboard("{Enter}");
+    expect(button).toHaveAttribute("aria-disabled", "true");
+    expect(button).toHaveFocus();
+    await userEvent.keyboard("{Enter}");
+    expect(onRegenerate).toHaveBeenCalledTimes(1);
+    finish();
+    await waitFor(() => expect(button).not.toHaveAttribute("aria-disabled"));
+    expect(button).toHaveFocus();
+    // Radix's tooltip closed on Enter, and keeps a short timer after that.
+    await new Promise((resolve) => setTimeout(resolve, 350));
   });
 });

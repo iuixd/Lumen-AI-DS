@@ -4,6 +4,7 @@
  *
  *   pnpm test:a11y:behavior                      test storybook-static/
  *   pnpm test:a11y:behavior --filter dialog      only stories whose id contains "dialog"
+ *   pnpm test:a11y:behavior --filter tabs,menu   or any of these
  *   pnpm test:a11y:behavior --static <dir>       test another built Storybook
  *   pnpm test:a11y:behavior --slow               run the pages six times slower
  *   pnpm test:a11y:behavior --update             test, then rewrite a11y-behavior.json
@@ -32,9 +33,15 @@ import { chromium } from "playwright";
 import { githubError } from "../../../scripts/github.mjs";
 import { automatedChecks } from "../../../scripts/registry/accessibility.mjs";
 import { components } from "./behavior/components.mjs";
-import { checkTabOrder, checkTree, interactions } from "./behavior/interactions.mjs";
+import {
+  checkContent,
+  checkTabOrder,
+  checkTree,
+  closeFirst,
+  interactions
+} from "./behavior/interactions.mjs";
 import { openStory, SCALE, slowTimers, tree } from "./behavior/page.mjs";
-import { coverageProblems, missingChecks, summarize } from "./behavior/rules.mjs";
+import { coverageProblems, missingChecks, summarize, untestedProblems } from "./behavior/rules.mjs";
 import { serve } from "./visual/capture.mjs";
 
 const { values: args } = parseArgs({
@@ -56,6 +63,7 @@ const THEMES = ["light", "dark"];
 const SLOWDOWN = args.slow ? 6 : 1;
 
 async function testStory({ browser, base, helper }, component, story, expected, theme) {
+  const began = Date.now();
   const checks = new Map();
   const problems = [];
   const check = (id, ok, message) => {
@@ -69,13 +77,20 @@ async function testStory({ browser, base, helper }, component, story, expected, 
   });
   try {
     if (component.kind === "toast" && !expected.realTime) await slowTimers(context);
-    const opened = await openStory(context, base, `${component.prefix}${story}`, theme, SLOWDOWN);
+    const opened = await openStory(context, base, `${component.prefix}${story}`, theme, {
+      slowdown: SLOWDOWN,
+      now: expected.now
+    });
     const session = { ...opened, helper };
     const enabled = expected.controls.filter(({ disabled }) => !disabled);
     const names = enabled.map(({ name }) => name);
-    checkTree(await tree(session.cdp), expected.controls, check);
-    await checkTabOrder(session, expected.stops ?? names, check);
-    await interactions[component.kind](session, expected, check);
+    if (expected.after) await session.page.getByText(expected.after).waitFor();
+    if (expected.startsOpen) await closeFirst(session, expected, check);
+    const nodes = await tree(session.cdp);
+    checkTree(nodes, expected.controls, check);
+    await checkContent(session, nodes, expected, check);
+    await checkTabOrder(session, expected.stops ?? names, check, expected.indicator);
+    await interactions[expected.kind ?? component.kind](session, expected, check);
   } catch (error) {
     check("run", false, String(error));
   } finally {
@@ -85,6 +100,7 @@ async function testStory({ browser, base, helper }, component, story, expected, 
     component: component.id,
     story,
     theme,
+    seconds: Math.round((Date.now() - began) / 100) / 10,
     checks: Object.fromEntries([...checks].map(([id, ok]) => [id, ok ? "pass" : "fail"])),
     problems
   };
@@ -99,10 +115,19 @@ if (!existsSync(path.join(staticDir, "index.json"))) {
   process.exit(1);
 }
 const start = Date.now();
-const coverage = coverageProblems(
-  components,
-  JSON.parse(readFileSync(path.join(staticDir, "index.json"), "utf8"))
+const catalog = JSON.parse(
+  readFileSync(path.join(root, "../../registry/components/catalog.json"), "utf8")
 );
+const coverage = [
+  ...coverageProblems(
+    components,
+    JSON.parse(readFileSync(path.join(staticDir, "index.json"), "utf8"))
+  ),
+  ...untestedProblems(
+    catalog.components.filter((item) => !item.noInterface).map(({ id }) => id),
+    components.map(({ id }) => id)
+  )
+];
 const queue = components
   .flatMap((component) =>
     Object.entries(component.stories).flatMap(([story, expected]) =>
@@ -110,10 +135,14 @@ const queue = components
     )
   )
   .filter(
-    ([component, story]) => !args.filter || `${component.prefix}${story}`.includes(args.filter)
+    ([component, story]) =>
+      !args.filter ||
+      args.filter.split(",").some((part) => `${component.prefix}${story}`.includes(part))
   );
-// The one story that waits for a real timeout goes first, so it does not run alone at the end.
-queue.sort((a, b) => Number(Boolean(b[2].realTime)) - Number(Boolean(a[2].realTime)));
+// Long stories go first, so none runs alone at the end: the one that waits for a
+// real timeout, then those with the most controls.
+const length = ([, , { realTime, controls }]) => (realTime ? Infinity : controls.length);
+queue.sort((a, b) => (length(b) === length(a) ? 0 : length(b) - length(a)));
 const total = queue.length;
 if (total === 0) {
   console.error(`No tested story matches "${args.filter}".`);
@@ -126,7 +155,8 @@ const results = [];
 try {
   const helper = await browser.newPage();
   const shared = { browser, helper, base: `http://127.0.0.1:${server.address().port}` };
-  const workers = Math.max(2, Math.min(6, availableParallelism() - 2));
+  // A page mostly waits for the screen to refresh, so many fit on one machine.
+  const workers = Math.min(10, Math.max(4, availableParallelism() - 2));
   await Promise.all(
     Array.from({ length: workers }, async () => {
       for (let job = queue.shift(); job; job = queue.shift())

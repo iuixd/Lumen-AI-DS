@@ -4,7 +4,11 @@
  * `kind` picks the interaction in interactions.mjs. `stops` lists the controls
  * Tab reaches when that is not all of them.
  *
- * `viewport` replaces the default window size of 1280 by 720.
+ * `viewport` replaces the default window size of 1280 by 720. `now` fixes the
+ * date. `after` waits for a text, in a story that changes by itself.
+ * `startsOpen` closes an open story first. `indicator` selects the element that
+ * shows focus, when that is not the focused one. A story's own `kind` replaces
+ * its component's. Fields of one kind only are described in widgets.mjs.
  *
  * `controls` lists every control in the order Tab reaches it, as the browser
  * exposes it to assistive technology. A control with `disabled: true` must be
@@ -12,16 +16,19 @@
  * in scripts/registry/accessibility.mjs. `notApplicable` gives the reason for
  * each automated check that cannot apply to a component.
  */
-const button = (name, state = {}) => ({ role: "button", name, ...state });
-const checkbox = (name, state = {}) => ({ role: "checkbox", name, checked: "false", ...state });
+import { button, checkbox, field, link, noOverlay, radio, section, toggle } from "./controls.mjs";
+import { staticComponents } from "./static-components.mjs";
+import { widgetComponents } from "./widget-components.mjs";
 
-const toggle = (name, state = {}) => ({ role: "switch", name, checked: "false", ...state });
-const radio = (name, state = {}) => ({ role: "radio", name, checked: "false", ...state });
-const field = (name, state = {}) => ({ role: "textbox", name, ...state });
-const section = (name, state = {}) => button(name, { expanded: false, ...state });
-const noOverlay = (name) => ({
-  "kbd-focus-return": `${name} has no overlay or removable content.`
-});
+const pressed = (name, state = {}) => button(name, { pressed: "false", ...state });
+const buttons = (...names) => ({ controls: names.map((name) => button(name)) });
+const inGroup = (name, ...names) => ({ ...buttons(...names), content: [{ role: "group", name }] });
+const radioSet = ["lg", "md", "sm"].flatMap((size) => [
+  radio(`${size} default`),
+  radio("Selected", { checked: "true" }),
+  radio("Error"),
+  radio("Disabled", { disabled: true })
+]);
 const HOLIDAY = "Memorial Day - Office Closed";
 const DUE = "Submission Due Tomorrow - 1:00 PM (EST)";
 const WAGE = "Critical: Min Wage Violation";
@@ -294,5 +301,172 @@ export const components = [
         toasts: [["Dismiss me early"]]
       }
     }
-  }
+  },
+  {
+    id: "icon-button",
+    prefix: "primitives-iconbutton--",
+    kind: "button",
+    notApplicable: noOverlay("IconButton"),
+    stories: {
+      playground: buttons("Add item"),
+      "variant-collection": buttons(
+        ...[
+          "default",
+          "destructive",
+          "outline",
+          "secondary",
+          "ghost",
+          "link",
+          "neutral-outline",
+          "neutral-solid"
+        ].map((variant) => `${variant} add`)
+      ),
+      sizes: buttons("Add, sm", "Add, md", "Add, lg", "Add, xl"),
+      examples: buttons("Add item", "Delete item", "Dismiss"),
+      disabled: { controls: [button("Add item", { disabled: true })] }
+    }
+  },
+  {
+    id: "button-group",
+    prefix: "primitives-buttongroup--",
+    kind: "button",
+    notApplicable: noOverlay("ButtonGroup"),
+    stories: {
+      default: inGroup("Alignment", "Left", "Middle", "Right"),
+      "with-separator-and-text": { ...inGroup("Link", "Copy"), text: ["Read-only"] },
+      vertical: inGroup("Position", "Top", "Bottom")
+    }
+  },
+  {
+    id: "toggle",
+    prefix: "primitives-toggle--",
+    kind: "toggle",
+    notApplicable: noOverlay("Toggle"),
+    stories: {
+      default: { controls: [pressed("Toggle bold")] },
+      "pressed-by-default": { controls: [pressed("Toggle bold", { pressed: "true" })] },
+      outline: { controls: [pressed("Toggle bold")] },
+      disabled: { controls: [pressed("Toggle bold", { disabled: true })] },
+      "with-text": { controls: [pressed("Toggle bold")] }
+    }
+  },
+  {
+    id: "theme-toggle",
+    prefix: "primitives-themetoggle--",
+    kind: "toggle",
+    notApplicable: noOverlay("ThemeToggle"),
+    stories: {
+      // These two stories fix `checked`, so Space cannot change it.
+      light: { controls: [toggle("Toggle dark theme")], fixed: true },
+      dark: { controls: [toggle("Toggle dark theme", { checked: "true" })], fixed: true },
+      interactive: { controls: [toggle("Toggle dark theme")] }
+    }
+  },
+  {
+    id: "radio",
+    prefix: "primitives-radio--",
+    kind: "radio",
+    notApplicable: noOverlay("Radio"),
+    stories: {
+      playground: { controls: [radio("Pro")] },
+      group: {
+        controls: [radio("Free", { checked: "true" }), radio("Pro"), radio("Enterprise")],
+        stops: ["Free"],
+        group: "Plan"
+      },
+      "variant-collection": { controls: [...radioSet, ...radioSet] }
+    }
+  },
+  {
+    id: "modal",
+    prefix: "composite-modal--",
+    kind: "dialog",
+    stories: {
+      playground: {
+        ...buttons("Remove file"),
+        dialog: {
+          name: "Remove file?",
+          description: "Remove photo.jpg from this upload? This can't be undone.",
+          ...buttons("Keep file", "Remove file", "Close"),
+          closedBy: ["Keep file", "Remove file", "Close"]
+        }
+      },
+      "title-and-description-only": {
+        ...buttons("Show info"),
+        dialog: {
+          name: "Upload complete",
+          description: "All 20 files were uploaded successfully.",
+          ...buttons("Close"),
+          closedBy: ["Close"]
+        }
+      },
+      "title-only": {
+        ...buttons("Confirm"),
+        dialog: {
+          name: "Are you sure?",
+          ...buttons("Cancel", "Confirm", "Close"),
+          closedBy: ["Cancel", "Confirm", "Close"]
+        }
+      }
+    }
+  },
+  {
+    id: "drawer",
+    prefix: "composite-drawer--",
+    kind: "dialog",
+    stories: {
+      default: {
+        controls: [button("Open drawer", { expanded: false })],
+        dialog: {
+          name: "Edit profile",
+          description: "Make changes to your profile here.",
+          ...buttons("Save changes", "Cancel"),
+          closedBy: ["Cancel"]
+        }
+      }
+    }
+  },
+  {
+    id: "collapsible",
+    prefix: "primitives-collapsible--",
+    kind: "disclosure",
+    stories: {
+      default: {
+        controls: [section("Toggle details")],
+        panel: "Additional details shown only when expanded."
+      },
+      "open-by-default": {
+        controls: [section("Toggle details", { expanded: true })],
+        panel: "Shown open by default for visual review."
+      }
+    }
+  },
+  {
+    id: "text-link",
+    prefix: "primitives-textlink--",
+    kind: "button",
+    notApplicable: noOverlay("TextLink"),
+    stories: {
+      playground: { controls: [link("View documentation")] },
+      "underline-on-hover": { controls: [link("View documentation")] },
+      "in-sentence": { controls: [link("Sign up")], text: ["Don't have an account?", "Sign up"] }
+    }
+  },
+  {
+    id: "pagination",
+    prefix: "composite-pagination--",
+    kind: "button",
+    notApplicable: noOverlay("Pagination"),
+    stories: {
+      default: {
+        controls: ["Go to previous page", "1", "2", "3", "Go to next page"].map((name) =>
+          link(name)
+        ),
+        content: [{ role: "navigation", name: "pagination" }],
+        current: "2"
+      }
+    }
+  },
+  ...staticComponents,
+  ...widgetComponents
 ];

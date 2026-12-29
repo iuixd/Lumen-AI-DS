@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { Modal } from "./Modal";
 
@@ -47,5 +47,13 @@ describe("Modal", () => {
     render(<Modal open onOpenChange={onOpenChange} title="Remove file?" />);
     await userEvent.click(screen.getByRole("button", { name: "Close" }));
     expect(onOpenChange).toHaveBeenCalledWith(false);
+  });
+
+  it("lets the caller move focus when it closes", async () => {
+    const onCloseAutoFocus = vi.fn();
+    const props = { onOpenChange: vi.fn(), title: "Remove file?", onCloseAutoFocus };
+    const { rerender } = render(<Modal open {...props} />);
+    rerender(<Modal open={false} {...props} />);
+    await waitFor(() => expect(onCloseAutoFocus).toHaveBeenCalledTimes(1));
   });
 });

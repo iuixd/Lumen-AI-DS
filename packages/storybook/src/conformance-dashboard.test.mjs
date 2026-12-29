@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import registry from "../../ui/component-registry.json" with { type: "json" };
+import behavior from "../a11y-behavior.json" with { type: "json" };
 import {
   EVIDENCE_COLUMNS,
   EVIDENCE_NOT_SHOWN,
@@ -14,10 +15,10 @@ describe("conformance dashboard data", () => {
 
     assert.equal(summary.total, 80);
     assert.equal(summary.lifecycle.experimental, 80);
-    assert.deepEqual(summary.accessibility, { pending: 79, documented: 1 });
+    assert.deepEqual(summary.accessibility, { pending: 1, documented: 79 });
     assert.equal(summary.reactImplemented, 80);
     assert.deepEqual(summary.storybook, { verified: 79, pending: 1 });
-    assert.deepEqual(summary.tests, { verified: 74, pending: 6 });
+    assert.deepEqual(summary.tests, { verified: 76, pending: 4 });
     // P1.07: conformance evidence comes from the automated scan baseline and
     // manual test records; ai-capabilities has no story, so nothing is scanned.
     assert.deepEqual(summary.conformance, { documented: 79, pending: 1 });
@@ -25,29 +26,13 @@ describe("conformance dashboard data", () => {
 
   it("counts automated accessibility results", () => {
     const { automatedAccessibility } = summarizeRegistry(registry);
-    assert.deepEqual(automatedAccessibility, { incomplete: 67, "not-tested": 1, pass: 12 });
+    assert.deepEqual(automatedAccessibility, { "not-applicable": 1, pass: 79 });
     const passing = filterComponents(registry.components, {
       query: "",
       lifecycle: "all",
       evidence: "automated-pass"
     });
-    assert.deepEqual(
-      passing.map(({ id }) => id),
-      [
-        "accordion",
-        "button",
-        "checkbox",
-        "dialog",
-        "input",
-        "input-group",
-        "radio-group",
-        "sheet",
-        "switch",
-        "textarea",
-        "toast",
-        "tooltip"
-      ]
-    );
+    assert.deepEqual(passing.map(({ id }) => id).sort(), Object.keys(behavior.components).sort());
   });
 
   it("shows every kind of evidence in the registry, or says why not", () => {

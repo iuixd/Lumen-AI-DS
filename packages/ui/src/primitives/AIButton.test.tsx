@@ -160,4 +160,18 @@ describe("AIButton", () => {
     expect(screen.queryByRole("menu")).not.toBeInTheDocument();
     expect(trigger).toHaveFocus();
   });
+
+  it("returns focus to the menu button after an option is chosen", async () => {
+    const onSelect = vi.fn();
+    render(
+      <AIButton split onDropdownOptionSelect={onSelect}>
+        AI Draft
+      </AIButton>
+    );
+    const trigger = screen.getByRole("button", { name: "More AI actions" });
+    trigger.focus();
+    await userEvent.keyboard("{ArrowDown}{Enter}");
+    expect(onSelect).toHaveBeenCalledTimes(1);
+    expect(trigger).toHaveFocus();
+  });
 });

@@ -24,7 +24,7 @@ export const Default: Story = {
       <ResizablePanel defaultSize={50}>
         <div className="flex h-full items-center justify-center p-6">One</div>
       </ResizablePanel>
-      <ResizableHandle />
+      <ResizableHandle aria-label="Resize One" />
       <ResizablePanel defaultSize={50}>
         <div className="flex h-full items-center justify-center p-6">Two</div>
       </ResizablePanel>
@@ -38,7 +38,7 @@ export const WithHandleGrip: Story = {
       <ResizablePanel defaultSize={50}>
         <div className="flex h-full items-center justify-center p-6">One</div>
       </ResizablePanel>
-      <ResizableHandle withHandle />
+      <ResizableHandle aria-label="Resize One" withHandle />
       <ResizablePanel defaultSize={50}>
         <div className="flex h-full items-center justify-center p-6">Two</div>
       </ResizablePanel>
@@ -52,7 +52,7 @@ export const Vertical: Story = {
       <ResizablePanel aria-label="Header" defaultSize={25}>
         <div className="flex h-full items-center justify-center p-6">Header</div>
       </ResizablePanel>
-      <ResizableHandle withHandle />
+      <ResizableHandle aria-label="Resize Header" withHandle />
       <ResizablePanel aria-label="Content" defaultSize={75}>
         <div className="flex h-full items-center justify-center p-6">Content</div>
       </ResizablePanel>
@@ -66,11 +66,11 @@ export const ThreePanels: Story = {
       <ResizablePanel defaultSize={20} minSize={10}>
         <div className="flex h-full items-center justify-center p-6">Sidebar</div>
       </ResizablePanel>
-      <ResizableHandle withHandle />
+      <ResizableHandle aria-label="Resize Sidebar" withHandle />
       <ResizablePanel defaultSize={60}>
         <div className="flex h-full items-center justify-center p-6">Main</div>
       </ResizablePanel>
-      <ResizableHandle withHandle />
+      <ResizableHandle aria-label="Resize Inspector" withHandle />
       <ResizablePanel defaultSize={20} minSize={10}>
         <div className="flex h-full items-center justify-center p-6">Inspector</div>
       </ResizablePanel>

@@ -1017,26 +1017,34 @@ Rules for the baseline:
   reports the long menu, but the arrow, Home, and End keys scroll it. Checked
   with a keyboard in Chromium on 2026-12-24 and 2026-12-27. Products that run
   axe on an open Lumen menu or select see the same `aria-hidden-focus` report.
+  The keyboard check makes the same exemptions, and one for the empty Tab stop
+  that Radix puts beside an open `NavigationMenu` section, which passes focus on
+  at once.
 - A passing scan is automated evidence only. It does not move a registry
   accessibility status to `verified`, which also needs manual testing.
 
 ### Keyboard and accessibility tree check in CI
 
-`pnpm test:a11y:behavior` (after `pnpm build-storybook`) tests 12
-components in Chromium with real key presses, in both themes (P1.09): Accordion,
-Button, Checkbox, Dialog, Input, InputGroup, RadioGroup, Sheet, Switch, Textarea,
-Toast, and Tooltip. It checks:
+`pnpm test:a11y:behavior` (after `pnpm build-storybook`) tests all 79
+components with a user interface, in Chromium with real key presses, in both
+themes (P1.09). It fails for a new component or story without expected behavior.
+It checks:
 
 - Tab and Shift+Tab order, activation keys, focus traps, and focus return;
 - that the focus indicator has at least 3:1 contrast with what was there
   before and goes around most of the control. This is stricter than WCAG AA for
   a border that only changes color;
 - the role, name, and state that the browser exposes;
-- axe rules on open dialogs, sheets, tooltips, and toasts, which the story scan
-  sees only while closed.
+- for components with nothing to operate, such as Badge or Table: that Tab passes
+  them by, that their text is exposed in order, and that decorative parts are not;
+- axe rules on open dialogs, sheets, menus, popovers, tooltips, and toasts, which
+  the story scan sees only while closed.
 
 The expected behavior of every story is in
-`packages/storybook/scripts/behavior/components.mjs`. Update it when a story of
+`packages/storybook/scripts/behavior/`: `components.mjs` for simple controls,
+`static-components.mjs` for components without keyboard behavior, and
+`widget-components.mjs` for those with their own keys, such as Tabs or Menubar. Take it from the WAI-ARIA patterns, not from what the component
+does today, or the check approves its bugs. Update it when a story of
 these components is added or its behavior changes on purpose. There is no
 baseline of failures: fix a failure, do not record it.
 
@@ -1051,7 +1059,9 @@ A component with a clean axe scan and a pass on every one of these checks gets
 an **automated pass** in `docs/accessibility-conformance.md` and in the
 registry's `automatedAccessibility` field. An automated pass is not `verified`:
 the check reads what the browser exposes, not what a screen reader says, and it
-does not cover announcements or reading order.
+does not cover announcements or reading order. An entry with no user interface,
+such as the AI capabilities data, has `noInterface` in the catalog and is
+**not applicable**.
 
 ### Weekly NVDA check
 

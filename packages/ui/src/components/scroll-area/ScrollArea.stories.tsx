@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { ScrollArea } from "./ScrollArea";
+import { ScrollArea, ScrollBar } from "./ScrollArea";
 import { Separator } from "../separator/Separator";
 
 const meta = {
@@ -48,6 +48,7 @@ export const Horizontal: Story = {
           </div>
         ))}
       </div>
+      <ScrollBar orientation="horizontal" />
     </ScrollArea>
   )
 };

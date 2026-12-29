@@ -80,4 +80,30 @@ describe("SegmentedControl", () => {
     expect(lg).toContain("spacing-20");
     expect(lg).toContain("text-button-lg");
   });
+
+  it("moves with the up and down arrow keys as well", async () => {
+    renderControl();
+    await userEvent.tab();
+    await userEvent.keyboard("{ArrowDown}");
+    expect(screen.getByRole("radio", { name: "Friendly" })).toHaveFocus();
+    expect(screen.getByRole("radio", { name: "Friendly" })).toBeChecked();
+    await userEvent.keyboard("{ArrowUp}");
+    expect(screen.getByRole("radio", { name: "Neutral" })).toBeChecked();
+  });
+
+  it("can be reached with Tab when nothing is selected", async () => {
+    render(
+      <SegmentedControl aria-label="Tone">
+        <SegmentedControlOption value="formal" disabled>
+          Formal
+        </SegmentedControlOption>
+        <SegmentedControlOption value="neutral">Neutral</SegmentedControlOption>
+        <SegmentedControlOption value="friendly">Friendly</SegmentedControlOption>
+      </SegmentedControl>
+    );
+    await userEvent.tab();
+    expect(screen.getByRole("radio", { name: "Neutral" })).toHaveFocus();
+    await userEvent.tab();
+    expect(document.body).toHaveFocus();
+  });
 });

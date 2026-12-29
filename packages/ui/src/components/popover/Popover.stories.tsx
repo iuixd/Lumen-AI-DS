@@ -25,7 +25,7 @@ export const Default: Story = {
       <PopoverTrigger asChild>
         <Button variant="secondary">Open popover</Button>
       </PopoverTrigger>
-      <PopoverContent>
+      <PopoverContent aria-label="Example">
         <p className="text-body-sm">This is the popover content.</p>
       </PopoverContent>
     </Popover>
@@ -38,7 +38,7 @@ export const OpenByDefault: Story = {
       <PopoverTrigger asChild>
         <Button variant="secondary">Dimensions</Button>
       </PopoverTrigger>
-      <PopoverContent>
+      <PopoverContent aria-label="Dimensions">
         <div className="space-y-2">
           <h4 className="text-title-sm text-foreground">Dimensions</h4>
           <p className="text-body-sm text-muted-foreground">Set the exact dimensions for the layer.</p>
@@ -54,7 +54,7 @@ export const LongContent: Story = {
       <PopoverTrigger asChild>
         <Button variant="secondary">Terms</Button>
       </PopoverTrigger>
-      <PopoverContent className="w-96">
+      <PopoverContent aria-label="Terms" className="w-96">
         {Array.from({ length: 5 }, (_, i) => (
           <p key={i} className="mb-2 text-body-sm last:mb-0">
             Paragraph {i + 1}: enough content to demonstrate the popover growing beyond its
@@ -75,7 +75,7 @@ export const SmallViewport: Story = {
             Open
           </Button>
         </PopoverTrigger>
-        <PopoverContent className="w-56">
+        <PopoverContent aria-label="Example" className="w-56">
           <p className="text-body-sm">Popover content at a narrow viewport width.</p>
         </PopoverContent>
       </Popover>

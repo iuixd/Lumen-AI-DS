@@ -1,4 +1,4 @@
-import { type ReactNode } from "react";
+import { useEffect, useRef, type MouseEvent, type ReactNode } from "react";
 import { cn } from "../lib/cn";
 import { useIsDesktop } from "../lib/useIsDesktop";
 import { Button } from "../components/button/Button";
@@ -39,7 +39,7 @@ export interface SideNavProps {
 }
 
 const navItemBase =
-  "flex w-full items-center gap-[var(--spacing-10)] rounded-lg px-[var(--spacing-12)] py-[var(--spacing-8)] font-interface text-app-nav transition-colors";
+  "flex w-full items-center gap-[var(--spacing-10)] rounded-lg px-[var(--spacing-12)] py-[var(--spacing-8)] font-interface text-app-nav transition-colors focus-visible:relative focus-visible:z-10";
 
 // Same box model as navItemBase's expanded row (px-12 py-8 gap-10, h-40 fixed
 // instead of auto) — exact per a dedicated single-state get_design_context
@@ -47,7 +47,7 @@ const navItemBase =
 // padding was an artifact. The label's absence (not a `justify-center`
 // override) is what visually centers the icon here.
 const railItemBase =
-  "flex h-[var(--spacing-40)] w-full items-center gap-[var(--spacing-10)] rounded-lg px-[var(--spacing-12)] py-[var(--spacing-8)] transition-colors";
+  "flex h-[var(--spacing-40)] w-full items-center gap-[var(--spacing-10)] rounded-lg px-[var(--spacing-12)] py-[var(--spacing-8)] transition-colors focus-visible:relative focus-visible:z-10";
 
 function WorkspaceMark({ workspace, expanded }: { workspace?: WorkspaceInfo; expanded: boolean }) {
   if (workspace?.logo) return <>{workspace.logo}</>;
@@ -113,10 +113,25 @@ export function SideNav({
 }: SideNavProps) {
   const isDesktop = useIsDesktop();
   const visuallyExpanded = expanded && isDesktop;
+  const asideRef = useRef<HTMLElement>(null);
+  const toggledByKeyboard = useRef(false);
+
+  // The pressed button is replaced by its opposite, which takes over the focus.
+  useEffect(() => {
+    if (!toggledByKeyboard.current) return;
+    toggledByKeyboard.current = false;
+    asideRef.current?.querySelector<HTMLElement>("[data-nav-toggle]")?.focus();
+  }, [visuallyExpanded]);
+  const toggle = (change: () => void) => (event: MouseEvent) => {
+    // A key press reports no pointer clicks. A mouse user needs no focus moved.
+    toggledByKeyboard.current = event.detail === 0;
+    change();
+  };
 
   return (
     <TooltipProvider>
       <aside
+        ref={asideRef}
         className={cn(
           "hidden shrink-0 flex-col gap-[var(--spacing-2)] overflow-hidden border-x border-[var(--color-app-shell-border-default)] bg-[var(--color-app-shell-nav-bg)] px-[var(--spacing-12)] pb-[var(--spacing-12)] pt-[var(--spacing-13)] tablet:flex",
           "transition-[width] duration-[var(--duration-moderate)] ease-[var(--easing-standard)]",
@@ -243,7 +258,8 @@ export function SideNav({
         {visuallyExpanded && onCollapse && (
           <button
             type="button"
-            onClick={onCollapse}
+            data-nav-toggle
+            onClick={toggle(onCollapse)}
             className={cn(
               navItemBase,
               "text-[var(--color-app-shell-text-secondary)] hover:bg-[var(--color-app-shell-nav-hover)]"
@@ -259,7 +275,8 @@ export function SideNav({
               <Button
                 variant="ghost"
                 size="icon"
-                onClick={onExpand}
+                data-nav-toggle
+                onClick={toggle(onExpand)}
                 aria-label="Expand navigation"
                 className="size-[var(--spacing-40)] rounded-lg text-[var(--color-app-shell-text-secondary)] hover:bg-[var(--color-app-shell-nav-hover)]"
               >

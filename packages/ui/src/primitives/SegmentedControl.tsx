@@ -1,4 +1,13 @@
-import { createContext, useContext, useId, useState, type KeyboardEvent, type ReactNode } from "react";
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  type KeyboardEvent,
+  type ReactNode
+} from "react";
 import { cn } from "../lib/cn";
 
 /**
@@ -33,6 +42,8 @@ interface SegmentedControlContextValue {
   value: string;
   setValue: (v: string) => void;
   name: string;
+  /** The option Tab reaches when none is selected. */
+  tabStop: string | null;
   size: "sm" | "md" | "lg";
   disabled?: boolean;
 }
@@ -80,6 +91,16 @@ export function SegmentedControl({
 }: SegmentedControlProps) {
   const [internal, setInternal] = useState(defaultValue ?? "");
   const name = useId();
+  const groupRef = useRef<HTMLDivElement>(null);
+  const [tabStop, setTabStop] = useState<string | null>(null);
+  // No dependency list: the options, or which are disabled, can change at any render.
+  useEffect(() => {
+    const options = Array.from(
+      groupRef.current?.querySelectorAll<HTMLButtonElement>('[role="radio"]:not(:disabled)') ?? []
+    );
+    const hasSelected = options.some((option) => option.getAttribute("aria-checked") === "true");
+    setTabStop(hasSelected ? null : (options[0]?.dataset.value ?? null));
+  });
   const current = value ?? internal;
   const setValue = (v: string) => {
     onValueChange?.(v);
@@ -87,8 +108,9 @@ export function SegmentedControl({
   };
 
   return (
-    <SegmentedControlContext.Provider value={{ value: current, setValue, name, size, disabled }}>
+    <SegmentedControlContext.Provider value={{ value: current, setValue, name, tabStop, size, disabled }}>
       <div
+        ref={groupRef}
         {...props}
         role="radiogroup"
         className={cn(
@@ -104,20 +126,21 @@ export function SegmentedControl({
 }
 
 export function SegmentedControlOption({ value: optionValue, disabled: optionDisabled, children }: { value: string; disabled?: boolean; children: ReactNode }) {
-  const { value, setValue, name, size, disabled: groupDisabled } = useSegmentedControlContext();
+  const { value, setValue, name, tabStop, size, disabled: groupDisabled } = useSegmentedControlContext();
   const selected = value === optionValue;
   const disabled = groupDisabled || optionDisabled;
 
   const handleKeyDown = (e: KeyboardEvent<HTMLButtonElement>) => {
     if (disabled) return;
-    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    const forward = e.key === "ArrowRight" || e.key === "ArrowDown";
+    if (!forward && e.key !== "ArrowLeft" && e.key !== "ArrowUp") return;
     e.preventDefault();
     const group = e.currentTarget.closest('[role="radiogroup"]');
     if (!group) return;
     const options = Array.from(group.querySelectorAll<HTMLButtonElement>('[role="radio"]:not(:disabled)'));
     const currentIndex = options.indexOf(e.currentTarget);
     const nextIndex =
-      e.key === "ArrowRight" ? (currentIndex + 1) % options.length : (currentIndex - 1 + options.length) % options.length;
+      forward ? (currentIndex + 1) % options.length : (currentIndex - 1 + options.length) % options.length;
     const next = options[nextIndex];
     next?.focus();
     next?.click();
@@ -130,7 +153,8 @@ export function SegmentedControlOption({ value: optionValue, disabled: optionDis
       aria-checked={selected}
       aria-disabled={disabled || undefined}
       disabled={disabled}
-      tabIndex={selected ? 0 : -1}
+      tabIndex={selected || tabStop === optionValue ? 0 : -1}
+      data-value={optionValue}
       data-name={name}
       onClick={() => !disabled && setValue(optionValue)}
       onKeyDown={handleKeyDown}

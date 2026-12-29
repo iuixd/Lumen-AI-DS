@@ -20,10 +20,10 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   render: () => (
-    <Carousel className="w-full max-w-xs">
+    <Carousel aria-label="Examples" className="w-full max-w-xs">
       <CarouselContent>
         {Array.from({ length: 5 }, (_, i) => (
-          <CarouselItem key={i}>
+          <CarouselItem key={i} aria-label={`${i + 1} of 5`}>
             <div className="flex aspect-square items-center justify-center rounded-md border bg-muted text-title-lg">
               {i + 1}
             </div>
@@ -38,10 +38,10 @@ export const Default: Story = {
 
 export const Vertical: Story = {
   render: () => (
-    <Carousel orientation="vertical" className="w-full max-w-xs">
+    <Carousel aria-label="Examples" orientation="vertical" className="w-full max-w-xs">
       <CarouselContent className="h-64">
         {Array.from({ length: 4 }, (_, i) => (
-          <CarouselItem key={i}>
+          <CarouselItem key={i} aria-label={`${i + 1} of 4`}>
             <div className="flex h-full items-center justify-center rounded-md border bg-muted text-title-lg">
               {i + 1}
             </div>

@@ -192,7 +192,11 @@ function tokenAliases() {
 }
 // Accessibility conformance evidence and its published report (P1.07; see
 // scripts/registry/accessibility.mjs).
-const accessibility = buildAccessibilityEvidence(root, registry.components);
+const accessibility = buildAccessibilityEvidence(
+  root,
+  registry.components,
+  Object.fromEntries(catalog.components.map(({ id, noInterface }) => [id, noInterface]))
+);
 for (const component of registry.components) {
   const evidenceOf = accessibility.perComponent.get(component.id);
   component.conformance = evidenceOf.conformance;
