@@ -1,0 +1,15 @@
+import { Meta } from "@storybook/blocks";
+import { FoundationSample } from "./FoundationSample";
+import { Motion } from "../Foundations.stories";
+
+<Meta title="Foundations/Motion" />
+
+# Motion
+
+<FoundationSample of={Motion} />
+
+`instant`/`fast`/`moderate`/`slow` are Figma-evidenced as of 2026-08-02 (`slow` was corrected
+400ms→300ms; `slower` is new, with no consumer yet). Easing is now partially evidenced too:
+`standard`/`enter`/`exit` turned out to be exact matches for Figma's `ease-in-out`/`ease-out`/
+`ease-in` (kept under their existing names); `linear`/`spring` are new. `emphasized` remains
+genuinely provisional — Figma has no matching curve for it.

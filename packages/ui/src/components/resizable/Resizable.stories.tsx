@@ -2,7 +2,9 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "./Resizable";
 
 const meta = {
-  title: "Composite/Resizable",
+  // Keeps the address from before the groups were by purpose.
+  id: "composite-resizable",
+  title: "Layout/Resizable",
   component: ResizablePanelGroup,
   tags: ["autodocs"],
   parameters: {

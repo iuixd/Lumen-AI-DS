@@ -2,7 +2,9 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { Checkbox } from "./Checkbox";
 
 const meta = {
-  title: "Primitives/Checkbox",
+  // Keeps the address from before the groups were by purpose.
+  id: "primitives-checkbox",
+  title: "Forms/Checkbox",
   component: Checkbox,
   tags: ["autodocs"],
   parameters: {

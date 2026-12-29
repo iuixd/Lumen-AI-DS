@@ -161,7 +161,9 @@ function storyInfo(root, storyPath) {
       ? source.match(/<Meta\b[^>]*\btitle\s*=\s*["']([^"']+)["']/)?.[1]
       : source.match(/^\s*title\s*:\s*["'`]([^"'`]+)["'`]/m)?.[1]) ?? autoTitle(storyPath);
   if (!title) return null;
-  return { title, prefix: `${storybookIdPart(title)}--` };
+  // `id` directly above the title keeps a story's address when its group changes.
+  const id = source.match(/^\s*id\s*:\s*["'`]([^"'`]+)["'`],\s*title\s*:/m)?.[1];
+  return { title, prefix: `${storybookIdPart(id ?? title)}--` };
 }
 
 function readBaseline(root) {

@@ -2,7 +2,9 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { TextLink } from "./TextLink";
 
 const meta = {
-  title: "Primitives/TextLink",
+  // Keeps the address from before the groups were by purpose.
+  id: "primitives-textlink",
+  title: "Navigation/TextLink",
   component: TextLink,
   tags: ["autodocs"],
   parameters: {

@@ -7,7 +7,9 @@ import { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot } from "./Inpu
 // every story below hardcodes its props directly instead of going through
 // `meta.args`/`render(args)`.
 const meta = {
-  title: "Primitives/InputOTP",
+  // Keeps the address from before the groups were by purpose.
+  id: "primitives-inputotp",
+  title: "Forms/InputOTP",
   component: InputOTP,
   tags: ["autodocs"],
   parameters: {

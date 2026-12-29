@@ -30,7 +30,9 @@ const columns: Column<Invoice>[] = [
 ];
 
 const meta = {
-  title: "Composite/DataTable",
+  // Keeps the address from before the groups were by purpose.
+  id: "composite-datatable",
+  title: "Data display/DataTable",
   component: DataTable,
   tags: ["autodocs"],
   parameters: {

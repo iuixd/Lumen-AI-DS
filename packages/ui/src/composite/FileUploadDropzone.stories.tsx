@@ -3,7 +3,9 @@ import { FileUploadDropzone } from "./FileUploadDropzone";
 import { FileUploadFlow } from "./FileUploadFlow";
 
 const meta = {
-  title: "Composite/FileUploadDropzone",
+  // Keeps the address from before the groups were by purpose.
+  id: "composite-fileuploaddropzone",
+  title: "File upload/FileUploadDropzone",
   component: FileUploadDropzone,
   parameters: {
     layout: "centered",

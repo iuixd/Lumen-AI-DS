@@ -2,7 +2,9 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { FileUploadFlow } from "./FileUploadFlow";
 
 const meta = {
-  title: "Composite/FileUploadFlow",
+  // Keeps the address from before the groups were by purpose.
+  id: "composite-fileuploadflow",
+  title: "File upload/FileUploadFlow",
   component: FileUploadFlow,
   tags: ["autodocs"],
   parameters: {

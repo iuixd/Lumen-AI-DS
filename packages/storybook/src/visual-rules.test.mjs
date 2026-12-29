@@ -10,12 +10,16 @@ test("captures stories on desktop, and full-page stories on a phone too", () => 
   const entries = {
     a: entry("button--default", "Primitives/Button"),
     b: entry("button--docs", "Primitives/Button", "docs"),
-    c: entry("appshell--default", "Layout/AppShell"),
+    c: entry("layout-appshell--default", "Layout/AppShell"),
     d: entry("dashboard--default", "Governance/Dashboard")
   };
   assert.deepEqual(
     planCaptures({ entries }).map(({ id, size }) => `${id} ${size.name}`),
-    ["button--default desktop", "appshell--default desktop", "appshell--default phone"]
+    [
+      "button--default desktop",
+      "layout-appshell--default desktop",
+      "layout-appshell--default phone"
+    ]
   );
 });
 

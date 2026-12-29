@@ -5,7 +5,9 @@ import { Button } from "../components/button/Button";
 import { Icon } from "../primitives/Icon";
 
 const meta = {
-  title: "Composite/EmptyState",
+  // Keeps the address from before the groups were by purpose.
+  id: "composite-emptystate",
+  title: "Feedback/EmptyState",
   component: EmptyState,
   tags: ["autodocs"],
   args: {

@@ -5,7 +5,18 @@ export const id = "stories";
 export const title = "Storybook story targets";
 
 /** Top-level Storybook sections that component-family stories may live under. */
-export const allowedSections = ["Primitives", "Composite", "Layout", "AI Components"];
+export const allowedSections = [
+  "Actions",
+  "Forms",
+  "File upload",
+  "Navigation",
+  "Menus and overlays",
+  "Feedback",
+  "Data display",
+  "Layout",
+  "Brand",
+  "AI Components"
+];
 
 const unwrap = (node) => {
   while (

@@ -16,7 +16,9 @@ import {
 } from "./Menubar";
 
 const meta = {
-  title: "Composite/Menubar",
+  // Keeps the address from before the groups were by purpose.
+  id: "composite-menubar",
+  title: "Navigation/Menubar",
   component: Menubar,
   tags: ["autodocs"],
   parameters: {

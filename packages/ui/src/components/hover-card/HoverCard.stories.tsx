@@ -3,7 +3,9 @@ import { HoverCard, HoverCardContent, HoverCardTrigger } from "./HoverCard";
 import { TextLink } from "../../primitives/TextLink";
 
 const meta = {
-  title: "Composite/HoverCard",
+  // Keeps the address from before the groups were by purpose.
+  id: "composite-hovercard",
+  title: "Menus and overlays/HoverCard",
   component: HoverCard,
   tags: ["autodocs"],
   parameters: {

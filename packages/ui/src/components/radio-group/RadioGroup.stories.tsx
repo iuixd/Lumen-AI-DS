@@ -3,7 +3,9 @@ import { RadioGroup, RadioGroupItem } from "./RadioGroup";
 import { Label } from "../label/Label";
 
 const meta = {
-  title: "Composite/RadioGroup",
+  // Keeps the address from before the groups were by purpose.
+  id: "composite-radiogroup",
+  title: "Forms/RadioGroup",
   component: RadioGroup,
   tags: ["autodocs"],
   parameters: {

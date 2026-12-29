@@ -34,6 +34,7 @@ import {
   protocol,
   REPORT_PATH
 } from "../registry/accessibility.mjs";
+import { addressSource } from "../registry/llms.mjs";
 import { loadDtcg } from "./load-dtcg.mjs";
 
 const dtcg = await loadDtcg(root);
@@ -186,8 +187,16 @@ describe("stories check", () => {
 
   it("accepts a satisfies-Meta story targeting the registered source", () => {
     const story =
-      'import { Widget } from "./Widget";\nconst meta = { title: "Primitives/Widget", component: Widget } satisfies Meta;\nexport default meta;';
+      'import { Widget } from "./Widget";\nconst meta = { title: "Actions/Widget", component: Widget } satisfies Meta;\nexport default meta;';
     assert.deepEqual(errors(storiesCheck.run(...withStory(story))), []);
+  });
+
+  it("reads the address from the id above the title, or else from the title", () => {
+    assert.equal(
+      addressSource('{\n  id: "primitives-widget",\n  title: "Actions/Widget"'),
+      "primitives-widget"
+    );
+    assert.equal(addressSource('{ title: "Actions/Widget", args: { id: "x" } }'), "Actions/Widget");
   });
 
   it("flags a title outside the allowed sections", () => {
@@ -202,7 +211,7 @@ describe("stories check", () => {
 
   it("flags a story whose component comes from another module", () => {
     const story =
-      'import { Other } from "./Other";\nexport default { title: "Primitives/Widget", component: Other };';
+      'import { Other } from "./Other";\nexport default { title: "Actions/Widget", component: Other };';
     assert.ok(
       errors(storiesCheck.run(...withStory(story))).some((message) =>
         message.includes("not the registered source")

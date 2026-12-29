@@ -5,7 +5,9 @@ import { ItalicIcon } from "../../icons/generated/ItalicIcon";
 import { UnderlineIcon } from "../../icons/generated/UnderlineIcon";
 
 const meta = {
-  title: "Composite/ToggleGroup",
+  // Keeps the address from before the groups were by purpose.
+  id: "composite-togglegroup",
+  title: "Actions/ToggleGroup",
   component: ToggleGroup,
   tags: ["autodocs"],
   parameters: {

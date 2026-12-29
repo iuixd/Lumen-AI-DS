@@ -13,7 +13,9 @@ import {
 import { Button } from "../button/Button";
 
 const meta = {
-  title: "Composite/Dialog",
+  // Keeps the address from before the groups were by purpose.
+  id: "composite-dialog",
+  title: "Menus and overlays/Dialog",
   component: Dialog,
   tags: ["autodocs"],
   parameters: {

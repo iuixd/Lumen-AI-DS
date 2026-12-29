@@ -2,7 +2,9 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { Button } from "./Button";
 
 const meta = {
-  title: "Primitives/Button",
+  // Keeps the address from before the groups were by purpose.
+  id: "primitives-button",
+  title: "Actions/Button",
   component: Button,
   tags: ["autodocs"],
   parameters: {

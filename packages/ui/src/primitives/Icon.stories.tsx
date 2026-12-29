@@ -5,7 +5,9 @@ import { Input } from "../components/input/Input";
 import { iconRegistry } from "../icons/generated/registry";
 
 const meta = {
-  title: "Primitives/Icon",
+  // Keeps the address from before the groups were by purpose.
+  id: "primitives-icon",
+  title: "Brand/Icon",
   component: Icon,
   tags: ["autodocs"],
   parameters: {

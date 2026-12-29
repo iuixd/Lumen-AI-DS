@@ -2,7 +2,9 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { AspectRatio } from "./AspectRatio";
 
 const meta = {
-  title: "Primitives/AspectRatio",
+  // Keeps the address from before the groups were by purpose.
+  id: "primitives-aspectratio",
+  title: "Layout/AspectRatio",
   component: AspectRatio,
   tags: ["autodocs"],
   parameters: {

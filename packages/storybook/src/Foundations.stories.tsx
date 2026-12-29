@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { colorPrimitives, typography, opacity } from "@lumen/tokens";
 
 // Each section renders inside a real `<Story>`/`<Canvas>` — not raw JSX
-// directly in Foundations.mdx's body — because only actual story renders get
+// directly in the pages in `foundations/` — because only actual story renders get
 // their own themed iframe (docs.story.inline: false in preview.tsx) that
 // PreviewThemeSync keeps synced to the toolbar's light/dark toggle. Raw MDX
 // body content lives in the outer Docs document, which never receives
@@ -42,10 +42,60 @@ function kebabColorKey(key: string) {
   return key.replace(/[._]/g, "-");
 }
 
+/** `neutral` holds four kinds of color, so its steps are shown in groups. */
+const NEUTRAL_GROUPS: { label: string; has: (step: string) => boolean }[] = [
+  { label: "Gray scale", has: (step) => /^\d+$/.test(step) },
+  { label: "Gray 500, see-through", has: (step) => /^500-a/.test(step) },
+  { label: "White, see-through", has: (step) => /^white-a/.test(step) },
+  { label: "Fixed", has: (step) => ["white", "black", "transparent"].includes(step) }
+];
+
+/** White see-through steps need something dark behind them, and transparent needs a pattern. */
+function swatchBackground(step: string, color: string) {
+  if (step === "transparent")
+    return "repeating-conic-gradient(var(--color-neutral-200) 0 25%, var(--color-neutral-white) 0 50%) 0 0 / 10px 10px";
+  if (/^white-/.test(step))
+    return `linear-gradient(${color}, ${color}), var(--color-neutral-800)`;
+  return color;
+}
+
+function Swatches({ family, steps }: { family: string; steps: string[] }) {
+  return (
+    <div style={{ display: "flex", gap: 4, flexWrap: "wrap" }}>
+      {steps.map((step) => (
+        <div key={step} style={{ textAlign: "center", flex: "0 0 auto" }}>
+          <div
+            style={{
+              width: 40,
+              height: 40,
+              background: swatchBackground(step, `var(--color-${kebabColorKey(`${family}.${step}`)})`),
+              border: "1px solid var(--color-border-default)",
+              borderRadius: "var(--radius-sm)"
+            }}
+          />
+          <div
+            style={{
+              fontSize: 9,
+              marginTop: 2,
+              color: "var(--color-text-secondary)",
+              minWidth: 44,
+              whiteSpace: "nowrap"
+            }}
+          >
+            {step}
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 function PalettesDemo() {
   const families = PALETTE_FAMILIES.map((family) => ({
     family,
-    steps: Object.keys(colorPrimitives).filter((key) => key.startsWith(`${family}.`))
+    steps: Object.keys(colorPrimitives)
+      .filter((key) => key.startsWith(`${family}.`))
+      .map((key) => key.slice(family.length + 1))
   })).filter(({ steps }) => steps.length > 0);
 
   return (
@@ -56,32 +106,27 @@ function PalettesDemo() {
             {family}
             {FAMILY_NOTES[family] && <span style={{ color: "var(--color-text-secondary)" }}> — {FAMILY_NOTES[family]}</span>}
           </div>
-          <div style={{ display: "flex", gap: 4, overflowX: "auto", paddingBottom: 4 }}>
-            {steps.map((key) => (
-              <div key={key} style={{ textAlign: "center", flex: "0 0 auto" }}>
-                <div
-                  style={{
-                    width: 40,
-                    height: 40,
-                    background: `var(--color-${kebabColorKey(key)})`,
-                    border: "1px solid var(--color-border-default)",
-                    borderRadius: "var(--radius-sm)"
-                  }}
-                />
-                <div
-                  style={{
-                    fontSize: 9,
-                    marginTop: 2,
-                    color: "var(--color-text-secondary)",
-                    maxWidth: 44,
-                    overflowWrap: "anywhere"
-                  }}
-                >
-                  {key.slice(family.length + 1)}
-                </div>
-              </div>
-            ))}
-          </div>
+          {family === "neutral" ? (
+            <div style={{ display: "flex", flexWrap: "wrap", gap: "12px 32px" }}>
+              {[
+                ...NEUTRAL_GROUPS,
+                // A step that fits no group still shows.
+                { label: "Other", has: (step: string) => !NEUTRAL_GROUPS.some((group) => group.has(step)) }
+              ]
+                .map(({ label, has }) => ({ label, steps: steps.filter(has) }))
+                .filter((group) => group.steps.length > 0)
+                .map((group) => (
+                  <div key={group.label}>
+                    <div style={{ fontSize: 11, marginBottom: 4, color: "var(--color-text-secondary)" }}>
+                      {group.label}
+                    </div>
+                    <Swatches family={family} steps={group.steps} />
+                  </div>
+                ))}
+            </div>
+          ) : (
+            <Swatches family={family} steps={steps} />
+          )}
         </div>
       ))}
     </div>
@@ -109,14 +154,31 @@ const COLOR_ROLES: [string, string][] = [
 
 function ColorRolesDemo() {
   return (
-    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(180px, 1fr))", gap: 12 }}>
+    <div
+      style={{
+        display: "grid",
+        gridTemplateColumns: "repeat(auto-fill, minmax(180px, 1fr))",
+        gap: 12
+      }}
+    >
       {COLOR_ROLES.map(([label, varName]) => (
         <div
           key={varName}
-          style={{ border: "1px solid var(--color-border-default)", borderRadius: "var(--radius-md)", overflow: "hidden" }}
+          style={{
+            border: "1px solid var(--color-border-default)",
+            borderRadius: "var(--radius-md)",
+            overflow: "hidden"
+          }}
         >
           <div style={{ height: 48, background: `var(${varName})` }} />
-          <div style={{ padding: 8, fontFamily: "var(--font-mono)", fontSize: 11, color: "var(--color-text-body)" }}>
+          <div
+            style={{
+              padding: 8,
+              fontFamily: "var(--font-mono)",
+              fontSize: 11,
+              color: "var(--color-text-body)"
+            }}
+          >
             {label}
             <br />
             <span style={{ color: "var(--color-text-secondary)" }}>{varName}</span>
@@ -132,13 +194,30 @@ function FontFamiliesDemo() {
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
       {keys.map((key) => {
-        const stack = (typography.fontFamily as Record<string, { value: readonly string[] }>)[key].value;
+        const stack = (typography.fontFamily as Record<string, { value: readonly string[] }>)[key]
+          .value;
         return (
-          <div key={key} style={{ borderBottom: "1px solid var(--color-border-default)", paddingBottom: 12 }}>
-            <div style={{ fontFamily: "var(--font-mono)", fontSize: 12, color: "var(--color-text-secondary)" }}>
-              --font-{key} <span style={{ color: "var(--color-text-tertiary)" }}>({stack.join(", ")})</span>
+          <div
+            key={key}
+            style={{ borderBottom: "1px solid var(--color-border-default)", paddingBottom: 12 }}
+          >
+            <div
+              style={{
+                fontFamily: "var(--font-mono)",
+                fontSize: 12,
+                color: "var(--color-text-secondary)"
+              }}
+            >
+              --font-{key}{" "}
+              <span style={{ color: "var(--color-text-tertiary)" }}>({stack.join(", ")})</span>
             </div>
-            <div style={{ fontFamily: `var(--font-${key})`, fontSize: 24, color: "var(--color-text-title)" }}>
+            <div
+              style={{
+                fontFamily: `var(--font-${key})`,
+                fontSize: 24,
+                color: "var(--color-text-title)"
+              }}
+            >
               Lumen AI Design System — abcdefghijklm 0123456789
             </div>
           </div>
@@ -162,6 +241,9 @@ const TYPOGRAPHY_TIERS: [string, boolean][] = [
   ["standard-button-sm", true]
 ];
 
+/** Space between table columns: 48px on a desktop, less on a phone. */
+const COLUMN_GAP = "clamp(var(--spacing-8), 4vw, var(--spacing-48))";
+
 function TypographyDemo() {
   return (
     <table style={{ color: "var(--color-text-body)" }}>
@@ -175,8 +257,10 @@ function TypographyDemo() {
       <tbody>
         {TYPOGRAPHY_TIERS.map(([tier, responsive]) => (
           <tr key={tier}>
-            <td style={{ fontFamily: "var(--font-mono)", fontSize: 12, paddingRight: 16 }}>{tier}</td>
-            <td>
+            <td style={{ fontFamily: "var(--font-mono)", fontSize: 12, paddingRight: COLUMN_GAP }}>
+              {tier}
+            </td>
+            <td style={{ paddingRight: COLUMN_GAP }}>
               <span
                 style={{
                   fontFamily: "var(--font-interface)",
@@ -188,7 +272,9 @@ function TypographyDemo() {
                 Lumen AI Design System
               </span>
             </td>
-            <td style={{ fontSize: 12, color: "var(--color-text-secondary)" }}>{responsive ? "tablet/mobile" : "—"}</td>
+            <td style={{ fontSize: 12, color: "var(--color-text-secondary)" }}>
+              {responsive ? "tablet/mobile" : "—"}
+            </td>
           </tr>
         ))}
       </tbody>
@@ -212,7 +298,14 @@ function RadiusDemo() {
               borderRadius: `var(--radius-${key})`
             }}
           />
-          <div style={{ fontFamily: "var(--font-mono)", fontSize: 11, marginTop: 4, color: "var(--color-text-body)" }}>
+          <div
+            style={{
+              fontFamily: "var(--font-mono)",
+              fontSize: 11,
+              marginTop: 4,
+              color: "var(--color-text-body)"
+            }}
+          >
             {key}
           </div>
         </div>
@@ -234,10 +327,24 @@ function MotionDemo() {
     <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
       {MOTION_DURATIONS.map(([label, varName]) => (
         <div key={varName} style={{ display: "flex", alignItems: "center", gap: 12 }}>
-          <div style={{ width: 160, fontFamily: "var(--font-mono)", fontSize: 12, color: "var(--color-text-body)" }}>
+          <div
+            style={{
+              width: 160,
+              fontFamily: "var(--font-mono)",
+              fontSize: 12,
+              color: "var(--color-text-body)"
+            }}
+          >
             {label}
           </div>
-          <div style={{ flex: 1, height: 8, background: "var(--color-background-subtle)", borderRadius: "var(--radius-pill)" }}>
+          <div
+            style={{
+              flex: 1,
+              height: 8,
+              background: "var(--color-background-subtle)",
+              borderRadius: "var(--radius-pill)"
+            }}
+          >
             <div
               key={varName}
               className="lumen-foundations-motion-bar"
@@ -293,8 +400,12 @@ function SizeDemo() {
       <tbody>
         {SIZE_TOKENS.map(([label, varName, consumer]) => (
           <tr key={varName}>
-            <td style={{ fontFamily: "var(--font-mono)", fontSize: 12, paddingRight: 16 }}>{label}</td>
-            <td style={{ fontFamily: "var(--font-mono)", fontSize: 12, paddingRight: 16 }}>var({varName})</td>
+            <td style={{ fontFamily: "var(--font-mono)", fontSize: 12, paddingRight: COLUMN_GAP }}>
+              {label}
+            </td>
+            <td style={{ fontFamily: "var(--font-mono)", fontSize: 12, paddingRight: COLUMN_GAP }}>
+              var({varName})
+            </td>
             <td style={{ fontSize: 12, color: "var(--color-text-secondary)" }}>{consumer}</td>
           </tr>
         ))}
@@ -318,7 +429,14 @@ function OpacityDemo() {
               borderRadius: "var(--radius-sm)"
             }}
           />
-          <div style={{ fontFamily: "var(--font-mono)", fontSize: 11, marginTop: 4, color: "var(--color-text-body)" }}>
+          <div
+            style={{
+              fontFamily: "var(--font-mono)",
+              fontSize: 11,
+              marginTop: 4,
+              color: "var(--color-text-body)"
+            }}
+          >
             {key}
           </div>
         </div>
@@ -327,8 +445,12 @@ function OpacityDemo() {
   );
 }
 
+// The sidebar shows the pages in `foundations/`, which have no addon panel.
+// "!dev" keeps the stories out of the sidebar; their addresses still work, and
+// the accessibility scan covers them. "autodocs" keeps the old Docs address.
 const meta = {
   title: "Foundations",
+  tags: ["autodocs", "!dev"],
   parameters: { layout: "padded" }
 } satisfies Meta;
 

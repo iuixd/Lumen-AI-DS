@@ -2,7 +2,9 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { Alert, AlertDescription, AlertTitle } from "./Alert";
 
 const meta = {
-  title: "Composite/Alert",
+  // Keeps the address from before the groups were by purpose.
+  id: "composite-alert",
+  title: "Feedback/Alert",
   component: Alert,
   tags: ["autodocs"],
   parameters: {

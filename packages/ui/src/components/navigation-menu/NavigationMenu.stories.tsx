@@ -9,7 +9,9 @@ import {
 } from "./NavigationMenu";
 
 const meta = {
-  title: "Composite/NavigationMenu",
+  // Keeps the address from before the groups were by purpose.
+  id: "composite-navigationmenu",
+  title: "Navigation/NavigationMenu",
   component: NavigationMenu,
   tags: ["autodocs"],
   parameters: {

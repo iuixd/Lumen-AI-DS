@@ -13,7 +13,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { relative, resolve, sep } from "node:path";
 import { createRequire } from "node:module";
 import { extractReactApi } from "./react-api.mjs";
-import { storyTitle, storybookDocsId } from "./llms.mjs";
+import { storyAddress, storybookDocsId } from "./llms.mjs";
 
 export const PATTERN_SCHEMA_VERSION = "1.0.0";
 export const patternRegistryPath = "packages/patterns/pattern-registry.json";
@@ -94,7 +94,7 @@ export async function buildPatternRegistry(root, componentRegistry, tokenUsage) 
     const story = [`${module}.stories.tsx`, `${module}.mdx`]
       .map((file) => resolve(root, "packages/patterns/src", file))
       .find(existsSync);
-    const title = story ? storyTitle(root, asRepoPath(story)) : null;
+    const address = story ? storyAddress(root, asRepoPath(story)) : null;
     const exports = (api.get(module)?.exports ?? []).map(({ accepted, ...item }) => item);
     const tokens = await tokenUsage.usageOf([asRepoPath(source)]);
     usage.set(kebab(module), tokens);
@@ -116,7 +116,7 @@ export async function buildPatternRegistry(root, componentRegistry, tokenUsage) 
         ? {
             status: "verified",
             references: [{ path: asRepoPath(story), status: "verified" }],
-            docsId: title && storybookDocsId(title)
+            docsId: address && storybookDocsId(address)
           }
         : { status: "pending", references: [], docsId: null }
     });

@@ -3,7 +3,9 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { ThemeToggle } from "./ThemeToggle";
 
 const meta = {
-  title: "Primitives/ThemeToggle",
+  // Keeps the address from before the groups were by purpose.
+  id: "primitives-themetoggle",
+  title: "Actions/ThemeToggle",
   component: ThemeToggle,
   tags: ["autodocs"],
   parameters: {

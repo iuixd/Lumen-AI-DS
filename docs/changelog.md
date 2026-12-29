@@ -374,6 +374,23 @@ Use the following headings for every release:
 
 ### Changed
 
+- Grouped Storybook's sidebar by purpose, and turned the conformance dashboard and Foundations into pages.
+  - Source: direct user request on 2026-12-29. Not a Figma-sourced change.
+  - Previous: components were under Primitives, Composite, and Layout, with every group open. The dashboard and the token views were stories, so they had an addon panel with nothing useful in it, and the dashboard's Docs page showed its ten test states.
+  - Current: Actions, Forms, File upload, Navigation, Menus and overlays, Feedback, Data display, Layout, Brand, AI Components, and Patterns. Every group starts closed. "Maturity and conformance" is one page below Introduction, and each token view is a page in Foundations; neither has an addon panel. The test states are not in the sidebar. Samples and the dashboard's table show at full height, without their own vertical scrollbar.
+  - Addresses: every story keeps its address. Only the dashboard's own Docs page is gone.
+  - Affects: story titles in `packages/ui/src`, `scripts/{conformance/{checks/stories,conformance.test},registry/{accessibility,llms,patterns}}.mjs`, `packages/storybook/{.storybook/{PreviewThemeSync.tsx,manager.ts,preview.tsx,tailwind.css},scripts/visual/rules.mjs,src/{conformance/EvidenceTable.tsx,visual-rules.test.mjs,ConformanceDashboard.stories.tsx,Foundations.stories.tsx,Introduction.mdx,MaturityAndConformance.mdx (new),foundations/* (new),Foundations.mdx (removed)}}`, and `docs/{component-architecture,component-specifications,figma-source,storybook-guidelines,changelog}.md`.
+  - Migration: none.
+  - Changeset: none. No published component changes.
+
+- Put `primary.500-a40` before `primary.500-a60` in the color tokens, like every other palette.
+  - Source: direct user report on 2026-12-29. Not a Figma-sourced change.
+  - Previous: the Palettes page showed 60% before 40%. The values were already correct.
+  - Current: the steps are in order. Long palettes on that page also wrap to a second line. `neutral` is in four groups: gray scale, gray 500 see-through, white see-through, and fixed. White see-through swatches have a dark background, so they can be seen. The Typography and Size tables have more space between columns.
+  - Affects: `packages/tokens/src/primitives/color.json` and the files generated from it, and `packages/storybook/src/Foundations.stories.tsx`.
+  - Migration: none.
+  - Changeset: `.changeset/primary-alpha-order.md` (`@lumen/tokens` patch).
+
 - Redesigned the Storybook Conformance Dashboard.
   - Source: direct user request on 2026-12-29; the user approved the layout direction. Not a Figma-sourced change.
   - Previous: seven equal cards gave the readiness figures no order, the page did not say what blocks the system, and the table could not be sorted or opened.

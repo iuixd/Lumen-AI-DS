@@ -2,7 +2,9 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { Switch } from "./Switch";
 
 const meta = {
-  title: "Primitives/Switch",
+  // Keeps the address from before the groups were by purpose.
+  id: "primitives-switch",
+  title: "Forms/Switch",
   component: Switch,
   tags: ["autodocs"],
   parameters: {

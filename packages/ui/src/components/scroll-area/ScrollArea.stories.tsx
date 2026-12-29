@@ -3,7 +3,9 @@ import { ScrollArea, ScrollBar } from "./ScrollArea";
 import { Separator } from "../separator/Separator";
 
 const meta = {
-  title: "Primitives/ScrollArea",
+  // Keeps the address from before the groups were by purpose.
+  id: "primitives-scrollarea",
+  title: "Layout/ScrollArea",
   component: ScrollArea,
   tags: ["autodocs"],
   parameters: {

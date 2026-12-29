@@ -2,7 +2,9 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "./Carousel";
 
 const meta = {
-  title: "Composite/Carousel",
+  // Keeps the address from before the groups were by purpose.
+  id: "composite-carousel",
+  title: "Data display/Carousel",
   component: Carousel,
   tags: ["autodocs"],
   parameters: {

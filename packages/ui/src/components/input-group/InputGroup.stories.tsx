@@ -4,7 +4,9 @@ import { SearchIcon } from "../../icons/generated/SearchIcon";
 import { Kbd } from "../kbd/Kbd";
 
 const meta = {
-  title: "Composite/InputGroup",
+  // Keeps the address from before the groups were by purpose.
+  id: "composite-inputgroup",
+  title: "Forms/InputGroup",
   component: InputGroup,
   tags: ["autodocs"],
   parameters: {

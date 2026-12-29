@@ -13,7 +13,9 @@ import { Button } from "../button/Button";
 import { SettingsIcon } from "../../icons/generated/SettingsIcon";
 
 const meta = {
-  title: "Composite/Item",
+  // Keeps the address from before the groups were by purpose.
+  id: "composite-item",
+  title: "Data display/Item",
   component: Item,
   tags: ["autodocs"],
   parameters: {

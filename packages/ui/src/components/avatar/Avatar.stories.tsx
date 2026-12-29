@@ -2,7 +2,9 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { Avatar, AvatarFallback, AvatarImage } from "./Avatar";
 
 const meta = {
-  title: "Primitives/Avatar",
+  // Keeps the address from before the groups were by purpose.
+  id: "primitives-avatar",
+  title: "Data display/Avatar",
   component: Avatar,
   tags: ["autodocs"],
   parameters: {

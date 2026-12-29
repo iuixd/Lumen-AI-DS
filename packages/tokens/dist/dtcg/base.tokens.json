@@ -716,24 +716,6 @@
           }
         }
       },
-      "500-a60": {
-        "$type": "color",
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0.745098,
-            0,
-            0.235294
-          ],
-          "hex": "#be003c",
-          "alpha": 0.6
-        },
-        "$extensions": {
-          "com.lumen": {
-            "cssVariable": "--color-primary-500-a60"
-          }
-        }
-      },
       "500-a40": {
         "$type": "color",
         "$value": {
@@ -749,6 +731,24 @@
         "$extensions": {
           "com.lumen": {
             "cssVariable": "--color-primary-500-a40"
+          }
+        }
+      },
+      "500-a60": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.745098,
+            0,
+            0.235294
+          ],
+          "hex": "#be003c",
+          "alpha": 0.6
+        },
+        "$extensions": {
+          "com.lumen": {
+            "cssVariable": "--color-primary-500-a60"
           }
         }
       },

@@ -8,7 +8,9 @@ import {
 } from "./Select";
 
 const meta = {
-  title: "Primitives/Select",
+  // Keeps the address from before the groups were by purpose.
+  id: "primitives-select",
+  title: "Forms/Select",
   component: Select,
   tags: ["autodocs"],
   parameters: {

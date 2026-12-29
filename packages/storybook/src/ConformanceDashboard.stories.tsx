@@ -6,16 +6,15 @@ import type { ComponentRegistry } from "./conformance-dashboard";
 const registry = registryJson as ComponentRegistry;
 
 /**
- * Overview reads Lumen's component registry. Stories marked "Sample data" change
- * that data to show a state, so their numbers are not Lumen's results. Use the
- * theme switch in the toolbar to see each state in light and dark.
+ * For review and testing only: readers use the "Maturity and conformance" page.
+ * "!dev" keeps these stories out of the sidebar, and the accessibility scan
+ * covers them. docs/storybook-guidelines.md lists their addresses.
  */
 const meta = {
   title: "Governance/Conformance Dashboard",
   component: ConformanceDashboard,
-  parameters: { layout: "fullscreen", docs: { story: { height: "800px" } } },
-  argTypes: { registry: { control: false } },
-  tags: ["autodocs"]
+  parameters: { layout: "fullscreen" },
+  tags: ["!dev"]
 } satisfies Meta<typeof ConformanceDashboard>;
 
 export default meta;
@@ -38,33 +37,25 @@ const sampleData: NonNullable<Story["decorators"]> = [
 
 export const Overview: Story = {};
 
-// The states below are for review and testing. "!dev" keeps them out of the
-// sidebar; the Docs page shows them, and the accessibility scan covers them.
-const hidden = ["!dev"];
-
-export const ExpandedRow: Story = { tags: hidden, args: { initialExpanded: ["accordion"] } };
+export const ExpandedRow: Story = { args: { initialExpanded: ["accordion"] } };
 
 export const Filtered: Story = {
-  tags: hidden,
   args: { initialFilters: { evidence: "needs-attention" } }
 };
 
 export const NoResults: Story = {
-  tags: hidden,
   args: { initialFilters: { query: "no such component" } }
 };
 
-export const Loading: Story = { tags: hidden, args: { loading: true } };
+export const Loading: Story = { args: { loading: true } };
 
 export const RegistryError: Story = {
-  tags: hidden,
   args: { registry: { registryVersion: "1.0.0" } },
   decorators: sampleData
 };
 
 /** Two components without some evidence, and a registry without a date. */
 export const MissingData: Story = {
-  tags: hidden,
   args: {
     registry: {
       ...registry,
@@ -83,7 +74,6 @@ export const MissingData: Story = {
 
 /** Failing evidence, and components at different lifecycle stages. */
 export const FailingEvidence: Story = {
-  tags: hidden,
   args: {
     registry: {
       ...registry,
@@ -106,7 +96,6 @@ export const FailingEvidence: Story = {
 };
 
 export const AllClear: Story = {
-  tags: hidden,
   args: {
     registry: {
       ...registry,
@@ -124,7 +113,6 @@ export const AllClear: Story = {
 
 /** Checks the mirrored layout and Arabic numbers and dates. The text is not translated. */
 export const RightToLeft: Story = {
-  tags: hidden,
   args: { locale: "ar-EG" },
   decorators: [
     (StoryContent) => (

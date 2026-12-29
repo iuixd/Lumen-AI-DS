@@ -10,7 +10,9 @@ import { PlusIcon } from "../icons/generated";
  * Lumen-AI-Design-System node `1174:1355`.
  */
 const meta = {
-  title: "Composite/ContentState",
+  // Keeps the address from before the groups were by purpose.
+  id: "composite-contentstate",
+  title: "Feedback/ContentState",
   component: ContentState,
   tags: ["autodocs"],
   parameters: {

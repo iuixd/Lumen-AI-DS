@@ -3,7 +3,9 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "./Tool
 import { Button } from "../button/Button";
 
 const meta = {
-  title: "Primitives/Tooltip",
+  // Keeps the address from before the groups were by purpose.
+  id: "primitives-tooltip",
+  title: "Menus and overlays/Tooltip",
   component: Tooltip,
   tags: ["autodocs"],
   parameters: {

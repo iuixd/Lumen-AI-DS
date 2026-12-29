@@ -2,7 +2,9 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "./Accordion";
 
 const meta = {
-  title: "Composite/Accordion",
+  // Keeps the address from before the groups were by purpose.
+  id: "composite-accordion",
+  title: "Data display/Accordion",
   component: Accordion,
   tags: ["autodocs"],
   parameters: {

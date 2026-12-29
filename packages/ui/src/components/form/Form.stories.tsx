@@ -21,7 +21,9 @@ import { Button } from "../button/Button";
 // use for their much simpler discriminated unions. Every story below
 // drives its own render fully instead.
 const meta = {
-  title: "Composite/Form",
+  // Keeps the address from before the groups were by purpose.
+  id: "composite-form",
+  title: "Forms/Form",
   tags: ["autodocs"],
   parameters: {
     docs: {
