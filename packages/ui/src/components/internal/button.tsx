@@ -126,9 +126,17 @@ import { cn } from "../../lib/cn";
  * but never requested) — a real, if subtle, typeface mismatch against
  * Figma on every single Button in the app, not particular to any one
  * variant/size. Added `font-interface` to the base class string.
+ *
+ * Focus ring changed 2026-12-29, direct user request. It was a 1px shadow
+ * with a second shadow painted over it as the gap, and red showed through at
+ * the corners. It is now a real 2px outline. A filled button has a 2px gap,
+ * because the ring can have the same color as the fill. `outline` has the gap
+ * too and hides its border, because in the dark theme its border has the same
+ * color as the ring. The other variants have the ring on their edge, over
+ * their own border. No variant shows two lines.
  */
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-[var(--radius-button)] font-interface text-body-sm-w500 transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--color-button-focus-ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--color-background-default)] disabled:pointer-events-none disabled:border-transparent disabled:bg-[var(--color-button-disabled-bg)] disabled:text-[var(--color-button-disabled-on-action)] [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-[var(--radius-button)] font-interface text-body-sm-w500 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--color-button-focus-ring)] disabled:pointer-events-none disabled:border-transparent disabled:bg-[var(--color-button-disabled-bg)] disabled:text-[var(--color-button-disabled-on-action)] [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
@@ -141,14 +149,14 @@ const buttonVariants = cva(
         destructive:
           "bg-[var(--color-button-destructive-bg)] text-[var(--color-button-destructive-on-action)] hover:bg-[var(--color-button-destructive-hover-bg)]",
         outline:
-          "border-[1.5px] border-[var(--color-button-outline-border)] bg-[var(--color-button-outline-bg)] text-[var(--color-button-outline-on-action)] hover:border-[var(--color-button-outline-hover-border)] hover:bg-[var(--color-button-outline-hover-bg)] hover:text-[var(--color-button-outline-hover-on-action)]",
+          "border-[1.5px] border-[var(--color-button-outline-border)] bg-[var(--color-button-outline-bg)] text-[var(--color-button-outline-on-action)] hover:border-[var(--color-button-outline-hover-border)] hover:bg-[var(--color-button-outline-hover-bg)] hover:text-[var(--color-button-outline-hover-on-action)] focus-visible:border-transparent",
         secondary:
-          "border border-[var(--color-button-secondary-border)] bg-[var(--color-button-secondary-bg)] text-[var(--color-button-secondary-on-action)] hover:border-[var(--color-button-secondary-hover-border)] hover:bg-[var(--color-button-secondary-hover-bg)] hover:text-[var(--color-button-secondary-hover-on-action)]",
+          "border border-[var(--color-button-secondary-border)] bg-[var(--color-button-secondary-bg)] text-[var(--color-button-secondary-on-action)] hover:border-[var(--color-button-secondary-hover-border)] hover:bg-[var(--color-button-secondary-hover-bg)] hover:text-[var(--color-button-secondary-hover-on-action)] focus-visible:border-[var(--color-button-focus-ring)] focus-visible:-outline-offset-1",
         ghost:
-          "text-[var(--color-button-ghost-on-action)] hover:bg-[var(--color-button-ghost-hover-bg)]",
+          "text-[var(--color-button-ghost-on-action)] hover:bg-[var(--color-button-ghost-hover-bg)] focus-visible:-outline-offset-1",
         link: "text-[var(--color-button-link-on-action)] underline-offset-4 hover:underline",
         neutral:
-          "border border-[var(--color-button-neutral-border)] bg-[var(--color-button-neutral-bg)] text-[var(--color-button-neutral-on-action)] hover:bg-[var(--color-button-neutral-hover-bg)] hover:text-[var(--color-button-neutral-hover-on-action)] disabled:border-[var(--color-button-neutral-disabled-border)]",
+          "border border-[var(--color-button-neutral-border)] bg-[var(--color-button-neutral-bg)] text-[var(--color-button-neutral-on-action)] hover:bg-[var(--color-button-neutral-hover-bg)] hover:text-[var(--color-button-neutral-hover-on-action)] focus-visible:border-[var(--color-button-focus-ring)] focus-visible:-outline-offset-1 disabled:border-[var(--color-button-neutral-disabled-border)]",
         "neutral-solid":
           "bg-[var(--color-button-neutral-solid-bg)] text-[var(--color-button-neutral-solid-on-action)] hover:bg-[var(--color-button-neutral-solid-hover-bg)]"
       },

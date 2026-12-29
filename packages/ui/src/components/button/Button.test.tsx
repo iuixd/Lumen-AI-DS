@@ -66,6 +66,33 @@ describe("Button", () => {
     );
   });
 
+  it("draws one real outline on focus, not a shadow", () => {
+    render(<Button variant="ghost">Cancel</Button>);
+    const { className } = screen.getByRole("button", { name: "Cancel" });
+    expect(className).toContain("focus-visible:outline-2");
+    expect(className).not.toMatch(/focus-visible:ring/);
+  });
+
+  it.each(["default", "accent", "destructive", "neutral-solid", "outline"] as const)(
+    "keeps a gap between the focus ring and the %s variant",
+    (variant) => {
+      render(<Button variant={variant}>Save</Button>);
+      expect(screen.getByRole("button", { name: "Save" })).toHaveClass(
+        "focus-visible:outline-offset-2"
+      );
+    }
+  );
+
+  it.each(["ghost", "secondary", "neutral"] as const)(
+    "puts the focus ring on the edge of the %s variant",
+    (variant) => {
+      render(<Button variant={variant}>Cancel</Button>);
+      const button = screen.getByRole("button", { name: "Cancel" });
+      expect(button).toHaveClass("focus-visible:-outline-offset-1");
+      expect(button).not.toHaveClass("focus-visible:outline-offset-2");
+    }
+  );
+
   it("binds the neutral-solid variant's dark-fill tokens", () => {
     render(<Button variant="neutral-solid">Neutral Solid</Button>);
     expect(screen.getByRole("button", { name: "Neutral Solid" })).toHaveClass(
