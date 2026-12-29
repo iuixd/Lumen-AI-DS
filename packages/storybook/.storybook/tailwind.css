@@ -71,6 +71,39 @@ html:not([data-theme="dark"]) body {
   max-width: 1240px !important;
 }
 
+/* Lookup tables on those pages (UsageTable.tsx). They look the same in both
+   themes, like the page around them. */
+.lumen-usage-table {
+  width: 100%;
+  max-width: 760px;
+  margin: var(--spacing-16) 0 var(--spacing-32);
+  border-collapse: collapse;
+  color: var(--color-lumen-gray-950);
+  text-align: start;
+}
+
+.lumen-usage-table :is(th, td) {
+  padding: var(--spacing-8) var(--spacing-24) var(--spacing-8) 0;
+  border-bottom: 1px solid var(--color-lumen-gray-300);
+  font-weight: 400;
+  text-align: start;
+  vertical-align: top;
+}
+
+.lumen-usage-table thead th {
+  font-weight: 700;
+}
+
+.lumen-usage-table tbody th {
+  width: 40%;
+}
+
+.lumen-usage-table code {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  overflow-wrap: anywhere;
+}
+
 /* A full page (PreviewThemeSync.tsx) is outside `.sbdocs-wrapper` and follows
    the theme switch. `!important` beats the first-paint color in preview-head.html. */
 html[data-lumen-docs][data-theme="dark"] body {

@@ -1,13 +1,39 @@
 import { Meta } from "@storybook/blocks";
 import { FoundationSample } from "./FoundationSample";
+import { UsageTable } from "./UsageTable";
 import { Typography } from "../Foundations.stories";
 
 <Meta title="Foundations/Typography" />
 
 # Typography
 
+One class sets the size, line height, and weight, such as `text-headline-lg`.
+
 <FoundationSample of={Typography} />
 
-Sizes shown are the **desktop** (default) values — the tiers marked "responsive" also carry
-`tablet`/`mobile` overrides emitted as `@media` blocks; resize the viewport or check
-`packages/tokens/src/typography.json` for the exact per-breakpoint numbers.
+## Which style to use
+
+<UsageTable
+  label="Which style to use"
+  columns={["Style", "Used for"]}
+  rows={[
+    ["`display`", "The largest text, such as a hero"],
+    ["`headline`", "Page and section headings"],
+    ["`title`", "Card and dialog titles"],
+    ["`body`", "Paragraphs and table text"],
+    ["`standard-button`", "Button labels"]
+  ]}
+/>
+
+## Smaller screens
+
+The samples show the desktop size. Styles marked "tablet/mobile" change size on smaller screens:
+
+<UsageTable
+  label="Smaller screens"
+  columns={["Screen", "Width"]}
+  rows={[
+    ["Tablet", "768 to 1023 px"],
+    ["Mobile", "Up to 767 px"]
+  ]}
+/>

@@ -394,7 +394,7 @@ Use the following headings for every release:
 - Put `primary.500-a40` before `primary.500-a60` in the color tokens, like every other palette.
   - Source: direct user report on 2026-12-29. Not a Figma-sourced change.
   - Previous: the Palettes page showed 60% before 40%. The values were already correct.
-  - Current: the steps are in order. Long palettes on that page also wrap to a second line. `neutral` is in four groups: gray scale, gray 500 see-through, white see-through, and fixed. White see-through swatches have a dark background, so they can be seen. The Typography and Size tables have more space between columns.
+  - Current: the steps are in order. Long palettes on that page also wrap to a second line. `neutral` is in four groups: gray scale, gray 500 see-through, white see-through, and fixed. White see-through swatches have a dark background, so they can be seen. The Typography and Size tables have more space between columns. Every Foundations page has short tables that say what to use, instead of the history of past corrections, which stays in this file and in the token files.
   - Affects: `packages/tokens/src/primitives/color.json` and the files generated from it, and `packages/storybook/src/Foundations.stories.tsx`.
   - Migration: none.
   - Changeset: `.changeset/primary-alpha-order.md` (`@lumen/tokens` patch).
