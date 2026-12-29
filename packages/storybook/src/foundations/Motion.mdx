@@ -1,41 +1,6 @@
 import { Meta } from "@storybook/blocks";
-import { FoundationSample } from "./FoundationSample";
-import { UsageTable } from "./UsageTable";
-import { Motion } from "../Foundations.stories";
+import { MotionPage } from "./MotionPage";
 
 <Meta title="Foundations/Motion" />
 
-# Motion
-
-How long a change takes. Pick the shortest one that still feels clear.
-
-<FoundationSample of={Motion} />
-
-## Which duration to use
-
-<UsageTable
-  label="Which duration to use"
-  columns={["Duration", "Time", "Used for"]}
-  rows={[
-    ["`instant`", "0\u00a0ms", "No movement, such as for people who prefer reduced motion"],
-    ["`fast`", "100\u00a0ms", "Hover and focus"],
-    ["`moderate`", "200\u00a0ms", "Small surfaces: popovers, tooltips, and toasts"],
-    ["`slow`", "300\u00a0ms", "Larger surfaces: drawers, dialogs, and panels"],
-    ["`slower`", "500\u00a0ms", "The largest surfaces. No component uses it yet"]
-  ]}
-/>
-
-## Which easing to use
-
-<UsageTable
-  label="Which easing to use"
-  columns={["Easing", "Used for"]}
-  rows={[
-    ["`standard`", "Most changes"],
-    ["`enter`", "Something that appears"],
-    ["`exit`", "Something that leaves"],
-    ["`linear`", "Constant speed, such as a rotation"],
-    ["`emphasized`", "Large changes that need attention. Not in Figma, so it may change"],
-    ["`spring`", "A small bounce. No component uses it yet"]
-  ]}
-/>
+<MotionPage />

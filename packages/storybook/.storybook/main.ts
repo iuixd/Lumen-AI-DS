@@ -1,5 +1,6 @@
 import type { StorybookConfig } from "@storybook/react-vite";
 import remarkGfm from "remark-gfm";
+import { filterTags } from "./filter-tags";
 
 const config: StorybookConfig = {
   staticDirs: ["../public"],
@@ -11,6 +12,15 @@ const config: StorybookConfig = {
     "../../patterns/src/**/*.mdx",
     "../../patterns/src/**/*.stories.@(ts|tsx)"
   ],
+  experimental_indexers: (indexers = []) =>
+    indexers.map((indexer) => ({
+      ...indexer,
+      createIndex: async (file, options) =>
+        (await indexer.createIndex(file, options)).map((story) => ({
+          ...story,
+          tags: [...(story.tags ?? []), ...filterTags(options.makeTitle(story.title), story.name)]
+        }))
+    })),
   addons: [
     "@storybook/addon-essentials",
     // Essentials leaves out its own copy when this is listed. MDX does not read

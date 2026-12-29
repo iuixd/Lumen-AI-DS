@@ -53,6 +53,31 @@ does not show and the accessibility scan covers. To open one, use
 Foundations works the same way: each token view is a page in
 `packages/storybook/src/foundations/`, and its story is not in the sidebar.
 
+Every page title uses the same font as Introduction. A page that fills the whole
+area (`FULL_PAGES` in `.storybook/PreviewThemeSync.tsx`) gets it from the
+`lumen-page-title` class.
+
+Every component page has the same order: one line that says what the component is
+for, an example, Props, Examples, and Notes. The line comes from
+`packages/storybook/.storybook/intro-lines.ts`, and a test fails when a component
+has none. A page written in MDX follows the same order by hand. Docs is always
+the first item below a component.
+
+An example uses the full width of its card and becomes as tall as it needs to be
+(`.storybook/PreviewThemeSync.tsx`). Do not set a height for it on the page.
+
+The filter beside the search shows the stories of one kind in every component,
+such as Error, Empty, or Disabled. A story gets these tags from its name
+(`packages/storybook/.storybook/filter-tags.ts`), so name a new story after the
+state it shows.
+
+The sidebar opens one group and one component at a time, and follows the open
+page. Storybook has no setting for this, so
+`packages/storybook/.storybook/sidebar-accordion.ts` reads and presses
+Storybook's own sidebar rows. A Storybook upgrade can break it: run
+`pnpm test:sidebar` after every upgrade. To turn it off, remove its import from
+`packages/storybook/.storybook/manager.ts`.
+
 ---
 
 ## Source of Truth Hierarchy
@@ -161,6 +186,8 @@ Before merging changes:
 ✓ Accessibility tests pass (`pnpm test:a11y`, light and dark; see docs/accessibility.md §21)
 
 ✓ Keyboard and accessibility tree check passes (`pnpm test:a11y:behavior`; all 79 components with a user interface)
+
+✓ Sidebar check passes (`pnpm test:sidebar`)
 
 ✓ Dark mode verified
 

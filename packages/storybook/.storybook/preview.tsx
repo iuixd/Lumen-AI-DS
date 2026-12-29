@@ -1,5 +1,6 @@
 import type { Preview } from "@storybook/react";
 import { withThemeByDataAttribute } from "@storybook/addon-themes";
+import { DocsPage } from "./DocsPage";
 import { PreviewThemeSync } from "./PreviewThemeSync";
 import "./tailwind.css";
 
@@ -8,6 +9,7 @@ const preview: Preview = {
     layout: "padded",
     docs: {
       container: PreviewThemeSync,
+      page: DocsPage,
       canvas: { withToolbar: true },
       // Default (inline: true) renders each <Canvas> story directly inside
       // the docs page's own DOM instead of its own document, so it never
@@ -23,22 +25,18 @@ const preview: Preview = {
       }
     },
     options: {
-      storySort: {
-        method: "alphabetical",
-        order: [
+      // Storybook runs this function on its own while it builds the sidebar, so it
+      // cannot use anything from outside. It is a function because the settings
+      // object puts the page of a component below its stories when that page is
+      // an MDX file, and above them when Storybook generates it.
+      // @ts-expect-error Storybook runs this as JavaScript, so types would break it.
+      storySort: (a, b) => {
+        if (a.title === b.title) return Number(b.type === "docs") - Number(a.type === "docs");
+
+        const groups = [
           "Introduction",
           "Maturity and conformance",
           "Foundations",
-          [
-            "Palettes",
-            "Color Roles",
-            "Font Families",
-            "Typography",
-            "Radius",
-            "Motion",
-            "Size",
-            "Opacity"
-          ],
           "Actions",
           "Forms",
           "File upload",
@@ -50,7 +48,23 @@ const preview: Preview = {
           "Brand",
           "AI Components",
           "Patterns"
-        ]
+        ];
+        const foundations = [
+          "Palettes",
+          "Color Roles",
+          "Font Families",
+          "Typography",
+          "Radius",
+          "Motion",
+          "Size",
+          "Opacity"
+        ];
+        const [groupA, nameA = ""] = a.title.split("/");
+        const [groupB, nameB = ""] = b.title.split("/");
+        if (groupA !== groupB) return groups.indexOf(groupA) - groups.indexOf(groupB);
+        if (groupA === "Foundations")
+          return foundations.indexOf(nameA) - foundations.indexOf(nameB);
+        return nameA.localeCompare(nameB, undefined, { numeric: true, sensitivity: "accent" });
       }
     }
   },

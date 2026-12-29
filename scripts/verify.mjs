@@ -37,6 +37,7 @@ const LANES = [
       ["Accessibility scan", "test:a11y"],
       ["Keyboard check", "test:a11y:behavior"]
     ],
+    ["Sidebar check", "test:sidebar"],
     ["Keyboard check, slow", "test:a11y:behavior --slow"],
     ["Pictures", `test:visual --after ${STORYBOOK}`]
   ]

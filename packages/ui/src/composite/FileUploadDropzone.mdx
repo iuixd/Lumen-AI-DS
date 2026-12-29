@@ -5,53 +5,41 @@ import * as FileUploadDropzoneStories from "./FileUploadDropzone.stories";
 
 # FileUploadDropzone
 
-The idle-state file-upload card: a gradient header with an overlapping file-icon cluster, a
-heading/subheading, and a dashed-border dropzone that supports both click-to-browse and
-drag-and-drop. Dragging files anywhere over the window shows a full-viewport violet overlay
-("Drop your files like there's no limit!") and accepts a drop anywhere.
+A card for choosing files, by clicking or by dragging them in.
 
 <Canvas of={FileUploadDropzoneStories.Playground} />
 
-## Full upload flow
+## Props
 
-On its own, the dropzone is the idle screen: it reports the chosen files through
-`onFilesSelected` and then goes back to rest. To get the working journey (Uploading →
-Uploaded → Create Project), render `FileUploadFlow`, which wraps this dropzone together
-with `FileUploadProgressList`, the drag overlay, and the remove-file confirmation.
+| Prop | Type | What it does |
+| --- | --- | --- |
+| `heading`, `subheading`, `helperText` | `string` | The text of the card. |
+| `accept` | `string` | The allowed file types, as in `<input type="file">`. |
+| `multiple` | `boolean` | Allows more than one file. The default is `true`. |
+| `disabled` | `boolean` | Turns the card off. |
+| `onFilesSelected` | `(files: File[]) => void` | Runs when people choose or drop files. |
+| `dropOverlay` | `"page" \| "none"` | Where people can drop files: the whole page, or only the card. The default is `"page"`. |
+
+## Examples
+
+### With the full upload
+
+`FileUploadFlow` adds the progress, the overlay and the question before a file is removed.
 
 <Canvas of={FileUploadDropzoneStories.WithUploadFlow} />
 
-## Custom copy
+### Your own text
 
 <Canvas of={FileUploadDropzoneStories.CustomCopy} />
 
-## Props
+### Drop on the card only
 
-| Prop | Type | Notes |
-|---|---|---|
-| `heading` / `subheading` / `helperText` | `string` | Defaults match the Figma source ("Start by uploading 20+ files" / "to create a project for optimal results" / "PDF, PNG, JPG or GIF (max. 3MB)") |
-| `accept` | `string` | Native `<input type="file">` accept string |
-| `multiple` | `boolean` | Defaults to `true` |
-| `disabled` | `boolean` | |
-| `onFilesSelected` | `(files: File[]) => void` | Called on click-to-browse, a drop on the card, and (with `dropOverlay="page"`) a drop anywhere on the window |
-| `dropOverlay` | `"page" \| "none"` | Defaults to `"page"` — see below |
-
-## Drag overlay
-
-With the default `dropOverlay="page"`, the component listens for file drags on `window` and
-shows `FileDropOverlay`, the same full-viewport overlay `DataExtractionOnboardingPage` uses.
-The overlay appears only for drags that carry files, hides when the drag leaves the window or
-the files are dropped, and never appears while `disabled`. At rest the card looks exactly the
-same as before.
-
-Use `dropOverlay="none"` to limit drag feedback to the card:
-
-- when a page hosts more than one dropzone (each would otherwise listen on `window`), or
-- when the page renders its own `FileDropOverlay` with `useWindowFileDrag` — for example, so
-  the overlay can keep animating after the dropzone unmounts, which is what
-  `DataExtractionOnboardingPage` does.
+Use `dropOverlay="none"` when a page has more than one dropzone, or shows its own `FileDropOverlay`.
 
 <Canvas of={FileUploadDropzoneStories.CardOnlyDrop} />
 
-The card's own drop handler calls `stopPropagation()`, so a drop landing directly on the card
-isn't picked up a second time by a window-level listener.
+## Notes
+
+- The dropzone only reports the chosen files. It does not upload them.
+- The page overlay appears only while people drag files, and never while the card is `disabled`.
+- The card stops its own drop event, so other listeners on the page do not get the same files twice.

@@ -39,7 +39,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Maps to Figma "Table Row". The row-hover/click affordance, header styling, and dense layout here are the enterprise default — don\'t hand-roll a new <table> per screen.'
+          'Maps to Figma "Table Row". The row-hover/click affordance, header styling, and dense layout here are the enterprise default — don\'t hand-roll a new `<table>` per screen.'
       }
     },
     controls: { disable: true }

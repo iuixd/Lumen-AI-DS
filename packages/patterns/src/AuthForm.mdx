@@ -5,23 +5,24 @@ import * as AuthFormStories from "./AuthForm.stories";
 
 # AuthForm
 
-The sign-in / sign-up form shell used for every auth surface — centered card, work-email +
-password fields via `FormField`/`Input`, a full-width submit `Button`, and the
-sign-in/sign-up cross-link. Switches copy and the submit label based on `mode`.
+A sign-in or sign-up form in a centered card.
 
 <Canvas of={AuthFormStories.Playground} />
 
-## Sign-up mode
+## Props
+
+| Prop | Type | What it does |
+| --- | --- | --- |
+| `mode` | `"sign-in" \| "sign-up"` | Changes the title, the button and the link. The default is `"sign-in"`. |
+| `onSubmit` | `(e: FormEvent) => void` | Runs when people submit. Call `e.preventDefault()`, then send the request. |
+
+## Examples
+
+### Sign-up
 
 <Canvas of={AuthFormStories.SignUp} />
 
-## Props
+## Notes
 
-| Prop | Type | Notes |
-|---|---|---|
-| `mode` | `"sign-in" \| "sign-up"` | Defaults to `"sign-in"` |
-| `onSubmit` | `(e: FormEvent) => void` | Standard form submit handler — call `e.preventDefault()` and handle the actual auth request in the product repo |
-
-This pattern is intentionally minimal (no OAuth buttons, no forgot-password link) — extend
-it in the product repo for app-specific auth flows rather than forking a copy here, unless
-the addition is generic enough to belong in the design system itself.
+- The form is small on purpose. It has no single sign-on and no “forgot password” link.
+- Add what only your product needs in your product. For a full enterprise sign-in, use `EnterpriseLoginPage`.

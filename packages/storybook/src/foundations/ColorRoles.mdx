@@ -1,39 +1,6 @@
 import { Meta } from "@storybook/blocks";
-import { FoundationSample } from "./FoundationSample";
-import { UsageTable } from "./UsageTable";
-import { ColorRoles } from "../Foundations.stories";
+import { ColorRolesPage } from "./ColorRolesPage";
 
 <Meta title="Foundations/Color Roles" />
 
-# Color Roles
-
-Colors named for their job. Use these in a product: each one has the right color for the light and the dark theme.
-
-<FoundationSample of={ColorRoles} />
-
-## Which role to use
-
-<UsageTable
-  label="Which role to use"
-  columns={["Role", "Used for"]}
-  rows={[
-    ["`background`", "Pages, cards, and the hover and disabled states of a surface"],
-    ["`text`", "Titles, body text, links, and error text"],
-    ["`border`", "Outlines, dividers, and the focus ring"],
-    ["`brand`", "Brand accents"],
-    ["`status`", "Success, warning, error, and information"]
-  ]}
-/>
-
-## How to use a role
-
-<UsageTable
-  label="How to use a role"
-  columns={["Where", "Example"]}
-  rows={[
-    ["Tailwind class", "`bg-background-raised`"],
-    ["CSS", "`var(--color-background-raised)`"]
-  ]}
-/>
-
-These are the most used roles. `packages/tokens/dist/token-map.json` lists every one.
+<ColorRolesPage />

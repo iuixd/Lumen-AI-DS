@@ -1,22 +1,29 @@
 <script>
   if (new URLSearchParams(window.location.search).get("viewMode") === "docs") {
     document.documentElement.setAttribute("data-lumen-docs", "");
+    // Docs pages show code in Space Mono. @lumen/ui does not load that font, so
+    // the examples, which have their own frame, must not get it from Storybook.
+    const font = document.createElement("link");
+    font.rel = "stylesheet";
+    font.href =
+      "https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap";
+    document.head.append(font);
   }
 </script>
 
 <style>
-  /* These rules run before the preview bundle, preventing a white first
-     paint and flattening Storybook's temporary Docs skeleton cards. */
+  /* These rules run before the preview bundle, which keeps the first
+     paint white and flattens Storybook's temporary Docs skeleton cards. */
   html[data-lumen-docs],
   html[data-lumen-docs] body,
   html[data-lumen-docs] .sb-preparing-docs {
-    background-color: #edf0f1 !important;
+    background-color: #ffffff !important;
   }
 
   html[data-lumen-docs] .sb-previewBlock,
   html[data-lumen-docs] .sb-argstableBlock-body {
-    border: 1px solid #c8d1d4 !important;
-    border-radius: 16px !important;
+    border: 1px solid #dfdfdf !important;
+    border-radius: 8px !important;
     box-shadow: none !important;
     overflow: hidden !important;
   }
@@ -40,7 +47,7 @@
   html[data-lumen-docs] .sb-argstableBlock-body select,
   html[data-lumen-docs] .sb-argstableBlock-body input[type="text"] {
     box-shadow: none !important;
-    border: 1px solid #c8d1d4 !important;
-    border-radius: 999px !important;
+    border: 1px solid #dfdfdf !important;
+    border-radius: 10px !important;
   }
 </style>

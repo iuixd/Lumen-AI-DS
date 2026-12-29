@@ -16,7 +16,17 @@ interface StoryArgsUpdatedPayload {
 }
 
 /** Pages that fill the whole area, without Storybook's Docs layout and text styles. */
-const FULL_PAGES = ["maturity-and-conformance--docs"];
+const FULL_PAGES = [
+  "maturity-and-conformance--docs",
+  "foundations-color-roles--docs",
+  "foundations-font-families--docs",
+  "foundations-motion--docs",
+  "foundations-opacity--docs",
+  "foundations-palettes--docs",
+  "foundations-radius--docs",
+  "foundations-size--docs",
+  "foundations-typography--docs"
+];
 const isFullPage = () =>
   FULL_PAGES.includes(new URLSearchParams(window.location.search).get("id") ?? "");
 
@@ -98,6 +108,55 @@ function applyThemeToAllIframes(theme: string) {
   });
 }
 
+/** The height of an example that fills the screen, such as a page or an open dialog. */
+const SCREEN_HEIGHT = 640;
+const MAX_HEIGHT = 1600;
+/** Stops an example that is always a little taller than its frame. */
+const MAX_HEIGHT_CHANGES = 10;
+
+/** Makes a preview as tall as its example, so that nothing is cut off or scrolls. */
+function fitIframeHeight(iframe: HTMLIFrameElement) {
+  const frame = iframe.parentElement;
+  const html = iframe.contentDocument?.documentElement;
+  const root = iframe.contentDocument?.getElementById("storybook-root");
+  if (!frame || !html || !root?.firstElementChild) return;
+
+  const height = iframe.clientHeight;
+  const fillsScreen =
+    Math.abs(root.getBoundingClientRect().height - height) <= 1 ||
+    [...html.querySelectorAll(".fixed")].some(
+      (element) => element.getBoundingClientRect().height >= height - 1
+    );
+  // A horizontal scrollbar takes room from the example.
+  const scrollbar = height - html.clientHeight;
+  const wanted = Math.min(
+    Math.max(html.scrollHeight + scrollbar, fillsScreen ? SCREEN_HEIGHT : 0),
+    MAX_HEIGHT
+  );
+  const missing = wanted - height;
+  const changes = Number(iframe.dataset.lumenHeightChanges ?? 0);
+  // The same amount missing again: the example grows with its frame.
+  if (missing <= 0 || changes >= MAX_HEIGHT_CHANGES) return;
+  if (iframe.dataset.lumenMissing === String(missing)) return;
+
+  frame.style.height = `${wanted}px`;
+  iframe.dataset.lumenMissing = String(missing);
+  iframe.dataset.lumenHeightChanges = String(changes + 1);
+}
+
+/** Fits the preview again when the example changes, or when a menu or a dialog opens in it. */
+function watchIframeHeight(iframe: HTMLIFrameElement) {
+  const body = iframe.contentDocument?.body;
+  const root = iframe.contentDocument?.getElementById("storybook-root");
+  if (!body || !root || body.dataset.lumenHeightWatched) return;
+  body.dataset.lumenHeightWatched = "true";
+
+  const fit = () => fitIframeHeight(iframe);
+  new ResizeObserver(fit).observe(root);
+  // Menus and dialogs are added to the end of the body.
+  new MutationObserver(() => window.setTimeout(fit, 50)).observe(body, { childList: true });
+}
+
 const IFRAME_POLL_INTERVAL_MS = 300;
 const IFRAME_POLL_ATTEMPTS = 30;
 
@@ -114,6 +173,8 @@ function wireIframeThemeSync(iframe: HTMLIFrameElement, currentTheme: () => stri
     attempts += 1;
     const theme = currentTheme();
     if (theme) applyIframeTheme(iframe, theme);
+    watchIframeHeight(iframe);
+    fitIframeHeight(iframe);
     if (attempts >= IFRAME_POLL_ATTEMPTS) window.clearInterval(interval);
   }, IFRAME_POLL_INTERVAL_MS);
 
@@ -122,6 +183,7 @@ function wireIframeThemeSync(iframe: HTMLIFrameElement, currentTheme: () => stri
   iframe.addEventListener("load", () => {
     const theme = currentTheme();
     if (theme) applyIframeTheme(iframe, theme);
+    watchIframeHeight(iframe);
   });
 }
 
@@ -190,8 +252,8 @@ export const PreviewThemeSync = ({ children, context }: PropsWithChildren<DocsCo
       if (theme === "light" || theme === "dark") {
         themeRef.current = theme;
         document.documentElement.setAttribute("data-preview-theme", theme);
-        // Lumen's own components are on the page itself here, so they need the theme.
-        if (fullPage) document.documentElement.setAttribute("data-theme", theme);
+        // The page itself uses token colors, so it needs the theme too.
+        document.documentElement.setAttribute("data-theme", theme);
         applyThemeToAllIframes(theme);
       }
     };
@@ -204,9 +266,9 @@ export const PreviewThemeSync = ({ children, context }: PropsWithChildren<DocsCo
     context.channel.on(GLOBALS_UPDATED, handleGlobals);
     return () => {
       context.channel.off(GLOBALS_UPDATED, handleGlobals);
-      if (fullPage) document.documentElement.removeAttribute("data-theme");
+      document.documentElement.removeAttribute("data-theme");
     };
-  }, [context, fullPage]);
+  }, [context]);
 
   useEffect(() => {
     let debounceTimer: number | undefined;
