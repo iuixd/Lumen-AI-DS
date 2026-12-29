@@ -1856,7 +1856,7 @@
     "modal": {
       "overlay": {
         "$type": "color",
-        "$value": "{color.deep-purple.900-a30}",
+        "$value": "{color.overlay.deep-purple-30}",
         "$extensions": {
           "com.lumen": {
             "cssVariable": "--color-modal-overlay"

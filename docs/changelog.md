@@ -383,6 +383,14 @@ Use the following headings for every release:
   - Migration: none.
   - Changeset: none. No published component changes.
 
+- Moved the light theme's Dialog layer color from `deep-purple.900-a30` to `overlay.deep-purple-30`.
+  - Source: direct user request on 2026-12-29. The value still comes from Figma node `1737:4154`; whether Figma's own variable should move too is not checked.
+  - Previous: the color was in the `deep-purple` palette, whose other see-through steps are all made from `500`.
+  - Current: it is in `overlay`, next to the dark theme's `black-60`. Dialog looks the same. The old token is deprecated, still works, and is not on the Palettes page.
+  - Affects: `packages/tokens/src/{primitives,semantic}/color.json` and the files generated from them, `packages/storybook/src/Foundations.stories.tsx`, and `docs/{figma-sync,changelog}.md`.
+  - Migration: change `--color-deep-purple-900-a30` to `--color-overlay-deep-purple-30`.
+  - Changeset: `.changeset/overlay-deep-purple.md` (`@lumen/tokens` minor).
+
 - Put `primary.500-a40` before `primary.500-a60` in the color tokens, like every other palette.
   - Source: direct user report on 2026-12-29. Not a Figma-sourced change.
   - Previous: the Palettes page showed 60% before 40%. The values were already correct.
