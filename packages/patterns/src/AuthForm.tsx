@@ -11,7 +11,7 @@ export function AuthForm({
   return (
     <div className="flex min-h-screen items-center justify-center bg-[var(--color-background-subtle)] p-6">
       <Card className="w-full max-w-sm">
-        <CardContent>
+        <CardContent className="p-6 sm:p-8">
           <form onSubmit={onSubmit}>
             <Stack gap={20}>
               <h1 className="text-headline-sm text-[var(--color-text-title)]">

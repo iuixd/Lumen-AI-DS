@@ -1,3 +1,4 @@
+import type { ComponentType } from "react";
 import type { Meta, StoryObj } from "@storybook/react";
 import { SettingsPage, type SettingsSection } from "./SettingsPage";
 import { FormField, Input, Switch, Label, Stack } from "@lumen/ui";
@@ -44,6 +45,14 @@ const meta = {
   title: "Patterns/SettingsPage",
   component: SettingsPage,
   parameters: { layout: "fullscreen", controls: { disable: true } },
+  // In a product, the application frame gives this space.
+  decorators: [
+    (Story: ComponentType) => (
+      <div className="py-[var(--spacing-32)]">
+        <Story />
+      </div>
+    )
+  ],
   args: { title: "Settings", sections }
 } satisfies Meta<typeof SettingsPage>;
 

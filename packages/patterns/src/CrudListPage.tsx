@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import {
   Container,
   Stack,
@@ -52,45 +52,81 @@ export function CrudListPage<T>({
   onSearch
 }: CrudListPageProps<T>) {
   const [query, setQuery] = useState("");
+  // Stays true after the first search, so the field does not disappear (and lose
+  // focus) while the caller loads the full list again.
+  const [hasSearched, setHasSearched] = useState(false);
+  const searchRef = useRef<HTMLInputElement>(null);
+  const isEmpty = data.length === 0;
+  const isBlank = isEmpty && !hasSearched;
+  const noResults = isEmpty && query.trim() !== "";
+
+  const search = (value: string) => {
+    setQuery(value);
+    setHasSearched(true);
+    onSearch?.(value);
+  };
 
   return (
     <Container size="xl">
       <Stack gap={24}>
         <Stack direction="row" justify="between" align="center">
           <Stack direction="row" gap={8} align="center">
-            <h1 className="font-editorial text-headline-sm text-[var(--color-text-title)]">{title}</h1>
-            <Badge tone="neutral">{data.length}</Badge>
+            <h1 className="font-editorial text-headline-sm text-[var(--color-text-title)]">
+              {title}
+            </h1>
+            {!isBlank && <Badge tone="neutral">{data.length}</Badge>}
           </Stack>
-          {onCreate && <Button onClick={onCreate}>{createLabel}</Button>}
+          {/* The empty state has the same button, in the middle of the page. */}
+          {onCreate && !isBlank && <Button onClick={onCreate}>{createLabel}</Button>}
         </Stack>
 
-        <Card>
-          <CardHeader>
-            <CardTitle>Filters</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <Input
-              placeholder="Search..."
-              size="sm"
-              value={query}
-              onChange={(e) => {
-                setQuery(e.target.value);
-                onSearch?.(e.target.value);
-              }}
-            />
-          </CardContent>
-        </Card>
+        {/* Without records there is nothing to search. */}
+        {!isBlank && (
+          <Card>
+            <CardHeader>
+              <CardTitle>Filters</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <Input
+                ref={searchRef}
+                aria-label="Search"
+                placeholder="Search..."
+                size="sm"
+                value={query}
+                onChange={(e) => search(e.target.value)}
+              />
+            </CardContent>
+          </Card>
+        )}
 
         <DataTable
           columns={columns}
           data={data}
           rowKey={rowKey}
           emptyState={
-            <EmptyState
-              title="No records yet"
-              description="Records will show up here once they're created."
-              action={onCreate && <Button onClick={onCreate}>{createLabel}</Button>}
-            />
+            noResults ? (
+              <EmptyState
+                title="No results"
+                description={`Nothing matches “${query.trim()}”.`}
+                action={
+                  <Button
+                    variant="outline"
+                    onClick={() => {
+                      search("");
+                      searchRef.current?.focus();
+                    }}
+                  >
+                    Clear search
+                  </Button>
+                }
+              />
+            ) : (
+              <EmptyState
+                title="No records yet"
+                description="Records will show up here once they're created."
+                action={isBlank && onCreate && <Button onClick={onCreate}>{createLabel}</Button>}
+              />
+            )
           }
         />
 
