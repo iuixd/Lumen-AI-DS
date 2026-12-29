@@ -665,6 +665,14 @@ Use the following headings for every release:
 
 ### Fixed
 
+- Fixed the Storybook Conformance Dashboard's width, filters, and focus ring.
+  - Source: direct user request on 2026-12-29. Not a Figma-sourced change.
+  - Previous: the page used five CSS variables that do not exist, so the browser ignored those styles: the page filled any window, the filters were 25px tall next to a 44px search field, and they showed no keyboard focus.
+  - Current: the content is at most 1240px wide and centered, and shrinks with a narrower window. The width is local to this page, not a design token. The filters are as tall as the search field, and they and the table use existing tokens for their background and focus ring.
+  - Affects: `packages/storybook/src/ConformanceDashboard.tsx` and `docs/changelog.md`.
+  - Migration: none; no published package changes.
+  - Changeset: none; `@lumen/storybook` is private.
+
 - Fixed the missing error state of Textarea.
   - Source: seen while fixing InputGroup; user approved on 2026-12-28. No Figma source: Textarea is not in Figma (`docs/figma-sync.md` §18).
   - Previous: a Textarea with `aria-invalid` looked the same as one without an error.

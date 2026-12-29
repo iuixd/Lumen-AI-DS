@@ -78,7 +78,7 @@ export function ConformanceDashboard() {
     setFilters((current) => ({ ...current, [key]: value }));
 
   return (
-    <main className="mx-auto flex max-w-[var(--container-7xl)] flex-col gap-[var(--spacing-24)] font-interface text-[var(--color-text-primary)]">
+    <main className="mx-auto flex w-full max-w-[1240px] flex-col gap-[var(--spacing-24)] font-interface text-[var(--color-text-primary)]">
       <header className="flex flex-col gap-[var(--spacing-8)]">
         <div className="flex flex-wrap items-center gap-[var(--spacing-8)]">
           <Badge status="light-blue">Registry {registry.registryVersion}</Badge>
@@ -87,7 +87,7 @@ export function ConformanceDashboard() {
           </span>
         </div>
         <h1 className="text-heading-2xl">Maturity and conformance</h1>
-        <p className="max-w-[var(--container-3xl)] text-body-md text-[var(--color-text-secondary)]">
+        <p className="max-w-3xl text-body-md text-[var(--color-text-secondary)]">
           A registry-derived view of React implementation coverage and available evidence. Presence
           does not imply accessibility conformance or production readiness.
         </p>
@@ -185,7 +185,7 @@ export function ConformanceDashboard() {
             onChange={(value) => setFilter("evidence", value as DashboardFilters["evidence"])}
           />
         </div>
-        <div className="overflow-x-auto rounded-[var(--radius-lg)] border border-[var(--color-border-default)] bg-[var(--color-background-primary)]">
+        <div className="overflow-x-auto rounded-[var(--radius-lg)] border border-[var(--color-border-default)] bg-[var(--color-background-default)]">
           <Table>
             <TableHeader>
               <TableRow>
@@ -277,7 +277,7 @@ function Filter({
     <label className="flex flex-col gap-[var(--spacing-6)] text-label-md">
       {filterLabel}
       <select
-        className="h-[var(--control-height-md)] rounded-[var(--radius-md)] border border-[var(--color-border-default)] bg-[var(--color-background-primary)] px-[var(--spacing-12)] text-body-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-focus-ring)]"
+        className="h-[var(--spacing-44)] rounded-[var(--radius-md)] border border-[var(--color-border-default)] bg-[var(--color-input-primary-bg)] px-[var(--spacing-12)] text-body-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)]"
         value={value}
         onChange={(event) => onChange(event.target.value)}
       >
