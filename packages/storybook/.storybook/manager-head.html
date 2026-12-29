@@ -49,6 +49,11 @@
     color: #1e2021 !important;
   }
 
+  /* Storybook paints the icon of the selected row white, for its own dark row. */
+  #storybook-explorer-tree [data-selected="true"] svg {
+    color: #1e2021 !important;
+  }
+
   #storybook-explorer-tree a:hover:not([aria-current="page"]),
   #storybook-explorer-tree [data-item-id]:hover:not([data-selected="true"]):not(.lumen-sidebar-selected) {
     background-color: #f3f5f6 !important;

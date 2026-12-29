@@ -5,53 +5,49 @@ import * as FileUploadProgressListStories from "./FileUploadProgressList.stories
 
 # FileUploadProgressList
 
-The flat, per-file upload progress view that follows `FileUploadDropzone` once files are
-selected. Redesigned 2026-08-03: an earlier version grouped files into collapsible `Accordion`
-sections by category (Documents/Images/Other); a fresh Figma pull (fileKey
-`GJBYRm6ySR7XIECFcHMgy2`, nodes `1565:3140`/`1565:3298`/`1565:3337`) confirmed all three states
-render one flat, ungrouped list instead — the grouping was removed to match exactly.
-
-Heading/subheading are computed from `files`/`primaryActionLoading` when not explicitly passed:
-"Uploading files", "Files uploaded successfully" (with a live file count), or "Creating your
-project" — matching Figma's three real copy pairs.
+The progress of each file, from uploading to done.
 
 <Canvas of={FileUploadProgressListStories.Uploading} />
 
-## Uploaded
+## Props
+
+| Prop | Type | What it does |
+| --- | --- | --- |
+| `files` | `FileUploadFile[]` | `{ id, name, sizeLabel, status: "uploading" \| "uploaded" \| "error", progress?, errorType?, errorMessage?, onRetry? }` |
+| `onRemoveFile` | `(fileId) => void` | Runs when people remove a file. |
+| `cancelLabel`, `onCancel` | `string`, `() => void` | The cancel button. |
+| `primaryActionLabel`, `onPrimaryAction` | `string`, `() => void` | The main button. The default label is “Create Project”. |
+| `primaryActionLoading` | `boolean` | Shows “Creating Project…” and locks every row. |
+| `primaryActionDisabled` | `boolean` | Turns the main button off. |
+| `primaryActionErrorMessage` | `string` | Shows an error above the buttons. |
+| `heading`, `subheading` | `string` | Replaces the text that the list chooses by itself. |
+
+## Examples
+
+### Uploaded
 
 <Canvas of={FileUploadProgressListStories.Uploaded} />
 
-## Creating project (rows locked)
+### Creating the project
+
+Every row is locked.
 
 <Canvas of={FileUploadProgressListStories.CreatingProjectDisabled} />
 
-## Errors and partial success
-
-Zero Figma source for any error state — built from the interaction spec only.
+### Some files failed
 
 <Canvas of={FileUploadProgressListStories.MixedErrorsPartialSuccess} />
 
-## Project-creation failure
+### The project was not created
 
 <Canvas of={FileUploadProgressListStories.ProjectCreationFailed} />
 
-## Live progress
+### Live progress
 
 <Canvas of={FileUploadProgressListStories.LiveProgress} />
 
-## Props
+## Notes
 
-| Prop | Type | Notes |
-|---|---|---|
-| `files` | `FileUploadFile[]` | `{ id, name, sizeLabel, status: "uploading" \| "uploaded" \| "error", progress?, errorType?, errorMessage?, onRetry? }` |
-| `onRemoveFile` | `(fileId) => void` | Called from each row's remove button. Locked (button `disabled`) while `primaryActionLoading` |
-| `cancelLabel` / `onCancel` | `string` / `() => void` | Footer's ghost button |
-| `primaryActionLabel` / `onPrimaryAction` | `string` / `() => void` | Footer's primary button, default label "Create Project" |
-| `primaryActionLoading` | `boolean` | Shows the disabled "Creating Project…" state and dims/locks every row |
-| `primaryActionDisabled` | `boolean` | |
-| `primaryActionErrorMessage` | `string` | Renders a `role="alert"` banner above the footer — e.g. project-creation failure |
-| `heading` / `subheading` | `string` | Override the computed per-state defaults |
-
-This component doesn't drive progress itself — pass already-computed `progress`/`status` per
-file and update `files` from wherever the real (or simulated) upload lives. See
-`DataExtractionOnboardingPage` for a full example wired to a timer-driven simulation.
+- The list does not upload anything. Pass the `status` and `progress` of each file, and update them from your upload.
+- The error states come from the interaction specification. Figma does not have them yet.
+- For a complete example, see `DataExtractionOnboardingPage`.

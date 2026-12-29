@@ -104,6 +104,10 @@ jobs:
       # stories listed in packages/storybook/scripts/behavior/components.mjs.
       - run: pnpm test:a11y:behavior
         if: ${{ !cancelled() }}
+      # Sidebar accordion check: it depends on Storybook's own sidebar rows, so a
+      # Storybook upgrade can break it.
+      - run: pnpm test:sidebar
+        if: ${{ !cancelled() }}
       - name: Upload accessibility results
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v7

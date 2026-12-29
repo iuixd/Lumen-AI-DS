@@ -1,26 +1,6 @@
 import { Meta } from "@storybook/blocks";
-import { FoundationSample } from "./FoundationSample";
-import { UsageTable } from "./UsageTable";
-import { Radius } from "../Foundations.stories";
+import { RadiusPage } from "./RadiusPage";
 
 <Meta title="Foundations/Radius" />
 
-# Radius
-
-How round a corner is.
-
-<FoundationSample of={Radius} />
-
-## How to use a radius
-
-<UsageTable
-  label="How to use a radius"
-  columns={["Where", "Example"]}
-  rows={[
-    ["Tailwind class", "`rounded-lg`"],
-    ["CSS", "`var(--radius-lg)`"]
-  ]}
-/>
-
-Use `pill` for a fully rounded shape, such as a badge. `Button` and `Input` have their own radius of
-10 px, the same as `xl`.
+<RadiusPage />

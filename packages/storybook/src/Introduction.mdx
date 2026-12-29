@@ -1,58 +1,49 @@
 import { Meta } from "@storybook/blocks";
+import { PageLink } from "./foundations/FoundationPage";
 
 <Meta title="Introduction" />
 
 # Lumen AI Design System
 
-The single source of truth for design tokens, UI components, layout primitives, and
-enterprise SaaS patterns used across every Lumen product. This is the live, interactive
-version of `packages/ui` and `packages/patterns` — every story renders the real component
-from the real package, not a copy.
-
-## AI-ready
-
-Lumen is an **AI-ready design system**: each release ships machine-readable descriptions of
-itself, generated from source and checked in CI, so coding agents and design generators can
-apply it correctly, not just people. Start with [`llms.txt`](./llms.txt). It links the
-component registry (every component's import, props with allowed values, and the tokens it
-uses) and the token map (every token's CSS variable, values, and Tailwind classes). In a
-product repo, agents read the same files from `node_modules/@lumen/ui/llms.txt`, matching the
-installed version. See the root README's "AI-ready design system" section.
+One set of design tokens, components and screens for every Lumen product.
 
 ## The one rule
 
-**If a component, token, or pattern already exists here, use it. Do not create a parallel
-implementation in the product repo.** This applies to Claude Code, human engineers, and any
-other tool generating UI for a Lumen product.
+**If Lumen already has it, use it.** Do not build your own version in a product. This is true for
+people and for coding agents.
 
-## How to use this
+## Find what you need
 
-- **Actions, Forms, Navigation, and the other groups** — one page per `@lumen/ui` component,
-  grouped by purpose. Search finds a component without opening its group. Use the
-  **Controls** tab to try every variant, then open the **Docs** tab (or the "Show code"
-  toggle under the canvas) for the exact JSX to copy into your product code.
-- **Patterns** — full composed screens from `@lumen/patterns`, built entirely from the
-  components above. Start here for a whole screen shape (a CRUD list, a settings page, an
-  auth flow, a metrics dashboard) instead of assembling primitives from scratch.
-- **Theme toggle** — the sun/moon icon in the toolbar switches `data-theme` between light
-  and dark, exactly like a consuming product would.
+| You need | Go to |
+| --- | --- |
+| A color, a font or a size | <PageLink id="foundations-palettes--docs">Foundations</PageLink> |
+| One part of a screen, such as a button or a table | The component groups, from Actions to AI Components |
+| A whole screen, such as sign-in or settings | <PageLink id="patterns-authform--docs">Patterns</PageLink> |
+| To know how ready a component is | <PageLink id="maturity-and-conformance--docs">Maturity and conformance</PageLink> |
 
-## Installing this in a product repo
+## On each component page
 
-Follow the root [README](https://github.com/iuixd/Lumen-AI-DS#use-lumen-in-a-product-application)'s
-"Build an app with Lumen" quick start. It installs the packages as pnpm Git
-dependencies, configures `@lumen/ui/tailwind-preset`, and imports Lumen's styles from the
-CSS entry. `examples/react-vite` in the repository is a working copy, and CI verifies it on
-every change. See `docs/claude-code-integration.md` for wiring Claude Code in a product repo to
-reuse this system automatically.
+- **Search** finds a component without opening its group.
+- **Props** lets you try each option. The example changes as you do.
+- **Show code** gives you the code to copy.
+- **The theme switch** in the toolbar changes the page between light and dark.
+
+## Use Lumen in a product
 
 ```tsx
 import { Button, Card, DataTable } from "@lumen/ui";
 import { CrudListPage } from "@lumen/patterns";
 ```
 
-## Contributing
+- To set up a product, follow [Build an app with Lumen](https://github.com/iuixd/Lumen-AI-DS#use-lumen-in-a-product-application).
+- For a working copy, see `examples/react-vite` in the repository.
 
-Adding or changing a component? Every component ships with a story (`Component.stories.tsx`,
-colocated next to the source) alongside its Changeset — see `CONTRIBUTING.md`'s component
-checklist.
+## For coding agents
+
+Each release describes itself in files that an agent can read. Start with [`llms.txt`](./llms.txt).
+In a product, the same file is at `node_modules/@lumen/ui/llms.txt`. To set up Claude Code, see
+`docs/claude-code-integration.md`.
+
+## Add or change a component
+
+Each change needs a story and a Changeset. The steps are in `CONTRIBUTING.md`.

@@ -374,6 +374,49 @@ Use the following headings for every release:
 
 ### Changed
 
+- Made the filter beside Storybook's search work.
+  - Source: direct user report on 2026-12-29. Not a Figma-sourced change.
+  - Previous: the filter was empty and said "There are no tags".
+  - Current: it finds one kind of story in every component: AI, Disabled, Empty, Error, Loading, Long text, Open, or Small screen. While a filter is on, the sidebar shows every match. Each story gets its tags from its name.
+  - Affects: `packages/storybook/{.storybook/{filter-tags.ts (new),main.ts,sidebar-accordion.ts},scripts/sidebar.mjs}` and `docs/{storybook-guidelines,changelog}.md`.
+  - Migration: none.
+  - Changeset: none. No published package changes.
+- Gave every Storybook docs page the look and the short text of the Foundations pages.
+  - Source: direct user request on 2026-12-29. Not a Figma-sourced change.
+  - Previous: component pages had a gray background, another font, boxed tables, and long internal notes at the top. In the dark theme only the examples were dark.
+  - Current: one white page style, with one line about the component, an example, its props, more examples, and the notes at the end. The whole page follows the theme switch. Each example uses the full width and is as tall as it needs to be, without scrollbars, and the code button no longer covers it. Docs is always the first item below a component. The pages of the patterns and file upload, and the Introduction, are rewritten in the same order. A test fails when a component has no line of its own.
+  - Affects: `packages/storybook/{.storybook/{DocsPage.tsx (new),intro-lines.ts (new),PreviewThemeSync.tsx,manager.ts,manager-head.html,preview.tsx,preview-head.html,tailwind.css},src/{Introduction.mdx,docs-pages.test.mjs (new)}}`, `packages/patterns/src/*.mdx`, `packages/ui/src/composite/{FileUploadDropzone,FileUploadProgressList}.mdx`, and `docs/{storybook-guidelines,changelog}.md`.
+  - Migration: none.
+  - Changeset: none. No published package changes.
+- Simplified `CrudListPage` when it has no records.
+  - Source: direct user feedback on 2026-12-29. Not a Figma-sourced change.
+  - Previous: an empty list showed a search with nothing to search, a count of 0, and two create buttons. A search without results also said "No records yet".
+  - Current: an empty list shows the title and one message with the create button. A search without results keeps the search, says "No results", and has a "Clear search" button. The search field now has a name for screen readers.
+  - Affects: `packages/patterns/src/{CrudListPage.tsx,CrudListPage.test.tsx (new),CrudListPage.stories.tsx,CrudListPage.mdx}` and `docs/changelog.md`.
+  - Migration: none.
+  - Changeset: `.changeset/crud-list-empty.md` (`@lumen/patterns` patch).
+- Changed the follow-up buttons of `AIPanel` from pills to the standard button corners.
+  - Source: direct user request on 2026-12-29. Figma still shows pills, with short labels.
+  - Previous: long labels wrapped inside a pill, with centered text in the bubble.
+  - Current: a corner radius of 10px (`radius.button`) and text that starts at the left, for `followUps` and `suggestedFollowUps`.
+  - Affects: `packages/ui/src/composite/{AIPanel.tsx,AIPanel.test.tsx}` and `docs/{component-specifications,changelog}.md`. `AppShell`'s example shows the same buttons.
+  - Migration: none.
+  - Changeset: `.changeset/ai-panel-follow-ups.md` (`@lumen/ui` patch).
+- Made Storybook's sidebar open one branch at a time and follow the open page.
+  - Source: direct user request on 2026-12-29. Not a Figma-sourced change.
+  - Previous: every group and component that a person opened stayed open, and the sidebar did not close the branch that the page had left.
+  - Current: one group, and one component in it, is open at a time. The sidebar opens the branch of the current page however a person got there: a click, a link, search, a shortcut, an address, or the browser's Back button. A person can still open another branch to look around; the closed branch with the current page then shows a dot, with a text note for screen readers. The movement is short, and off for people who ask for reduced motion. Storybook's "expand all" button is hidden, because it opened everything in a group.
+  - Affects: `packages/storybook/{.storybook/{sidebar-accordion.ts (new),manager.ts},scripts/sidebar.mjs (new),package.json}`, `package.json`, `scripts/verify.mjs`, `.github/workflows/ci.yml`, and `docs/{storybook-guidelines,quality-checklist,changelog}.md`.
+  - Migration: none.
+  - Changeset: none. No published package changes.
+- Redesigned the eight Foundations pages: Palettes, Color Roles, Typography, Font Families, Radius, Motion, Size, and Opacity.
+  - Source: page designs that the user supplied on 2026-12-29. Not a Figma-sourced change.
+  - Previous: each page was a small sample in a frame, followed by tables.
+  - Current: each page uses the full width. Palettes shows each palette as one strip with its color codes and its contrast against white. Color Roles shows one card in both themes, and the light and dark color of each role. Typography shows each class with its size, weight, and the screens that change it. Font Families shows the characters and weights of each typeface. Radius shows each corner size, what uses it, and how to fit one corner inside another. Motion shows each duration on a time scale and each easing as a curve, with play buttons that show no movement for people who ask for reduced motion. Size shows the layout sizes on a drawing of the screen, in their real proportions, and links to the component that uses each one. Opacity shows each step, what it does to contrast, and what to use instead. All except Palettes, Motion, and Opacity have copy buttons. The values come from `@lumen/tokens`, so they stay correct when a token changes. Font Families loads Space Mono for its samples, and says that `@lumen/ui/fonts.css` does not include it.
+  - Page titles: these pages and "Maturity and conformance" now have the same title font as Introduction.
+  - Affects: `packages/storybook/{.storybook/{PreviewThemeSync.tsx,tailwind.css},src/{ConformanceDashboard.tsx,Foundations.stories.tsx,foundations/{Palettes,ColorRoles,Typography,FontFamilies,Radius,Motion,Size,Opacity}.mdx,foundations/{FoundationPage,PalettesPage,ColorRolesPage,TypographyPage,FontFamiliesPage,RadiusPage,MotionPage,SizePage,OpacityPage}.tsx (new),foundations/color.ts (new),foundations/{FoundationSample,UsageTable}.tsx (removed)}}` and `docs/{storybook-guidelines,changelog}.md`.
+  - Migration: none.
+  - Changeset: none. No published package changes.
 - Fixed the props tables on seven Storybook pages, which showed as raw text.
   - Source: direct user request on 2026-12-29. Not a Figma-sourced change.
   - Previous: the pages of `AuthForm`, `CrudListPage`, `DashboardPage`, `DataExtractionOnboardingPage`, `EnterpriseLoginPage`, `FileUploadDropzone`, and `FileUploadProgressList` showed the Markdown source of their table, because Storybook does not read Markdown tables by itself.
@@ -707,6 +750,20 @@ Use the following headings for every release:
 
 ### Fixed
 
+- Added the missing space above the title of `AuthForm`.
+  - Source: direct user report on 2026-12-29. Not a Figma-sourced change.
+  - Previous: the title touched the top edge of the card, because `CardContent` has no top padding and this card has no header.
+  - Current: the same padding on all four sides: 32px, and 24px on a small screen.
+  - Affects: `packages/patterns/src/AuthForm.tsx` and `docs/changelog.md`.
+  - Migration: none.
+  - Changeset: `.changeset/auth-form-padding.md` (`@lumen/patterns` patch).
+- Fixed the focus ring of `Button`, `IconButton`, and `AIButton`.
+  - Source: direct user report on 2026-12-29. Not a Figma-sourced change; the Figma width and gap were not checked.
+  - Previous: the ring was a shadow with a second shadow over it as the gap, so a faint second line showed at the corners. It was 1px on `Button` and `IconButton`. A button with a border showed the border and the ring. In a dark dialog, the gap had the color of the page.
+  - Current: the ring is a 2px outline with a transparent gap, and shows one line. `ghost`, `secondary`, and `neutral` have it on their edge. Its color is the same as before. A `Calendar` day uses the same ring instead of its own 3px one.
+  - Affects: `packages/ui/src/{components/{internal/{button,calendar}.tsx,button/Button.test.tsx},primitives/{IconButton,AIButton}.tsx}` and `docs/{component-specifications,changelog}.md`.
+  - Migration: none.
+  - Changeset: `.changeset/button-focus-ring.md` (`@lumen/ui` patch).
 - Fixed a `HoverCard` that opened again by itself after Escape.
   - Source: found by the slow keyboard check; user approved on 2026-12-29. Not a Figma-sourced change.
   - Previous: Escape closed the card but not the 700 ms timer that focus or hover had started, so the card could open again.

@@ -5,50 +5,57 @@ import * as EnterpriseLoginPageStories from "./EnterpriseLoginPage.stories";
 
 # EnterpriseLoginPage
 
-A multi-step enterprise sign-in flow: a marketing hero panel (desktop only) beside SSO,
-passkey, and email/password sign-in, with MFA and a "Signed in" confirmation screen. Distinct
-from `AuthForm` (a minimal centered card, intentionally kept minimal — see its own docs) rather
-than an extension of it — this is a different shape entirely, not a variant of the same
-component.
+Enterprise sign-in with single sign-on, a passkey, or a password and a code.
 
 <Canvas of={EnterpriseLoginPageStories.Playground} />
 
-## Screens
+## Props
 
-The component owns its own 4-screen state machine (`sign-in` → `passkey` | `mfa` → `done`).
-`initialScreen` renders any of them directly — meant for previews/tests, not real integrations,
-which should always start on `"sign-in"`.
+### Content
+
+| Prop | Type | What it does |
+| --- | --- | --- |
+| `logo` | `ReactNode` | The default is `LumenLogo`. |
+| `heroTitle`, `heroDescription` | `string` | The text of the side panel, on desktop only. |
+| `complianceBadges` | `string[]` | For example `["SOC 2 Type II", "ISO 27001"]`. Leave out to hide. |
+| `dataResidencyNote` | `string` | A note in the side panel. Leave out to hide. |
+| `statusText`, `statusHref` | `string` | The status line in the side panel. Leave out either one to hide. |
+| `userName` | `string` | The name in “Welcome back”. |
+| `lastSignIn` | `string` | Text about the last sign-in. Leave out to hide. |
+| `recentWorkspaces` | `{ id, name, initial }[]` | Workspaces above the sign-in options. Leave out to hide. |
+| `ssoProviders` | `("microsoft" \| "google" \| "okta")[]` | The single sign-on buttons to show. |
+| `orgName`, `region` | `string` | Shown on the “Signed in” screen. |
+| `initialScreen` | `"sign-in" \| "passkey" \| "mfa" \| "done"` | The first screen to show, for previews and tests. The default is `"sign-in"`. |
+
+### Actions
+
+| Prop | Type | What it does |
+| --- | --- | --- |
+| `onSubmitCredentials` | `(email, password) => Promise<{success, error?}> \| void` | Return `{ success: false, error }` to show the error. Anything else goes on to the code. |
+| `onStartPasskey` | `() => Promise<boolean> \| void` | Return `false` to go back to sign-in. Anything else signs in. |
+| `onVerifyMfaCode` | `(code: string) => Promise<boolean> \| void` | Return `false` to stay on the code. Anything else signs in. |
+| `onSsoSignIn` | `(provider) => void` | Runs when people choose a single sign-on button. |
+
+## Examples
+
+### Passkey
 
 <Canvas of={EnterpriseLoginPageStories.Passkey} />
+
+### Code
+
 <Canvas of={EnterpriseLoginPageStories.MultiFactorAuth} />
+
+### Signed in
+
 <Canvas of={EnterpriseLoginPageStories.SignedIn} />
 
-## Inline error
+### Wrong password
 
 <Canvas of={EnterpriseLoginPageStories.SignInError} />
 
-## Props
+## Notes
 
-| Prop | Type | Notes |
-|---|---|---|
-| `logo` | `ReactNode` | Defaults to `LumenLogo` |
-| `heroTitle` / `heroDescription` | `string` | Desktop hero-panel marketing copy |
-| `complianceBadges` | `string[]` | e.g. `["SOC 2 Type II", "ISO 27001"]` — omit/empty to hide the row |
-| `dataResidencyNote` | `string` | Hero-panel caption — omit to hide |
-| `statusText` / `statusHref` | `string` | Hero-panel status row — omit either to hide |
-| `userName` | `string` | `"Welcome back, {userName}."` |
-| `lastSignIn` | `string` | Preformatted session-metadata line — omit to hide |
-| `recentWorkspaces` | `{ id, name, initial }[]` | Chips above the sign-in options — omit/empty to hide |
-| `ssoProviders` | `("microsoft" \| "google" \| "okta")[]` | Which SSO buttons to show |
-| `region` | `string` | Shown on the "Signed in" screen (`"Taking you to {orgName} · {region}"`) |
-| `orgName` | `string` | `"Taking you to {orgName}"` on the "Signed in" screen |
-| `onSubmitCredentials` | `(email, password) => Promise<{success, error?}> \| void` | Return `{ success: false, error }` to show the inline error and stay; anything else advances to MFA |
-| `onStartPasskey` | `() => Promise<boolean> \| void` | Return `false` to fall back to sign-in; anything else advances to "Signed in" |
-| `onVerifyMfaCode` | `(code: string) => Promise<boolean> \| void` | Return `false` to stay on MFA; anything else advances to "Signed in" |
-| `onSsoSignIn` | `(provider) => void` | Called when an SSO button is clicked |
-| `initialScreen` | `"sign-in" \| "passkey" \| "mfa" \| "done"` | Preview/test entry point — defaults to `"sign-in"` |
-
-This component calls the callback props and does nothing on its own if they're omitted — it
-never simulates a network call or fakes a result, the same "call the prop, don't fake a
-backend" contract `AuthForm.onSubmit` already uses. Wire real auth calls to
-`onSubmitCredentials`/`onStartPasskey`/`onVerifyMfaCode` in the product repo.
+- For a small sign-in form, use `AuthForm`.
+- The page does not sign anyone in by itself. Connect the actions to your own service.
+- In a product, always start on `"sign-in"`.

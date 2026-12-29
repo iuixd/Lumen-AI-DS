@@ -1,0 +1,397 @@
+#!/usr/bin/env node
+/**
+ * Sidebar accordion check, for .storybook/sidebar-accordion.ts.
+ *
+ *   pnpm test:sidebar                  test storybook-static/
+ *   pnpm test:sidebar --static <dir>   test another built Storybook
+ *   pnpm test:sidebar --url <address>  test a running Storybook
+ *
+ * Needs a built Storybook (`pnpm build-storybook`) and Playwright's Chromium.
+ * The accordion depends on Storybook's sidebar rows, so run this after every
+ * Storybook upgrade. A failure can mean that Storybook changed them.
+ */
+import assert from "node:assert/strict";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { parseArgs } from "node:util";
+import { chromium } from "playwright";
+import { githubError } from "../../../scripts/github.mjs";
+import { serve } from "./visual/capture.mjs";
+
+const { values: args } = parseArgs({
+  // pnpm passes a "--" separator on to the script.
+  args: process.argv.slice(2).filter((arg) => arg !== "--"),
+  options: { static: { type: "string" }, url: { type: "string" } }
+});
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const staticDir = path.resolve(args.static ?? path.join(root, "storybook-static"));
+
+const CONTEXT_MENU = "/docs/composite-contextmenu--docs";
+const BUTTON_VARIANTS = "/story/primitives-button--variants";
+const INTRODUCTION = "/docs/introduction--docs";
+const TREE = "#storybook-explorer-tree";
+const NOTE = "Contains current page";
+
+/** What the sidebar shows, as a person or a screen reader gets it. */
+const read = (page) =>
+  page.evaluate((selector) => {
+    const tree = document.querySelector(selector);
+    const rows = [...tree.querySelectorAll("[data-item-id]")];
+    const name = (row) => (row.querySelector("button, a")?.textContent ?? "").trim();
+    const open = rows.filter((row) => row.querySelector('button[aria-expanded="true"]'));
+    const describes = (row) => {
+      const id = row.querySelector("button")?.getAttribute("aria-describedby");
+      return id && document.getElementById(id)?.textContent;
+    };
+    return {
+      groups: open.filter((row) => row.dataset.nodetype === "root").map(name),
+      components: open.filter((row) => row.dataset.nodetype !== "root").map(name),
+      selected: rows.filter((row) => row.dataset.selected === "true").map(name),
+      marked: rows.filter(describes).map((row) => `${name(row)}: ${describes(row)}`),
+      moving:
+        rows.some((row) => row.getAnimations().length > 0) || Boolean(tree.querySelector("[inert]"))
+    };
+  }, TREE);
+
+/** Waits until the sidebar shows this and nothing moves. */
+async function expectSidebar(page, expected, message) {
+  const wanted = { marked: [], moving: false, ...expected };
+  let seen;
+  for (let tries = 0; tries < 100; tries += 1) {
+    seen = await read(page).catch(() => undefined);
+    try {
+      assert.deepEqual(seen, wanted);
+      return;
+    } catch {
+      await page.waitForTimeout(50);
+    }
+  }
+  assert.deepEqual(seen, wanted, message);
+}
+
+const heading = (page, name) =>
+  page.locator(`${TREE} button[aria-expanded]`, { hasText: new RegExp(`^${name}$`) });
+const inMenus = { groups: ["Menus and overlays"], components: ["ContextMenu"], selected: ["Docs"] };
+const inButton = { groups: ["Actions"], components: ["Button"], selected: ["Variants"] };
+const onIntroduction = { groups: [], components: [], selected: ["Introduction"] };
+/** Changes the page from inside it, as a link in a docs page does. */
+async function goTo(page, id) {
+  const preview = page.frame({ name: "storybook-preview-iframe" });
+  await preview.waitForFunction(() => window.__STORYBOOK_PREVIEW__?.currentRender);
+  await preview.evaluate(
+    (storyId) => window.__STORYBOOK_ADDONS_CHANNEL__.emit("selectStory", { storyId }),
+    id
+  );
+}
+
+const tests = {
+  "lists Docs first in every component": async ({ open }) => {
+    const page = await open(INTRODUCTION);
+    const wrong = await page.evaluate(async () => {
+      const { entries } = await (await fetch("./index.json")).json();
+      const seen = new Set();
+      const late = [];
+      for (const { title, type } of Object.values(entries)) {
+        if (type === "docs" && seen.has(title)) late.push(title);
+        seen.add(title);
+      }
+      return late;
+    });
+    assert.deepEqual(wrong, [], "Docs is below a story");
+  },
+
+  "opens only the branch of the page in the address": async ({ open }) => {
+    await expectSidebar(await open(CONTEXT_MENU), inMenus);
+    await expectSidebar(await open(BUTTON_VARIANTS), inButton);
+    await expectSidebar(await open(INTRODUCTION), onIntroduction);
+  },
+
+  "never shows another open group while it loads": async ({ open }) => {
+    const page = await open(CONTEXT_MENU, () => {
+      window.seenGroups = new Set();
+      window.sawAnimation = false;
+      const look = () => {
+        for (const row of document.querySelectorAll('[data-nodetype="root"]')) {
+          if (row.querySelector('[aria-expanded="true"]'))
+            window.seenGroups.add(row.dataset.itemId);
+        }
+        window.sawAnimation ||= document.getAnimations().some(({ id }) => id === "lumen-sidebar");
+        requestAnimationFrame(look);
+      };
+      requestAnimationFrame(look);
+    });
+    await expectSidebar(page, inMenus);
+    assert.deepEqual(await page.evaluate(() => [...window.seenGroups]), ["menus-and-overlays"]);
+    assert.equal(await page.evaluate(() => window.sawAnimation), false);
+  },
+
+  "opens another group without changing the page, then follows the next page": async ({ open }) => {
+    const page = await open(CONTEXT_MENU);
+    await expectSidebar(page, inMenus);
+    await heading(page, "Actions").click();
+    const browsing = { groups: ["Actions"], components: [], selected: [] };
+    await expectSidebar(page, { ...browsing, marked: [`Menus and overlays: ${NOTE}`] });
+    assert.match(page.url(), /composite-contextmenu--docs/);
+    await goTo(page, "primitives-button--variants");
+    await expectSidebar(page, inButton);
+    await goTo(page, "introduction--docs");
+    await expectSidebar(page, onIntroduction);
+  },
+
+  "closes the open group and component when they are clicked": async ({ open }) => {
+    const page = await open(BUTTON_VARIANTS);
+    await expectSidebar(page, inButton);
+    await heading(page, "Button").click();
+    const closed = { groups: ["Actions"], components: [], selected: [] };
+    await expectSidebar(page, { ...closed, marked: [`Button: ${NOTE}`] });
+    assert.match(page.url(), /primitives-button--variants/);
+    await heading(page, "Actions").click();
+    await expectSidebar(page, { ...closed, groups: [], marked: [`Actions: ${NOTE}`] });
+  },
+
+  "opens one component at a time": async ({ open }) => {
+    const page = await open(BUTTON_VARIANTS);
+    await expectSidebar(page, inButton);
+    await heading(page, "IconButton").click();
+    await expectSidebar(page, {
+      groups: ["Actions"],
+      components: ["IconButton"],
+      selected: ["Docs"]
+    });
+  },
+
+  "follows back, forward, and reload": async ({ open }) => {
+    const page = await open(CONTEXT_MENU);
+    await expectSidebar(page, inMenus);
+    await goTo(page, "primitives-button--variants");
+    await expectSidebar(page, inButton);
+    await page.goBack();
+    await expectSidebar(page, inMenus);
+    await page.goForward();
+    await expectSidebar(page, inButton);
+    await page.reload();
+    await expectSidebar(page, inButton);
+  },
+
+  "only moves the highlight inside the open branch": async ({ open }) => {
+    const page = await open(BUTTON_VARIANTS);
+    await expectSidebar(page, inButton);
+    await page.evaluate(() => {
+      window.moved = false;
+      const look = () => {
+        window.moved ||= document.getAnimations().some(({ id }) => id === "lumen-sidebar");
+        requestAnimationFrame(look);
+      };
+      look();
+    });
+    await page.locator(TREE).getByRole("link", { name: "Sizes" }).click();
+    await expectSidebar(page, { ...inButton, selected: ["Sizes"] });
+    assert.equal(await page.evaluate(() => window.moved), false);
+  },
+
+  "filters by tag, shows every match, and goes back to the page's branch": async ({ open }) => {
+    const page = await open(BUTTON_VARIANTS);
+    await expectSidebar(page, inButton);
+    await page.getByTitle("Tag filters").click();
+    await page.locator("#tag-Error").click();
+    const stories = page.locator(`${TREE} [data-nodetype="story"]`);
+    await page.locator(TREE).getByText("Sign In Error").waitFor();
+    const names = await stories.allTextContents();
+    assert.ok(names.length > 5, `only ${names.length} stories`);
+    for (const name of names) assert.match(name, /error|fail|invalid/i);
+
+    await page.locator("#tag-Error").click();
+    await expectSidebar(page, inButton);
+  },
+
+  "leaves a search alone, and shows the page's branch after it": async ({ open }) => {
+    const page = await open(CONTEXT_MENU);
+    await expectSidebar(page, inMenus);
+    await heading(page, "ContextMenu").click();
+    await heading(page, "Actions").click();
+    const search = page.locator("#storybook-explorer-searchfield");
+    await search.fill("tooltip");
+    await page.locator("#storybook-explorer-menu").getByText("Tooltip").first().waitFor();
+    await search.fill("");
+    await search.press("Escape");
+    await expectSidebar(page, inMenus);
+    await search.fill("IconButton");
+    await page.locator("#storybook-explorer-menu").getByText("IconButton").first().click();
+    await expectSidebar(page, {
+      groups: ["Actions"],
+      components: ["IconButton"],
+      selected: ["Docs"]
+    });
+  },
+
+  "settles after fast clicks": async ({ open }) => {
+    const page = await open(CONTEXT_MENU);
+    await expectSidebar(page, inMenus);
+    for (const name of ["Actions", "Forms", "Feedback", "Actions", "Layout", "Forms"]) {
+      await heading(page, name).evaluate((button) => button.click());
+      await page.waitForTimeout(40);
+    }
+    await expectSidebar(page, {
+      groups: ["Forms"],
+      components: [],
+      selected: [],
+      marked: [`Menus and overlays: ${NOTE}`]
+    });
+    // Closing and opening the same group again while it still closes.
+    await heading(page, "Forms").evaluate((button) => button.click());
+    await page.waitForTimeout(40);
+    await heading(page, "Forms").evaluate((button) => button.click());
+    await expectSidebar(page, {
+      groups: ["Forms"],
+      components: [],
+      selected: [],
+      marked: [`Menus and overlays: ${NOTE}`]
+    });
+  },
+
+  "starts expand and collapse together, and keeps the clicked heading in place": async ({
+    open
+  }) => {
+    // Short enough to scroll, so the sidebar can keep the heading in place.
+    const page = await open(BUTTON_VARIANTS, undefined, { viewport: { width: 1280, height: 420 } });
+    await expectSidebar(page, inButton);
+    const { starts, jump } = await page.evaluate(async (selector) => {
+      const button = [...document.querySelectorAll(`${selector} button[aria-expanded]`)].find(
+        ({ textContent }) => textContent === "Patterns"
+      );
+      button.scrollIntoView({ block: "center" });
+      await new Promise(requestAnimationFrame);
+      const top = button.getBoundingClientRect().top;
+      button.click();
+      let jump = 0;
+      const starts = {};
+      const began = performance.now();
+      while (performance.now() - began < 400) {
+        await new Promise(requestAnimationFrame);
+        // After every other callback of this frame, so this is what a person sees.
+        await new Promise((resolve) => setTimeout(resolve));
+        jump = Math.max(jump, Math.abs(button.getBoundingClientRect().top - top));
+        for (const { id, effect, startTime } of document.getAnimations()) {
+          if (id === "lumen-sidebar" && startTime !== null) {
+            (starts[effect.getTiming().duration] ??= new Set()).add(startTime);
+          }
+        }
+      }
+      return { starts: Object.values(starts).map((times) => [...times]), jump };
+    }, TREE);
+    assert.equal(starts.length, 2, "an expand and a collapse animation");
+    assert.equal(new Set(starts.flat()).size, 1, `started at ${JSON.stringify(starts)}`);
+    assert.ok(jump <= 2, `the heading moved ${jump}px`);
+  },
+
+  "moves focus to the heading when its branch closes, and not otherwise": async ({ open }) => {
+    const page = await open(BUTTON_VARIANTS);
+    await expectSidebar(page, inButton);
+    const focused = () => page.evaluate(() => document.activeElement.textContent.trim());
+    await page.locator(`${TREE} [data-selected="true"] a`).first().focus();
+    await heading(page, "Forms").evaluate((button) => button.click());
+    await expectSidebar(page, {
+      groups: ["Forms"],
+      components: [],
+      selected: [],
+      marked: [`Actions: ${NOTE}`]
+    });
+    assert.equal(await focused(), "Actions");
+    // The search field hides the groups, so focus a group that does not change.
+    await heading(page, "Layout").focus();
+    await goTo(page, "composite-contextmenu--docs");
+    await expectSidebar(page, inMenus);
+    assert.equal(await focused(), "Layout");
+  },
+
+  "works with the keyboard": async ({ open }) => {
+    const page = await open(CONTEXT_MENU);
+    await expectSidebar(page, inMenus);
+    await heading(page, "Actions").focus();
+    await page.keyboard.press("Enter");
+    const browsing = { groups: ["Actions"], components: [], selected: [] };
+    await expectSidebar(page, { ...browsing, marked: [`Menus and overlays: ${NOTE}`] });
+    await page.keyboard.press("Space");
+    await expectSidebar(page, { ...browsing, groups: [], marked: [`Menus and overlays: ${NOTE}`] });
+  },
+
+  "does not animate with reduced motion": async ({ open }) => {
+    const page = await open(CONTEXT_MENU, undefined, { reducedMotion: "reduce" });
+    await expectSidebar(page, inMenus);
+    await heading(page, "Actions").evaluate((button) => button.click());
+    await page.evaluate(() => new Promise(requestAnimationFrame));
+    assert.deepEqual((await read(page)).groups, ["Actions"]);
+    assert.equal((await read(page)).moving, false);
+  },
+
+  "scrolls to the open page's row": async ({ open }) => {
+    const page = await open(INTRODUCTION, undefined, { viewport: { width: 1280, height: 420 } });
+    await expectSidebar(page, onIntroduction);
+    await goTo(page, "patterns-settingspage--docs");
+    await page.waitForTimeout(900);
+    const row = await page.locator(`${TREE} [data-selected="true"]`).boundingBox();
+    assert.ok(row && row.y >= 0 && row.y + row.height <= 420, JSON.stringify(row));
+  },
+
+  "works in the phone menu": async ({ open }) => {
+    const page = await open(CONTEXT_MENU, undefined, { viewport: { width: 390, height: 800 } });
+    const menu = page.getByTitle("Open navigation menu");
+    await menu.getByText(/ContextMenu\/Docs$/).waitFor();
+    await menu.click();
+    await expectSidebar(page, inMenus);
+    await heading(page, "Actions").click();
+    await heading(page, "Button").click();
+    await page.locator(TREE).getByRole("link", { name: "Variants" }).click();
+    await page.locator(TREE).waitFor({ state: "detached" });
+    await menu.click();
+    await expectSidebar(page, inButton);
+  }
+};
+
+const server = args.url ? undefined : await serve(staticDir);
+const base = args.url ?? `http://127.0.0.1:${server.address().port}/index.html`;
+const browser = await chromium.launch();
+const failures = [];
+const queue = Object.entries(tests);
+
+async function run([name, test]) {
+  const contexts = [];
+  const errors = [];
+  const open = async (address, init, options = {}) => {
+    const context = await browser.newContext({
+      viewport: { width: 1280, height: 900 },
+      ...options
+    });
+    contexts.push(context);
+    const page = await context.newPage();
+    page.on("pageerror", (error) => errors.push(String(error)));
+    page.on("console", (message) => message.type() === "error" && errors.push(message.text()));
+    if (init) await page.addInitScript(init);
+    await page.goto(`${base}?path=${address}`);
+    return page;
+  };
+  try {
+    await test({ open });
+    assert.deepEqual(errors, [], "errors in the console");
+    console.log(`pass     ${name}`);
+  } catch (error) {
+    failures.push(name);
+    console.log(`FAIL     ${name}\n${error.message}`);
+    if (process.env.GITHUB_ACTIONS) console.log(githubError("Sidebar check", name));
+  } finally {
+    await Promise.all(contexts.map((context) => context.close()));
+  }
+}
+await Promise.all(
+  Array.from({ length: 4 }, async () => {
+    for (let next = queue.shift(); next; next = queue.shift()) await run(next);
+  })
+);
+await browser.close();
+server?.close();
+
+const total = Object.keys(tests).length;
+console.log(
+  `\nSidebar check ${failures.length ? "failed" : "passed"}: ${total - failures.length} of ${total} pass.`
+);
+process.exitCode = failures.length ? 1 : 0;

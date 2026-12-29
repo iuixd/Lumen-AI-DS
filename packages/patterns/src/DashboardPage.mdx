@@ -5,19 +5,19 @@ import * as DashboardPageStories from "./DashboardPage.stories";
 
 # DashboardPage
 
-A metrics dashboard shell: a responsive grid of KPI `Card`s (one column per metric) plus a
-primary content area below for charts, recent activity, or anything else.
+Key numbers at the top, with room for charts and activity below.
 
 <Canvas of={DashboardPageStories.Playground} />
 
 ## Props
 
-| Prop | Type | Notes |
-|---|---|---|
-| `title` | `string` | Page heading |
-| `metrics` | `MetricCard[]` | `{ label, value, delta?, deltaTone?: "success" \| "error" }` — grid column count matches `metrics.length` |
-| `children` | `ReactNode` | Renders below the metrics grid — put charts/tables/activity feeds here |
+| Prop | Type | What it does |
+| --- | --- | --- |
+| `title` | `string` | The page heading. |
+| `metrics` | `MetricCard[]` | One card for each number: `{ label, value, delta?, deltaTone?: "success" \| "error" }`. There is one column for each metric. |
+| `children` | `ReactNode` | Shown below the numbers. Put charts, tables or activity here. |
 
-Metric deltas only support `success`/`error` tone today (no neutral/warning) — if a metric
-needs a neutral "no change" delta, propose extending `MetricCard["deltaTone"]` rather than
-styling it ad hoc in product code.
+## Notes
+
+- A change in a number can be `success` or `error`. There is no neutral tone yet.
+- If you need one, propose it for `deltaTone`. Do not style it in your product.

@@ -56,70 +56,152 @@ html:not([data-theme="dark"]) body {
   background: var(--lumen-storybook-dark-background);
 }
 
-/* @storybook/blocks' DocsPage wraps content in `.sbdocs-wrapper` (a
-   stable, documented Storybook class, unlike the hashed `.css-xxxx`
-   Emotion classes) with its own opaque white background — painted on top
-   of `body` above, independent of it and of the theme decorator entirely.
-   `!important` because Storybook's own injected <style> tag can load
-   after this stylesheet, and both rules are single-class specificity. */
+/* The docs pages. They look the same as the Foundations pages
+   (src/foundations/FoundationPage.tsx): a white page, one column, Instrument
+   Sans, headings without lines, and tables with only horizontal lines. Colors
+   come from tokens, so the pages follow the theme switch.
+   `!important`: Storybook adds its own styles after this file. */
 .sbdocs-wrapper {
-  background: #edf0f1 !important;
+  padding: var(--spacing-40) var(--spacing-16) !important;
+  background: transparent !important;
+  color: var(--color-text-primary) !important;
+  font-family: var(--font-interface) !important;
 }
 
-/* The Foundations pages show wide token ramps, so they use more of the area. */
-.sbdocs-content:has(.lumen-foundation) {
-  max-width: 1240px !important;
+.sbdocs-content {
+  max-width: 1160px !important;
 }
 
-/* Lookup tables on those pages (UsageTable.tsx). They look the same in both
-   themes, like the page around them. */
-.lumen-usage-table {
-  width: 100%;
-  max-width: 760px;
-  margin: var(--spacing-16) 0 var(--spacing-32);
-  border-collapse: collapse;
-  color: var(--color-lumen-gray-950);
-  text-align: start;
+@media (min-width: 768px) {
+  .sbdocs-wrapper {
+    padding: var(--spacing-64) var(--spacing-40) !important;
+  }
 }
 
-.lumen-usage-table :is(th, td) {
-  padding: var(--spacing-8) var(--spacing-24) var(--spacing-8) 0;
-  border-bottom: 1px solid var(--color-lumen-gray-300);
-  font-weight: 400;
-  text-align: start;
-  vertical-align: top;
+.sbdocs-content :is(h2, h3, h4, p, li, blockquote, table, th, td, a, .docblock-code-toggle) {
+  font-family: var(--font-interface) !important;
 }
 
-.lumen-usage-table thead th {
-  font-weight: 700;
+.sbdocs-content :is(h2, h3, h4, p, li, blockquote, td) {
+  color: var(--color-text-primary) !important;
 }
 
-.lumen-usage-table tbody th {
-  width: 40%;
+/* The line below the title: in a component page, and in an MDX page. */
+.lumen-docs-intro,
+.sbdocs-content > h1 + p {
+  margin: var(--spacing-12) 0 var(--spacing-32) !important;
+  color: var(--color-text-secondary) !important;
+  font-size: var(--text-body-md-size) !important;
+  line-height: var(--text-body-md-line-height) !important;
 }
 
-.lumen-usage-table code {
-  font-family: var(--font-mono);
-  font-size: 0.875em;
+.sbdocs-content :is(p, li, blockquote) {
+  max-width: 80ch;
+}
+
+.sbdocs-content h2 {
+  margin: var(--spacing-64) 0 var(--spacing-16) !important;
+  padding: 0 !important;
+  border: 0 !important;
+  font-size: var(--text-headline-md-size) !important;
+  font-weight: 600 !important;
+  line-height: var(--text-headline-md-line-height) !important;
+  letter-spacing: -0.025em !important;
+  text-transform: none !important;
+}
+
+.sbdocs-content h3 {
+  margin: var(--spacing-32) 0 var(--spacing-12) !important;
+  font-size: var(--text-body-md-size) !important;
+  font-weight: 600 !important;
+  line-height: var(--text-body-md-line-height) !important;
+}
+
+.sbdocs-content a:not(h1 a, h2 a, h3 a) {
+  color: var(--color-text-link) !important;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Code inside text. The code blocks keep Storybook's own look. */
+.sbdocs-content :not(pre) > code:not(pre code) {
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  color: inherit !important;
+  font-family: var(--font-mono) !important;
+  font-size: 0.93em !important;
+  white-space: normal;
   overflow-wrap: anywhere;
 }
 
-/* Tables written in Markdown. Storybook keeps inline code on one line, so a
-   long type would make the whole page scroll sideways. Below the tablet width,
-   long names also break, and the columns have set widths. */
-.sbdocs-content > table:not([class]) code {
-  white-space: normal;
+/* Tables: the ones written in Markdown, and the generated props table. */
+.sbdocs-content table:not(.sbdocs-preview table) {
+  width: 100%;
+  margin: var(--spacing-16) 0 0 !important;
+  border: 0 !important;
+  border-collapse: collapse !important;
+  background: transparent !important;
+  color: var(--color-text-primary) !important;
 }
 
+.sbdocs-content table tbody {
+  filter: none !important;
+}
+
+.sbdocs-content table tr {
+  border: 0 !important;
+  background: transparent !important;
+}
+
+.sbdocs-content table :is(th, td) {
+  padding: var(--spacing-16) var(--spacing-16) var(--spacing-16) 0 !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--color-border-default) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  text-align: left;
+  vertical-align: top;
+}
+
+.sbdocs-content table thead th {
+  padding-top: 0 !important;
+  padding-bottom: var(--spacing-12) !important;
+  color: var(--color-text-secondary) !important;
+  font-weight: 500 !important;
+}
+
+/* The name of a prop is the thing people look for. */
+.sbdocs-content table td:first-child :is(code, span) {
+  color: var(--color-text-link) !important;
+  font-family: var(--font-mono) !important;
+  font-weight: 400 !important;
+}
+
+/* Below the tablet width, the columns have set widths so that a long type does
+   not make the page scroll sideways. */
 @media (max-width: 767px) {
-  .sbdocs-content > table:not([class]) {
-    width: 100%;
+  .sbdocs-content table {
     table-layout: fixed;
     overflow-wrap: anywhere;
   }
 
-  .sbdocs-content > table:not([class]) :is(th, td) {
-    padding: var(--spacing-8);
+  .sbdocs-content table :is(th, td) {
+    padding-right: var(--spacing-8) !important;
+  }
+
+  .docblock-argstable th {
+    overflow-wrap: normal;
+  }
+
+  .docblock-argstable :is(th, td):nth-child(3) {
+    width: 16% !important;
+  }
+
+  .docblock-argstable :is(th, td):nth-child(4) {
+    width: 30% !important;
   }
 
   .sbdocs-content > table:not([class]) th:first-child {
@@ -131,8 +213,8 @@ html:not([data-theme="dark"]) body {
   }
 }
 
-/* A full page (PreviewThemeSync.tsx) is outside `.sbdocs-wrapper` and follows
-   the theme switch. `!important` beats the first-paint color in preview-head.html. */
+/* Docs pages follow the theme switch (PreviewThemeSync.tsx). `!important` beats
+   the first-paint color in preview-head.html. */
 html[data-lumen-docs][data-theme="dark"] body {
   background-color: var(--lumen-storybook-dark-background) !important;
 }
@@ -143,27 +225,23 @@ html[data-lumen-docs][data-theme="dark"] body {
    iframe documents that render actual component/pattern previews.
    `!important` for the same reason as `.sbdocs-wrapper` above —
    Storybook's own injected styles can load after this stylesheet. */
-.sbdocs-wrapper h1 {
+.sbdocs-wrapper h1,
+.lumen-page-title {
   font-family: "Lora", serif !important;
   font-weight: 400 !important;
   font-size: 38px !important;
   color: rgb(46, 52, 56) !important;
+  line-height: 1.5;
   overflow-wrap: anywhere;
 }
 
-/* MDX-authored body copy (e.g. Introduction.mdx, and every pattern's own
-   .mdx docs page — AuthForm.mdx, CrudListPage.mdx, etc.) renders through
-   @storybook/blocks' own default Docs-page typography (an auto-generated
-   Emotion class, ~14px), not through @lumen/tokens — none of it picks up
-   the `body-sm` token. Pull every plain-text content element onto the token
-   (list items, table cells — both raw markdown tables like AuthForm.mdx's
-   Props table and the generated `.docblock-argstable`, and blockquotes,
-   alongside paragraphs) so all Docs-page prose matches the rest of the
-   design system's body text and stays in sync with future changes to
-   `body-sm`. Scoped to `.sbdocs-wrapper` for the same reason as the h1 rule
-   above. Headings and code blocks keep their own distinct sizing set
-   elsewhere in this file. */
-.sbdocs-wrapper p,
+[data-theme="dark"] :is(.sbdocs-wrapper h1, .lumen-page-title) {
+  color: var(--color-text-primary) !important;
+}
+
+/* All text on a docs page uses the `body-sm` token, except the line below the
+   title. */
+.sbdocs-wrapper p:not(.lumen-docs-intro, h1 + p),
 .sbdocs-wrapper li,
 .sbdocs-wrapper td,
 .sbdocs-wrapper th,
@@ -181,16 +259,16 @@ html[data-lumen-docs][data-theme="dark"] body {
    PreviewThemeSync.tsx for why. Defaults to white when the toggle hasn't
    fired yet (e.g. before the sync effect's first run). */
 .sbdocs-preview {
-  background-color: #ffffff !important;
-  border: 1px solid #cfd7dc !important;
-  border-radius: 16px !important;
+  background-color: var(--color-background-default) !important;
+  border: 1px solid var(--color-border-default) !important;
+  border-radius: var(--radius-lg) !important;
   box-shadow: none !important;
   overflow: hidden !important;
 }
 
 [data-preview-theme="dark"] .sbdocs-preview {
   background-color: var(--lumen-storybook-dark-background) !important;
-  border-color: #3b4348 !important;
+  border-color: var(--color-border-default) !important;
 }
 
 /* Match the Docs Canvas chrome to its dark preview surface. These selectors
@@ -199,7 +277,7 @@ html[data-lumen-docs][data-theme="dark"] body {
 [data-preview-theme="dark"] .sbdocs-preview .docs-story > div:last-child,
 [data-preview-theme="dark"] .sbdocs-preview .docblock-code-toggle {
   background: var(--lumen-storybook-dark-background) !important;
-  border-color: #3b4348 !important;
+  border-color: var(--color-border-default) !important;
   color: #ffffff !important;
 }
 
@@ -230,66 +308,117 @@ html[data-lumen-docs][data-theme="dark"] body {
   background: rgb(255 255 255 / 10%) !important;
 }
 
+/* An example uses the full width of its card. Storybook makes a centered one only
+   300px wide. The code button has its own strip, so it never covers an example. */
+.sbdocs-preview .docs-story {
+  padding-bottom: var(--spacing-40);
+}
+
+.sbdocs-preview .docs-story div:has(iframe) {
+  width: 100% !important;
+}
+
+.sbdocs-preview .docs-story > div:first-child {
+  margin: 0 !important;
+  border-bottom: 1px solid var(--color-border-default);
+}
+
+.sbdocs-preview .docs-story > div:last-child {
+  right: var(--spacing-8);
+  bottom: var(--spacing-4);
+  border: 0 !important;
+  background: transparent !important;
+}
+
+.sbdocs-preview .docblock-code-toggle {
+  border: 0 !important;
+}
+
+.sbdocs-preview > div:first-child button {
+  color: var(--color-text-secondary) !important;
+}
+
 /* Keep the Canvas controls flat as well. Storybook's action buttons can
    inherit elevation from its internal theme; the preview card should rely
    only on its outline and section dividers. */
-.sbdocs-preview button {
+.sbdocs-preview .docs-story button {
   box-shadow: none !important;
-  color: #0096b7 !important;
+  color: var(--color-text-link) !important;
 }
 
-.sbdocs-wrapper a {
-  color: #0096b7 !important;
+/* Descriptions, values and types in the props table use Storybook's own light
+   colors, which are not readable on the dark page. */
+.docblock-argstable :is(td, td div, td span:not(td:first-child span), td p, label) {
+  color: var(--color-text-primary) !important;
 }
 
-/* Flatten the Docs Args/Controls table so it reads as an outlined section
-   instead of an elevated card. */
-.docblock-argstable,
-.docblock-argstable table {
+.docblock-argstable td :is(code, div > span) {
+  margin-right: var(--spacing-8) !important;
+  padding: 0 !important;
+  border: 0 !important;
   background: transparent !important;
-  box-shadow: none !important;
 }
 
-.docblock-argstable {
-  --lumen-docs-table-border: #c8d1d4;
-
-  border: 1px solid var(--lumen-docs-table-border) !important;
-  border-radius: 16px !important;
-  overflow: hidden !important;
-}
-
-/* The Type/Default columns render each value (e.g. "string") as a small
-   pill via a plain `<code>` tag — Storybook's default Docs typography
-   styles bare `<code>` with its own fixed, sub-body font-size independent
-   of the surrounding `<td>`, so it didn't inherit the body-sm bump above
-   even though the cell itself did. */
-.docblock-argstable code {
-  font-size: 14px !important;
+.docblock-argstable td :is(code, div > span) {
+  font-size: 13px !important;
   line-height: var(--text-body-sm-line-height) !important;
-  color: rgba(46, 52, 56, 1) !important;
+}
+
+/* The buttons of the props table: "Set string", "Show 3 more", and "RAW". */
+.docblock-argstable button {
+  border-radius: var(--radius-md) !important;
+  background-color: var(--color-background-default) !important;
+  color: var(--color-text-link) !important;
+  font-family: var(--font-interface) !important;
+  white-space: normal !important;
+}
+
+.docblock-argstable button span {
+  color: inherit !important;
+}
+
+/* The value in the Default column. */
+.docblock-argstable td:nth-child(3) * {
+  background: transparent !important;
+}
+
+/* The on/off control. */
+[data-theme="dark"] .docblock-argstable label:has(input[type="checkbox"]) {
+  background: var(--color-background-raised) !important;
+}
+
+[data-theme="dark"]
+  .docblock-argstable
+  :is(input:checked ~ span:last-of-type, input:not(:checked) ~ span:first-of-type) {
+  background: var(--lumen-storybook-dark-background) !important;
+}
+
+/* Storybook gives some controls a fixed width, which is too wide for a phone. */
+.docblock-argstable :is(label, input) {
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+
+.docblock-argstable td:last-child > div {
+  max-width: 100%;
 }
 
 /* Text-entry and dropdown controls rendered by Storybook's Docs ArgsTable.
    Keep this scoped to Docs chrome so Lumen product controls are unaffected. */
 .docblock-argstable textarea,
 .docblock-argstable input[type="text"],
+.docblock-argstable input[type="number"],
 .docblock-argstable input:not([type]),
 .docblock-argstable select {
-  padding: 6px 16px !important;
-  border-radius: 16px !important;
+  padding: 6px 12px !important;
+  border: 1px solid var(--color-border-default) !important;
+  border-radius: var(--radius-input) !important;
+  background-color: var(--color-background-default) !important;
   box-shadow: none !important;
+  color: var(--color-text-primary) !important;
+  box-sizing: border-box !important;
   transition: none !important;
   font-size: 16px !important;
-}
-
-.docblock-argstable table,
-.docblock-argstable thead,
-.docblock-argstable tbody,
-.docblock-argstable tr,
-.docblock-argstable th,
-.docblock-argstable td {
-  background: transparent !important;
-  border-color: var(--lumen-docs-table-border) !important;
 }
 
 /* Storybook paints an opaque white overlay while a story or Docs page is
@@ -300,7 +429,7 @@ html[data-lumen-docs][data-theme="dark"] body {
 }
 
 .sb-preparing-docs {
-  background-color: #edf0f1 !important;
+  background-color: var(--color-background-default) !important;
 }
 
 .lumen-preview-reload {

@@ -10,6 +10,7 @@
     "build-storybook": "storybook build",
     "test:a11y": "node scripts/a11y.mjs",
     "test:a11y:behavior": "node scripts/a11y-behavior.mjs",
+    "test:sidebar": "node scripts/sidebar.mjs",
     "test:visual": "node scripts/visual.mjs",
     "typecheck": "tsc --noEmit",
     "test": "node --experimental-strip-types --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=../../scripts/github-test-reporter.mjs --test-reporter-destination=stdout src/*.test.mjs"

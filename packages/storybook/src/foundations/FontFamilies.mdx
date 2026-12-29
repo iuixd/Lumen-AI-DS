@@ -1,27 +1,6 @@
 import { Meta } from "@storybook/blocks";
-import { FoundationSample } from "./FoundationSample";
-import { UsageTable } from "./UsageTable";
-import { FontFamilies } from "../Foundations.stories";
+import { FontFamiliesPage } from "./FontFamiliesPage";
 
 <Meta title="Foundations/Font Families" />
 
-# Font Families
-
-Use `interface` unless a component needs something else.
-
-<FoundationSample of={FontFamilies} />
-
-## Which font to use
-
-<UsageTable
-  label="Which font to use"
-  columns={["Font", "Used for"]}
-  rows={[
-    ["`interface`", "All product text"],
-    ["`editorial`", "Large serif headings, such as on the enterprise login page"],
-    ["`mono`", "Code, token names, and IDs"],
-    ["`brand`", "The Lumen name and logo text"]
-  ]}
-/>
-
-In Tailwind, add `font-` in front, such as `font-interface`.
+<FontFamiliesPage />

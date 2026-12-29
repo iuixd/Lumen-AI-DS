@@ -1,55 +1,6 @@
 import { Meta } from "@storybook/blocks";
-import { FoundationSample } from "./FoundationSample";
-import { UsageTable } from "./UsageTable";
-import { Palettes } from "../Foundations.stories";
+import { PalettesPage } from "./PalettesPage";
 
 <Meta title="Foundations/Palettes" />
 
-# Palettes
-
-The raw colors that Lumen is made from. In a product, use a color from **Color Roles** instead: a role
-fits both themes, and a palette color is the same in both.
-
-<FoundationSample of={Palettes} />
-
-## What each palette is for
-
-<UsageTable
-  label="What each palette is for"
-  columns={["Palette", "Used for"]}
-  rows={[
-    ["`neutral`", "Text, backgrounds, and borders"],
-    ["`lumen-gray`", "Secondary text, input borders, navigation, and chat"],
-    ["`primary`", "Main buttons, links, selected items, and the brand"],
-    ["`blue`, `light-blue`", "Information"],
-    ["`green`", "Success"],
-    ["`orange`", "Warnings"],
-    ["`red`", "Errors and destructive actions"],
-    ["`yellow`, `teal`, `purple`, `pink`, `deep-purple`", "Mostly badges"],
-    ["`nightshade`, `lumen-dark`", "Dark theme only: surfaces, icons, and separators"],
-    ["`overlay`", "See-through layers for hover, pressed, and behind dialogs"]
-  ]}
-/>
-
-## How to read a name
-
-<UsageTable
-  label="How to read a name"
-  columns={["Name", "Meaning"]}
-  rows={[
-    ["`50` to `950`", "Lightest to darkest"],
-    ["`500-a24`", "Step 500 at 24% opacity"],
-    ["`black-10`, `white-10`", "Black or white at 10% opacity"]
-  ]}
-/>
-
-## How to use a color
-
-<UsageTable
-  label="How to use a color"
-  columns={["Where", "Example"]}
-  rows={[
-    ["Tailwind class", "`bg-blue-500`"],
-    ["CSS", "`var(--color-blue-500)`"]
-  ]}
-/>
+<PalettesPage />

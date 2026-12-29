@@ -5,33 +5,33 @@ import * as CrudListPageStories from "./CrudListPage.stories";
 
 # CrudListPage
 
-The reference shape for every "list of records" screen — users, invoices, projects,
-tickets, anything with a search header, a data table, pagination, and a primary create
-action. Composed entirely from `@lumen/ui`: `Container`, `Stack`, `Card`, `Button`, `Input`,
-`DataTable`, `Pagination`, `EmptyState`, `Badge`.
-
-**Use this instead of hand-building table/pagination/empty-state markup per feature.** If a
-list screen needs something this pattern doesn't support (bulk actions, column sorting,
-row selection), extend `CrudListPage` itself rather than bypassing it in product code — see
-`CONTRIBUTING.md`.
+A list of records with search, a table, pages and a create button.
 
 <Canvas of={CrudListPageStories.Playground} />
 
-## Empty state
+## Props
 
-Pass `data={[]}` and the built-in `EmptyState` renders automatically, with the same
-`onCreate` action wired to its call-to-action button.
+| Prop | Type | What it does |
+| --- | --- | --- |
+| `title` | `string` | The page heading. A badge beside it shows the number of rows in `data`. |
+| `columns` | `Column<T>[]` | The columns, as in `DataTable`. |
+| `data` | `T[]` | The rows of the current page. |
+| `rowKey` | `(row: T) => string` | Returns a unique key for each row. |
+| `page`, `pageCount`, `onPageChange` |  | Passed on to `Pagination`. |
+| `onCreate`, `createLabel` |  | The create button. Leave out `onCreate` to hide it. |
+| `onSearch` | `(query: string) => void` | Runs each time the search text changes. |
+
+## Examples
+
+### Empty list
+
+With `data={[]}`, the page shows only the title and one create button. There is nothing to search, so the search is hidden.
 
 <Canvas of={CrudListPageStories.Empty} />
 
-## Props
+## Notes
 
-| Prop | Type | Notes |
-|---|---|---|
-| `title` | `string` | Page heading; also shows a count badge from `data.length` |
-| `columns` | `Column<T>[]` | Same `Column` type as `DataTable` |
-| `data` | `T[]` | Current page's rows |
-| `rowKey` | `(row: T) => string` | |
-| `page` / `pageCount` / `onPageChange` | | Forwarded to `Pagination` |
-| `onCreate` / `createLabel` | | Optional — omit to hide the create button entirely |
-| `onSearch` | `(query: string) => void` | Called on every keystroke in the search field |
+- When a search finds nothing, the search stays and the page offers “Clear search”.
+- Use this page for any list: users, invoices, projects or tickets.
+- Do not build your own table, pages and empty state for each feature.
+- If you need more, such as bulk actions or sorting, extend `CrudListPage` itself. See `CONTRIBUTING.md`.

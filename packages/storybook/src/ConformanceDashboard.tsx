@@ -90,7 +90,7 @@ function Page({ children, meta, busy }: { children: ReactNode; meta?: ReactNode;
       >
         <header className="flex flex-col gap-[var(--spacing-8)]">
           <div className="flex flex-wrap items-baseline justify-between gap-x-[var(--spacing-24)] gap-y-[var(--spacing-4)]">
-            <h1 className="text-headline-lg">Maturity and conformance</h1>
+            <h1 className="lumen-page-title">Maturity and conformance</h1>
             {meta}
           </div>
           <p className="text-body-md text-[var(--color-text-muted)]">

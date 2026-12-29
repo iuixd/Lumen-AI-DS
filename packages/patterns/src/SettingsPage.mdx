@@ -5,19 +5,18 @@ import * as SettingsPageStories from "./SettingsPage.stories";
 
 # SettingsPage
 
-The tabbed settings shell (Profile / Team / Billing / Security / ...). Every settings-style
-screen should be a list of `SettingsSection` entries rendered through this shell, so tab
-navigation, spacing, and the card wrapper around each panel stay consistent across the
-product instead of being rebuilt per section.
+Settings in tabs, such as Profile, Team and Billing.
 
 <Canvas of={SettingsPageStories.Playground} />
 
-## Composing a section
+## Props
 
-Each `SettingsSection` is just an `id`, a `label` for the tab, and a `content` node — build
-the content itself from ordinary `@lumen/ui` components (`FormField` + `Input` for a form,
-`Switch` for toggles, etc.), the same way this example's "Profile" and "Notifications"
-sections do.
+| Prop | Type | What it does |
+| --- | --- | --- |
+| `title` | `string` | The page heading. |
+| `sections` | `SettingsSection[]` | One tab for each section: `{ id, label, content }`. |
+
+## Example code
 
 ```tsx
 const sections: SettingsSection[] = [
@@ -36,3 +35,8 @@ const sections: SettingsSection[] = [
 
 <SettingsPage title="Settings" sections={sections} />
 ```
+
+## Notes
+
+- Use this page for every settings screen, so tabs and spacing stay the same.
+- Build the content of a section from ordinary components, such as `FormField`, `Input` and `Switch`.
