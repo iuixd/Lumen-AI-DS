@@ -1,303 +1,405 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import {
-  Badge,
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
+  Alert,
+  AlertDescription,
+  Button,
+  CircleAlertIcon,
+  InfoIcon,
   Input,
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow
+  SearchIcon,
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+  Skeleton
 } from "@lumen/ui";
 import registryJson from "../../ui/component-registry.json";
 import {
-  EVIDENCE_COLUMNS,
+  attentionItems,
+  awaitsManualTesting,
+  checkRegistry,
   filterComponents,
+  hasFilters,
+  NO_FILTERS,
+  sortComponents,
   summarizeRegistry,
   type ComponentRegistry,
   type DashboardFilters,
-  type AutomatedStatus,
-  type EvidenceStatus
+  type EvidenceFilter,
+  type Sort,
+  type SortKey
 } from "./conformance-dashboard";
+import { EvidenceTable, rowButtonId } from "./conformance/EvidenceTable";
+import { NeedsAttention } from "./conformance/NeedsAttention";
+import { ReadinessPanel } from "./conformance/ReadinessPanel";
+import { humanize } from "./conformance/status";
+import { useStoryLinks } from "./conformance/use-story-links";
 
-const registry = registryJson as ComponentRegistry;
-const summary = summarizeRegistry(registry);
+const LIFECYCLE_OPTIONS: DashboardFilters["lifecycle"][] = [
+  "all",
+  "experimental",
+  "beta",
+  "stable",
+  "deprecated"
+];
+const EVIDENCE_OPTIONS: { value: EvidenceFilter; label: string }[] = [
+  { value: "all", label: "All" },
+  { value: "needs-attention", label: "Needs attention" },
+  { value: "awaiting-manual", label: "Awaiting manual testing" },
+  { value: "automated-pass", label: "Automated pass" },
+  { value: "pending", label: "Pending" },
+  { value: "documented", label: "Documented" },
+  { value: "verified", label: "Verified" }
+];
 
-const label: Record<string, string> = {
-  "needs-attention": "Needs attention",
-  "automated-pass": "Automated pass",
-  incomplete: "Scan only",
-  "not-tested": "Not tested",
-  "not-applicable": "Not applicable"
-};
+/** At least 3:1 against the page in both themes, unlike the components' default border. */
+const CONTROL =
+  "h-[var(--spacing-36)] rounded-[var(--radius-md)] border border-[var(--color-icon-secondary)] text-body-sm";
 
-function humanize(value: string) {
-  return label[value] ?? `${value.charAt(0).toUpperCase()}${value.slice(1)}`;
+export interface ConformanceDashboardProps {
+  /** Defaults to Lumen's component registry. Checked before use. */
+  registry?: unknown;
+  loading?: boolean;
+  initialFilters?: Partial<DashboardFilters>;
+  /** IDs of the components whose details start open. */
+  initialExpanded?: string[];
+  /** BCP 47 tag for dates, numbers, and sorting. Defaults to the browser's language. */
+  locale?: string;
 }
 
-function statusTone(status: EvidenceStatus | AutomatedStatus | string) {
-  if (status === "verified" || status === "pass") return "success" as const;
-  if (status === "pending" || status === "not-tested") return "warning" as const;
-  if (status === "fail") return "error" as const;
-  return "gray" as const;
+export function ConformanceDashboard({
+  registry = registryJson,
+  loading = false,
+  ...options
+}: ConformanceDashboardProps) {
+  const checked = useMemo(() => checkRegistry(registry), [registry]);
+  if (loading) return <LoadingPage />;
+  if (!checked.ok) return <ErrorPage problems={checked.problems} />;
+  return <Dashboard registry={checked.registry} {...options} />;
 }
 
-function Status({ value }: { value: EvidenceStatus | string }) {
-  return <Badge status={statusTone(value)}>{humanize(value)}</Badge>;
-}
-
-function MetricCard({ title, value, detail }: { title: string; value: string; detail: string }) {
+/** The outer element is the container that the `pane-*` variants measure. */
+function Page({ children, meta, busy }: { children: ReactNode; meta?: ReactNode; busy?: boolean }) {
   return (
-    <Card>
-      <CardHeader className="pb-[var(--spacing-8)]">
-        <CardDescription className="text-foreground">{title}</CardDescription>
-        <CardTitle className="font-interface text-heading-lg">{value}</CardTitle>
-      </CardHeader>
-      <CardContent className="text-body-sm text-[var(--color-text-secondary)]">
-        {detail}
-      </CardContent>
-    </Card>
+    <div className="min-h-dvh font-interface [container:pane/inline-size]">
+      <main
+        aria-busy={busy}
+        // Page width: the one value here with no Lumen token yet.
+        className="mx-auto flex w-full max-w-[calc(var(--page-width)+2*var(--page-gutter))] flex-col gap-[var(--spacing-32)] px-[var(--page-gutter)] py-[var(--spacing-24)] text-[var(--color-text-primary)] [--page-gutter:var(--spacing-16)] [--page-width:1240px] pane-tablet:[--page-gutter:var(--spacing-24)]"
+      >
+        <header className="flex flex-col gap-[var(--spacing-8)]">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-[var(--spacing-24)] gap-y-[var(--spacing-4)]">
+            <h1 className="text-headline-lg">Maturity and conformance</h1>
+            {meta}
+          </div>
+          <p className="text-body-md text-[var(--color-text-muted)]">
+            How ready each Lumen component is, from the evidence in the component registry.
+          </p>
+          <p className="flex items-start gap-[var(--spacing-8)] text-body-sm-w500">
+            <InfoIcon
+              aria-hidden
+              className="mt-[var(--spacing-2)] size-[var(--spacing-18)] shrink-0"
+            />
+            Presence does not imply accessibility conformance or production readiness.
+          </p>
+        </header>
+        {children}
+      </main>
+    </div>
   );
 }
 
-const initialFilters: DashboardFilters = {
-  query: "",
-  lifecycle: "all",
-  evidence: "all"
-};
+function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
+  return (
+    <section aria-labelledby={id} className="flex flex-col gap-[var(--spacing-12)]">
+      <h2 id={id} className="text-headline-sm">
+        {title}
+      </h2>
+      {children}
+    </section>
+  );
+}
 
-export function ConformanceDashboard() {
-  const [filters, setFilters] = useState(initialFilters);
-  const components = useMemo(() => filterComponents(registry.components, filters), [filters]);
+function LoadingPage() {
+  return (
+    <Page busy>
+      <p role="status" className="sr-only">
+        Loading the component registry.
+      </p>
+      <div aria-hidden className="flex flex-col gap-[var(--spacing-32)]">
+        {["h-[var(--spacing-240)]", "h-[var(--spacing-224)]", "h-[var(--spacing-400)]"].map(
+          (height) => (
+            <Skeleton key={height} className={`${height} motion-reduce:animate-none`} />
+          )
+        )}
+      </div>
+    </Page>
+  );
+}
+
+function ErrorPage({ problems }: { problems: string[] }) {
+  return (
+    <Page>
+      <Alert variant="destructive">
+        <CircleAlertIcon aria-hidden className="size-[var(--size-icon-sm)]" />
+        <AlertDescription>
+          <p className="font-semibold">The component registry could not be read.</p>
+          <ul className="list-disc ps-[var(--spacing-20)]">
+            {problems.slice(0, 5).map((problem) => (
+              <li key={problem}>{problem}</li>
+            ))}
+          </ul>
+          <p>
+            Run <code className="font-mono">pnpm registry:build</code>, then build Storybook again.
+          </p>
+        </AlertDescription>
+      </Alert>
+    </Page>
+  );
+}
+
+function Dashboard({
+  registry,
+  initialFilters,
+  initialExpanded = [],
+  locale
+}: { registry: ComponentRegistry } & Omit<ConformanceDashboardProps, "registry" | "loading">) {
+  const [filters, setFilters] = useState<DashboardFilters>({ ...NO_FILTERS, ...initialFilters });
+  const [sort, setSort] = useState<Sort>({ key: "name", direction: "ascending" });
+  const [expanded, setExpanded] = useState<ReadonlySet<string>>(new Set(initialExpanded));
+  // Where focus goes once the table has rendered the row or the results.
+  const [target, setTarget] = useState<{ row: string } | { table: true } | null>(null);
+  const searchRef = useRef<HTMLInputElement>(null);
+  const tableRef = useRef<HTMLDivElement>(null);
+  const storyLinks = useStoryLinks();
+
+  const summary = useMemo(() => summarizeRegistry(registry), [registry]);
+  const attention = useMemo(() => attentionItems(registry.components), [registry]);
+  const awaitingManual = useMemo(
+    () => registry.components.filter(awaitsManualTesting).length,
+    [registry]
+  );
+  const components = useMemo(
+    () => sortComponents(filterComponents(registry.components, filters), sort, locale),
+    [registry, filters, sort, locale]
+  );
+  const formatNumber = useMemo(() => {
+    const format = new Intl.NumberFormat(locale);
+    return (value: number) => format.format(value);
+  }, [locale]);
+
+  useEffect(() => {
+    if (!target) return;
+    const element =
+      "row" in target ? document.getElementById(rowButtonId(target.row)) : tableRef.current;
+    element?.focus({ preventScroll: true });
+    element?.scrollIntoView({ block: "row" in target ? "center" : "start" });
+    setTarget(null);
+  }, [target]);
+
   const setFilter = <K extends keyof DashboardFilters>(key: K, value: DashboardFilters[K]) =>
     setFilters((current) => ({ ...current, [key]: value }));
+  const clearFilters = () => {
+    setFilters(NO_FILTERS);
+    // The button that was pressed is about to disappear.
+    searchRef.current?.focus();
+  };
+  const showInTable = (evidence: EvidenceFilter) => {
+    setFilters({ ...NO_FILTERS, evidence });
+    setTarget({ table: true });
+  };
+  const openRow = (id: string) => {
+    if (!components.some((component) => component.id === id)) setFilters(NO_FILTERS);
+    setExpanded((current) => new Set(current).add(id));
+    setTarget({ row: id });
+  };
+  const toggleRow = (id: string) =>
+    setExpanded((current) => {
+      const next = new Set(current);
+      if (!next.delete(id)) next.add(id);
+      return next;
+    });
+  const sortBy = (key: SortKey) =>
+    setSort((current) => ({
+      key,
+      direction:
+        current.key === key && current.direction === "ascending" ? "descending" : "ascending"
+    }));
+
+  const lifecycles = Object.entries(summary.lifecycle);
+  const oneLifecycle = lifecycles.length === 1;
+  const lifecycleText = oneLifecycle
+    ? `all ${humanize(lifecycles[0][0])}`
+    : lifecycles.map(([name, count]) => `${formatNumber(count)} ${humanize(name)}`).join(", ");
 
   return (
-    <main className="mx-auto flex w-full max-w-[1240px] flex-col gap-[var(--spacing-24)] font-interface text-[var(--color-text-primary)]">
-      <header className="flex flex-col gap-[var(--spacing-8)]">
-        <div className="flex flex-wrap items-center gap-[var(--spacing-8)]">
-          <Badge status="light-blue">Registry {registry.registryVersion}</Badge>
-          <span className="text-body-sm text-[var(--color-text-secondary)]">
-            Generated {registry.generatedAt}
+    <Page
+      meta={
+        <p className="flex flex-wrap gap-x-[var(--spacing-16)] text-body-xs tabular-nums text-[var(--color-text-muted)]">
+          <span>Registry {registry.registryVersion ?? "version not recorded"}</span>
+          <span>
+            <GeneratedDate value={registry.generatedAt} locale={locale} />
           </span>
-        </div>
-        <h1 className="text-heading-2xl">Maturity and conformance</h1>
-        <p className="max-w-3xl text-body-md text-[var(--color-text-secondary)]">
-          A registry-derived view of React implementation coverage and available evidence. Presence
-          does not imply accessibility conformance or production readiness.
         </p>
-      </header>
+      }
+    >
+      <Section id="readiness" title="Readiness">
+        <p className="-mt-[var(--spacing-8)] text-body-sm tabular-nums text-[var(--color-text-muted)]">
+          {formatNumber(summary.total)} components, {lifecycleText}
+        </p>
+        <ReadinessPanel summary={summary} formatNumber={formatNumber} />
+      </Section>
 
-      <section
-        aria-labelledby="readiness-summary"
-        className="flex flex-col gap-[var(--spacing-12)]"
-      >
-        <h2 id="readiness-summary" className="text-heading-lg">
-          Readiness summary
-        </h2>
-        <div className="grid gap-[var(--spacing-12)] tablet:grid-cols-2 desktop:grid-cols-3">
-          <MetricCard
-            title="Component families"
-            value={`${summary.total}`}
-            detail={`${summary.lifecycle.experimental ?? 0} Experimental; 0 Stable`}
-          />
-          <MetricCard
-            title="Accessibility requirements"
-            value={`${summary.total - (summary.accessibility.pending ?? 0)} of ${summary.total} written`}
-            detail={`${summary.accessibility.pending ?? 0} pending; not a test result`}
-          />
-          <MetricCard
-            title="Automated accessibility"
-            value={`${summary.automatedAccessibility.pass ?? 0} of ${summary.total - (summary.automatedAccessibility["not-applicable"] ?? 0)} pass`}
-            detail={`${summary.automatedAccessibility.incomplete ?? 0} scan only; ${summary.automatedAccessibility["not-tested"] ?? 0} not tested; ${summary.automatedAccessibility.fail ?? 0} fail; ${summary.automatedAccessibility["not-applicable"] ?? 0} not applicable`}
-          />
-          <MetricCard
-            title="Overall conformance"
-            value={`${summary.conformance.verified ?? 0} verified`}
-            detail={`${summary.conformance.documented ?? 0} documented; ${summary.conformance.pending ?? 0} pending`}
-          />
-          <MetricCard
-            title="React implementation"
-            value={`${summary.reactImplemented} of ${summary.total}`}
-            detail="Lumen's only framework; source resolved from the registry"
-          />
-          <MetricCard
-            title="Storybook evidence"
-            value={`${summary.storybook.verified ?? 0} of ${summary.total}`}
-            detail={`${summary.storybook.pending ?? 0} pending`}
-          />
-          <MetricCard
-            title="Test evidence"
-            value={`${summary.tests.verified ?? 0} of ${summary.total}`}
-            detail={`${summary.tests.pending ?? 0} pending`}
-          />
-        </div>
-      </section>
+      <Section id="needs-attention" title="Needs attention">
+        <NeedsAttention
+          items={attention}
+          awaitingManual={awaitingManual}
+          formatNumber={formatNumber}
+          rowHref={(id) => `#${rowButtonId(id)}`}
+          onOpen={openRow}
+          onShowAwaiting={() => showInTable("awaiting-manual")}
+          onShowAll={() => showInTable("needs-attention")}
+        />
+      </Section>
 
-      <section
-        aria-labelledby="component-evidence"
-        className="flex flex-col gap-[var(--spacing-12)]"
-      >
-        <div>
-          <h2 id="component-evidence" className="text-heading-lg">
-            Component evidence
-          </h2>
-          <p aria-live="polite" className="text-body-sm text-[var(--color-text-secondary)]">
-            Showing {components.length} of {summary.total} component families.
-          </p>
-        </div>
-        <div className="grid gap-[var(--spacing-12)] tablet:grid-cols-3">
-          <label
-            htmlFor="conformance-search"
-            className="flex flex-col gap-[var(--spacing-6)] text-label-md"
-          >
-            Search
+      <Section id="component-evidence" title="Component evidence">
+        <div className="flex flex-wrap items-center gap-[var(--spacing-8)]">
+          <div className="relative min-w-[var(--spacing-224)] flex-1 pane-tablet:max-w-[var(--spacing-360)]">
+            <SearchIcon
+              aria-hidden
+              className="pointer-events-none absolute inset-y-0 start-[var(--spacing-10)] my-auto size-[var(--size-icon-sm)] text-[var(--color-icon-secondary)]"
+            />
             <Input
-              id="conformance-search"
+              ref={searchRef}
+              type="search"
+              size="sm"
               aria-label="Search components"
               placeholder="Name or registry ID"
               value={filters.query}
               onChange={(event) => setFilter("query", event.target.value)}
+              className={`${CONTROL} ps-[var(--spacing-34)]`}
             />
-          </label>
-          <Filter
+          </div>
+          <FilterSelect
             label="Lifecycle"
             value={filters.lifecycle}
-            options={["all", "experimental", "beta", "stable", "deprecated"]}
-            onChange={(value) => setFilter("lifecycle", value as DashboardFilters["lifecycle"])}
+            options={LIFECYCLE_OPTIONS.map((value) => ({ value, label: humanize(value) }))}
+            onChange={(value) => setFilter("lifecycle", value)}
           />
-          <Filter
+          <FilterSelect
             label="Evidence"
             value={filters.evidence}
-            options={[
-              "all",
-              "needs-attention",
-              "automated-pass",
-              "pending",
-              "documented",
-              "verified"
-            ]}
-            onChange={(value) => setFilter("evidence", value as DashboardFilters["evidence"])}
+            options={EVIDENCE_OPTIONS}
+            onChange={(value) => setFilter("evidence", value)}
           />
+          {hasFilters(filters) && (
+            <Button variant="ghost" className="h-[var(--spacing-36)]" onClick={clearFilters}>
+              Clear filters
+            </Button>
+          )}
+          <p
+            role="status"
+            className="ms-auto text-body-sm tabular-nums text-[var(--color-text-muted)]"
+          >
+            {hasFilters(filters)
+              ? `${formatNumber(components.length)} of ${formatNumber(summary.total)} components`
+              : `${formatNumber(summary.total)} components`}
+          </p>
         </div>
-        <div className="overflow-x-auto rounded-[var(--radius-lg)] border border-[var(--color-border-default)] bg-[var(--color-background-default)]">
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead className="text-foreground">Component</TableHead>
-                <TableHead className="text-foreground">Lifecycle</TableHead>
-                {EVIDENCE_COLUMNS.map(({ key, label: heading }) => (
-                  <TableHead key={key} className="whitespace-nowrap text-foreground">
-                    {heading}
-                  </TableHead>
-                ))}
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {components.map((component) => (
-                <TableRow key={component.id}>
-                  <TableCell>
-                    <strong className="block">{component.name}</strong>
-                    <span className="text-body-xs text-[var(--color-text-secondary)]">
-                      {component.id}
-                    </span>
-                  </TableCell>
-                  <TableCell>
-                    <Status value={component.lifecycle} />
-                  </TableCell>
-                  {EVIDENCE_COLUMNS.map(({ key }) => (
-                    <TableCell key={key} className="whitespace-nowrap">
-                      <Status value={component[key].status} />
-                    </TableCell>
-                  ))}
-                </TableRow>
-              ))}
-              {components.length === 0 && (
-                <TableRow>
-                  <TableCell colSpan={EVIDENCE_COLUMNS.length + 2} className="text-center">
-                    No component families match these filters.
-                  </TableCell>
-                </TableRow>
-              )}
-            </TableBody>
-          </Table>
-        </div>
-      </section>
-
-      <section
-        aria-labelledby="status-definitions"
-        className="flex flex-col gap-[var(--spacing-12)]"
-      >
-        <h2 id="status-definitions" className="text-heading-lg">
-          How to read these statuses
-        </h2>
-        <dl className="grid gap-[var(--spacing-12)] tablet:grid-cols-2">
-          <Definition term="Pending">
-            Evidence has not been established. It is not a pass or a failure.
-          </Definition>
-          <Definition term="Documented">
-            A component-specific contract exists; execution evidence is not yet verified.
-          </Definition>
-          <Definition term="Verified">
-            The registry references executed evidence for this dimension.
-          </Definition>
-          <Definition term="Pass (Automated a11y)">
-            The accessibility scan is clean, and every automated keyboard, role, name, and state
-            check passes. It is not a conformance claim: no screen reader was used.
-          </Definition>
-          <Definition term="Scan only (Automated a11y)">
-            The accessibility scan is clean, but the keyboard checks do not cover the component yet.
-          </Definition>
-          <Definition term="Not applicable (Automated a11y)">
-            The entry is data with no user interface, so it is not counted in the total.
-          </Definition>
-        </dl>
-      </section>
-    </main>
+        <EvidenceTable
+          ref={tableRef}
+          components={components}
+          showLifecycle={!oneLifecycle}
+          sort={sort}
+          onSort={sortBy}
+          expanded={expanded}
+          onToggle={toggleRow}
+          onClearFilters={clearFilters}
+          storyLinks={storyLinks}
+        />
+        <StatusGuide />
+      </Section>
+    </Page>
   );
 }
 
-function Filter({
-  label: filterLabel,
+function GeneratedDate({ value, locale }: { value?: string | null; locale?: string }) {
+  const date = new Date(value ?? "");
+  if (!value || Number.isNaN(date.getTime())) return <>Date not recorded</>;
+  return (
+    <>
+      Generated{" "}
+      <time dateTime={value}>
+        {/* The registry stores a calendar day, so the time zone must not move it. */}
+        {new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeZone: "UTC" }).format(date)}
+      </time>
+    </>
+  );
+}
+
+function FilterSelect<Value extends string>({
+  label,
   value,
   options,
   onChange
 }: {
   label: string;
-  value: string;
-  options: string[];
-  onChange: (value: string) => void;
+  value: Value;
+  options: { value: Value; label: string }[];
+  onChange: (value: Value) => void;
 }) {
   return (
-    <label className="flex flex-col gap-[var(--spacing-6)] text-label-md">
-      {filterLabel}
-      <select
-        className="h-[var(--spacing-44)] rounded-[var(--radius-md)] border border-[var(--color-border-default)] bg-[var(--color-input-primary-bg)] px-[var(--spacing-12)] text-body-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)]"
-        value={value}
-        onChange={(event) => onChange(event.target.value)}
+    <Select value={value} onValueChange={(next) => onChange(next as Value)}>
+      <SelectTrigger
+        aria-label={`${label} filter`}
+        className={`${CONTROL} w-auto gap-[var(--spacing-8)] focus:ring-0 focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)]`}
       >
+        <span>
+          <span className="text-[var(--color-text-muted)]">{label}: </span>
+          <SelectValue />
+        </span>
+      </SelectTrigger>
+      <SelectContent>
         {options.map((option) => (
-          <option key={option} value={option}>
-            {humanize(option)}
-          </option>
+          <SelectItem key={option.value} value={option.value}>
+            {option.label}
+          </SelectItem>
         ))}
-      </select>
-    </label>
+      </SelectContent>
+    </Select>
   );
 }
 
-function Definition({ term, children }: { term: string; children: React.ReactNode }) {
+const DEFINITIONS = [
+  ["Pending", "No evidence yet. It is neither a pass nor a failure."],
+  ["Documented", "Some evidence exists, but it is not complete."],
+  ["Verified", "The registry references executed evidence for this column."],
+  [
+    "Pass",
+    "The accessibility scan is clean, and every automated keyboard, role, name, and state check passes. No screen reader was used, so it is not a conformance claim."
+  ],
+  [
+    "Scan only",
+    "The accessibility scan is clean, but the keyboard checks do not cover the component."
+  ],
+  ["Not applicable", "Data with no user interface, so it is not counted in the total."]
+];
+
+function StatusGuide() {
   return (
-    <div className="rounded-[var(--radius-lg)] border border-[var(--color-border-default)] p-[var(--spacing-16)]">
-      <dt className="font-semibold">{term}</dt>
-      <dd className="mt-[var(--spacing-4)] text-body-sm text-[var(--color-text-secondary)]">
-        {children}
-      </dd>
-    </div>
+    <details className="text-body-sm">
+      <summary className="w-fit cursor-pointer rounded-[var(--radius-sm)] py-[var(--spacing-4)] text-[var(--color-text-muted)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-border-focus)]">
+        What the statuses mean
+      </summary>
+      <dl className="grid gap-x-[var(--spacing-24)] gap-y-[var(--spacing-12)] pt-[var(--spacing-12)] pane-tablet:grid-cols-2 pane-desktop:grid-cols-3">
+        {DEFINITIONS.map(([term, text]) => (
+          <div key={term}>
+            <dt className="font-semibold">{term}</dt>
+            <dd className="text-[var(--color-text-muted)]">{text}</dd>
+          </div>
+        ))}
+      </dl>
+    </details>
   );
 }

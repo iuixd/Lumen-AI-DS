@@ -3,10 +3,17 @@ import { describe, it } from "node:test";
 import registry from "../../ui/component-registry.json" with { type: "json" };
 import behavior from "../a11y-behavior.json" with { type: "json" };
 import {
+  attentionItems,
+  awaitsManualTesting,
+  checkRegistry,
   EVIDENCE_COLUMNS,
   EVIDENCE_NOT_SHOWN,
   filterComponents,
-  summarizeRegistry
+  NO_FILTERS,
+  readinessRows,
+  sortComponents,
+  summarizeRegistry,
+  toneOf
 } from "./conformance-dashboard.ts";
 
 describe("conformance dashboard data", () => {
@@ -60,5 +67,76 @@ describe("conformance dashboard data", () => {
       results.map(({ id }) => id),
       ["ai-button", "button", "button-group", "icon-button", "split-button"]
     );
+  });
+
+  it("keeps not applicable out of the readiness totals", () => {
+    const rows = readinessRows(summarizeRegistry(registry));
+    const automated = rows.find(({ key }) => key === "automatedAccessibility");
+    assert.deepEqual([automated.done, automated.total, automated.notApplicable], [79, 79, 1]);
+    for (const row of rows) {
+      assert.equal(row.done + row.pending + row.failing, row.total, row.label);
+      assert.equal(row.total + row.notApplicable, registry.components.length, row.label);
+    }
+  });
+
+  it("lists every component with pending evidence, the worst first", () => {
+    assert.deepEqual(
+      attentionItems(registry.components).map(({ id, gaps }) => [id, gaps.map(({ key }) => key)]),
+      [
+        ["ai-capabilities", ["conformance", "accessibility", "storybook"]],
+        ["container", ["tests"]],
+        ["file-drop-overlay", ["tests"]],
+        ["grid", ["tests"]],
+        ["stack", ["tests"]]
+      ]
+    );
+    const [button] = registry.components.filter(({ id }) => id === "button");
+    const failing = { ...button, automatedAccessibility: { status: "fail" } };
+    const [first] = attentionItems([...registry.components, { ...failing, id: "x", name: "X" }]);
+    assert.equal(first.id, "x");
+    assert.equal(awaitsManualTesting(button), true);
+    assert.equal(awaitsManualTesting(failing), false);
+  });
+
+  it("counts missing and unknown evidence as pending, never as a pass", () => {
+    const [component] = registry.components;
+    const incomplete = { ...component, tests: undefined };
+    assert.deepEqual(attentionItems([incomplete])[0].gaps, [
+      { key: "tests", label: "Tests", status: "missing" }
+    ]);
+    assert.equal(toneOf("a-new-status"), "pending");
+    assert.equal(
+      filterComponents([incomplete], { ...NO_FILTERS, evidence: "needs-attention" }).length,
+      1
+    );
+  });
+
+  it("sorts the least ready first, and keeps equal rows in name order", () => {
+    const ids = (sort) => sortComponents(registry.components, sort, "en").map(({ id }) => id);
+    const byTests = ids({ key: "tests", direction: "ascending" });
+    assert.deepEqual(byTests.slice(0, 4), ["container", "file-drop-overlay", "grid", "stack"]);
+    assert.deepEqual(ids({ key: "tests", direction: "descending" }).slice(-4), byTests.slice(0, 4));
+    assert.equal(ids({ key: "gaps", direction: "ascending" })[0], "ai-capabilities");
+    assert.deepEqual(
+      ids({ key: "name", direction: "descending" }),
+      ids({ key: "name", direction: "ascending" }).reverse()
+    );
+  });
+
+  it("reports a registry it cannot show", () => {
+    assert.equal(checkRegistry(registry).ok, true);
+    for (const broken of [
+      null,
+      {},
+      { components: [] },
+      { components: [{ id: "a" }] },
+      {
+        components: [
+          { id: "a", name: "A" },
+          { id: "a", name: "B" }
+        ]
+      }
+    ])
+      assert.equal(checkRegistry(broken).ok, false, JSON.stringify(broken));
   });
 });
