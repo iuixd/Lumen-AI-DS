@@ -104,6 +104,33 @@ html:not([data-theme="dark"]) body {
   overflow-wrap: anywhere;
 }
 
+/* Tables written in Markdown. Storybook keeps inline code on one line, so a
+   long type would make the whole page scroll sideways. Below the tablet width,
+   long names also break, and the columns have set widths. */
+.sbdocs-content > table:not([class]) code {
+  white-space: normal;
+}
+
+@media (max-width: 767px) {
+  .sbdocs-content > table:not([class]) {
+    width: 100%;
+    table-layout: fixed;
+    overflow-wrap: anywhere;
+  }
+
+  .sbdocs-content > table:not([class]) :is(th, td) {
+    padding: var(--spacing-8);
+  }
+
+  .sbdocs-content > table:not([class]) th:first-child {
+    width: 34%;
+  }
+
+  .sbdocs-content > table:not([class]) th:nth-child(2) {
+    width: 28%;
+  }
+}
+
 /* A full page (PreviewThemeSync.tsx) is outside `.sbdocs-wrapper` and follows
    the theme switch. `!important` beats the first-paint color in preview-head.html. */
 html[data-lumen-docs][data-theme="dark"] body {
@@ -121,6 +148,7 @@ html[data-lumen-docs][data-theme="dark"] body {
   font-weight: 400 !important;
   font-size: 38px !important;
   color: rgb(46, 52, 56) !important;
+  overflow-wrap: anywhere;
 }
 
 /* MDX-authored body copy (e.g. Introduction.mdx, and every pattern's own

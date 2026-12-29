@@ -1,4 +1,5 @@
 import type { StorybookConfig } from "@storybook/react-vite";
+import remarkGfm from "remark-gfm";
 
 const config: StorybookConfig = {
   staticDirs: ["../public"],
@@ -12,6 +13,12 @@ const config: StorybookConfig = {
   ],
   addons: [
     "@storybook/addon-essentials",
+    // Essentials leaves out its own copy when this is listed. MDX does not read
+    // Markdown tables without remark-gfm.
+    {
+      name: "@storybook/addon-docs",
+      options: { mdxPluginOptions: { mdxCompileOptions: { remarkPlugins: [remarkGfm] } } }
+    },
     "@storybook/addon-links",
     "@storybook/addon-a11y",
     "@storybook/addon-themes"
