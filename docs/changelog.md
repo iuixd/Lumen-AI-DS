@@ -374,6 +374,17 @@ Use the following headings for every release:
 
 ### Changed
 
+- Redesigned the Storybook Conformance Dashboard.
+  - Source: direct user request on 2026-12-29; the user approved the layout direction. Not a Figma-sourced change.
+  - Previous: seven equal cards gave the readiness figures no order, the page did not say what blocks the system, and the table could not be sorted or opened.
+  - Current: one readiness panel leads with overall conformance. A "Needs attention" list names what is missing for each component, and says how many wait for manual testing. The table sorts, keeps its header and first column in place, and opens a row to show its evidence with links. The page follows the width of its own pane, in both themes and in right-to-left layouts.
+  - New stories cover the expanded, filtered, no results, loading, registry error, missing data, failing, all clear, and right-to-left states. Stories with changed data say so on the page. They are on the Docs page, not in the sidebar, which lists only Docs and Overview.
+  - The addon panel now opens on the right, on the Accessibility tab.
+  - Affects: `packages/storybook/src/{ConformanceDashboard.tsx,ConformanceDashboard.stories.tsx,conformance-dashboard.ts,conformance-dashboard.test.mjs,conformance/* (new)}`, `packages/storybook/{tailwind.config.cjs,.storybook/manager.ts,a11y-baseline.json}`, and `docs/changelog.md`.
+  - Known gaps: the page width (1240px) has no token yet, and Input's default border has less than 3:1 contrast in the light theme, so this page sets a darker one.
+  - Migration: none; no published package changes.
+  - Changeset: none; `@lumen/storybook` is private.
+
 - Updated four development packages with known security problems.
   - Source: direct user request on 2026-12-29, after GitHub reported 7 moderate security alerts. Not a Figma-sourced change.
   - Previous: Storybook, its test runner, `svgo`, and the lint tools used older versions of `css-what`, `minimatch`, `glob`, and `uuid`. The packages that products install were not affected.
@@ -672,6 +683,13 @@ Use the following headings for every release:
   - Affects: `packages/ui/src/components/{internal/hover-card.tsx,hover-card/HoverCard.test.tsx}`, `packages/storybook/scripts/behavior/widgets.mjs`, and `docs/changelog.md`.
   - Migration: none.
   - Changeset: `.changeset/hover-card-escape.md` (`@lumen/ui` patch).
+- Fixed the Storybook Conformance Dashboard's width, filters, and focus ring.
+  - Source: direct user request on 2026-12-29. Not a Figma-sourced change.
+  - Previous: the page used five CSS variables that do not exist, so the browser ignored those styles: the page filled any window, the filters were 25px tall next to a 44px search field, and they showed no keyboard focus.
+  - Current: the content is at most 1240px wide and centered, and shrinks with a narrower window. The width is local to this page, not a design token. The filters are as tall as the search field, and they and the table use existing tokens for their background and focus ring.
+  - Affects: `packages/storybook/src/ConformanceDashboard.tsx` and `docs/changelog.md`.
+  - Migration: none; no published package changes.
+  - Changeset: none; `@lumen/storybook` is private.
 
 - Fixed the missing error state of Textarea.
   - Source: seen while fixing InputGroup; user approved on 2026-12-28. No Figma source: Textarea is not in Figma (`docs/figma-sync.md` §18).
