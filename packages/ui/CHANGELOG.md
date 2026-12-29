@@ -1,5 +1,12 @@
 # @lumen/ui
 
+## 1.3.2
+
+### Patch Changes
+
+- 2f15837: The follow-up buttons of `AIPanel` now have the standard button corners and text that starts at the left. Before, long labels wrapped inside a pill shape.
+- 7012bee: The focus ring of `Button`, `IconButton`, and `AIButton` is now one smooth 2px outline. Before, it was a thin shadow that showed a faint second line at the corners. `Calendar` days use the same ring.
+
 ## 1.3.1
 
 ### Patch Changes
