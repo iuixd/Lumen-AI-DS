@@ -676,6 +676,13 @@ Use the following headings for every release:
 
 ### Fixed
 
+- Fixed a `HoverCard` that opened again by itself after Escape.
+  - Source: found by the slow keyboard check; user approved on 2026-12-29. Not a Figma-sourced change.
+  - Previous: Escape closed the card but not the 700 ms timer that focus or hover had started, so the card could open again.
+  - Current: after Escape, the card stays closed until the next focus or hover. The keyboard check now tests this for every HoverCard story.
+  - Affects: `packages/ui/src/components/{internal/hover-card.tsx,hover-card/HoverCard.test.tsx}`, `packages/storybook/scripts/behavior/widgets.mjs`, and `docs/changelog.md`.
+  - Migration: none.
+  - Changeset: `.changeset/hover-card-escape.md` (`@lumen/ui` patch).
 - Fixed the Storybook Conformance Dashboard's width, filters, and focus ring.
   - Source: direct user request on 2026-12-29. Not a Figma-sourced change.
   - Previous: the page used five CSS variables that do not exist, so the browser ignored those styles: the page filled any window, the filters were 25px tall next to a 44px search field, and they showed no keyboard focus.
