@@ -309,6 +309,13 @@ async function operateHoverCard(session, { controls, card }, check) {
   const hidden = async () => !(await shown());
   await tabTo(page, 0);
   check("kbd-operate", await eventually(page, shown), `focus on "${name}" does not show the card`);
+  await press(page, "Escape");
+  // A card that was already open is closed here before focus's 700 ms open timer
+  // ends. The timer must not open it again.
+  await page.waitForTimeout(1000);
+  check("kbd-operate", await hidden(), "the card opens again after Escape");
+  await tabTo(page, 0);
+  await eventually(page, shown);
   await checkAxe(page, "hover card", check);
   await press(page, "Escape");
   check("kbd-operate", await eventually(page, hidden), "Escape does not hide the card");

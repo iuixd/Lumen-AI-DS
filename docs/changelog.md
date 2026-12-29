@@ -665,6 +665,14 @@ Use the following headings for every release:
 
 ### Fixed
 
+- Fixed a `HoverCard` that opened again by itself after Escape.
+  - Source: found by the slow keyboard check; user approved on 2026-12-29. Not a Figma-sourced change.
+  - Previous: Escape closed the card but not the 700 ms timer that focus or hover had started, so the card could open again.
+  - Current: after Escape, the card stays closed until the next focus or hover. The keyboard check now tests this for every HoverCard story.
+  - Affects: `packages/ui/src/components/{internal/hover-card.tsx,hover-card/HoverCard.test.tsx}`, `packages/storybook/scripts/behavior/widgets.mjs`, and `docs/changelog.md`.
+  - Migration: none.
+  - Changeset: `.changeset/hover-card-escape.md` (`@lumen/ui` patch).
+
 - Fixed the missing error state of Textarea.
   - Source: seen while fixing InputGroup; user approved on 2026-12-28. No Figma source: Textarea is not in Figma (`docs/figma-sync.md` §18).
   - Previous: a Textarea with `aria-invalid` looked the same as one without an error.
