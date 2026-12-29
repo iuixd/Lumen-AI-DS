@@ -5,6 +5,13 @@ import { create } from "@storybook/theming";
 // system's own component colors, which stay on their own brand palette and
 // are toggled separately via the light/dark switcher in the toolbar.
 addons.setConfig({
+  // The addon panel opens on the right, on the Accessibility tab. Storybook
+  // remembers each person's own choice after they change it.
+  panelPosition: "right",
+  // Wide enough for all three tabs; at the default 400, Accessibility moves
+  // into an "Addons" menu.
+  rightPanelWidth: 480,
+  selectedPanel: "storybook/a11y/panel",
   theme: create({
     base: "light",
     brandTitle: "Lumen AI Design System",
