@@ -1,5 +1,12 @@
 # @lumen/patterns
 
+## 0.3.4
+
+### Patch Changes
+
+- 2f15837: `AuthForm` now has the same padding on all sides of its card. Before, the title touched the top edge.
+- 2f15837: `CrudListPage` no longer shows the search, the count, and a second create button when there are no records. When a search finds nothing, it says so and offers to clear the search.
+
 ## 0.3.3
 
 ### Patch Changes
