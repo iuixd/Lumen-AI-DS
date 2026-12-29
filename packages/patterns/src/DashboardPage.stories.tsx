@@ -1,3 +1,4 @@
+import type { ComponentType } from "react";
 import type { Meta, StoryObj } from "@storybook/react";
 import { DashboardPage, type MetricCard } from "./DashboardPage";
 import { Card, CardContent, Button, Badge, DataTable, PlusIcon, type Column } from "@lumen/ui";
@@ -12,12 +13,20 @@ const meta = {
   title: "Patterns/DashboardPage",
   component: DashboardPage,
   parameters: { layout: "fullscreen", controls: { disable: true } },
+  // In a product, the application frame gives this space.
+  decorators: [
+    (Story: ComponentType) => (
+      <div className="py-[var(--spacing-32)]">
+        <Story />
+      </div>
+    )
+  ],
   args: {
     title: "Overview",
     metrics,
     children: (
       <Card>
-        <CardContent>
+        <CardContent className="p-6">
           <p className="text-body-md text-[var(--color-text-body)]">Charts / recent activity content goes here.</p>
         </CardContent>
       </Card>

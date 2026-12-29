@@ -517,7 +517,6 @@
           "--color-button-ghost-hover-bg",
           "--color-button-outline-bg",
           "--color-button-outline-border",
-          "--color-button-outline-focus-border",
           "--color-button-outline-hover-bg",
           "--color-button-outline-hover-border",
           "--color-button-outline-hover-on-action",
@@ -976,6 +975,7 @@
           "--color-input-primary-border",
           "--font-interface",
           "--font-mono",
+          "--radius-button",
           "--radius-chat-bubble",
           "--radius-full",
           "--radius-lg",
@@ -991,6 +991,7 @@
           "--spacing-34",
           "--spacing-4",
           "--spacing-40",
+          "--spacing-6",
           "--spacing-7",
           "--spacing-8",
           "--text-app-label-line-height",
@@ -3154,7 +3155,6 @@
       "tokens": {
         "status": "documented",
         "dependencies": [
-          "--color-background-default",
           "--color-button-accent-bg",
           "--color-button-accent-hover-bg",
           "--color-button-accent-hover-on-action",
@@ -4107,7 +4107,6 @@
           "--color-background-default",
           "--color-background-nav-active",
           "--color-background-raised",
-          "--color-border-focus",
           "--color-border-input",
           "--color-button-accent-bg",
           "--color-button-accent-hover-bg",
@@ -4190,8 +4189,7 @@
           "--input",
           "--muted-foreground",
           "--popover",
-          "--radius",
-          "--ring"
+          "--radius"
         ]
       },
       "accessibility": {
@@ -5048,7 +5046,6 @@
       "tokens": {
         "status": "documented",
         "dependencies": [
-          "--color-background-default",
           "--color-button-accent-bg",
           "--color-button-accent-hover-bg",
           "--color-button-accent-hover-on-action",
@@ -14983,7 +14980,6 @@
       "tokens": {
         "status": "documented",
         "dependencies": [
-          "--color-background-default",
           "--color-button-destructive-bg",
           "--color-button-destructive-hover-bg",
           "--color-button-destructive-on-action",
@@ -15439,7 +15435,6 @@
       "tokens": {
         "status": "documented",
         "dependencies": [
-          "--color-background-default",
           "--color-border-focus",
           "--color-border-input",
           "--color-button-accent-bg",
@@ -19277,7 +19272,6 @@
       "tokens": {
         "status": "documented",
         "dependencies": [
-          "--color-background-default",
           "--color-button-accent-bg",
           "--color-button-accent-hover-bg",
           "--color-button-accent-hover-on-action",

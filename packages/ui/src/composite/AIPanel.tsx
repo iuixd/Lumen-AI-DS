@@ -28,10 +28,10 @@ export interface AIPanelResponseActions {
 }
 
 /**
- * A single suggested follow-up prompt, rendered as a full-width pill-shaped
+ * A single suggested follow-up prompt, rendered as a full-width
  * Button inside the assistant bubble. `variant` matches the two treatments
  * evidenced on the canonical AIPanel component (node 1079:3141): `outline`
- * (a bordered pill, e.g. "Review draft") and `link` (no border/background,
+ * (with a border, e.g. "Review draft") and `link` (no border/background,
  * e.g. "Show sources"). Defaults to `outline`.
  */
 export interface AIPanelFollowUp {
@@ -51,7 +51,7 @@ export interface AIPanelMessage {
   followUps?: AIPanelFollowUp[];
   /**
    * A labeled "Suggested follow-ups" section rendered below `responseActions`,
-   * outside the bubble — secondary-style pill buttons in a wrapped row.
+   * outside the bubble — secondary-style buttons in a wrapped row.
    * Distinct from `followUps` (which renders inside the bubble with no
    * label): this is the separate anatomy evidenced on the "AI Conversation
    * Components" Figma frame (node 1412:3030) alongside `responseActions`,
@@ -85,6 +85,14 @@ export interface AIPanelProps {
   onNewThread?: () => void;
   className?: string;
 }
+
+/**
+ * Follow-up prompts are whole sentences, so they wrap in a narrow panel. They
+ * keep the button corners and start at the left: a pill looks wrong on two or
+ * three lines (2026-12-29, direct user request; Figma still shows pills).
+ */
+const FOLLOW_UP_BUTTON =
+  "h-auto justify-start whitespace-normal rounded-[var(--radius-button)] px-[var(--spacing-12)] py-[var(--spacing-6)] text-left";
 
 /**
  * AIPanel
@@ -382,9 +390,10 @@ export function AIPanel({
                             key={followUpIndex}
                             variant={followUp.variant === "link" ? "link" : "outline"}
                             className={cn(
-                              "h-auto w-full whitespace-normal rounded-full px-[var(--spacing-14)] py-[var(--spacing-4)]",
+                              FOLLOW_UP_BUTTON,
+                              "w-full",
                               followUp.variant === "link"
-                                ? "min-h-[var(--spacing-30)] text-button-sm"
+                                ? "min-h-[var(--spacing-30)] py-[var(--spacing-4)] text-button-sm"
                                 : "min-h-[var(--spacing-34)] border-[1.5px] text-button-md"
                             )}
                             onClick={() => followUp.onSelect?.(followUp.label)}
@@ -423,11 +432,16 @@ export function AIPanel({
                       <CopyFilledIcon className="size-[var(--spacing-16)]" />
                     </button>
                     {message.responseActions.branch && (
-                      <span className="font-mono text-chat-caption">{message.responseActions.branch}</span>
+                      <span className="font-mono text-chat-caption">
+                        {message.responseActions.branch}
+                      </span>
                     )}
                     {message.responseActions.edited && (
                       <>
-                        <span aria-hidden className="size-[var(--spacing-4)] rounded-full bg-current" />
+                        <span
+                          aria-hidden
+                          className="size-[var(--spacing-4)] rounded-full bg-current"
+                        />
                         <span className="font-mono text-chat-caption">edited</span>
                       </>
                     )}
@@ -445,7 +459,10 @@ export function AIPanel({
                         <Button
                           key={followUpIndex}
                           variant="secondary"
-                          className="h-auto min-h-[var(--spacing-30)] max-w-full whitespace-normal rounded-full px-[var(--spacing-14)] py-[var(--spacing-4)] text-left text-button-sm"
+                          className={cn(
+                            FOLLOW_UP_BUTTON,
+                            "min-h-[var(--spacing-34)] max-w-full text-button-sm"
+                          )}
                           onClick={() => followUp.onSelect?.(followUp.label)}
                         >
                           {followUp.label}

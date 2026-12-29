@@ -537,6 +537,12 @@ Button/Focus/Ring/Color
 Runtime roles use the generated `--color-button-*` semantic variables. Every
 role has light and dark values sourced from component set `1174:1349`.
 
+The focus ring is a 2px outline, not a shadow, and a variant never shows two
+lines. Filled variants, `link`, and `outline` have a 2px gap; `outline` hides
+its border on focus. `ghost`, `secondary`, and `neutral` have the ring on their
+edge. `IconButton` and `AIButton` follow the same rule. The width and the gap
+have no Figma source yet.
+
 ## Accessibility
 
 - Use `<button>` for actions.
@@ -3036,6 +3042,9 @@ onNewThread      () => void, optional — shows the "+Thread" control when provi
   ignored.
 - The panel does not manage conversation state itself — the caller owns
   `messages` and appends to it in response to `onSend`.
+- Follow-up prompts wrap onto more lines when they are long. They use the
+  button corners (`radius.button`) and start at the left, not a pill shape.
+  Figma still shows pills.
 - Use the final standard `Button variant="secondary"` for actions below an
   assistant response (Button node `1027:3733`).
 - Compose the input row from the standard `Input size="sm"` and an icon-only

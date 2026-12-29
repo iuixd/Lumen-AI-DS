@@ -71,11 +71,7 @@ describe("AIPanel", () => {
   });
 
   it("renders a timestamp divider when provided", () => {
-    render(
-      <AIPanel
-        messages={[{ role: "user", content: "Hi", timestamp: "Today - 2:40 PM" }]}
-      />
-    );
+    render(<AIPanel messages={[{ role: "user", content: "Hi", timestamp: "Today - 2:40 PM" }]} />);
     expect(screen.getByText("Today - 2:40 PM")).toBeInTheDocument();
   });
 
@@ -129,10 +125,7 @@ describe("AIPanel", () => {
           {
             role: "assistant",
             content: "Three accounts show elevated risk.",
-            followUps: [
-              { label: "Review draft" },
-              { label: "Show sources", variant: "link" }
-            ]
+            followUps: [{ label: "Review draft" }, { label: "Show sources", variant: "link" }]
           }
         ]}
       />
@@ -157,7 +150,11 @@ describe("AIPanel", () => {
     render(
       <AIPanel
         messages={[
-          { role: "assistant", content: "Thinking", avatarIcon: <span data-testid="custom-avatar" /> },
+          {
+            role: "assistant",
+            content: "Thinking",
+            avatarIcon: <span data-testid="custom-avatar" />
+          },
           { role: "assistant", content: "Hi" }
         ]}
       />
@@ -250,6 +247,9 @@ describe("AIPanel", () => {
     for (const name of [label, `In bubble: ${label}`]) {
       const button = screen.getByRole("button", { name });
       expect(button).toHaveClass("h-auto", "whitespace-normal");
+      // A pill looks wrong when the text has two or three lines.
+      expect(button).toHaveClass("rounded-[var(--radius-button)]", "text-left");
+      expect(button).not.toHaveClass("rounded-full");
       expect(button).not.toHaveClass("whitespace-nowrap");
     }
   });
