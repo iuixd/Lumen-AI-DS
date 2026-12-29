@@ -374,6 +374,12 @@ Use the following headings for every release:
 
 ### Changed
 
+- Fixed the props tables on seven Storybook pages, which showed as raw text.
+  - Source: direct user request on 2026-12-29. Not a Figma-sourced change.
+  - Previous: the pages of `AuthForm`, `CrudListPage`, `DashboardPage`, `DataExtractionOnboardingPage`, `EnterpriseLoginPage`, `FileUploadDropzone`, and `FileUploadProgressList` showed the Markdown source of their table, because Storybook does not read Markdown tables by itself.
+  - Current: Storybook reads them with `remark-gfm`, a new development dependency. Long code and long page titles wrap, so these pages do not scroll sideways on a desktop or a phone.
+  - Affects: `packages/storybook/{package.json,.storybook/{main.ts,tailwind.css},src/foundations/UsageTable.tsx}`, `pnpm-lock.yaml`, and `docs/changelog.md`.
+  - Breaking: no. No published package changes.
 - Grouped Storybook's sidebar by purpose, and turned the conformance dashboard and Foundations into pages.
   - Source: direct user request on 2026-12-29. Not a Figma-sourced change.
   - Previous: components were under Primitives, Composite, and Layout, with every group open. The dashboard and the token views were stories, so they had an addon panel with nothing useful in it, and the dashboard's Docs page showed its ten test states.

@@ -5,9 +5,9 @@ const withCode = (text: string): ReactNode =>
   text.split("`").map((part, index) => (index % 2 ? <code key={index}>{part}</code> : part));
 
 /**
- * A short lookup table. Storybook does not read Markdown tables without another
- * package. The first column names the row. Each table needs a `label`, such as
- * its heading, for screen readers.
+ * A short lookup table. Unlike a Markdown table, its first column names the row
+ * for screen readers, and so does its `label`, such as the heading above it, for
+ * the table.
  */
 export function UsageTable({
   label,
