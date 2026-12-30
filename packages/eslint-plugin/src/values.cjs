@@ -24,15 +24,17 @@ const NAMED_COLORS = new Set(
 
 const COLOR =
   /#(?:[0-9a-f]{8}|[0-9a-f]{6}|[0-9a-f]{3,4})(?![0-9a-z_-])|\b(?:rgb|hsl)a?\([^()]*\)|\b(?:hwb|lab|lch|oklab|oklch)\([^()]*\)/gi;
+/** Only one way to read each number, so a long one cannot make the search slow. */
+const NUMBER = "(?:\\d+(?:\\.\\d+)?|\\.\\d+)";
 const LENGTH = new RegExp(
-  `(?<![\\w.#-])-?(?:\\d*\\.?\\d+|${DYNAMIC})(px|rem|em|ch|ex|pt|vh|vw|dvh|svh|lvh|dvw|vmin|vmax|cqw|cqh|ms|s)(?![\\w%])`,
+  `(?<![\\w.#-])-?(?:${NUMBER}|${DYNAMIC})(px|rem|em|ch|ex|pt|vh|vw|dvh|svh|lvh|dvw|vmin|vmax|cqw|cqh|ms|s)(?![\\w%])`,
   "gi"
 );
-const PLAIN_NUMBER = new RegExp(`(?<![\\w.#${DYNAMIC}-])-?\\d*\\.?\\d+(?![\\w%.])`, "g");
+const PLAIN_NUMBER = new RegExp(`(?<![\\w.#${DYNAMIC}-])-?${NUMBER}(?![\\w%.])`, "g");
 
 /** Removes `url(...)`, and `var(...)` with a fallback inside it, so only literals are left. */
 function withoutReferences(value) {
-  let text = value.replace(/url\([^)]*\)/gi, "");
+  let text = value.replace(/url\([^()]*\)/gi, "");
   for (let before; before !== text;) {
     before = text;
     text = text.replace(/\b(?:var|theme|env)\([^()]*\)/g, " ");
@@ -67,4 +69,4 @@ function literals(value, { numbers = false } = {}) {
 
 const display = (value) => value.replaceAll(DYNAMIC, "${…}").replaceAll('"', "'");
 
-module.exports = { DYNAMIC, NAMED_COLORS, display, literals, rawColors };
+module.exports = { DYNAMIC, NUMBER, NAMED_COLORS, display, literals, rawColors };

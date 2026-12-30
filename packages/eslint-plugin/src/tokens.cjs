@@ -2,6 +2,10 @@
 
 const { existsSync, readFileSync, statSync } = require("node:fs");
 
+const { NUMBER } = require("./values.cjs");
+
+const AMOUNT = new RegExp(`(?<![\\d.])(-?${NUMBER})(rem|px|ms|s)\\b`, "g");
+
 const cache = new Map();
 
 /** Reads a Lumen token map. An editor keeps ESLint running, so a rebuilt file is read again. */
@@ -41,12 +45,12 @@ function normalize(value) {
     (_, short) => `#${[...short].map((digit) => digit + digit).join("")}`
   );
   text = text.replace(/#([0-9a-f]{6})ff\b/g, "#$1");
-  text = text.replace(/(-?\d*\.?\d+)(rem|px|ms|s)\b/g, (_, number, unit) => {
+  text = text.replace(AMOUNT, (_, number, unit) => {
     const scale = unit === "rem" ? 16 : unit === "s" ? 1000 : 1;
     const amount = Number((Number(number) * scale).toFixed(4));
     return amount === 0 ? "0" : `${amount}${unit === "rem" || unit === "px" ? "px" : "ms"}`;
   });
-  return text.replace(/\s*,\s*/g, ",").replace(/\s+/g, " ");
+  return text.replace(/\s+/g, " ").replace(/ ?, ?/g, ",");
 }
 
 function hex(parts) {
