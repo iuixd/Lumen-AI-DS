@@ -33,6 +33,24 @@ function mockDesktop(matches: boolean) {
 }
 
 describe("AppShell", () => {
+  it("puts the assistant in a named landmark on every screen width", () => {
+    for (const desktop of [true, false]) {
+      const restore = mockDesktop(desktop);
+      try {
+        const { unmount } = render(
+          <AppShell nav={nav} assistant={<p>Ask me</p>}>
+            <p>Content</p>
+          </AppShell>
+        );
+        const panel = screen.getByRole("complementary", { name: "Assistant" });
+        expect(panel).toContainElement(screen.getByText("Ask me"));
+        unmount();
+      } finally {
+        restore();
+      }
+    }
+  });
+
   // 2026-07-29: the desktop nav column is now `SideNav`, a single persistent
   // component (see SideNav.test.tsx for its own full coverage) rather than
   // the previous Sidebar+NavigationRail pair rendered simultaneously — so

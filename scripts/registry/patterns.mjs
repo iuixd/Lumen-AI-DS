@@ -15,7 +15,7 @@ import { createRequire } from "node:module";
 import { extractReactApi } from "./react-api.mjs";
 import { storyAddress, storybookDocsId } from "./llms.mjs";
 
-export const PATTERN_SCHEMA_VERSION = "1.0.0";
+export const PATTERN_SCHEMA_VERSION = "1.1.0";
 export const patternRegistryPath = "packages/patterns/pattern-registry.json";
 
 const kebab = (name) => name.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase();
@@ -106,6 +106,7 @@ export async function buildPatternRegistry(root, componentRegistry, tokenUsage) 
       import: `import { ${exports.map((item) => item.export).join(", ")} } from "@lumen/patterns";`,
       source: asRepoPath(source),
       api: exports,
+      types: api.get(module)?.types ?? [],
       composes: {
         components: families.sort(),
         otherExports: otherExports.sort(),

@@ -88,6 +88,23 @@ Example:
 
 ### Added
 
+- Fixed five component gaps that a design trial found.
+  - Source: direct user request on 2026-12-31, after three versions of a support dashboard were built from the released packages. Not a Figma-sourced change.
+  - Previous: `DashboardPage` kept its metrics side by side on a phone, too narrow for their numbers, and `Grid` could not change its columns. The `AppShell` assistant panel was outside every landmark. `AlertTitle` was always a level 5 heading and `CardTitle` could not be one. `text.danger` had 4.35:1 contrast on `background.subtle` in the light theme. `LmAiIcon` shows a shield.
+  - Current: `Grid` takes columns for each screen width, and `DashboardPage` uses it. The assistant is in a landmark named "Assistant". Both titles take `headingLevel`; the defaults did not change. `light.text.danger` is `red.600` (was `red.500`), an intentional difference from Figma like the corrections of 2026-12-24; `status.error` for icons and borders did not change. `LmAiIcon` is deprecated and still works.
+  - Still open: the handle that resizes the assistant is outside every landmark, because the library needs it directly between the panels. It has a name and works with a keyboard.
+  - Affects: `packages/tokens/src/semantic/color.json`, `packages/ui/src/{layout/{AppShell,Grid}.tsx,components/internal/{alert,card}.tsx,lib/headingTag.ts,icons/generated/LmAiIcon.tsx}`, `packages/ui/scripts/icons-import.mjs`, `packages/patterns/{package.json,src/DashboardPage.tsx}`, their tests and stories, and `docs/{component-specifications,changelog}.md`.
+  - Migration: products that wrapped the `assistant` panel in their own `aside` should remove it. Replace `LmAiIcon`.
+  - Changeset: `@lumen/ui` and `@lumen/patterns` minor, `@lumen/tokens` patch.
+
+- Made the lookup command find hooks, types, and icons (P2.08).
+  - Source: direct user request on 2026-12-31, after the same trial. Not a Figma-sourced change.
+  - Previous: an agent had to open the source to learn what a `NavSection` holds, that `useToast` exists, or what an icon is called.
+  - Current: the registries list the public exports that are not components (`helpers`) and the Lumen types that props name (`types`). `lookup.mjs` prints them with the component and finds them by name. It also finds icons by name or by a part of the name, and says when an icon is deprecated.
+  - Affects: `packages/ui/{bin/lookup.mjs,README.md}`, `scripts/{lookup.mjs,build-component-registry.mjs,registry/*.mjs}`, both registry schemas (component 1.5.0, pattern 1.1.0), the generated registries and `llms.txt`, `scripts/{conformance/lookup.test.mjs,consumer-contract/contract-check.mjs}`, `packages/storybook/src/UseFewerAiTokens.mdx`, `registry/README.md`, `CLAUDE.md`, `AGENTS.md`, and `docs/{ai-ready,claude-code-integration,usage-guidelines,changelog}.md`. The new fields are not evidence, so the conformance dashboard did not change.
+  - Migration: none.
+  - Changeset: `@lumen/ui` minor, `@lumen/patterns` patch.
+
 - Stopped Storybook from going back to the page before when its settings arrive late.
   - Source: direct user request on 2026-12-31, after CI run 596 failed. Not a Figma-sourced change.
   - Previous: when the preview announced its toolbar settings just after a link in a page opened another page, Storybook wrote the old page to the address and showed it again. It was rare, and very likely why `pnpm test:sidebar` failed now and then in CI. That exact failure was not caught in the act.

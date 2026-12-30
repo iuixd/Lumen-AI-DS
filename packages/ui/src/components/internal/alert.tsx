@@ -2,6 +2,7 @@ import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 
 import { cn } from "../../lib/cn"
+import { headingTag, type HeadingLevelProps } from "../../lib/headingTag"
 
 /**
  * Adapted from shadcn/ui's Alert (new-york style) — internal to @lumen/ui.
@@ -15,6 +16,8 @@ import { cn } from "../../lib/cn"
  *   raw hex values, not the `<alpha-value>`-templated HSL channels shadcn's
  *   own defaults use, so Tailwind opacity modifiers on them aren't reliable
  *   — uses the solid bridged border color instead
+ * - the title is a level 5 heading, as in the source, unless `headingLevel`
+ *   gives the level that fits the page
  */
 
 const alertVariants = cva(
@@ -46,17 +49,18 @@ const Alert = React.forwardRef<
 Alert.displayName = "Alert"
 
 const AlertTitle = React.forwardRef<
-  HTMLParagraphElement,
-  React.HTMLAttributes<HTMLHeadingElement>
->(({ className, children, ...props }, ref) => (
-  <h5
-    ref={ref}
-    className={cn("mb-1 font-medium leading-none tracking-tight", className)}
-    {...props}
-  >
-    {children}
-  </h5>
-))
+  HTMLDivElement,
+  React.HTMLAttributes<HTMLDivElement> & HeadingLevelProps
+>(({ className, headingLevel = 5, ...props }, ref) => {
+  const Title = headingTag(headingLevel)
+  return (
+    <Title
+      ref={ref}
+      className={cn("mb-1 font-medium leading-none tracking-tight", className)}
+      {...props}
+    />
+  )
+})
 AlertTitle.displayName = "AlertTitle"
 
 const AlertDescription = React.forwardRef<

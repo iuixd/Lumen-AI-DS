@@ -42,8 +42,8 @@ machine-readable description, matching this version:
 
 - `llms.txt` (`@lumen/ui/llms.txt`): start here. Rules, links, and every
   component with its Storybook page.
-- `bin/lookup.mjs`: prints one component, page pattern, or token from the files
-  below, so an agent does not have to read them whole. Run
+- `bin/lookup.mjs`: prints one component, hook, type, icon, page pattern, or token from
+  the files below, so an agent does not have to read them whole. Run
   `node node_modules/@lumen/ui/bin/lookup.mjs Button`. It needs only Node.
 - `component-registry.json` (`@lumen/ui/component-registry.json`): every
   component family with its import statement, each export's props (types

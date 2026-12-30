@@ -13,6 +13,13 @@ describe("Card", () => {
     expect(PublicExports.CardFooter).toBeDefined();
   });
 
+  it("has a title that is a heading only when it gets a level", () => {
+    const { rerender } = render(<CardTitle>Create project</CardTitle>);
+    expect(screen.queryByRole("heading")).not.toBeInTheDocument();
+    rerender(<CardTitle headingLevel={3}>Create project</CardTitle>);
+    expect(screen.getByRole("heading", { level: 3, name: "Create project" })).toBeInTheDocument();
+  });
+
   it("renders its title, description, and content", () => {
     render(
       <Card>

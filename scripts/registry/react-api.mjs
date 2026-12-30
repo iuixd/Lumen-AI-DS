@@ -21,8 +21,10 @@ const SUMMARIZED = [
  *   to read (repository-relative directory with a tsconfig.json) and its name;
  *   defaults to @lumen/ui. A prop declared in another package records it as
  *   its origin.
- * @returns {Map<string, { files: string[], exports: object[] }>} keyed by module
- *   path; `files` are the module plus the shadcn-derived internal files it
+ * @returns {Map<string, { files: string[], exports: object[], helpers: object[], types: object[] }>}
+ *   keyed by module path; `helpers` are the public exports that are not
+ *   components, such as hooks; `types` are the Lumen types that the props and
+ *   helpers use; `files` are the module plus the shadcn-derived internal files it
  *   wraps (repository-relative), the implementation its styles come from
  */
 export function extractReactApi(
@@ -45,12 +47,27 @@ export function extractReactApi(
     const file = [`${base}.tsx`, `${base}.ts`].find((candidate) => ts.sys.fileExists(candidate));
     if (file) files.set(module, file);
   }
-  const program = ts.createProgram([...files.values()], { ...config.options, noEmit: true });
+  const index = resolve(packageRoot, "src/index.ts");
+  const uiIndex = resolve(uiDir, "src/index.ts");
+  const program = ts.createProgram([...files.values(), index, uiIndex], {
+    ...config.options,
+    noEmit: true
+  });
   const checker = program.getTypeChecker();
   const asRepoPath = (path) => relative(root, path).split(sep).join("/");
 
+  const exportedBy = (file) =>
+    new Set(
+      checker
+        .getExportsOfModule(checker.getSymbolAtLocation(program.getSourceFile(file)))
+        .map((item) => item.name)
+    );
+  const publicNames = exportedBy(index);
+  const uiNames = exportedBy(uiIndex);
+
   const result = new Map();
   for (const [module, file] of files) {
+    const types = new Map();
     const sourceFile = program.getSourceFile(file);
     const implementation = implementationFiles(sourceFile);
     const variantDefaults = new Map();
@@ -59,6 +76,7 @@ export function extractReactApi(
         if (!variantDefaults.has(name)) variantDefaults.set(name, value);
     const moduleSymbol = sourceFile && checker.getSymbolAtLocation(sourceFile);
     const exports = [];
+    const helpers = [];
     for (const exported of moduleSymbol ? checker.getExportsOfModule(moduleSymbol) : []) {
       const symbol =
         exported.flags & ts.SymbolFlags.Alias ? checker.getAliasedSymbol(exported) : exported;
@@ -69,14 +87,29 @@ export function extractReactApi(
       const declaration = symbol.valueDeclaration ?? symbol.declarations?.[0];
       if (!declaration) continue;
       const type = checker.getTypeOfSymbolAtLocation(symbol, declaration);
-      if (!/^[A-Z]/.test(exported.name)) continue; // components are PascalCase; hooks and helpers are not
-      const propsType = componentPropsType(type);
-      if (!propsType) continue;
-      const described = describeProps(propsType, defaultsFor(declaration, variantDefaults));
+      // Components are PascalCase; hooks and helpers are not.
+      const propsType = /^[A-Z]/.test(exported.name) ? componentPropsType(type) : null;
+      if (!propsType) {
+        if (!publicNames.has(exported.name)) continue;
+        helpers.push({
+          name: exported.name,
+          type: truncate(typeText(type)),
+          description: documentationOf(symbol)
+        });
+        collectTypes(type, types);
+        continue;
+      }
+      const described = describeProps(propsType, defaultsFor(declaration, variantDefaults), types);
       exports.push({ export: exported.name, ...described });
     }
     exports.sort((a, b) => a.export.localeCompare(b.export));
-    result.set(module, { files: implementation.map((item) => asRepoPath(item.fileName)), exports });
+    const byName = (a, b) => a.name.localeCompare(b.name);
+    result.set(module, {
+      files: implementation.map((item) => asRepoPath(item.fileName)),
+      exports,
+      helpers: helpers.sort(byName),
+      types: [...types.values()].filter(Boolean).sort(byName)
+    });
   }
   return result;
 
@@ -94,7 +127,97 @@ export function extractReactApi(
     return null;
   }
 
-  function describeProps(propsType, defaults) {
+  function documentationOf(symbol) {
+    return ts
+      .displayPartsToString(symbol.getDocumentationComment(checker))
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function describeMember(property, defaults = new Map()) {
+    const name = property.getName();
+    const member = {
+      name,
+      type: truncate(typeText(checker.getTypeOfSymbol(property))),
+      required: !(property.flags & ts.SymbolFlags.Optional),
+      description: documentationOf(property)
+    };
+    if (defaults.has(name)) member.default = defaults.get(name);
+    if (property.getJsDocTags(checker).some((tag) => tag.name === "deprecated"))
+      member.deprecated = true;
+    const origin = originOf(property.getDeclarations()?.[0]?.getSourceFile().fileName ?? "");
+    if (origin !== packageName) member.origin = origin;
+    return member;
+  }
+
+  /**
+   * Adds the named Lumen types that `type` uses to `found`, and the types those
+   * use. A prop's text says `NavSection[]`; this is what a `NavSection` holds.
+   */
+  function collectTypes(type, found, depth = 0) {
+    if (depth > 6) return;
+    const next = (inner) => collectTypes(inner, found, depth + 1);
+    const symbol = type.aliasSymbol ?? type.symbol;
+    const declaration = symbol?.declarations?.[0];
+    const isNamed =
+      declaration &&
+      (ts.isInterfaceDeclaration(declaration) || ts.isTypeAliasDeclaration(declaration));
+    (type.aliasTypeArguments ?? []).forEach(next);
+    if (isNamed) {
+      const origin = originOf(declaration.getSourceFile().fileName);
+      const isLumen = origin.startsWith("@lumen/");
+      const values = /^[^A-Za-z]*("|\d|true|false)/.test(typeText(type));
+      // Allowed values are already written out in the prop itself.
+      if (isLumen && !values) {
+        if (found.has(symbol.name)) return;
+        found.set(symbol.name, null); // Reserved, because a type can use itself.
+        const declared = checker.getDeclaredTypeOfSymbol(symbol);
+        const parameters = declaration.typeParameters?.map((item) => item.name.getText()) ?? [];
+        const members = ownMembers(declared);
+        found.set(symbol.name, {
+          name: `${symbol.name}${parameters.length ? `<${parameters.join(", ")}>` : ""}`,
+          public: (origin === packageName ? publicNames : uiNames).has(symbol.name),
+          ...(origin === packageName ? {} : { origin }),
+          description: documentationOf(symbol),
+          ...(members.length && !declared.isUnion()
+            ? { members: members.map((member) => describeMember(member)) }
+            : { type: truncate(sourceText(declaration.type)) })
+        });
+        if (declared.isUnion()) declared.types.forEach(next);
+        members.forEach((member) => next(checker.getTypeOfSymbol(member)));
+        return;
+      }
+      if (!isLumen && !type.isUnion()) {
+        if (checker.isArrayType(type) || checker.isTupleType(type) || depth < 3)
+          checker.getTypeArguments(type).forEach(next);
+        return;
+      }
+    }
+    if (type.isUnionOrIntersection()) return type.types.forEach(next);
+    if (checker.isArrayType(type) || checker.isTupleType(type))
+      return checker.getTypeArguments(type).forEach(next);
+    for (const signature of type.getCallSignatures()) {
+      signature.getParameters().forEach((item) => next(checker.getTypeOfSymbol(item)));
+      next(signature.getReturnType());
+    }
+    if (type.symbol && type.symbol.flags & ts.SymbolFlags.TypeLiteral)
+      ownMembers(type).forEach((member) => next(checker.getTypeOfSymbol(member)));
+  }
+
+  /** The members that Lumen declares; a type can also extend a long React or library type. */
+  function ownMembers(type) {
+    return checker
+      .getPropertiesOfType(type)
+      .filter((item) =>
+        originOf(item.getDeclarations()?.[0]?.getSourceFile().fileName ?? "").startsWith("@lumen/")
+      );
+  }
+
+  function sourceText(node) {
+    return node ? node.getText().replace(/\s+/g, " ") : "";
+  }
+
+  function describeProps(propsType, defaults, types) {
     const props = [];
     const inherited = new Map();
     let element = null;
@@ -122,22 +245,10 @@ export function extractReactApi(
         inherited.set(ownerName, (inherited.get(ownerName) ?? 0) + 1);
         continue;
       }
-      const propType = checker.getTypeOfSymbol(property);
-      const tags = property.getJsDocTags(checker);
-      const member = {
-        name,
-        type: truncate(typeText(propType)),
-        required: !(property.flags & ts.SymbolFlags.Optional),
-        description: ts
-          .displayPartsToString(property.getDocumentationComment(checker))
-          .replace(/\s+/g, " ")
-          .trim()
-      };
-      if (defaults.has(name)) member.default = defaults.get(name);
-      if (tags.some((tag) => tag.name === "deprecated")) member.deprecated = true;
-      const origin = originOf(declarationFile);
-      if (origin !== packageName) member.origin = origin;
+      const member = describeMember(property, defaults);
       props.push(member);
+      if (!member.origin || member.origin === "@lumen/ui")
+        collectTypes(checker.getTypeOfSymbol(property), types);
     }
     props.sort((a, b) => Number(b.required) - Number(a.required) || a.name.localeCompare(b.name));
     return {

@@ -226,7 +226,7 @@ try {
   }
 
   // 4. The lookup command, as llms.txt tells agents to run it.
-  const names = ["Button", "--color-text-muted"];
+  const names = ["Button", "--color-text-muted", "InboxIcon", "useToast", "NavSection"];
   if (installed.includes("@lumen/patterns")) names.push("DashboardPage");
   const lookup = join("node_modules", "@lumen", "ui", "bin", "lookup.mjs");
   const answer = spawnSync(process.execPath, [lookup, ...names], { cwd: root, encoding: "utf8" });

@@ -175,6 +175,7 @@
     "layout-footer--playground",
     "layout-footer--status-tones",
     "layout-grid--playground",
+    "layout-grid--responsive-columns",
     "layout-sidenav--collapsed",
     "layout-sidenav--expanded",
     "layout-sidenav--interactive",

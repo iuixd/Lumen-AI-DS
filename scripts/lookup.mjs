@@ -6,7 +6,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { isEntry, plain, start } from "../packages/ui/bin/lookup.mjs";
+import { icons, isEntry, plain, start } from "../packages/ui/bin/lookup.mjs";
 
 export { isWritten, lookup, names, suggest } from "../packages/ui/bin/lookup.mjs";
 
@@ -23,6 +23,7 @@ export function load(dir = root) {
   const specifications = read("docs/component-specifications.md");
   return {
     components: ui.components,
+    icons: icons(),
     aliases: ui.tokenAliases,
     patterns: JSON.parse(read("packages/patterns/pattern-registry.json")).patterns,
     tokens: JSON.parse(read("packages/tokens/dist/token-map.json")).tokens,

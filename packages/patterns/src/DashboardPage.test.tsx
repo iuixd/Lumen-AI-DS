@@ -32,6 +32,13 @@ describe("DashboardPage", () => {
     expect(screen.getByRole("button", { name: "Share" })).toBeInTheDocument();
   });
 
+  it("puts the metrics below each other on a phone and side by side from tablet width", () => {
+    render(<DashboardPage title="Overview" metrics={metrics} />);
+    const grid = screen.getByText("Open renewals").parentElement!.parentElement!;
+    expect(grid.style.getPropertyValue("--grid-tracks")).toBe("repeat(1, minmax(0, 1fr))");
+    expect(grid.style.getPropertyValue("--grid-tracks-tablet")).toBe("repeat(2, minmax(0, 1fr))");
+  });
+
   it("renders children content", () => {
     render(
       <DashboardPage title="Overview" metrics={metrics}>

@@ -25,7 +25,7 @@ describe("conformance dashboard data", () => {
     assert.deepEqual(summary.accessibility, { pending: 1, documented: 79 });
     assert.equal(summary.reactImplemented, 80);
     assert.deepEqual(summary.storybook, { verified: 79, pending: 1 });
-    assert.deepEqual(summary.tests, { verified: 76, pending: 4 });
+    assert.deepEqual(summary.tests, { verified: 77, pending: 3 });
     // P1.07: conformance evidence comes from the automated scan baseline and
     // manual test records; ai-capabilities has no story, so nothing is scanned.
     assert.deepEqual(summary.conformance, { documented: 79, pending: 1 });
@@ -86,7 +86,6 @@ describe("conformance dashboard data", () => {
         ["ai-capabilities", ["conformance", "accessibility", "storybook"]],
         ["container", ["tests"]],
         ["file-drop-overlay", ["tests"]],
-        ["grid", ["tests"]],
         ["stack", ["tests"]]
       ]
     );
@@ -114,8 +113,8 @@ describe("conformance dashboard data", () => {
   it("sorts the least ready first, and keeps equal rows in name order", () => {
     const ids = (sort) => sortComponents(registry.components, sort, "en").map(({ id }) => id);
     const byTests = ids({ key: "tests", direction: "ascending" });
-    assert.deepEqual(byTests.slice(0, 4), ["container", "file-drop-overlay", "grid", "stack"]);
-    assert.deepEqual(ids({ key: "tests", direction: "descending" }).slice(-4), byTests.slice(0, 4));
+    assert.deepEqual(byTests.slice(0, 3), ["container", "file-drop-overlay", "stack"]);
+    assert.deepEqual(ids({ key: "tests", direction: "descending" }).slice(-3), byTests.slice(0, 3));
     assert.equal(ids({ key: "gaps", direction: "ascending" })[0], "ai-capabilities");
     assert.deepEqual(
       ids({ key: "name", direction: "descending" }),

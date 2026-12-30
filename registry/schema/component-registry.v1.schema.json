@@ -5,7 +5,7 @@
   "type": "object",
   "required": ["schemaVersion", "registryVersion", "generatedAt", "packages", "components"],
   "properties": {
-    "schemaVersion": { "const": "1.4.0" },
+    "schemaVersion": { "const": "1.5.0" },
     "registryVersion": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
     "generatedAt": { "type": "string", "format": "date" },
     "packages": { "type": "array", "items": { "$ref": "#/$defs/package" } },
@@ -73,7 +73,42 @@
           "description": "Every component the module exports, generated from TypeScript source.",
           "type": "array",
           "items": { "$ref": "#/$defs/apiExport" }
-        }
+        },
+        "helpers": {
+          "description": "Public exports that are not components, such as hooks and value lists.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "type", "description"],
+            "properties": {
+              "name": { "type": "string" },
+              "type": { "type": "string" },
+              "description": { "type": "string" }
+            },
+            "additionalProperties": false
+          }
+        },
+        "types": { "type": "array", "items": { "$ref": "#/$defs/apiType" } }
+      },
+      "additionalProperties": false
+    },
+    "apiType": {
+      "description": "A Lumen type that props or helpers use. It has members, or a type text when it is not an object.",
+      "type": "object",
+      "required": ["name", "public", "description"],
+      "properties": {
+        "name": { "type": "string" },
+        "public": {
+          "description": "Whether the package exports it, so that a product can import it.",
+          "type": "boolean"
+        },
+        "origin": {
+          "description": "Package that declares the type, when it is another one.",
+          "type": "string"
+        },
+        "description": { "type": "string" },
+        "members": { "type": "array", "items": { "$ref": "#/$defs/member" } },
+        "type": { "type": "string" }
       },
       "additionalProperties": false
     },

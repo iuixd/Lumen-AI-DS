@@ -977,6 +977,8 @@ Alert
 - Temporary feedback should use Toast.
 - Urgent errors may use an assertive live region.
 - Dismiss actions require accessible labels.
+- The title is a level 5 heading. Set `headingLevel` to the level that follows
+  the headings around it, so that no level is skipped.
 
 ---
 

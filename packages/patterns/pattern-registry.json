@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.1.0",
   "generatedAt": "2026-12-30",
   "package": {
     "name": "@lumen/patterns",
@@ -13,7 +13,7 @@
   },
   "peerDependencies": {
     "@lumen/tokens": "^1.2.0",
-    "@lumen/ui": "^1.2.0",
+    "@lumen/ui": "^1.7.0",
     "react": ">=18",
     "react-dom": ">=18"
   },
@@ -98,6 +98,44 @@
           "inherits": []
         }
       ],
+      "types": [
+        {
+          "name": "Column<T>",
+          "public": true,
+          "origin": "@lumen/ui",
+          "description": "",
+          "members": [
+            {
+              "name": "key",
+              "type": "string",
+              "required": true,
+              "description": "",
+              "origin": "@lumen/ui"
+            },
+            {
+              "name": "header",
+              "type": "string",
+              "required": true,
+              "description": "",
+              "origin": "@lumen/ui"
+            },
+            {
+              "name": "render",
+              "type": "(row: T) => ReactNode",
+              "required": true,
+              "description": "",
+              "origin": "@lumen/ui"
+            },
+            {
+              "name": "width",
+              "type": "string",
+              "required": false,
+              "description": "",
+              "origin": "@lumen/ui"
+            }
+          ]
+        }
+      ],
       "composes": {
         "components": [
           "badge",
@@ -169,6 +207,33 @@
           "inherits": []
         }
       ],
+      "types": [
+        {
+          "name": "SettingsSection",
+          "public": true,
+          "description": "",
+          "members": [
+            {
+              "name": "id",
+              "type": "string",
+              "required": true,
+              "description": ""
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "required": true,
+              "description": ""
+            },
+            {
+              "name": "content",
+              "type": "ReactNode",
+              "required": true,
+              "description": ""
+            }
+          ]
+        }
+      ],
       "composes": {
         "components": [
           "card",
@@ -232,6 +297,7 @@
           "inherits": []
         }
       ],
+      "types": [],
       "composes": {
         "components": [
           "button",
@@ -322,6 +388,61 @@
             }
           ],
           "inherits": []
+        }
+      ],
+      "types": [
+        {
+          "name": "MetricCard",
+          "public": true,
+          "description": "",
+          "members": [
+            {
+              "name": "label",
+              "type": "string",
+              "required": true,
+              "description": ""
+            },
+            {
+              "name": "value",
+              "type": "string",
+              "required": true,
+              "description": ""
+            },
+            {
+              "name": "delta",
+              "type": "string",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "deltaTone",
+              "type": "\"success\" | \"warning\" | \"error\"",
+              "required": false,
+              "description": ""
+            }
+          ]
+        },
+        {
+          "name": "PageHeaderBreadcrumb",
+          "public": true,
+          "origin": "@lumen/ui",
+          "description": "",
+          "members": [
+            {
+              "name": "label",
+              "type": "string",
+              "required": true,
+              "description": "",
+              "origin": "@lumen/ui"
+            },
+            {
+              "name": "href",
+              "type": "string",
+              "required": false,
+              "description": "",
+              "origin": "@lumen/ui"
+            }
+          ]
         }
       ],
       "composes": {
@@ -492,6 +613,52 @@
           "inherits": []
         }
       ],
+      "types": [
+        {
+          "name": "EnterpriseLoginCredentialResult",
+          "public": true,
+          "description": "",
+          "members": [
+            {
+              "name": "success",
+              "type": "boolean",
+              "required": true,
+              "description": ""
+            },
+            {
+              "name": "error",
+              "type": "string",
+              "required": false,
+              "description": "Shown in the inline form error when `success` is false."
+            }
+          ]
+        },
+        {
+          "name": "EnterpriseLoginWorkspace",
+          "public": true,
+          "description": "",
+          "members": [
+            {
+              "name": "id",
+              "type": "string",
+              "required": true,
+              "description": ""
+            },
+            {
+              "name": "name",
+              "type": "string",
+              "required": true,
+              "description": ""
+            },
+            {
+              "name": "initial",
+              "type": "string",
+              "required": true,
+              "description": "Single-character avatar fallback, e.g. \"N\"."
+            }
+          ]
+        }
+      ],
       "composes": {
         "components": [
           "button",
@@ -651,6 +818,173 @@
             }
           ],
           "inherits": []
+        }
+      ],
+      "types": [
+        {
+          "name": "EnterpriseLoginCredentialResult",
+          "public": true,
+          "description": "",
+          "members": [
+            {
+              "name": "success",
+              "type": "boolean",
+              "required": true,
+              "description": ""
+            },
+            {
+              "name": "error",
+              "type": "string",
+              "required": false,
+              "description": "Shown in the inline form error when `success` is false."
+            }
+          ]
+        },
+        {
+          "name": "EnterpriseLoginPageProps",
+          "public": true,
+          "description": "",
+          "members": [
+            {
+              "name": "logo",
+              "type": "ReactNode",
+              "required": false,
+              "description": "Rendered in the desktop hero panel and the compact mobile/tablet header. Defaults to `LumenLogo`."
+            },
+            {
+              "name": "heroTitle",
+              "type": "string",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "heroDescription",
+              "type": "string",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "complianceBadges",
+              "type": "string[]",
+              "required": false,
+              "description": "e.g. `[\"SOC 2 Type II\", \"ISO 27001\", \"GDPR\", \"HIPAA\"]`. Omit to hide the row."
+            },
+            {
+              "name": "dataResidencyNote",
+              "type": "string",
+              "required": false,
+              "description": "e.g. `\"Data residency: EU (Frankfurt) · Tenant lumen-nw-eu-1\"`. Omit to hide the row."
+            },
+            {
+              "name": "statusText",
+              "type": "string",
+              "required": false,
+              "description": "Paired with `statusHref` for the hero panel's live-status row. Omit either to hide the row."
+            },
+            {
+              "name": "statusHref",
+              "type": "string",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "userName",
+              "type": "string",
+              "required": false,
+              "description": "Name used in \"Welcome back, {name}!\" — camelCase/PascalCase values are split into words for display (e.g. \"JohnDoe\" -> \"John Doe\"); anything else (already space-separated, an email address, etc.) renders as-is."
+            },
+            {
+              "name": "lastSignIn",
+              "type": "string",
+              "required": false,
+              "description": "e.g. `\"Last signed in 3 days ago · Bengaluru, IN · Chrome on macOS\"`. Omit to hide."
+            },
+            {
+              "name": "recentWorkspaces",
+              "type": "EnterpriseLoginWorkspace[]",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "ssoProviders",
+              "type": "EnterpriseLoginSsoProvider[]",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "region",
+              "type": "string",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "orgName",
+              "type": "string",
+              "required": false,
+              "description": "Organization the \"Signed in\" screen hands off to."
+            },
+            {
+              "name": "onSubmitCredentials",
+              "type": "((email: string, password: string) => void | EnterpriseLoginCredentialResult | Promise<void | EnterpriseLoginCredentialResult>)",
+              "required": false,
+              "description": "Called on email/password submit. Return `{ success: false, error }` to show the inline error and stay on this screen; anything else advances to MFA. Omitted entirely, the form has nothing to submit to."
+            },
+            {
+              "name": "onStartPasskey",
+              "type": "(() => boolean | void | Promise<boolean | void>)",
+              "required": false,
+              "description": "Called when the passkey ceremony should start. Return `false` to fall back to the sign-in screen; anything else is treated as success and advances to \"Signed in\"."
+            },
+            {
+              "name": "onVerifyMfaCode",
+              "type": "((code: string) => boolean | void | Promise<boolean | void>)",
+              "required": false,
+              "description": "Called once all 6 MFA digits are entered. Return `false` to stay on this screen; anything else advances to \"Signed in\"."
+            },
+            {
+              "name": "onSsoSignIn",
+              "type": "((provider: EnterpriseLoginSsoProvider) => void)",
+              "required": false,
+              "description": ""
+            },
+            {
+              "name": "onComplete",
+              "type": "(() => void)",
+              "required": false,
+              "description": "Called once the internal state machine reaches the \"Signed in\" screen — whether via passkey or MFA. The natural point for a composing pattern to advance to whatever comes after login."
+            },
+            {
+              "name": "initialScreen",
+              "type": "\"sign-in\" | \"passkey\" | \"mfa\" | \"done\"",
+              "required": false,
+              "description": "Which of the 4 screens to render first. Defaults to `\"sign-in\"` — an entry point for Storybook/tests to preview the other screens directly, not something a real integration needs to set."
+            }
+          ]
+        },
+        {
+          "name": "EnterpriseLoginWorkspace",
+          "public": true,
+          "description": "",
+          "members": [
+            {
+              "name": "id",
+              "type": "string",
+              "required": true,
+              "description": ""
+            },
+            {
+              "name": "name",
+              "type": "string",
+              "required": true,
+              "description": ""
+            },
+            {
+              "name": "initial",
+              "type": "string",
+              "required": true,
+              "description": "Single-character avatar fallback, e.g. \"N\"."
+            }
+          ]
         }
       ],
       "composes": {

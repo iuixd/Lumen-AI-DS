@@ -22,6 +22,8 @@ adds facts read from source, so they cannot drift from the code:
 | Field                                   | Source                                                                                                                                                                                                                                                                                                                                                                                                   |
 | --------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `implementations.react.api`             | `scripts/registry/react-api.mjs` reads every component the module exports with the TypeScript type checker: props with types (literal unions spelled out), required flags, defaults (destructuring and cva `defaultVariants`), JSDoc descriptions, deprecations, the declaring library (`origin`, such as `@radix-ui/react-dialog`), the rendered DOM `element`, and the native prop groups it inherits. |
+| `implementations.react.helpers`         | Public exports of the module that are not components, such as `useToast`, with their type. Same script.                                                                                                                                                                                                                                                                                                  |
+| `implementations.react.types`           | The Lumen types that the props and helpers name, such as `NavSection`, with their members, and the types those use. `public` says whether the package exports the type. Same script.                                                                                                                                                                                                                     |
 | `implementations.react.import`          | The import statement for the family's exports.                                                                                                                                                                                                                                                                                                                                                           |
 | `props`, `propsSource`                  | The authored contract when the catalog has one (`contract`; the build fails if a contract prop is not accepted by the React export), otherwise the primary export's generated props (`react-source`).                                                                                                                                                                                                    |
 | `tokens.dependencies`, `tokens.aliases` | `scripts/registry/token-usage.mjs` compiles the family's files (with comments removed) using Lumen's Tailwind preset and collects every CSS variable in the output and source. shadcn bridge variables such as `--card` are listed in `aliases` and resolved to the Lumen tokens they forward to. `--prefix-*` means the family picks a token from that prefix at runtime, from a prop.                  |
@@ -40,7 +42,8 @@ The same build writes `packages/patterns/pattern-registry.json`
 the installed patterns version. Every field is generated from source, for
 each module `packages/patterns/src/index.ts` re-exports:
 
-- `api` and `import`: the page's props, from `react-api.mjs`.
+- `api`, `types`, and `import`: the page's props and the Lumen types they name,
+  from `react-api.mjs`.
 - `composes.components`: the component families (registry ids) of its
   `@lumen/ui` imports. `composes.otherExports` lists other `@lumen/ui`
   imports, such as icons and `cn`, and `composes.patterns` lists other
@@ -80,7 +83,7 @@ regenerates the registry to prove it is current, a run takes about 20 seconds.
 | `tokens`        | A family's styles or source reference a CSS variable that is not a Lumen token, a shadcn bridge alias, a variable the family defines, or an optional `var(--x, fallback)` hook. |
 | `dtcg`          | The DTCG export fails `@terrazzo/parser` validation, or a resolved value disagrees with `dist/css/variables.css`.                                                               |
 | `patterns`      | `packages/patterns/pattern-registry.json` fails its schema, is stale, or disagrees with the `@lumen/patterns` exports, versions, families, or tokens.                           |
-| `accessibility` | A manual test record in `registry/accessibility/` breaks its schema or the test protocol, the automated results miss a check, or `docs/accessibility-conformance.md` is stale. |
+| `accessibility` | A manual test record in `registry/accessibility/` breaks its schema or the test protocol, the automated results miss a check, or `docs/accessibility-conformance.md` is stale.  |
 
 ## Accessibility conformance evidence
 

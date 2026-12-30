@@ -32,13 +32,15 @@ export interface DashboardPageProps {
  * are unchanged; `breadcrumbs`/`description`/`actions` are new and
  * optional, so this is additive, not a breaking change. `PageHeader`'s own
  * horizontal padding is zeroed here since `Container` already supplies it.
+ * On a phone the KPI cards are one below the other; side by side they were too
+ * narrow for their numbers (2026-12-31).
  */
 export function DashboardPage({ title, metrics, children, breadcrumbs, description, actions }: DashboardPageProps) {
   return (
     <Container size="xl">
       <Stack gap={24}>
         <PageHeader breadcrumbs={breadcrumbs} title={title} description={description} actions={actions} className="px-0" />
-        <Grid columns={metrics.length || 1} gap={16}>
+        <Grid columns={{ base: 1, tablet: metrics.length || 1 }} gap={16}>
           {metrics.map((m) => (
             <KPICard key={m.label} label={m.label} value={m.value} delta={m.delta} deltaTone={m.deltaTone ?? "success"} />
           ))}

@@ -64,8 +64,8 @@ don't treat them as a place to add or change `@lumen/*` package source.
 
 ## Looking things up
 
-Run `pnpm lookup <name>` for one component, export, page pattern, token,
-Tailwind class, or value. It prints the import, props, tokens, and where the
+Run `pnpm lookup <name>` for one component, export, hook, type, icon, page
+pattern, token, Tailwind class, or value. It prints the import, props, tokens, and where the
 specification is. Do not open the registries or the token map to find one
 thing: they are far larger than the answer.
 

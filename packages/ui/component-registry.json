@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.4.0",
+  "schemaVersion": "1.5.0",
   "registryVersion": "1.5.0",
   "generatedAt": "2026-12-30",
   "packages": [
@@ -309,6 +309,8 @@
               ]
             }
           ],
+          "helpers": [],
+          "types": [],
           "parity": "conformant",
           "notes": "Lumen's only framework implementation."
         },
@@ -692,6 +694,52 @@
               ]
             }
           ],
+          "helpers": [],
+          "types": [
+            {
+              "name": "AICapability",
+              "public": true,
+              "description": "Exact capability catalog shown in Figma node `760:1965`.",
+              "members": [
+                {
+                  "name": "id",
+                  "type": "string",
+                  "required": true,
+                  "description": ""
+                },
+                {
+                  "name": "label",
+                  "type": "string",
+                  "required": true,
+                  "description": ""
+                },
+                {
+                  "name": "description",
+                  "type": "string",
+                  "required": true,
+                  "description": ""
+                },
+                {
+                  "name": "category",
+                  "type": "string",
+                  "required": true,
+                  "description": ""
+                },
+                {
+                  "name": "icon",
+                  "type": "ComponentType<SVGProps<SVGSVGElement>>",
+                  "required": true,
+                  "description": ""
+                },
+                {
+                  "name": "analyticsEvent",
+                  "type": "string",
+                  "required": true,
+                  "description": ""
+                }
+              ]
+            }
+          ],
           "parity": "conformant",
           "notes": "Lumen's only framework implementation."
         },
@@ -839,6 +887,63 @@
           "source": "packages/ui/src/primitives/ai-capabilities.ts",
           "import": "import { aiCapabilities } from \"@lumen/ui\";",
           "api": [],
+          "helpers": [
+            {
+              "name": "aiCapabilities",
+              "type": "readonly AICapability[]",
+              "description": ""
+            },
+            {
+              "name": "getAICapability",
+              "type": "(id: string) => AICapability",
+              "description": ""
+            }
+          ],
+          "types": [
+            {
+              "name": "AICapability",
+              "public": true,
+              "description": "Exact capability catalog shown in Figma node `760:1965`.",
+              "members": [
+                {
+                  "name": "id",
+                  "type": "string",
+                  "required": true,
+                  "description": ""
+                },
+                {
+                  "name": "label",
+                  "type": "string",
+                  "required": true,
+                  "description": ""
+                },
+                {
+                  "name": "description",
+                  "type": "string",
+                  "required": true,
+                  "description": ""
+                },
+                {
+                  "name": "category",
+                  "type": "string",
+                  "required": true,
+                  "description": ""
+                },
+                {
+                  "name": "icon",
+                  "type": "ComponentType<SVGProps<SVGSVGElement>>",
+                  "required": true,
+                  "description": ""
+                },
+                {
+                  "name": "analyticsEvent",
+                  "type": "string",
+                  "required": true,
+                  "description": ""
+                }
+              ]
+            }
+          ],
           "parity": "conformant",
           "notes": "Lumen's only framework implementation."
         },
@@ -1093,6 +1198,126 @@
                 }
               ],
               "inherits": []
+            }
+          ],
+          "helpers": [],
+          "types": [
+            {
+              "name": "AIPanelFollowUp",
+              "public": true,
+              "description": "A single suggested follow-up prompt, rendered as a full-width Button inside the assistant bubble. `variant` matches the two treatments evidenced on the canonical AIPanel component (node 1079:3141): `outline` (with a border, e.g. \"Review draft\") and `link` (no border/background, e.g. \"Show sources\"). Defaults to `outline`.",
+              "members": [
+                {
+                  "name": "label",
+                  "type": "string",
+                  "required": true,
+                  "description": ""
+                },
+                {
+                  "name": "variant",
+                  "type": "\"outline\" | \"link\"",
+                  "required": false,
+                  "description": ""
+                },
+                {
+                  "name": "onSelect",
+                  "type": "((label: string) => void)",
+                  "required": false,
+                  "description": ""
+                }
+              ]
+            },
+            {
+              "name": "AIPanelMessage",
+              "public": true,
+              "description": "",
+              "members": [
+                {
+                  "name": "role",
+                  "type": "\"user\" | \"assistant\"",
+                  "required": true,
+                  "description": ""
+                },
+                {
+                  "name": "content",
+                  "type": "ReactNode",
+                  "required": true,
+                  "description": ""
+                },
+                {
+                  "name": "timestamp",
+                  "type": "string",
+                  "required": false,
+                  "description": "Renders a centered timestamp divider (e.g. \"Today - 2:40 PM\") above this message."
+                },
+                {
+                  "name": "responseActions",
+                  "type": "AIPanelResponseActions",
+                  "required": false,
+                  "description": "Thumbs up/down, copy, branch, and edited-flag row beneath an assistant message."
+                },
+                {
+                  "name": "followUps",
+                  "type": "AIPanelFollowUp[]",
+                  "required": false,
+                  "description": "Full-width follow-up prompt buttons rendered inside an assistant message's bubble, below its content."
+                },
+                {
+                  "name": "suggestedFollowUps",
+                  "type": "{ label: string; onSelect?: ((label: string) => void); }[]",
+                  "required": false,
+                  "description": "A labeled \"Suggested follow-ups\" section rendered below `responseActions`, outside the bubble — secondary-style buttons in a wrapped row. Distinct from `followUps` (which renders inside the bubble with no label): this is the separate anatomy evidenced on the \"AI Conversation Components\" Figma frame (node 1412:3030) alongside `responseActions`, not a variant of the in-bubble pattern."
+                },
+                {
+                  "name": "actions",
+                  "type": "ReactNode",
+                  "required": false,
+                  "description": "Free-form actions rendered below an assistant message. Use the standard secondary Button. Prefer `responseActions`/`followUps` for the anatomy modeled on Figma; this remains for content that doesn't fit either."
+                },
+                {
+                  "name": "avatarIcon",
+                  "type": "ReactNode",
+                  "required": false,
+                  "description": "Overrides the default bot avatar (`LmBotStaticIcon`) for this assistant message only — e.g. a temporary \"thinking\" placeholder using an animated icon. Rendered in the exact same position/size slot as the default icon; the caller supplies its own sizing/color classes (matching the default's `size-[--spacing-24] text-[--color-app-shell-bot-icon]` is recommended for visual consistency with real messages)."
+                }
+              ]
+            },
+            {
+              "name": "AIPanelResponseActions",
+              "public": true,
+              "description": "Structured feedback/utility row rendered directly beneath an assistant bubble — thumbs up/down, copy, a branch/version label, and an \"edited\" flag. Sourced from the \"AI Conversation Components\" Figma frame (node 1412:3030, \"Response Bubble Actions\"). `branch` is display-only (e.g. \"2/2\") — that frame shows no interactive prev/next affordance, so none is invented here.",
+              "members": [
+                {
+                  "name": "onThumbsUp",
+                  "type": "(() => void)",
+                  "required": false,
+                  "description": ""
+                },
+                {
+                  "name": "onThumbsDown",
+                  "type": "(() => void)",
+                  "required": false,
+                  "description": ""
+                },
+                {
+                  "name": "onCopy",
+                  "type": "(() => void)",
+                  "required": false,
+                  "description": ""
+                },
+                {
+                  "name": "branch",
+                  "type": "string",
+                  "required": false,
+                  "description": ""
+                },
+                {
+                  "name": "edited",
+                  "type": "boolean",
+                  "required": false,
+                  "description": ""
+                }
+              ]
             }
           ],
           "parity": "conformant",
@@ -1422,6 +1647,59 @@
               "inherits": []
             }
           ],
+          "helpers": [],
+          "types": [
+            {
+              "name": "AIResponseCardColumn",
+              "public": true,
+              "description": "AIResponseCard — a structured AI-generated response: title, summary bullets, an optional data table, an optional code block, additional collapsed sections, and follow-up actions. Sourced from Lumen-AI-Design-System node `1484:2905` (\"AI Response Components\"), read via `get_design_context`/`get_variable_defs` on 2026-07-29 — the first real Figma evidence for what `docs/component-architecture.md` §8 and `docs/component-specifications.md` §31 had described only aspirationally as \"AIResponse\"/\"AI Response Panel\". Named `AIResponseCard` to match Figma's own literal label, by direct user confirmation. The table is NOT built on the existing `DataTable` composite: `DataTable` hardcodes `text-title-sm`/`text-muted` headers and `text-body-md` cells with `border.default`/`background.subtle`/8px radius, none of which match this frame's evidenced `title-sm`/`text.heading` headers, `body-sm` cells, `border.input`/`background.app`, and 10px radius — and `DataTable` exposes no styling override props. Rather than force a visually-inexact reuse or widen `DataTable`'s API for a single new consumer, this renders its own semantic `<table>` matching Figma exactly, the same \"one-off treatment\" precedent already used for AIPanel's send button. The expand/collapse control for additional sections is built on the existing `Collapsible` primitive (Radix), not a new bespoke toggle — `Collapsible` is intentionally unopinionated about trigger content, which is what this frame's custom chevron+label+dot+label trigger needs. The Copy and Regenerate footer actions are genuinely functional, at direct user request (\"make Copy and Refresh iconButtons interactive and functional\"), not bare buttons that do nothing without caller wiring: Copy writes a plain-text rendering of every section (title, bullets, table, code) to the clipboard via `navigator.clipboard.writeText` and shows a brief \"Copied\" confirmation (icon swap + accessible-name change, reverting after 2s) before also calling the optional `onCopy(text)` for callers that want the same text (analytics, a toast, etc.). Regenerate supports an async `onRegenerate`, showing a spinner and disabling itself (`aria-busy`) for the duration, using the same CSS-spinner treatment already established in `AIButton`/`SplitButton` — this still does not call an AI model or manage generation state itself, per the component's own documented scope; it only manages the *button's* pending state around whatever async work the caller's `onRegenerate` does. While pending, the section body is also replaced with `ResponseSkeleton` (built from the existing `Skeleton` primitive, same composition pattern `ContentState` already established) — not Figma-evidenced, a code-side decision per direct user request (\"refresh should show the demo skeleton loading... for every refresh\"). Both footer icon actions have `Tooltip`s (Radix, via the existing `Tooltip` component), also direct user request — the tooltip text tracks the button's current state (\"Copied\"/ \"Regenerating…\") rather than staying static.",
+              "members": [
+                {
+                  "name": "key",
+                  "type": "string",
+                  "required": true,
+                  "description": ""
+                },
+                {
+                  "name": "header",
+                  "type": "string",
+                  "required": true,
+                  "description": ""
+                }
+              ]
+            },
+            {
+              "name": "AIResponseCardSection",
+              "public": true,
+              "description": "",
+              "members": [
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": true,
+                  "description": ""
+                },
+                {
+                  "name": "bullets",
+                  "type": "string[]",
+                  "required": false,
+                  "description": ""
+                },
+                {
+                  "name": "table",
+                  "type": "{ columns: AIResponseCardColumn[]; rows: Record<string, ReactNode>[]; }",
+                  "required": false,
+                  "description": ""
+                },
+                {
+                  "name": "code",
+                  "type": "{ code: string; language?: BundledLanguage; }",
+                  "required": false,
+                  "description": ""
+                }
+              ]
+            }
+          ],
           "parity": "conformant",
           "notes": "Lumen's only framework implementation."
         },
@@ -1631,8 +1909,15 @@
             },
             {
               "export": "AlertTitle",
-              "element": "HTMLHeadingElement",
-              "props": [],
+              "element": "HTMLDivElement",
+              "props": [
+                {
+                  "name": "headingLevel",
+                  "type": "1 | 2 | 3 | 4 | 5 | 6",
+                  "required": false,
+                  "description": "The title's heading level, so that people who use a screen reader can jump to it. Use the level that follows the headings around it. Without it, `AlertTitle` has level 5 and `CardTitle` is plain text."
+                }
+              ],
               "inherits": [
                 "DOMAttributes (160 props)",
                 "AriaAttributes (53 props)",
@@ -1640,6 +1925,8 @@
               ]
             }
           ],
+          "helpers": [],
+          "types": [],
           "parity": "conformant",
           "notes": "Lumen's only framework implementation."
         },
@@ -2009,6 +2296,90 @@
               "inherits": []
             }
           ],
+          "helpers": [],
+          "types": [
+            {
+              "name": "NavItem",
+              "public": true,
+              "description": "",
+              "members": [
+                {
+                  "name": "label",
+                  "type": "string",
+                  "required": true,
+                  "description": ""
+                },
+                {
+                  "name": "href",
+                  "type": "string",
+                  "required": true,
+                  "description": ""
+                },
+                {
+                  "name": "active",
+                  "type": "boolean",
+                  "required": false,
+                  "description": ""
+                },
+                {
+                  "name": "icon",
+                  "type": "ReactNode",
+                  "required": false,
+                  "description": ""
+                },
+                {
+                  "name": "badge",
+                  "type": "string | number",
+                  "required": false,
+                  "description": ""
+                }
+              ]
+            },
+            {
+              "name": "NavSection",
+              "public": true,
+              "description": "",
+              "members": [
+                {
+                  "name": "label",
+                  "type": "string",
+                  "required": false,
+                  "description": ""
+                },
+                {
+                  "name": "items",
+                  "type": "NavItem[]",
+                  "required": true,
+                  "description": ""
+                }
+              ]
+            },
+            {
+              "name": "WorkspaceInfo",
+              "public": true,
+              "description": "",
+              "members": [
+                {
+                  "name": "name",
+                  "type": "string",
+                  "required": true,
+                  "description": ""
+                },
+                {
+                  "name": "plan",
+                  "type": "string",
+                  "required": false,
+                  "description": ""
+                },
+                {
+                  "name": "logo",
+                  "type": "ReactNode",
+                  "required": false,
+                  "description": ""
+                }
+              ]
+            }
+          ],
           "parity": "conformant",
           "notes": "Lumen's only framework implementation."
         },
@@ -2202,6 +2573,8 @@
               ]
             }
           ],
+          "helpers": [],
+          "types": [],
           "parity": "conformant",
           "notes": "Lumen's only framework implementation."
         },
@@ -2441,6 +2814,8 @@
               ]
             }
           ],
+          "helpers": [],
+          "types": [],
           "parity": "conformant",
           "notes": "Lumen's only framework implementation."
         },
@@ -2711,6 +3086,46 @@
               ]
             }
           ],
+          "helpers": [
+            {
+              "name": "badgeStatuses",
+              "type": "readonly [\"default\", \"gray\", \"success\", \"warning\", \"error\", \"deep-purple\", \"purple\", \"light-blue\", \"yellow\", \"pink\"]",
+              "description": ""
+            },
+            {
+              "name": "badgeVariants",
+              "type": "({ status, tone, size }?: BadgeVariantOptions) => string",
+              "description": ""
+            }
+          ],
+          "types": [
+            {
+              "name": "BadgeVariantOptions",
+              "public": true,
+              "description": "",
+              "members": [
+                {
+                  "name": "status",
+                  "type": "\"default\" | \"gray\" | \"success\" | \"warning\" | \"error\" | \"deep-purple\" | \"purple\" | \"light-blue\" | \"yellow\" | \"pink\"",
+                  "required": false,
+                  "description": ""
+                },
+                {
+                  "name": "tone",
+                  "type": "\"success\" | \"warning\" | \"error\" | \"neutral\" | \"brand\" | \"info\"",
+                  "required": false,
+                  "description": "",
+                  "deprecated": true
+                },
+                {
+                  "name": "size",
+                  "type": "\"sm\" | \"md\" | \"lg\"",
+                  "required": false,
+                  "description": ""
+                }
+              ]
+            }
+          ],
           "parity": "conformant",
           "notes": "Lumen's only framework implementation."
         },
@@ -2973,6 +3388,8 @@
               ]
             }
           ],
+          "helpers": [],
+          "types": [],
           "parity": "conformant",
           "notes": "Lumen's only framework implementation."
         },
@@ -3298,6 +3715,14 @@
               ]
             }
           ],
+          "helpers": [
+            {
+              "name": "buttonVariants",
+              "type": "(props?: (ConfigVariants<{ variant: { default: string; primary: string; accent: string; destructive: string; outline: string; secondary: string; ghost: string; link: string; neutral: string; \"neutral-solid\": string; }; size: { default: string; sm: string; md: string; lg: string; xl: string; icon: string; }; }> & ClassProp)) => string",
+              "description": "shadcn/ui's own generated Button — adapted here. Source for the public `Button` export (promoted from `ShadcnButton` after Lumen's original hand-built `Button` primitive was retired in its favor — see docs/shadcn-integration.md §7.8) and an internal dependency of Carousel/Form/Pagination/ButtonGroup. Adaptation changes: relative imports, `text-sm`/`text-xs` -> `label-md`/`label-sm`, dropped `shadow`/`shadow-sm` (no Lumen precedent on Lumen's own Button.tsx). Re-synced to Figma 2026-07-24 (Lumen-AI-Design-System node `1174:1349`, the canonical Button component-set, requested directly by the user now that this is the one canonical `Button`): every variant/state pair binds directly to its own `--color-button-*` semantic token (arbitrary-value classes) instead of shadcn's generic bridge tokens (`--primary`, `--secondary`, `--accent`, `--ring`), since those are shared by other components and a generic mapping had drifted from what this component actually needs — `outline`/`ghost`'s hover previously used `--accent` (a \"selected nav row\" placeholder token, see docs/shadcn-integration.md §5), and `hover:bg-primary`/`hover:bg-destructive`/`hover:bg-secondary` were literal no-ops (same class as the base state, a leftover from the original batch-5 adaptation). The token sync itself found real drift in `Secondary` and `Outline`'s hover colors against the current Figma values — see `packages/tokens/src/semantic/color.json`'s `_comment` for the full before/after. `Accent` is a declared style property on the Figma component with no authored visual state, so it remains unwired (by direct user decision, consistent with §7.8's \"no accent variant\" call). Only a `Light` theme is authored in Figma; dark-mode values are untouched, same caveat as the rest of this repo's dark tokens. `link`'s color was synced 2026-07-26 to the first real evidence found for it (the canonical AIPanel component, node 1079:3141, \"Show sources\" follow-up button) — `--color-button-link-on-action` (primary.500), replacing shadcn's generic `text-primary` bridge-token fallback. `link-on-action`'s dark value corrected 2026-07-27 (user report: \"TextLink color is incorrect in dark mode, not reused the TextLink component\") — dark had independently drifted to `primary.500` (matching light only by coincidence) instead of matching `TextLink`'s own dark color, `primary.300` (`text.link.dark`). Figma's own dark instance literally binds this text to the unrelated `btn/secondary/on-action` variable (`primary.100`) since it has never authored a dedicated link-button variable — per direct user instruction, that literal binding was not followed; `TextLink`'s actual color was used instead, since a Button styled as a link should always look like this system's one canonical link, not redirect through whichever unrelated variable a given Figma frame happened to reuse. `size=\"default\"`'s height changed 2026-07-29 from shadcn's own `h-9` (36px) to `h-[var(--spacing-34)]` (34px), by direct user instruction, to match the `md` height `AIButton`/`IconButton` use from the same 30/34/38/42px scale (Figma node `1034:4459`). `sm`/`lg`/`icon` sizes are unchanged. 2026-07-29 (same day, re-audit of the full canonical collection, node `1174:1349`, at direct user request): radius changed from shadcn's own `rounded-md` (6px, never token-backed) to the new `--radius-button` (10px) — Figma's own bound `radius/xl` variable on this node resolves to 10px, not the 8px this component previously shipped with (see `radius.json`'s note on the new `button` step). `outline`'s border thickened from the plain `border` (1px) to `border-[1.5px]`, matching Figma's evidenced Outline border width; `secondary` remains 1px, also matching Figma. `ghost`'s text/hover-bg color fix lives in `packages/tokens/src/semantic/color.json` (`_buttonComment`), not here. `neutral` added 2026-07-31, at direct user request (\"I want you to use this neutral button\", with a screenshot of the component's own Default/Hover/Focused/Disabled anatomy) — the Figma Button component set gained a new `Style=Neutral` variant since the last sync (nodes `1540:2550`/`2944`/`2950`/`2958`), used by `EnterpriseLoginPage`'s SSO/ \"Continue with email\" buttons and its inactive workspace chip, which had previously been hand-rolling this look via one-off `className` overrides on top of `outline` in that pattern file instead of getting a real variant here — the CLAUDE.md rule against duplicating a component's look outside its own definition. Border/bg/text/hover-bg all bind to new dedicated `--color-button-neutral-*` tokens (see `semantic/color.json`'s `_neutralButtonComment`); Focused and Disabled need no variant-specific classes, since Figma's own bound values for both states already match this component's existing shared global treatment exactly (the base `focus-visible:ring` color and the base `disabled:*` classes). Corrected 2026-08-04, direct user request against a fresh Figma pull (node `1565:3797`, the reorganized 'Variants' showcase for canonical set `1174:1349`): `neutral`'s hover state was wrong — it lightened (`neutral.50`) instead of Figma's real solid dark fill (`lumen-gray.800`, `#424849`) with text flipping to white; both fixed, see `packages/tokens/src/semantic/color.json`'s `_neutralButtonComment` for the full token-level record. Also added `neutral-solid`, a second, previously-undocumented Figma style (`Style=Neutral Solid`) distinct from plain `neutral` (which is Figma's `Style=Neutral Outline`) — a permanent dark fill (`neutral.700`) with white text, hovering to pure black (`neutral.black`), not an outline at all. Kept as a separate variant name rather than folding into `neutral` since the two are visually and semantically distinct treatments in Figma, not two states of one style. Corrected 2026-08-04, direct user request against a fresh `get_variable_defs` pull on this same canonical node (`1174:1349`): the base label typography was `text-label-md font-medium` — a \"helper labels\" preset (12px/18) never meant for button text at all, with its baked-in 600 weight only accidentally landing on the right value (500) because `font-medium` happened to win the cascade. Figma's real bound label style across every variant/state (`Body/Small Medium`) is 14px/22/weight-500 — exactly `body-sm-w500` (renamed same day from `body-sm-medium`, direct user request, to a numeric-weight suffix — a one-token exception to this file's usual word-based weight naming), an existing token from an earlier, unrelated sync (`FileUploadProgressList`). Swapped to `text-body-sm-w500` and dropped the now-redundant `font-medium` override. Affects every size that doesn't already have its own text-size override (`default`/`lg`); `sm`'s existing `text-label-sm` override was not re-verified — no Figma evidence exists for a `sm`-sized instance of this canonical Button to check it against. Corrected 2026-08-05, direct user report (\"Button label font style also not matching the Figma Design\") — the same latent gap just found and fixed on `Dialog`'s title/description: `body-sm-w500` (like every typography-scale utility in this repo) only carries font-size/line- height/weight, never font-family, and this base class string never paired it with an explicit `font-interface` class. With no repo-wide font-family reset, every Button label was silently falling through to Tailwind Preflight's generic system-UI stack instead of the actual bound `Instrument Sans` webfont (loaded via Storybook's Google Fonts import, but never requested) — a real, if subtle, typeface mismatch against Figma on every single Button in the app, not particular to any one variant/size. Added `font-interface` to the base class string. Focus ring changed 2026-12-29, direct user request. It was a 1px shadow with a second shadow painted over it as the gap, and red showed through at the corners. It is now a real 2px outline. A filled button has a 2px gap, because the ring can have the same color as the fill. `outline` has the gap too and hides its border, because in the dark theme its border has the same color as the ring. The other variants have the ring on their edge, over their own border. No variant shows two lines. High contrast: that mode removes the fill, so filled variants get a border there (`forced-colors:border`). Otherwise they look like plain text."
+            }
+          ],
+          "types": [],
           "parity": "conformant",
           "notes": "Lumen's only framework implementation."
         },
@@ -3545,6 +3970,14 @@
               ]
             }
           ],
+          "helpers": [
+            {
+              "name": "buttonGroupVariants",
+              "type": "(props?: (ConfigVariants<{ orientation: { horizontal: string; vertical: string; }; }> & ClassProp)) => string",
+              "description": "Adapted from shadcn/ui's ButtonGroup (new-york style) — internal to"
+            }
+          ],
+          "types": [],
           "parity": "conformant",
           "notes": "Lumen's only framework implementation."
         },
@@ -4676,6 +5109,8 @@
               "inherits": []
             }
           ],
+          "helpers": [],
+          "types": [],
           "parity": "conformant",
           "notes": "Lumen's only framework implementation."
         },
@@ -4895,7 +5330,14 @@
             {
               "export": "CardTitle",
               "element": "HTMLDivElement",
-              "props": [],
+              "props": [
+                {
+                  "name": "headingLevel",
+                  "type": "1 | 2 | 3 | 4 | 5 | 6",
+                  "required": false,
+                  "description": "The title's heading level, so that people who use a screen reader can jump to it. Use the level that follows the headings around it. Without it, `AlertTitle` has level 5 and `CardTitle` is plain text."
+                }
+              ],
               "inherits": [
                 "DOMAttributes (160 props)",
                 "AriaAttributes (53 props)",
@@ -4903,6 +5345,8 @@
               ]
             }
           ],
+          "helpers": [],
+          "types": [],
           "parity": "conformant",
           "notes": "Lumen's only framework implementation."
         },
@@ -5268,6 +5712,8 @@
               ]
             }
           ],
+          "helpers": [],
+          "types": [],
           "parity": "conformant",
           "notes": "Lumen's only framework implementation."
         },
@@ -5784,6 +6230,31 @@
               ]
             }
           ],
+          "helpers": [
+            {
+              "name": "chartCategoricalColors",
+              "type": "readonly { light: string; dark: string; }[]",
+              "description": "Chart, sourced from shadcn/ui (built on `recharts@2.15.4`) and adapted to Lumen's token system — see packages/ui/src/components/internal/chart.tsx for the adaptation notes. No collision with an existing Lumen export (Lumen has no chart component of its own — `docs/component- architecture.md` §2.4 lists an unbuilt \"Data Visualization Container\"), so this keeps its own plain name: `Chart`, not `ChartContainer`. Lumen has no chart color tokens of its own yet, so `chartCategoricalColors` below supplies a palette validated against this skill's own six checks (lightness band, chroma floor, adjacent-pair CVD separation, normal-vision floor, contrast vs. both the light and dark chart surface) — see docs/shadcn-integration.md §7.7 for the validation run and rationale. Consume it via `ChartConfig`'s `theme` field (light/dark keyed), which this internal source's `THEMES`/`[data-theme=\"dark\"]` selector already resolves per-mode automatically: ```tsx const config: ChartConfig = { desktop: { label: \"Desktop\", theme: chartCategoricalColors[0] }, mobile: { label: \"Mobile\", theme: chartCategoricalColors[1] } }; ``` Never assign categorical hues by cycling past index 5 — fold a 7th+ series into \"Other,\" small multiples, or composite encoding instead (see the dataviz skill's non-negotiables)."
+            },
+            {
+              "name": "ChartLegend",
+              "type": "typeof Legend",
+              "description": ""
+            },
+            {
+              "name": "ChartTooltip",
+              "type": "typeof Tooltip",
+              "description": ""
+            }
+          ],
+          "types": [
+            {
+              "name": "ChartConfig",
+              "public": true,
+              "description": "",
+              "type": "{ [k in string]: { label?: React.ReactNode icon?: React.ComponentType } & ( | { color?: string; theme?: never } | { color?: never; theme: Record<keyof typeof THEMES, string> } ) }"
+            }
+          ],
           "parity": "conformant",
           "notes": "Lumen's only framework implementation."
         },
@@ -6088,6 +6559,8 @@
               ]
             }
           ],
+          "helpers": [],
+          "types": [],
           "parity": "conformant",
           "notes": "Lumen's only framework implementation."
         },
@@ -6339,6 +6812,8 @@
               ]
             }
           ],
+          "helpers": [],
+          "types": [],
           "parity": "conformant",
           "notes": "Lumen's only framework implementation."
         },
@@ -6635,6 +7110,8 @@
               "inherits": []
             }
           ],
+          "helpers": [],
+          "types": [],
           "parity": "conformant",
           "notes": "Lumen's only framework implementation."
         },
@@ -6913,6 +7390,8 @@
               ]
             }
           ],
+          "helpers": [],
+          "types": [],
           "parity": "conformant",
           "notes": "Lumen's only framework implementation."
         },
@@ -7543,6 +8022,8 @@
               ]
             }
           ],
+          "helpers": [],
+          "types": [],
           "parity": "conformant",
           "notes": "Lumen's only framework implementation."
         },
@@ -7744,6 +8225,8 @@
               "inherits": []
             }
           ],
+          "helpers": [],
+          "types": [],
           "parity": "conformant",
           "notes": "Lumen's only framework implementation."
         },
@@ -8057,6 +8540,8 @@
               "inherits": []
             }
           ],
+          "helpers": [],
+          "types": [],
           "parity": "conformant",
           "notes": "Lumen's only framework implementation."
         },
@@ -8942,6 +9427,8 @@
               ]
             }
           ],
+          "helpers": [],
+          "types": [],
           "parity": "conformant",
           "notes": "Lumen's only framework implementation."
         },
@@ -9192,6 +9679,40 @@
                 }
               ],
               "inherits": []
+            }
+          ],
+          "helpers": [],
+          "types": [
+            {
+              "name": "Column<T>",
+              "public": true,
+              "description": "",
+              "members": [
+                {
+                  "name": "key",
+                  "type": "string",
+                  "required": true,
+                  "description": ""
+                },
+                {
+                  "name": "header",
+                  "type": "string",
+                  "required": true,
+                  "description": ""
+                },
+                {
+                  "name": "render",
+                  "type": "(row: T) => ReactNode",
+                  "required": true,
+                  "description": ""
+                },
+                {
+                  "name": "width",
+                  "type": "string",
+                  "required": false,
+                  "description": ""
+                }
+              ]
             }
           ],
           "parity": "conformant",
@@ -9678,6 +10199,8 @@
               ]
             }
           ],
+          "helpers": [],
+          "types": [],
           "parity": "conformant",
           "notes": "Lumen's only framework implementation."
         },
@@ -10491,6 +11014,8 @@
               ]
             }
           ],
+          "helpers": [],
+          "types": [],
           "parity": "conformant",
           "notes": "Lumen's only framework implementation."
         },
@@ -11412,6 +11937,8 @@
               ]
             }
           ],
+          "helpers": [],
+          "types": [],
           "parity": "conformant",
           "notes": "Lumen's only framework implementation."
         },
@@ -11671,6 +12198,8 @@
               "inherits": []
             }
           ],
+          "helpers": [],
+          "types": [],
           "parity": "conformant",
           "notes": "Lumen's only framework implementation."
         },
@@ -11871,6 +12400,59 @@
                 }
               ],
               "inherits": []
+            }
+          ],
+          "helpers": [
+            {
+              "name": "useWindowFileDrag",
+              "type": "({ enabled, onDrop }: UseWindowFileDragOptions) => UseWindowFileDragResult",
+              "description": "useWindowFileDrag — tracks file drags over the whole window, the state behind `FileDropOverlay`. Moved 2026-09-23 from `DataExtractionOnboardingPage`'s inline effect, unchanged in behavior: only drags carrying `Files` count (text/link drags are ignored), and an enter/leave counter keeps the state stable while the cursor crosses child elements."
+            }
+          ],
+          "types": [
+            {
+              "name": "UseWindowFileDragOptions",
+              "public": true,
+              "description": "",
+              "members": [
+                {
+                  "name": "enabled",
+                  "type": "boolean",
+                  "required": true,
+                  "description": "Listeners are attached only while `true`. Turning it off also clears any in-progress drag state."
+                },
+                {
+                  "name": "onDrop",
+                  "type": "((files: File[]) => void)",
+                  "required": false,
+                  "description": "Called with the dropped files when a drop lands anywhere on the window (and isn't stopped by a descendant)."
+                }
+              ]
+            },
+            {
+              "name": "UseWindowFileDragResult",
+              "public": true,
+              "description": "",
+              "members": [
+                {
+                  "name": "isDragging",
+                  "type": "boolean",
+                  "required": true,
+                  "description": "`true` while files are being dragged anywhere over the window."
+                },
+                {
+                  "name": "isDropping",
+                  "type": "boolean",
+                  "required": true,
+                  "description": "`true` for a brief moment after a drop — pass to `FileDropOverlay`'s `pulsing`."
+                },
+                {
+                  "name": "acknowledgeDrop",
+                  "type": "() => void",
+                  "required": true,
+                  "description": "Ends the drag and plays the drop pulse. For drops a descendant handles itself and stops from propagating (e.g. `FileUploadDropzone`'s card), which the window listener would otherwise never see."
+                }
+              ]
             }
           ],
           "parity": "conformant",
@@ -12190,6 +12772,8 @@
               "inherits": []
             }
           ],
+          "helpers": [],
+          "types": [],
           "parity": "conformant",
           "notes": "Lumen's only framework implementation."
         },
@@ -12407,6 +12991,83 @@
                 }
               ],
               "inherits": []
+            }
+          ],
+          "helpers": [],
+          "types": [
+            {
+              "name": "FileUploadDropzoneProps",
+              "public": true,
+              "description": "",
+              "members": [
+                {
+                  "name": "heading",
+                  "type": "string",
+                  "required": false,
+                  "description": ""
+                },
+                {
+                  "name": "subheading",
+                  "type": "string",
+                  "required": false,
+                  "description": ""
+                },
+                {
+                  "name": "helperText",
+                  "type": "string",
+                  "required": false,
+                  "description": ""
+                },
+                {
+                  "name": "accept",
+                  "type": "string",
+                  "required": false,
+                  "description": ""
+                },
+                {
+                  "name": "multiple",
+                  "type": "boolean",
+                  "required": false,
+                  "description": ""
+                },
+                {
+                  "name": "disabled",
+                  "type": "boolean",
+                  "required": false,
+                  "description": ""
+                },
+                {
+                  "name": "className",
+                  "type": "string",
+                  "required": false,
+                  "description": ""
+                },
+                {
+                  "name": "onFilesSelected",
+                  "type": "((files: File[]) => void)",
+                  "required": false,
+                  "description": ""
+                },
+                {
+                  "name": "dropOverlay",
+                  "type": "\"none\" | \"page\"",
+                  "required": false,
+                  "description": "`\"page\"` (default): dragging files anywhere over the window shows the full-viewport violet `FileDropOverlay`, and a drop anywhere is accepted. `\"none\"`: only the dropzone itself reacts to drags — for pages that render their own `FileDropOverlay` (e.g. one that must outlive this component), or that host more than one dropzone at once."
+                }
+              ]
+            },
+            {
+              "name": "FileUploadFlowStepState",
+              "public": true,
+              "description": "",
+              "members": [
+                {
+                  "name": "dimmed",
+                  "type": "boolean",
+                  "required": true,
+                  "description": "`true` while the drag overlay covers the page — pages fade their own chrome to match."
+                }
+              ]
             }
           ],
           "parity": "conformant",
@@ -12773,6 +13434,64 @@
               "inherits": []
             }
           ],
+          "helpers": [],
+          "types": [
+            {
+              "name": "FileUploadFile",
+              "public": true,
+              "description": "",
+              "members": [
+                {
+                  "name": "id",
+                  "type": "string",
+                  "required": true,
+                  "description": ""
+                },
+                {
+                  "name": "name",
+                  "type": "string",
+                  "required": true,
+                  "description": ""
+                },
+                {
+                  "name": "sizeLabel",
+                  "type": "string",
+                  "required": true,
+                  "description": "Preformatted, e.g. `\"100kb\"`."
+                },
+                {
+                  "name": "status",
+                  "type": "\"error\" | \"uploading\" | \"uploaded\"",
+                  "required": true,
+                  "description": ""
+                },
+                {
+                  "name": "progress",
+                  "type": "number",
+                  "required": false,
+                  "description": "0-100. Only rendered while `status === \"uploading\"`."
+                },
+                {
+                  "name": "errorType",
+                  "type": "\"unsupported-type\" | \"size-limit\" | \"duplicate\" | \"corrupted\" | \"password-protected\" | \"network\" | \"cancelled\" | \"validation\"",
+                  "required": false,
+                  "description": "Only meaningful when `status === \"error\"`. Selects the default message in `errorMessageByType`."
+                },
+                {
+                  "name": "errorMessage",
+                  "type": "string",
+                  "required": false,
+                  "description": "Overrides the default message for `errorType`."
+                },
+                {
+                  "name": "onRetry",
+                  "type": "(() => void)",
+                  "required": false,
+                  "description": "Presence alone renders a \"Retry\" affordance next to the remove control."
+                }
+              ]
+            }
+          ],
           "parity": "conformant",
           "notes": "Lumen's only framework implementation."
         },
@@ -13011,6 +13730,8 @@
               ]
             }
           ],
+          "helpers": [],
+          "types": [],
           "parity": "conformant",
           "notes": "Lumen's only framework implementation."
         },
@@ -13241,6 +13962,28 @@
                 "DOMAttributes (160 props)",
                 "AriaAttributes (53 props)",
                 "HTMLAttributes (51 props)"
+              ]
+            }
+          ],
+          "helpers": [],
+          "types": [
+            {
+              "name": "FooterLink",
+              "public": true,
+              "description": "",
+              "members": [
+                {
+                  "name": "label",
+                  "type": "string",
+                  "required": true,
+                  "description": ""
+                },
+                {
+                  "name": "href",
+                  "type": "string",
+                  "required": true,
+                  "description": ""
+                }
               ]
             }
           ],
@@ -13813,6 +14556,14 @@
               "inherits": []
             }
           ],
+          "helpers": [
+            {
+              "name": "useFormField",
+              "type": "() => { invalid: boolean; isDirty: boolean; isTouched: boolean; isValidating: boolean; error?: FieldError; id: string; name: string; formItemId: string; formDescriptionId: string; formMessageId: string; }",
+              "description": ""
+            }
+          ],
+          "types": [],
           "parity": "conformant",
           "notes": "Lumen's only framework implementation."
         },
@@ -14059,6 +14810,8 @@
               "inherits": []
             }
           ],
+          "helpers": [],
+          "types": [],
           "parity": "conformant",
           "notes": "Lumen's only framework implementation."
         },
@@ -14186,9 +14939,9 @@
         },
         {
           "name": "columns",
-          "type": "number",
+          "type": "number | GridColumns",
           "required": false,
-          "description": "",
+          "description": "The same number of columns on every screen, or a number for each screen width: `{ base: 1, tablet: 3 }`.",
           "default": "12"
         },
         {
@@ -14257,9 +15010,9 @@
                 },
                 {
                   "name": "columns",
-                  "type": "number",
+                  "type": "number | GridColumns",
                   "required": false,
-                  "description": "",
+                  "description": "The same number of columns on every screen, or a number for each screen width: `{ base: 1, tablet: 3 }`.",
                   "default": "12"
                 },
                 {
@@ -14271,6 +15024,34 @@
                 }
               ],
               "inherits": []
+            }
+          ],
+          "helpers": [],
+          "types": [
+            {
+              "name": "GridColumns",
+              "public": true,
+              "description": "Columns from each screen width up. A width that is left out uses the one before it.",
+              "members": [
+                {
+                  "name": "base",
+                  "type": "number",
+                  "required": false,
+                  "description": "On phones, and on wider screens unless `tablet` or `desktop` is set. Defaults to 1."
+                },
+                {
+                  "name": "tablet",
+                  "type": "number",
+                  "required": false,
+                  "description": "From 768px."
+                },
+                {
+                  "name": "desktop",
+                  "type": "number",
+                  "required": false,
+                  "description": "From 1024px."
+                }
+              ]
             }
           ],
           "parity": "conformant",
@@ -14301,8 +15082,13 @@
         ]
       },
       "tests": {
-        "status": "pending",
-        "references": []
+        "status": "verified",
+        "references": [
+          {
+            "path": "packages/ui/src/layout/Grid.test.tsx",
+            "status": "verified"
+          }
+        ]
       },
       "conformance": {
         "status": "documented",
@@ -14675,6 +15461,8 @@
               ]
             }
           ],
+          "helpers": [],
+          "types": [],
           "parity": "conformant",
           "notes": "Lumen's only framework implementation."
         },
@@ -14855,6 +15643,8 @@
               ]
             }
           ],
+          "helpers": [],
+          "types": [],
           "parity": "conformant",
           "notes": "Lumen's only framework implementation."
         },
@@ -15106,6 +15896,14 @@
               ]
             }
           ],
+          "helpers": [
+            {
+              "name": "iconButtonVariants",
+              "type": "(props?: (ConfigVariants<{ variant: { default: string; destructive: string; outline: string; secondary: string; ghost: string; link: string; \"neutral-outline\": string; \"neutral-solid\": string; }; size: { sm: string; md: string; lg: string; xl: string; }; }> & ClassProp)) => string",
+              "description": ""
+            }
+          ],
+          "types": [],
           "parity": "conformant",
           "notes": "Lumen's only framework implementation."
         },
@@ -15331,6 +16129,8 @@
               ]
             }
           ],
+          "helpers": [],
+          "types": [],
           "parity": "conformant",
           "notes": "Lumen's only framework implementation."
         },
@@ -15678,6 +16478,8 @@
               ]
             }
           ],
+          "helpers": [],
+          "types": [],
           "parity": "conformant",
           "notes": "Lumen's only framework implementation."
         },
@@ -16050,6 +16852,8 @@
               ]
             }
           ],
+          "helpers": [],
+          "types": [],
           "parity": "conformant",
           "notes": "Lumen's only framework implementation."
         },
@@ -16392,6 +17196,8 @@
               ]
             }
           ],
+          "helpers": [],
+          "types": [],
           "parity": "conformant",
           "notes": "Lumen's only framework implementation."
         },
@@ -16577,6 +17383,8 @@
               ]
             }
           ],
+          "helpers": [],
+          "types": [],
           "parity": "conformant",
           "notes": "Lumen's only framework implementation."
         },
@@ -16819,6 +17627,8 @@
               ]
             }
           ],
+          "helpers": [],
+          "types": [],
           "parity": "conformant",
           "notes": "Lumen's only framework implementation."
         },
@@ -17006,6 +17816,8 @@
               ]
             }
           ],
+          "helpers": [],
+          "types": [],
           "parity": "conformant",
           "notes": "Lumen's only framework implementation."
         },
@@ -17186,6 +17998,8 @@
               ]
             }
           ],
+          "helpers": [],
+          "types": [],
           "parity": "conformant",
           "notes": "Lumen's only framework implementation."
         },
@@ -18137,6 +18951,8 @@
               ]
             }
           ],
+          "helpers": [],
+          "types": [],
           "parity": "conformant",
           "notes": "Lumen's only framework implementation."
         },
@@ -18415,6 +19231,8 @@
               "inherits": []
             }
           ],
+          "helpers": [],
+          "types": [],
           "parity": "conformant",
           "notes": "Lumen's only framework implementation."
         },
@@ -18924,6 +19742,14 @@
               ]
             }
           ],
+          "helpers": [
+            {
+              "name": "navigationMenuTriggerStyle",
+              "type": "(props?: ClassProp) => string",
+              "description": ""
+            }
+          ],
+          "types": [],
           "parity": "conformant",
           "notes": "Lumen's only framework implementation."
         },
@@ -19169,6 +19995,28 @@
                 }
               ],
               "inherits": []
+            }
+          ],
+          "helpers": [],
+          "types": [
+            {
+              "name": "PageHeaderBreadcrumb",
+              "public": true,
+              "description": "",
+              "members": [
+                {
+                  "name": "label",
+                  "type": "string",
+                  "required": true,
+                  "description": ""
+                },
+                {
+                  "name": "href",
+                  "type": "string",
+                  "required": false,
+                  "description": ""
+                }
+              ]
             }
           ],
           "parity": "conformant",
@@ -19506,6 +20354,8 @@
               ]
             }
           ],
+          "helpers": [],
+          "types": [],
           "parity": "conformant",
           "notes": "Lumen's only framework implementation."
         },
@@ -19945,6 +20795,8 @@
               ]
             }
           ],
+          "helpers": [],
+          "types": [],
           "parity": "conformant",
           "notes": "Lumen's only framework implementation."
         },
@@ -20178,6 +21030,8 @@
               ]
             }
           ],
+          "helpers": [],
+          "types": [],
           "parity": "conformant",
           "notes": "Lumen's only framework implementation."
         },
@@ -20418,6 +21272,8 @@
               ]
             }
           ],
+          "helpers": [],
+          "types": [],
           "parity": "conformant",
           "notes": "Lumen's only framework implementation."
         },
@@ -20790,6 +21646,8 @@
               ]
             }
           ],
+          "helpers": [],
+          "types": [],
           "parity": "conformant",
           "notes": "Lumen's only framework implementation."
         },
@@ -21206,6 +22064,8 @@
               ]
             }
           ],
+          "helpers": [],
+          "types": [],
           "parity": "conformant",
           "notes": "Lumen's only framework implementation."
         },
@@ -21465,6 +22325,8 @@
               ]
             }
           ],
+          "helpers": [],
+          "types": [],
           "parity": "conformant",
           "notes": "Lumen's only framework implementation."
         },
@@ -21776,6 +22638,8 @@
               "inherits": []
             }
           ],
+          "helpers": [],
+          "types": [],
           "parity": "conformant",
           "notes": "Lumen's only framework implementation."
         },
@@ -22461,6 +23325,8 @@
               ]
             }
           ],
+          "helpers": [],
+          "types": [],
           "parity": "conformant",
           "notes": "Lumen's only framework implementation."
         },
@@ -22671,6 +23537,8 @@
               ]
             }
           ],
+          "helpers": [],
+          "types": [],
           "parity": "conformant",
           "notes": "Lumen's only framework implementation."
         },
@@ -23158,6 +24026,8 @@
               ]
             }
           ],
+          "helpers": [],
+          "types": [],
           "parity": "conformant",
           "notes": "Lumen's only framework implementation."
         },
@@ -23466,6 +24336,90 @@
               "inherits": []
             }
           ],
+          "helpers": [],
+          "types": [
+            {
+              "name": "NavItem",
+              "public": true,
+              "description": "",
+              "members": [
+                {
+                  "name": "label",
+                  "type": "string",
+                  "required": true,
+                  "description": ""
+                },
+                {
+                  "name": "href",
+                  "type": "string",
+                  "required": true,
+                  "description": ""
+                },
+                {
+                  "name": "active",
+                  "type": "boolean",
+                  "required": false,
+                  "description": ""
+                },
+                {
+                  "name": "icon",
+                  "type": "ReactNode",
+                  "required": false,
+                  "description": ""
+                },
+                {
+                  "name": "badge",
+                  "type": "string | number",
+                  "required": false,
+                  "description": ""
+                }
+              ]
+            },
+            {
+              "name": "NavSection",
+              "public": true,
+              "description": "",
+              "members": [
+                {
+                  "name": "label",
+                  "type": "string",
+                  "required": false,
+                  "description": ""
+                },
+                {
+                  "name": "items",
+                  "type": "NavItem[]",
+                  "required": true,
+                  "description": ""
+                }
+              ]
+            },
+            {
+              "name": "WorkspaceInfo",
+              "public": true,
+              "description": "",
+              "members": [
+                {
+                  "name": "name",
+                  "type": "string",
+                  "required": true,
+                  "description": ""
+                },
+                {
+                  "name": "plan",
+                  "type": "string",
+                  "required": false,
+                  "description": ""
+                },
+                {
+                  "name": "logo",
+                  "type": "ReactNode",
+                  "required": false,
+                  "description": ""
+                }
+              ]
+            }
+          ],
           "parity": "conformant",
           "notes": "Lumen's only framework implementation."
         },
@@ -23636,6 +24590,8 @@
               ]
             }
           ],
+          "helpers": [],
+          "types": [],
           "parity": "conformant",
           "notes": "Lumen's only framework implementation."
         },
@@ -24038,6 +24994,8 @@
               ]
             }
           ],
+          "helpers": [],
+          "types": [],
           "parity": "conformant",
           "notes": "Lumen's only framework implementation."
         },
@@ -24408,6 +25366,8 @@
               "inherits": []
             }
           ],
+          "helpers": [],
+          "types": [],
           "parity": "conformant",
           "notes": "Lumen's only framework implementation."
         },
@@ -24665,6 +25625,8 @@
               "inherits": []
             }
           ],
+          "helpers": [],
+          "types": [],
           "parity": "conformant",
           "notes": "Lumen's only framework implementation."
         },
@@ -24911,6 +25873,8 @@
               ]
             }
           ],
+          "helpers": [],
+          "types": [],
           "parity": "conformant",
           "notes": "Lumen's only framework implementation."
         },
@@ -25156,6 +26120,8 @@
               ]
             }
           ],
+          "helpers": [],
+          "types": [],
           "parity": "conformant",
           "notes": "Lumen's only framework implementation."
         },
@@ -25524,6 +26490,8 @@
               ]
             }
           ],
+          "helpers": [],
+          "types": [],
           "parity": "conformant",
           "notes": "Lumen's only framework implementation."
         },
@@ -25711,6 +26679,8 @@
               ]
             }
           ],
+          "helpers": [],
+          "types": [],
           "parity": "conformant",
           "notes": "Lumen's only framework implementation."
         },
@@ -25893,6 +26863,8 @@
               ]
             }
           ],
+          "helpers": [],
+          "types": [],
           "parity": "conformant",
           "notes": "Lumen's only framework implementation."
         },
@@ -26067,6 +27039,8 @@
               ]
             }
           ],
+          "helpers": [],
+          "types": [],
           "parity": "conformant",
           "notes": "Lumen's only framework implementation."
         },
@@ -26294,6 +27268,83 @@
                 }
               ],
               "inherits": []
+            }
+          ],
+          "helpers": [
+            {
+              "name": "useToast",
+              "type": "() => ToastContextValue",
+              "description": ""
+            }
+          ],
+          "types": [
+            {
+              "name": "ToastContextValue",
+              "public": false,
+              "description": "",
+              "members": [
+                {
+                  "name": "toasts",
+                  "type": "ToastItem[]",
+                  "required": true,
+                  "description": ""
+                },
+                {
+                  "name": "push",
+                  "type": "(toast: Omit<ToastItem, \"id\">) => void",
+                  "required": true,
+                  "description": ""
+                },
+                {
+                  "name": "dismiss",
+                  "type": "(id: string) => void",
+                  "required": true,
+                  "description": ""
+                }
+              ]
+            },
+            {
+              "name": "ToastItem",
+              "public": true,
+              "description": "Toast — brief, non-blocking feedback following an action. Sourced from Lumen-AI-Design-System node `1475:5100` (frame \"Toast\"; instances `1475:5099` Default/Info, `1475:5101` Variant2/Warning, `1475:5115` Variant3/Error), read via `get_design_context` and `get_variable_defs` on 2026-07-29. `success`/`neutral` tones have no instance in this Figma node — they keep their pre-existing generic treatment (existing `status.success`/`border.default` colors, no default icon) rather than an invented one; see docs/figma-sync.md. The 6-second auto-dismiss and the animated progress bar are direct user instruction, not Figma-sourced: `get_motion_context` on this node returns no keyframe data, confirming it's a static mockup (three snapshot instances at different progress-bar widths illustrating the concept), not an animated prototype. Mount/unmount animation added 2026-08-03 for `DataExtractionOnboardingPage`'s interaction redesign — previously an instant array push/filter, no transition either way. Entrance slides up 16px + fades in (`--duration-moderate`/`--easing-enter`, close to the spec's 220ms ask — no exact 220ms token exists). Exit only fades (no slide direction was specified for dismissal, so none was invented) and defers the actual `toasts` array removal by `--duration-moderate` via a `removingIds` set, since React can't animate an unmount otherwise. Auto-dismiss stays at the existing system-wide 6s (`motion.duration.toast`) rather than forking a per-flow 4s override — flagged, not silently decided, during planning. Corrected 2026-08-03 for pixel-perfect fidelity against a direct re-pull of node `1519:6185` (`get_design_context` + `get_variable_defs`, per direct user request: \"match the uploaded confirmation toast notification to the Figma design with 100% pixel-perfect accuracy\"). The `solid` variant had been built as a re-colored copy of the `card` variant's box model (32px/24px padding, absolutely-positioned close button, 16px icon-title gap, the shared 28px `--toast-icon-size`, `text-input-lg` `font-bold` = 16/26/700) — none of that matches this node, which is structurally simpler: one flex row (`px-24 py-12`, `gap-32` between the icon+title group and the close button, `gap-8` between icon and title), a 24px icon (not the shared 28px token — scoped locally rather than changing `--toast-icon-size`, which the `card` variant still correctly uses), and 14px/26px/weight-600 title text (no existing typography tier matches that exact combination, so it's a scoped literal rather than a new one-off token for a single consumer). `celebration`'s accent color now resolves through the real semantic token Figma names (`--color-background-toaster-systeminfo-bg`) instead of the primitive it happened to alias (`--color-deep-purple-700`) — same value in light mode, but now theme-reactive. One literal Figma quirk deliberately not reproduced: the source node's outer frame carries a stray `pl-[2px]` (residue from a shared master component whose `card`-equivalent variant uses that inset for a left accent stripe) with no visible effect in the reference screenshot — copying it would only shift content 2px for no evidenced reason. `card` variant is unchanged; it has its own, previously-correct Figma source and this fidelity pass didn't touch it. Corrected same-day, direct user report with a screenshot (\"Confirmation toaster width is not matching the Figma Design\"): the fixed-width fix above still left `solid` on the shared `--toast-width` (450px), stretched far past its actual content — missed because the earlier re-pull of `1519:6185` was read for spacing/typography/color, not layout sizing. Its own markup is `w-full`/`size-full` inside a \"hug contents\" auto-layout frame in Figma, not a fixed pixel width at all — the fixed 450px genuinely belongs to `card`'s own, differently-sized Figma frame (`1475:5100`). `solid` now hugs its content (`w-fit`), capped at the same `--toast-width` as a ceiling so a pathologically long caller-supplied title still wraps/truncates instead of stretching edge-to-edge, rather than reusing it as a fixed size. Corrected 2026-08-04, direct user dark-mode/dimension audit of node `1475:5100` (its own Theme axis resolves via Figma's variable mode system, not separate Dark instances). `success`/`neutral` from the 2026-07-29 note above are no longer fully generic: `success` now has real Figma evidence (`toast.success-accent`, distinct from the generic `status.success` in dark mode) — only `neutral` remains unevidenced. `warning`'s dark accent also diverged from the generic `status.warning` (a distinct muted amber, `status.amber`) — both promoted to their own `toast.{warning,success}-accent` tokens rather than continuing to reuse the shared `status.*` roles, which no longer matched in dark mode. Three more toast-scoped tokens added for the same reason (values differing from their generic equivalents, mostly in dark): `container-bg` (was the generic `background.raised`), `body-text` (was `text.secondary`), and `icon-default` for the dismiss button (was `text.secondary`, wrong in both themes for that role). `title-text`'s existing dark value was corrected from `lumen-gray.50` to `nightshade.50` — a family mismatch, not a shade error. `--toast-width` corrected 450px->448px (a 2px transcription drift, not a Figma change). `error`'s accent color was removed entirely (now matches `neutral`'s plain border color) — this tone has no bound accent-bar or icon-stroke variable in Figma at all, relying on the warning-triangle icon shape alone for differentiation; the icon itself is unchanged, only its distinct red tint is gone. Every other value (Info accent both themes, SystemInfo/`celebration` bg both themes, title-text light) was re-verified byte-exact, no change. See `packages/tokens/src/semantic/color.json`'s `_toastComment` for the full token-level record. Corrected same day, direct user report: Figma added a genuine `Type=Neutral` instance to this node (`1716:3818`, 448x150, Light) that didn't exist at the time of the audit above. Its accent (`Neutral/300`, #9F9F9F) is a real primitive already in this codebase — added as `toast.neutral-accent`, replacing the placeholder `--color-border-default` `neutral` had been using. Every other bound value on this instance (title/body text, container bg, border) re-confirmed the same-day dark-mode audit's values exactly, no further changes there. `error` was also repointed from the unrelated card-border color to this same new `neutral-accent` token, to actually match \"look like `neutral`\" as intended rather than a coincidental equal value that no longer held once `neutral` got its own evidence. No dark-mode instance exists for `Neutral` yet — `dark.toast. neutral-accent` reuses the light value unchanged, flagged provisional, same as `info-accent`'s existing precedent for a single-mode primitive.",
+              "members": [
+                {
+                  "name": "id",
+                  "type": "string",
+                  "required": true,
+                  "description": ""
+                },
+                {
+                  "name": "title",
+                  "type": "string",
+                  "required": true,
+                  "description": ""
+                },
+                {
+                  "name": "description",
+                  "type": "string",
+                  "required": false,
+                  "description": ""
+                },
+                {
+                  "name": "tone",
+                  "type": "\"success\" | \"warning\" | \"error\" | \"neutral\" | \"info\" | \"celebration\"",
+                  "required": false,
+                  "description": ""
+                },
+                {
+                  "name": "icon",
+                  "type": "ReactNode",
+                  "required": false,
+                  "description": "Overrides the tone's default status icon. Pass `null` to render no icon."
+                },
+                {
+                  "name": "variant",
+                  "type": "\"solid\" | \"card\"",
+                  "required": false,
+                  "description": "`\"card\"` (default) is the original light card with a tone-colored left border and accent. `\"solid\"` fills the whole card with the tone's accent color and switches to white text/icon/close/progress — sourced from the \"Upload Component\" section's `Toast` instance (node `1519:6185`, `type=\"SystemInfo\"`, `bg/toaster-systeminfo-bg` = deep-purple.700), the first real evidence for anything but the plain card treatment."
+                }
+              ]
             }
           ],
           "parity": "conformant",
@@ -26570,6 +27621,14 @@
               ]
             }
           ],
+          "helpers": [
+            {
+              "name": "toggleVariants",
+              "type": "(props?: (ConfigVariants<{ variant: { default: string; outline: string; }; size: { default: string; sm: string; lg: string; }; }> & ClassProp)) => string",
+              "description": "Adapted from shadcn/ui's Toggle (new-york style) — internal to"
+            }
+          ],
+          "types": [],
           "parity": "conformant",
           "notes": "Lumen's only framework implementation."
         },
@@ -26962,6 +28021,8 @@
               ]
             }
           ],
+          "helpers": [],
+          "types": [],
           "parity": "conformant",
           "notes": "Lumen's only framework implementation."
         },
@@ -27393,6 +28454,8 @@
               ]
             }
           ],
+          "helpers": [],
+          "types": [],
           "parity": "conformant",
           "notes": "Lumen's only framework implementation."
         },
