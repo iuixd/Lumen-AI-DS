@@ -1154,6 +1154,7 @@ Accordion progressively discloses sections of related content.
 - Panel association uses `aria-controls`.
 - Multiple-open and single-open behavior must be explicit.
 - Do not hide information that users need to compare simultaneously.
+- A section opens with `duration.slow` and `easing.spring`, and closes with `duration.moderate` and `easing.standard`, without a bounce. With reduced motion it opens and closes at once.
 
 ---
 
@@ -1565,6 +1566,7 @@ Label
 - Support Arrow keys, Enter, Space, Escape, Home, and End.
 - Disabled items remain perceivable but not actionable.
 - Do not use menu semantics for ordinary navigation lists without menu behavior.
+- An item has 8px above and below its text and 12px beside it, the same in `Menubar`, `DropdownMenu`, and `ContextMenu`. This is a design decision by the repository owner on 2026-12-30; the menus have no Figma source.
 
 ---
 
@@ -1996,7 +1998,8 @@ Use short, scannable filter-category labels (e.g. "Status", "Owner").
 
 ```text
 Color/Brand/Border-Strong  (new, primary.200 — unselected border)
-Color/Brand/Default        (unselected text)
+color.button.outline.on-action
+                           (unselected text; the same as Brand/Default in light)
 Color/Brand/Subtle         (unselected hover fill/border)
 color.button.primary-bg, .primary-hover-bg, .primary-on-action
                            (selected fill/border, hover, text)

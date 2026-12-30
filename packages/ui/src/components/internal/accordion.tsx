@@ -19,10 +19,9 @@ import { cn } from "../../lib/cn"
  * - the CLI's own tailwind.config.cjs edit (which added `darkMode: ["class"]`
  *   and hardcoded `accordion-down`/`accordion-up` keyframes at a fixed 0.2s)
  *   was reverted: this repo has no Tailwind `dark:` usage anywhere (dark
- *   mode runs entirely through Lumen's `[data-theme]` CSS-variable swap),
- *   and Lumen has no motion/duration tokens yet to back a hardcoded
- *   duration — expand/collapse is instant for now, same deferred-motion
- *   decision already made for Command's dialog
+ *   mode runs entirely through Lumen's `[data-theme]` CSS-variable swap).
+ *   Sections open and close with `.lumen-expand` from @lumen/tokens' CSS,
+ *   which uses the motion tokens and has a reduced-motion rule
  */
 
 const Accordion = AccordionPrimitive.Root
@@ -53,7 +52,7 @@ const AccordionTrigger = React.forwardRef<
       {...props}
     >
       {children}
-      <ChevronDownIcon className="h-4 w-4 shrink-0 text-muted-foreground transition-transform" />
+      <ChevronDownIcon className="h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-[var(--duration-slow)] ease-[var(--easing-spring)] motion-reduce:transition-none" />
     </AccordionPrimitive.Trigger>
   </AccordionPrimitive.Header>
 ))
@@ -65,11 +64,8 @@ const AccordionContent = React.forwardRef<
 >(({ className, children, ...props }, ref) => (
   <AccordionPrimitive.Content
     ref={ref}
-    // No animate-accordion-up/down classes (see header comment) means Radix's
-    // Presence has no exit animation to wait for — it unmounts this from the
-    // DOM synchronously on collapse, so no extra `hidden`/data-state styling
-    // is needed here.
-    className="overflow-hidden text-body-md"
+    // Radix keeps this on the page until the closing animation ends.
+    className="lumen-expand overflow-hidden text-body-md"
     {...props}
   >
     <div className={cn("pb-4 pt-0", className)}>{children}</div>

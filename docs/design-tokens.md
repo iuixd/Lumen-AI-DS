@@ -671,8 +671,10 @@ Motion/Easing/Emphasized
 
 Implemented 2026-07-28 in `packages/tokens/src/motion.json` — this category
 had been listed as required here (and in `docs/accessibility.md` §3.6) since
-before any source file backed it, which is why `Accordion` and the other
-shadcn-sourced components ship with their enter/exit transitions disabled.
+before any source file backed it, which is why most shadcn-sourced components
+ship with their enter/exit transitions disabled. `Accordion` has had them since
+2026-12-30 (`.lumen-expand`, from the token build, with its own reduced-motion
+rule).
 
 Read that file's own `_comment` before relying on any value. As of 2026-08-02,
 `instant`/`fast`/`moderate`/`slow` above are Figma-evidenced (a fresh Variables

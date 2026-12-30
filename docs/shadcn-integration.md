@@ -147,7 +147,7 @@ Applications only ever import from `@lumen/ui`. The `internal/` directory is not
 | `Resizable` | Adopted 2026-07-24 (batch 7) | `packages/ui/src/components/internal/resizable.tsx` | `packages/ui/src/components/resizable/Resizable.tsx` |
 | `InputGroup` | Adopted 2026-07-24 (batch 7) | `packages/ui/src/components/internal/input-group.tsx` | `packages/ui/src/components/input-group/InputGroup.tsx` |
 
-`Accordion`'s adoption also surfaced that the shadcn CLI itself edits `tailwind.config.cjs` on generation — for this component it added `darkMode: ["class"]` and hardcoded `accordion-down`/`accordion-up` keyframes at a fixed `0.2s` duration. Both were reverted as part of adaptation: this repo has no Tailwind `dark:` usage anywhere (rule 7), and the hardcoded duration has no Lumen motion token backing it (see "Known gaps" above) — expand/collapse is instant, the same deferred-motion decision already made for Command's dialog. Check `tailwind.config.cjs` after every future `shadcn add` invocation for the same kind of unreviewed edit.
+`Accordion`'s adoption also surfaced that the shadcn CLI itself edits `tailwind.config.cjs` on generation — for this component it added `darkMode: ["class"]` and hardcoded `accordion-down`/`accordion-up` keyframes at a fixed `0.2s` duration. Both were reverted as part of adaptation: this repo has no Tailwind `dark:` usage anywhere (rule 7), and the hardcoded duration has no Lumen motion token backing it (see "Known gaps" above). Expand/collapse was instant until 2026-12-30; it now uses `.lumen-expand` from `@lumen/tokens`, built from the motion tokens. Check `tailwind.config.cjs` after every future `shadcn add` invocation for the same kind of unreviewed edit.
 
 ## 7.4 Batch 3 notes
 

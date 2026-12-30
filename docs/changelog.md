@@ -88,6 +88,30 @@ Example:
 
 ### Added
 
+- Raised the contrast of unselected `ChoiceChip` and `FilterChip` text in the dark theme.
+  - Source: direct user request on 2026-12-30, after the accessibility scan reported it on the page background. A deliberate difference from Figma's `brand.default` in the dark theme; the light theme has the same value.
+  - Previous: `--color-brand-default`, 4.46:1 on `--color-background-app` in the dark theme. Text needs 4.5:1.
+  - Current: `--color-button-outline-on-action`, 6.86:1. The light theme does not change.
+  - Affects: `packages/ui/src/primitives/{ChoiceChip,FilterChip}.tsx` and `docs/{component-specifications,changelog}.md`. No token changed.
+  - Migration: none.
+  - Changeset: `.changeset/chip-contrast.md` (`@lumen/ui` patch).
+
+- Gave `Accordion` a smooth, elastic open and close.
+  - Source: direct user request on 2026-12-30. No Figma motion source for the component; the duration and easing tokens are Figma's.
+  - Previous: sections opened and closed at once.
+  - Current: a section opens in 300ms with the spring easing and closes in 200ms without a bounce, and its arrow turns with it. Reduced motion turns this off.
+  - Affects: `packages/tokens/scripts/build.mjs`, `packages/ui/src/components/internal/accordion.tsx`, and `docs/{design-tokens,component-specifications,shadcn-integration,changelog}.md`. No token changed.
+  - Migration: update `@lumen/tokens` and `@lumen/ui` together; without the new CSS the sections open and close at once, as before.
+  - Changeset: `.changeset/accordion-motion.md` (`@lumen/tokens` and `@lumen/ui` minor).
+
+- Gave menu items more space, and lined up `Menubar` menus with their buttons.
+  - Source: direct user report on 2026-12-30, from Storybook. No Figma source for these menus.
+  - Previous: 6px above and below, 8px beside. The text of a `Menubar` menu began 3px to the left of its button's text.
+  - Current: 8px above and below, 12px beside, in `Menubar`, `DropdownMenu`, and `ContextMenu`. Each row is 4px taller.
+  - Affects: `packages/ui/src/components/internal/{menubar,dropdown-menu,context-menu}.tsx` and `docs/{component-specifications,changelog}.md`. No token changed.
+  - Migration: none.
+  - Changeset: `.changeset/menu-padding.md` (`@lumen/ui` patch).
+
 - Made the card of `AuthForm` visible in the dark theme.
   - Source: direct user request on 2026-12-30, after a review of the Sign Up story. No Figma source.
   - Previous: the page used `--color-background-subtle`, which is `#393939` in the dark theme, the same as the card.
