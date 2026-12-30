@@ -88,11 +88,11 @@ Example:
 
 ### Added
 
-- Made the focused menu item visible in high contrast mode, and corrected the Accordion page in Storybook.
+- Made the focused item visible in high contrast mode in menus, `Select`, and `Command`, kept the `AIButton` menu on the screen, and corrected the Accordion page in Storybook.
   - Source: direct user request on 2026-12-30.
-  - Previous: in high contrast mode every item of a menu had an outline, so the focused one could not be told apart. The Accordion page still said that sections open at once.
-  - Current: only the focused item has an outline. Outside high contrast mode nothing changes. The Accordion page describes its motion.
-  - Affects: `packages/ui/src/components/internal/{menubar,dropdown-menu,context-menu}.tsx`, `packages/ui/src/primitives/AIButton.tsx`, `packages/ui/src/components/accordion/Accordion.stories.tsx`, and `docs/{component-specifications,changelog}.md`. No token changed.
+  - Previous: in high contrast mode every item had an outline, so the focused one could not be told apart. The `AIButton` menu ran off the screen when its button was near the left edge of the page. The Accordion page still said that sections open at once.
+  - Current: only the focused item has an outline, and in `Command` only the selected result. Outside high contrast mode nothing changes. The `AIButton` menu still opens from the right edge of its button, and moves right when it would not fit. The Accordion page describes its motion.
+  - Affects: `packages/ui/src/components/internal/{menubar,dropdown-menu,context-menu,select,command}.tsx`, `packages/ui/src/primitives/AIButton.tsx`, `packages/ui/src/components/accordion/Accordion.stories.tsx`, and `docs/{component-specifications,changelog}.md`. No token changed.
   - Migration: none.
   - Changeset: `.changeset/menu-high-contrast.md` (`@lumen/ui` patch).
 

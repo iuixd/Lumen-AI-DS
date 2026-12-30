@@ -55,4 +55,15 @@ describe("Select", () => {
     await userEvent.click(screen.getByText("Banana"));
     expect(screen.getByRole("combobox")).toHaveTextContent("Banana");
   });
+
+  it("has an outline in high contrast mode only on the option with focus", async () => {
+    render(<BasicSelect />);
+    await userEvent.click(screen.getByRole("combobox"));
+    const options = screen.getAllByRole("option");
+    expect(options).toHaveLength(3);
+    options.forEach((option) => {
+      expect(option).toHaveClass("focus:outline-none");
+      expect(option).not.toHaveClass("outline-none");
+    });
+  });
 });
