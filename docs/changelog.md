@@ -88,6 +88,14 @@ Example:
 
 ### Added
 
+- Added written guidance for ten components that are easy to confuse.
+  - Source: direct user request on 2026-12-31. No Figma source; written from the code and `docs/component-specifications.md`.
+  - Previous: only `Button` had guidance. The registry and `pnpm lookup` had placeholder text for the other 79.
+  - Current: `Modal`, `Dialog`, `Sheet`, `Drawer`, `Popover`, `Tooltip`, `DropdownMenu`, `Select`, `Alert`, and `Toast` have a description, when to use them, when not to, and which component to use instead. It describes what the components do today: `Modal` has no place for a form, `Drawer` opens only from the bottom, and `Toast` has no action button. The other 69 are open.
+  - Affects: `registry/components/catalog.json`, the generated `packages/ui/component-registry.json`, and `docs/changelog.md`. No component or token changed.
+  - Migration: none.
+  - Changeset: `@lumen/ui` patch, because the registry ships in the package.
+
 - Added the size of each document to the KPI "Tokens an AI assistant reads for component work" (P2.08).
   - Source: direct user request on 2026-12-31. Not a Figma-sourced change.
   - Previous: a weekly record had only the total, so nobody could see which document to shorten.
