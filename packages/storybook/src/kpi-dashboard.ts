@@ -15,6 +15,8 @@ export interface KpiDefinition {
   calculation: string;
   source: string;
   evidence: KpiEvidence;
+  /** Only for a KPI whose records list the parts of the value. */
+  breakdown?: { part: string; unit: string };
   limits: string;
   better: "higher" | "lower";
   /** A percentage for a KPI that has a total, otherwise a count. */
@@ -28,6 +30,8 @@ export interface KpiResult {
   value: number | null;
   of?: number;
   scope?: string;
+  /** What the value is made of. Records before schema 1.1.0 do not have it. */
+  parts?: { file: string; value: number }[];
   period?: { from: string; to: string };
   reason?: string;
 }
@@ -174,6 +178,46 @@ function kpiRow(definition: KpiDefinition, records: KpiRecord[]): KpiRow {
     baseline: measured[0] ?? null,
     previous,
     change
+  };
+}
+
+export interface Breakdown {
+  /** Largest first. */
+  parts: {
+    file: string;
+    value: number;
+    /** Percentage of all parts together. */
+    share: number;
+    /** Null when the part is new. Undefined when there is nothing to compare with. */
+    difference?: number | null;
+  }[];
+  /** Parts of the previous value that are gone, so the difference in the total adds up. */
+  removed: { file: string; value: number }[];
+  /** The previous value, when it has parts too. */
+  since: HistoryEntry | null;
+}
+
+/** Null when the latest record does not say what the value is made of. */
+export function breakdownOf({ latest, previous }: KpiRow): Breakdown | null {
+  if (!latest.parts?.length) return null;
+  const total = latest.parts.reduce((sum, { value }) => sum + value, 0);
+  const before = previous?.result.parts;
+  const earlier = new Map(before?.map(({ file, value }) => [file, value]));
+  const files = new Set(latest.parts.map(({ file }) => file));
+  return {
+    parts: [...latest.parts]
+      .sort((a, b) => b.value - a.value)
+      .map(({ file, value }) => {
+        const old = earlier.get(file);
+        return {
+          file,
+          value,
+          share: total === 0 ? 0 : (value / total) * 100,
+          difference: before && (old === undefined ? null : value - old)
+        };
+      }),
+    removed: before?.filter(({ file }) => !files.has(file)) ?? [],
+    since: before ? previous : null
   };
 }
 

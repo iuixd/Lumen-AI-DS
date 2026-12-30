@@ -10,7 +10,7 @@ What Lumen measures about itself, and one record of the values for each week.
 - `schema/`: the shape of both.
 
 Storybook shows them on the `Maturity and conformance` page, under "Weekly
-KPIs", with the trend, a link to the evidence, and CSV and JSON downloads.
+KPIs", with the breakdown, the trend, a link to the evidence, and CSV and JSON downloads.
 
 ## Commands
 
@@ -31,6 +31,8 @@ the files you have open, and the record names that commit.
 - **Each value says how it was found:** `automatic`, `estimated`, or `missing`.
 - **Give a KPI a new `version` when its calculation or source changes.** Values
   with different versions are not compared. Do not change old records.
+- **A total can list its parts.** A KPI with a `breakdown` in `definitions.json`
+  saves the size of each part. Records from before 2027 do not have it.
 - **Do not fill in past weeks.** Most sources only show the present.
 - The CI pass rate covers the last complete week before the record. The other
   values are from the day of the record.

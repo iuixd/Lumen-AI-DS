@@ -21,7 +21,7 @@ import { isWritten, specificationLines } from "./lookup.mjs";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const RECORDS = path.join(root, "kpi/records");
 const DAY = 86_400_000;
-export const schemaVersion = "1.0.0";
+export const schemaVersion = "1.1.0";
 
 const isoDay = (date) => date.toISOString().slice(0, 10);
 
@@ -124,12 +124,19 @@ export const collectors = {
     return { value: passed, of: passed + failed, period };
   },
   "agent-reading": (source) => {
-    const characters = componentReadingList(source)
-      .map((file) =>
+    const files = componentReadingList(source).map((file) => ({
+      file,
+      characters:
         file === SPECIFICATIONS ? specificationCharacters(source) : source.read(file).length
-      )
-      .reduce((sum, length) => sum + length, 0);
-    return { status: "estimated", value: Math.round(characters / 4) };
+    }));
+    const tokens = (characters) => Math.round(characters / 4);
+    return {
+      status: "estimated",
+      value: tokens(files.reduce((sum, { characters }) => sum + characters, 0)),
+      parts: files
+        .map(({ file, characters }) => ({ file, value: tokens(characters) }))
+        .sort((a, b) => b.value - a.value)
+    };
   }
 };
 
@@ -203,6 +210,7 @@ export function format({ definitions, record, previous }) {
     const result = record.values[id];
     const before = previous?.values[id];
     lines.push(`${name}: ${describeValue(result)}`);
+    for (const { file, value } of result.parts ?? []) lines.push(`  ${number(value)}  ${file}`);
     if (result.period) lines.push(`  Week: ${result.period.from} to ${result.period.to}`);
     if (result.reason) lines.push(`  Reason: ${result.reason}`);
     const percent = result.of === undefined ? "" : "%";

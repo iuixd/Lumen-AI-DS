@@ -72,6 +72,17 @@ describe("KPI definitions", () => {
 });
 
 describe("KPI values", () => {
+  it("have parts that add up, only for a KPI with a breakdown", () => {
+    const { values } = run();
+    for (const { id, breakdown } of definitions.kpis) {
+      const { value, parts } = values[id];
+      assert.equal(Boolean(parts), Boolean(breakdown), id);
+      if (!parts) continue;
+      const sum = parts.reduce((total, part) => total + part.value, 0);
+      assert.ok(Math.abs(sum - value) <= parts.length, `${id}: ${sum} is not ${value}`);
+    }
+  });
+
   it("count only components with the full evidence", () => {
     const { values } = run({
       files: {
@@ -139,6 +150,10 @@ describe("KPI values", () => {
     });
     assert.equal(values["agent-reading"].status, "estimated");
     assert.ok(Math.abs(values["agent-reading"].value - (400 + general.length + 300) / 4) <= 1);
+    const [first, second] = values["agent-reading"].parts;
+    assert.deepEqual(first, { file: "docs/a.md", value: 100 });
+    assert.equal(second.file, "docs/component-specifications.md");
+    assert.ok(Math.abs(second.value - (general.length + 300) / 4) <= 1);
   });
 });
 

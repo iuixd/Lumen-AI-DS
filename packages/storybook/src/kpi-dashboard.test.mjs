@@ -3,7 +3,15 @@ import { existsSync } from "node:fs";
 import { describe, it } from "node:test";
 import definitions from "../../../kpi/definitions.json" with { type: "json" };
 import { format, readRecords } from "../../../scripts/kpi.mjs";
-import { checkKpis, evidenceUrl, kpiOverview, toCsv, toJson, trendOf } from "./kpi-dashboard.ts";
+import {
+  breakdownOf,
+  checkKpis,
+  evidenceUrl,
+  kpiOverview,
+  toCsv,
+  toJson,
+  trendOf
+} from "./kpi-dashboard.ts";
 
 const definition = (more) => ({ ...definitions.kpis[0], id: "a", target: null, ...more });
 const result = (value, more) => ({ definitionVersion: 1, status: "automatic", value, ...more });
@@ -115,6 +123,48 @@ describe("a KPI row", () => {
     assert.equal(state(90, 72), "met");
     assert.equal(state(90, 71), "not-met");
     assert.equal(state(null, 80), "none");
+  });
+});
+
+describe("a breakdown", () => {
+  const parts = (files) => Object.entries(files).map(([file, value]) => ({ file, value }));
+  const measured = (files, more) =>
+    result(
+      Object.values(files).reduce((sum, value) => sum + value, 0),
+      { parts: parts(files), ...more }
+    );
+
+  it("is not invented for a record without one", () => {
+    assert.equal(breakdownOf(row({}, result(5))), null);
+    assert.equal(breakdownOf(row({}, measured({ a: 1 }), missing)), null);
+  });
+
+  it("lists the largest first, and explains the whole change", () => {
+    const latest = row(
+      {},
+      measured({ a: 60, b: 30, gone: 10 }),
+      measured({ b: 20, new: 5, a: 75 })
+    );
+    const { parts: list, removed, since } = breakdownOf(latest);
+    assert.deepEqual(
+      list.map(({ file, share, difference }) => [file, share, difference]),
+      [
+        ["a", 75, 15],
+        ["b", 20, -10],
+        ["new", 5, null]
+      ]
+    );
+    assert.deepEqual(removed, [{ file: "gone", value: 10 }]);
+    assert.equal(since.record.week, "2027-W01");
+  });
+
+  it("has no change when the previous value has no breakdown or was measured in another way", () => {
+    for (const before of [result(9), measured({ a: 9 }, { definitionVersion: 0 })]) {
+      const found = breakdownOf(row({}, before, measured({ a: 4 })));
+      assert.equal(found.since, null);
+      assert.equal(found.parts[0].difference, undefined);
+      assert.deepEqual(found.removed, []);
+    }
   });
 });
 

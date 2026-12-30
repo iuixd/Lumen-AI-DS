@@ -1,6 +1,6 @@
 {
   "$schema": "./schema/definitions.v1.schema.json",
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "kpis": [
     {
       "id": "automated-accessibility-violations",
@@ -114,7 +114,8 @@
       "calculation": "Characters in the reading list for component work, divided by 4. Of docs/component-specifications.md, only the part before chapter 5 and one component chapter of median length count.",
       "source": "The files that docs/project-governance.md lists under \"Component work\"",
       "evidence": { "file": "docs/project-governance.md" },
-      "limits": "An estimate; a real tokenizer gives another number. The changelog grows until a release is archived, and this number grows with it.",
+      "breakdown": { "part": "Document", "unit": "Tokens" },
+      "limits": "An estimate; a real tokenizer gives another number. The changelog grows until a release is archived, and this number grows with it. Each document is rounded, so together they can differ from the total by a few tokens.",
       "better": "lower",
       "target": 40000,
       "owner": null
