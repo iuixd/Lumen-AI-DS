@@ -72,11 +72,17 @@ such as Error, Empty, or Disabled. A story gets these tags from its name
 state it shows.
 
 The sidebar opens one group and one component at a time, and follows the open
-page. Storybook has no setting for this, so
-`packages/storybook/.storybook/sidebar-accordion.ts` reads and presses
-Storybook's own sidebar rows. A Storybook upgrade can break it: run
+page. Rows open with the `slow` duration and `spring` easing tokens, and close
+without a bounce. With reduced motion, nothing animates. Storybook has no
+setting for this, so `packages/storybook/.storybook/sidebar-accordion.ts` reads
+and presses Storybook's own sidebar rows. A Storybook upgrade can break it: run
 `pnpm test:sidebar` after every upgrade. To turn it off, remove its import from
 `packages/storybook/.storybook/manager.ts`.
+
+The home address opens Introduction, because Storybook opens the first page in
+the list, including pages that the sidebar does not show. Add a new sidebar group
+to the list in `packages/storybook/.storybook/preview.tsx`; a group that is not
+there goes last.
 
 ---
 

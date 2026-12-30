@@ -1,4 +1,5 @@
 import { addons, type API } from "@storybook/manager-api";
+import { motion } from "@lumen/tokens";
 
 /**
  * Makes the sidebar an accordion that follows the open page: one group is open
@@ -23,8 +24,10 @@ import { addons, type API } from "@storybook/manager-api";
 
 const TREE = "#storybook-explorer-tree";
 const NOTE_ID = "lumen-sidebar-current-page";
-const EXPAND_MS = 200;
+const EXPAND_MS = motion.duration.slow.value;
 const COLLAPSE_MS = 150;
+/** Goes a little past the full height and settles. Only for opening: rows that leave do not bounce. */
+const EXPAND_EASING = motion.easing.spring.value;
 
 const styles = `
   /* This would open several components, which the accordion closes again. */
@@ -37,6 +40,7 @@ const styles = `
   ${TREE} button[aria-expanded="true"] div:has(> svg[width="8"]) {
     transform: rotateZ(90deg) !important;
     transition-duration: ${EXPAND_MS}ms !important;
+    transition-timing-function: ${EXPAND_EASING} !important;
   }
 
   /* The closed heading that contains the open page. The text for screen readers
@@ -80,8 +84,8 @@ export function startSidebarAccordion(api: API): () => void {
   let instant = true;
   /** The rows seen while a filter is on. */
   const filtered = new Set<string>();
-  /** The page that the sidebar followed last. */
-  let page: string | undefined;
+  /** The page that the sidebar followed last. Null when it shows no such page. */
+  let page: string | null | undefined;
   /** The parents of a new page, until the sidebar shows them. */
   let goal: string[] | null = null;
   let goalTimer = 0;
@@ -205,7 +209,7 @@ export function startSidebarAccordion(api: API): () => void {
     return element.animate([from, show ? full : none], {
       id: "lumen-sidebar",
       duration: show ? EXPAND_MS : COLLAPSE_MS,
-      easing: "ease-out",
+      easing: show ? EXPAND_EASING : "ease-out",
       fill: show ? "none" : "forwards"
     });
   };
@@ -332,11 +336,17 @@ export function startSidebarAccordion(api: API): () => void {
       page = undefined;
       instant = true;
     }
-    const { storyId } = api.getUrlState();
-    if (!rows.length || !storyId || !api.resolveStory(storyId)) return;
+    if (!rows.length) return;
     // A component with one page is that page's own row, so it is not a parent here.
     const known = new Set(rows.map(({ id }) => id));
-    const parents = parentsOf(storyId).filter(
+    const { storyId: address } = api.getUrlState();
+    const above = parentsOf(address);
+    const group = above.at(-1);
+    // There is no page to follow at `/index.html`, or when the sidebar does not
+    // show the page's group. The groups still work.
+    const isShown = address && api.resolveStory(address) && (!group || known.has(group));
+    const storyId = isShown ? address : null;
+    const parents = (isShown ? above : []).filter(
       (id) => known.has(id) || api.resolveStory(id)?.type !== "component" || !isAlone(id)
     );
 
