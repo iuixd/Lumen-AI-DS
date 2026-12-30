@@ -15,7 +15,10 @@ import { typography } from "@lumen/tokens";
 const twMerge = extendTailwindMerge({
   extend: {
     classGroups: {
-      "font-size": [{ text: Object.keys(typography.scale) }]
+      "font-size": [{ text: Object.keys(typography.scale) }],
+      // `shadow-[shadow:var(--shadow-menu-default)]` is a shadow, not a shadow
+      // color, so a later `shadow-none` or other shadow replaces it.
+      shadow: [{ shadow: [(value: string) => value.startsWith("[shadow:")] }]
     }
   }
 });

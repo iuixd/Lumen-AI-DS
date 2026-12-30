@@ -3545,15 +3545,10 @@ Recorded rather than silently closed — see `docs/figma-sync.md`:
   `status.info` and `toast.info-accent` now both resolve to `#2563EB`.
   `toast.info-accent` is kept as its own token rather than collapsed into
   `status.info`, since no existing consumer was repointed.
-- **Drop shadow bypasses Tailwind's `shadow-[...]` arbitrary-value
-  utility.** `shadow-[var(--shadow-toast-default)]` compiles to a shadow
-  _color_ hint (`--tw-shadow-color`), not the full shadow value, so nothing
-  renders — a pre-existing, repo-wide Tailwind parsing issue also present
-  in `Card`/`Popover`/`DropdownMenu`/`Command`/etc.'s identical
-  `shadow-[var(--shadow-menu-default)]`/`shadow-[var(--shadow-elevation-sm)]`
-  usages, confirmed in the built Storybook CSS. Fixed for `Toast` only via
-  a direct inline `boxShadow` style; the repo-wide fix is out of this
-  sync's scope.
+- **The shadow is an inline `boxShadow` style.** Tailwind reads the bare
+  variable in `shadow-[var(--shadow-toast-default)]` as a color and draws
+  nothing. Other components had the same problem until 2026-12-30; they now
+  use `shadow-[shadow:var(--shadow-...)]`, and `pnpm lint` reports the old form.
 
 ## Known limitations
 

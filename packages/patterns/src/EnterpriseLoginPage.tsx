@@ -708,7 +708,7 @@ export function EnterpriseLoginPage({
 
   return (
     <div className="flex min-h-screen flex-col items-center bg-[var(--color-background-app)] py-[var(--spacing-24)]">
-      <div className="grid w-full max-w-[1512px] grid-cols-1 overflow-hidden rounded-lg bg-[var(--color-background-default)] text-[var(--color-text-body)] shadow-[var(--shadow-elevation-sm),0_24px_64px_rgba(0,0,0,0.10)] desktop:min-h-[860px] desktop:grid-cols-[1.02fr_1fr]">
+      <div className="grid w-full max-w-[1512px] grid-cols-1 overflow-hidden rounded-lg bg-[var(--color-background-default)] text-[var(--color-text-body)] shadow-[shadow:var(--shadow-elevation-sm),0_24px_64px_rgba(0,0,0,0.10)] desktop:min-h-[860px] desktop:grid-cols-[1.02fr_1fr]">
         <HeroPanel
           brand={brand}
           heroTitle={heroTitle}

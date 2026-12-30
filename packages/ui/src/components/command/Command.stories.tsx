@@ -34,7 +34,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   render: () => (
-    <Command className="w-[320px] rounded-lg border shadow-[var(--shadow-menu-default)]">
+    <Command className="w-[320px] rounded-lg border shadow-[shadow:var(--shadow-menu-default)]">
       <CommandInput placeholder="Type a command or search..." />
       <CommandList>
         <CommandEmpty>No results found.</CommandEmpty>
@@ -61,7 +61,7 @@ export const Default: Story = {
  * token). */
 export const SelectedState: Story = {
   render: () => (
-    <Command className="w-[320px] rounded-lg border shadow-[var(--shadow-menu-default)]">
+    <Command className="w-[320px] rounded-lg border shadow-[shadow:var(--shadow-menu-default)]">
       <CommandInput placeholder="Type a command or search..." />
       <CommandList>
         <CommandGroup heading="Suggestions">
@@ -76,7 +76,7 @@ export const SelectedState: Story = {
 
 export const DisabledItem: Story = {
   render: () => (
-    <Command className="w-[320px] rounded-lg border shadow-[var(--shadow-menu-default)]">
+    <Command className="w-[320px] rounded-lg border shadow-[shadow:var(--shadow-menu-default)]">
       <CommandInput placeholder="Type a command or search..." />
       <CommandList>
         <CommandGroup heading="Actions">
@@ -94,7 +94,7 @@ export const EmptyState: Story = {
   render: function Render() {
     const [search, setSearch] = useState("no matches");
     return (
-      <Command className="w-[320px] rounded-lg border shadow-[var(--shadow-menu-default)]">
+      <Command className="w-[320px] rounded-lg border shadow-[shadow:var(--shadow-menu-default)]">
         <CommandInput
           placeholder="Type a command or search..."
           value={search}
@@ -114,7 +114,7 @@ export const EmptyState: Story = {
 
 export const LongContent: Story = {
   render: () => (
-    <Command className="w-[320px] rounded-lg border shadow-[var(--shadow-menu-default)]">
+    <Command className="w-[320px] rounded-lg border shadow-[shadow:var(--shadow-menu-default)]">
       <CommandInput placeholder="Type a command or search..." />
       {/* CommandList caps at max-h-[300px] and scrolls — this group has more
           rows than fit, exercising that scroll behavior. */}
@@ -173,7 +173,7 @@ export const OpenInDialog: Story = {
 export const SmallViewport: Story = {
   render: () => (
     <div style={{ width: 240 }}>
-      <Command className="w-full rounded-lg border shadow-[var(--shadow-menu-default)]">
+      <Command className="w-full rounded-lg border shadow-[shadow:var(--shadow-menu-default)]">
         <CommandInput placeholder="Search..." />
         <CommandList>
           <CommandGroup heading="Suggestions">

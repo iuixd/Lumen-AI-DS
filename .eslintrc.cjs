@@ -8,6 +8,7 @@ module.exports = {
     "plugin:jsx-a11y/recommended"
   ],
   rules: {
+    "@lumen/no-invisible-shadow": "error",
     // Hard rule 1 in CLAUDE.md. `pnpm lint` also applies scripts/lint-baseline.json.
     "@lumen/no-hardcoded-values": [
       "error",

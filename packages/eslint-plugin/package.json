@@ -2,7 +2,7 @@
   "name": "@lumen/eslint-plugin",
   "version": "0.1.0",
   "private": true,
-  "description": "ESLint rule that reports hardcoded design values and names the matching Lumen token.",
+  "description": "ESLint rules that report hardcoded design values, naming the matching Lumen token, and shadow classes that draw nothing.",
   "license": "Apache-2.0",
   "type": "commonjs",
   "main": "./src/index.cjs",

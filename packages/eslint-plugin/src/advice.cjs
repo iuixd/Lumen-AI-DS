@@ -57,6 +57,8 @@ function suggestion(token, { category, utility, negative, whole }) {
   if ((category === "font-size" || category === "line-height") && token.key)
     return `text-${token.key}`;
   if (category === "radius" && token.key) return `${utility}-${token.key}`;
+  // Tailwind reads a bare variable here as a shadow color, and draws nothing.
+  if (utility === "shadow") return `shadow-[shadow:var(${token.name})]`;
   return `${negative ? "-" : ""}${utility}-[var(${token.name})]`;
 }
 

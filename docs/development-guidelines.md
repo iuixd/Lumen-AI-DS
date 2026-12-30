@@ -314,6 +314,10 @@ remove it. `--allow-new` also adds values, so use it only when a reviewer agrees
 `eslint` on its own, and ESLint in an editor, do not know the baseline and also
 show these old values.
 
+**Shadows.** Write a shadow token as `shadow-[shadow:var(--shadow-menu-default)]`.
+Without `shadow:`, Tailwind reads the variable as a color and draws nothing.
+`@lumen/no-invisible-shadow` reports the short form, and `eslint --fix` corrects it.
+
 ---
 
 # 7. CSS custom-property standards

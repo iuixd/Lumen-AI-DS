@@ -58,7 +58,7 @@ const Menubar = React.forwardRef<
   <MenubarPrimitive.Root
     ref={ref}
     className={cn(
-      "flex h-9 items-center space-x-1 rounded-md border bg-background p-1 shadow-[var(--shadow-elevation-sm)]",
+      "flex h-9 items-center space-x-1 rounded-md border bg-background p-1 shadow-[shadow:var(--shadow-elevation-sm)]",
       className
     )}
     {...props}
@@ -109,7 +109,7 @@ const MenubarSubContent = React.forwardRef<
   <MenubarPrimitive.SubContent
     ref={ref}
     className={cn(
-      "z-50 min-w-[8rem] overflow-hidden rounded-md border bg-popover p-1 text-popover-foreground shadow-[var(--shadow-menu-default)] origin-[--radix-menubar-content-transform-origin]",
+      "z-50 min-w-[8rem] overflow-hidden rounded-md border bg-popover p-1 text-popover-foreground shadow-[shadow:var(--shadow-menu-default)] origin-[--radix-menubar-content-transform-origin]",
       className
     )}
     {...props}
@@ -132,7 +132,7 @@ const MenubarContent = React.forwardRef<
         alignOffset={alignOffset}
         sideOffset={sideOffset}
         className={cn(
-          "z-50 min-w-[12rem] overflow-hidden rounded-md border bg-popover p-1 text-popover-foreground shadow-[var(--shadow-menu-default)] origin-[--radix-menubar-content-transform-origin]",
+          "z-50 min-w-[12rem] overflow-hidden rounded-md border bg-popover p-1 text-popover-foreground shadow-[shadow:var(--shadow-menu-default)] origin-[--radix-menubar-content-transform-origin]",
           className
         )}
         {...props}

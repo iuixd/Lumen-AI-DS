@@ -38,7 +38,7 @@ const SheetOverlay = React.forwardRef<
 ))
 SheetOverlay.displayName = SheetPrimitive.Overlay.displayName
 
-const sheetVariants = cva("fixed z-50 gap-4 bg-background p-6 shadow-[var(--shadow-menu-default)]", {
+const sheetVariants = cva("fixed z-50 gap-4 bg-background p-6 shadow-[shadow:var(--shadow-menu-default)]", {
   variants: {
     side: {
       top: "inset-x-0 top-0 border-b",
