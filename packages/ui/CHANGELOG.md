@@ -1,5 +1,11 @@
 # @lumen/ui
 
+## 1.5.4
+
+### Patch Changes
+
+- 65b760a: The component registry now says when to use `Modal`, `Dialog`, `Sheet`, `Drawer`, `Popover`, `Tooltip`, `DropdownMenu`, `Select`, `Alert`, and `Toast`, when not to, and what to use instead. Before, it had placeholder text for them. No component changed.
+
 ## 1.5.3
 
 ### Patch Changes
