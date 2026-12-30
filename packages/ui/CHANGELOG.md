@@ -1,5 +1,11 @@
 # @lumen/ui
 
+## 1.5.2
+
+### Patch Changes
+
+- 7a58bc2: Require `@lumen/tokens` 1.4.0 or later. The Accordion animation needs it; with older tokens, sections open and close at once. Update both packages together.
+
 ## 1.5.1
 
 ### Patch Changes
