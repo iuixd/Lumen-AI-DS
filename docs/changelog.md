@@ -38,6 +38,14 @@ Use the following headings for every release:
 
 ### Added
 
+- Recorded the values that components use and no token covers.
+  - Source: direct user request on 2026-12-30, from the findings of the lint rule below. Not a Figma-sourced change.
+  - Previous: the gaps were visible only as entries in the lint baseline, without a decision to make.
+  - Current: `docs/figma-sync.md` §18 lists each gap with its value, where it is used, the closest tokens, and the decision needed: chart colors, the overlay of Sheet and Drawer, the 1.5px border, five shadows, and the values used in one place. No token, component, or style changed.
+  - Affects: `docs/{figma-sync,changelog}.md`.
+  - Migration: none.
+  - Changeset: none; no published package changes.
+
 - Added a lint rule that reports hardcoded design values and names the matching token (P2.07, first step).
   - Source: direct user request on 2026-12-30. Not a Figma-sourced change.
   - Previous: nothing failed when hard rule 1 in `CLAUDE.md` was broken. The conformance check only found variables that do not exist.

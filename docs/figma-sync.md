@@ -589,6 +589,65 @@ Figma, token source, generated outputs, code, Storybook, tests, and documentatio
 
 Maintain a synchronization manifest.
 
+## Token gaps (2026-12-30)
+
+The components use these values, and no token has exactly the same value or
+meaning. They are recorded, not solved: no token or component changed. The
+closest tokens are listed to help with the decision. They are **not equal**, so
+do not replace a value with one of them without approval.
+
+`scripts/lint-baseline.json` lists every hardcoded value that `pnpm lint` still
+accepts. Values in it that do have an exact token are not gaps, so they are not
+listed here.
+
+**Decisions that affect more than one place**
+
+| Gap                          | Value in code                          | Used in                                                                                                                                          | Closest tokens (not equal)                                                                                                                                                                               | Decision needed                                                                                                                                                                                       |
+| ---------------------------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Chart series colors          | Six light and dark pairs, listed below | `chartCategoricalColors` in `packages/ui/src/components/chart/Chart.tsx`                                                                         | Five pairs equal palette tokens, but no token means "chart color". The blue pair matches nothing; the nearest is `--color-blue-500` (`#2563EB`)                                                          | Add six chart color variables with light and dark values in Figma? Keep the blue pair, or choose a palette blue? A new blue must pass the checks in `docs/shadcn-integration.md` §7.7 again           |
+| Overlay behind Sheet, Drawer | `bg-black/40` in both themes           | `packages/ui/src/components/internal/{sheet,drawer}.tsx`                                                                                         | `--color-modal-overlay` (`#1b0e334d` light, `#00000099` dark), which Modal uses; `--color-background-overlay` (`#00000080` light, `#000000b3` dark)                                                      | Use Modal's overlay in Sheet and Drawer, or give them their own? Both files record this as a known difference that waits for a Figma source                                                           |
+| 1.5px border                 | `border-[1.5px]`                       | `Button` (outline), `Input` (md), `SplitButton`, `ChoiceChip`, `FilterChip`, `AIPanel`, the chart tooltip's dashed line, and an `AppShell` story | Four tokens are 1.5px, but each belongs to one component: `--icon-button-border-width`, `--input-field-border-width-md`, `--input-selection-border-width-md`, `--content-state-empty-glyph-border-width` | Add a general border width scale that includes 1.5px? `docs/design-tokens.md` §6 plans 0, 1, 2, and 4 only. `Input` (md) can use its own token without a decision. The lint rule allows border widths |
+
+Chart pairs, in series order (light, dark):
+
+| Series | Light     | Dark      | Equal palette tokens                               |
+| ------ | --------- | --------- | -------------------------------------------------- |
+| 1      | `#BE003C` | `#CB3363` | `--color-primary-500`, `--color-primary-400`       |
+| 2      | `#0057D8` | `#3379E0` | None                                               |
+| 3      | `#998200` | `#998200` | `--color-yellow-700` in both themes                |
+| 4      | `#AA00FF` | `#BB33FF` | `--color-purple-500`, `--color-purple-400`         |
+| 5      | `#006D99` | `#0091CC` | `--color-light-blue-700`, `--color-light-blue-600` |
+| 6      | `#990C58` | `#CC1076` | `--color-pink-700`, `--color-pink-600`             |
+
+**Shadows**
+
+| Used in                            | Value in code                                               | Closest token (not equal)                                 | Decision needed                                                   |
+| ---------------------------------- | ----------------------------------------------------------- | --------------------------------------------------------- | ----------------------------------------------------------------- |
+| `EnterpriseLoginPage` card         | `--shadow-elevation-sm` plus `0 24px 64px rgba(0,0,0,0.10)` | `--shadow-elevation-5` (`0px 24px 48px rgba(0,0,0,0.24)`) | Use an elevation step, or add a shadow for large page cards?      |
+| `SegmentedControl` selected item   | `0px 2px 2px rgba(0,0,0,0.04)`                              | `--shadow-elevation-1` (`0px 2px 4px rgba(0,0,0,0.04)`)   | Use elevation 1?                                                  |
+| `Slider` thumb                     | Tailwind's own `shadow`                                     | `--shadow-elevation-sm` (`0px 1px 2px rgba(0,0,0,0.08)`)  | Use the small elevation, or no shadow?                            |
+| `SplitButton` story                | Tailwind's own `shadow-lg`                                  | `--shadow-elevation-3` (`0px 8px 16px rgba(0,0,0,0.12)`)  | Use an elevation step in the story?                               |
+| `Command` search field, focus line | `inset 0 -2px 0 0` in `--color-border-focus`                | None. It draws a line, and its color is already a token   | Add a token for a focus line, or accept it with a written reason? |
+
+**Values used in one place**
+
+A new token is probably not the answer for these. Decide whether each value
+stays, with a written reason in the code, or moves to an existing token.
+
+| Used in                                 | Value in code                                                                 | Notes                                                                                                                   |
+| --------------------------------------- | ----------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `EnterpriseLoginPage` workspace avatars | 8.33px and 10.5px text, 4.44px radius                                         | Read from Figma (`1540:3328` for the 10.5px avatar). They look like results of scaling, so ask whether Figma means them |
+| `EnterpriseLoginPage` headings          | -1.5px and -0.5px letter spacing                                              | Read from Figma. The letter spacing tokens belong to other text styles                                                  |
+| `EnterpriseLoginPage` loading spinner   | `border-white/35`                                                             | The white overlay tokens are 6% and 10%                                                                                 |
+| `CodeBlock`                             | 1.7 line height                                                               | 23.8px at the 14px text size. `--text-code-md-line-height` is 22px                                                      |
+| `InputGroup`                            | -0.45rem, -0.4rem, and -0.35rem margins; a radius 5px smaller than `--radius` | Came with the shadcn source. No Figma source                                                                            |
+| `ScrollArea`, `NavigationMenu`          | 1px padding; 1px offset                                                       | The spacing scale goes from 0 to 2px                                                                                    |
+| `FileDropOverlay`                       | 50ms delay                                                                    | From the upload interaction spec. The duration scale goes from 0 to 100ms                                               |
+
+After a decision, add the token in Figma first, then in
+`packages/tokens/src/*.json`, and remove the value from the lint baseline with
+`pnpm lint --update-baseline`. Delete the row here when it is done.
+
 ## Code ahead of Figma: Input and Toast (2026-12-28)
 
 Accessibility fixes approved by the user and not yet in Figma. Update these
