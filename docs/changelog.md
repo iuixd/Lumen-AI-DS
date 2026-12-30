@@ -88,6 +88,14 @@ Example:
 
 ### Added
 
+- Gave every Storybook example the page background of a product, and fixed how examples show menus and overlays.
+  - Source: direct user requests on 2026-12-30, from the light preview of `AuthForm` and four bugs seen while reviewing it. Not a Figma-sourced change.
+  - Previous: most examples were on plain white in the light theme and on `#1e2021` in the dark theme. An open menu was cut off, the overlay of a dialog had a margin, and the sidebar highlighted the component that had just closed.
+  - Current: every example uses `--color-background-app` in both themes. It fills its card, so an overlay or a full page reaches the edges, and the card grows for an open menu. The sidebar highlights only the open page. Docs pages, Foundations, and the conformance page keep their own background.
+  - Affects: `packages/storybook/.storybook/{tailwind.css,preview-head.html,PreviewThemeSync.tsx,sidebar-accordion.ts}`, `packages/storybook/scripts/sidebar.mjs`, and `docs/{storybook-guidelines,changelog}.md`. No token or component changed.
+  - Migration: none.
+  - Changeset: none; no published package changes.
+
 - Raised the contrast of unselected `ChoiceChip` and `FilterChip` text in the dark theme.
   - Source: direct user request on 2026-12-30, after the accessibility scan reported it on the page background. A deliberate difference from Figma's `brand.default` in the dark theme; the light theme has the same value.
   - Previous: `--color-brand-default`, 4.46:1 on `--color-background-app` in the dark theme. Text needs 4.5:1.

@@ -9,6 +9,10 @@
       "https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap";
     document.head.append(font);
   }
+  // An example on a docs page. It gets its own space inside its frame (tailwind.css).
+  if (window.frameElement?.id.startsWith("iframe--")) {
+    document.documentElement.setAttribute("data-lumen-example", "");
+  }
 </script>
 
 <style>

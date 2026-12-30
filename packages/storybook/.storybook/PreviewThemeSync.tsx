@@ -4,6 +4,7 @@ import { addons } from "storybook/internal/preview-api";
 
 const SET_GLOBALS = "setGlobals";
 const GLOBALS_UPDATED = "globalsUpdated";
+const CURRENT_STORY_WAS_SET = "currentStoryWasSet";
 const STORY_ARGS_UPDATED = "storyArgsUpdated";
 
 interface GlobalsEventPayload {
@@ -37,6 +38,15 @@ for (const event of [SET_GLOBALS, GLOBALS_UPDATED])
   addons.getChannel().on(event, ({ globals }: GlobalsEventPayload) => {
     lastTheme = globals?.theme;
   });
+
+// Storybook keeps the same frame when a reader goes from Docs to a story, so the
+// mark that preview-head.html sets on the first page must follow. Styles use it
+// to give a docs page and a story their own background. It reads the address,
+// because the examples on a docs page send this event to the page too.
+addons.getChannel().on(CURRENT_STORY_WAS_SET, () => {
+  const viewMode = new URLSearchParams(window.location.search).get("viewMode");
+  document.documentElement.toggleAttribute("data-lumen-docs", viewMode === "docs");
+});
 
 function themeFromContext(context: DocsContainerProps["context"]): unknown {
   try {
@@ -114,6 +124,32 @@ const MAX_HEIGHT = 1600;
 /** Stops an example that is always a little taller than its frame. */
 const MAX_HEIGHT_CHANGES = 10;
 
+/** The room below an open menu, for its shadow. */
+const MENU_MARGIN = 16;
+/** The room below a Select for its list. It closes when its frame changes size, so make room first. */
+const SELECT_LIST_HEIGHT = 240;
+const SELECT = 'button[role="combobox"][aria-autocomplete="none"]';
+
+/**
+ * The height that open menus, popovers and lists need. They do not make the page
+ * taller, so the page height alone would cut them off. A list that shrinks to fit
+ * the frame scrolls, so count its full content.
+ */
+function openMenuHeight(html: HTMLElement, height: number) {
+  const heights = [...html.querySelectorAll("[data-radix-popper-content-wrapper]")].map((menu) => {
+    if (menu.querySelector("[data-radix-select-viewport]")) return 0;
+    const { top, bottom, height: shown } = menu.getBoundingClientRect();
+    if (bottom <= 0) return 0; // Not placed yet.
+    const full = Math.max(shown, menu.firstElementChild?.scrollHeight ?? 0);
+    // Above the frame: make room for it below its button instead.
+    return Math.ceil((top < 0 ? height : top) + full) + MENU_MARGIN;
+  });
+  const selects = [...html.querySelectorAll(SELECT)].map(
+    (button) => Math.ceil(button.getBoundingClientRect().bottom) + SELECT_LIST_HEIGHT
+  );
+  return Math.max(0, ...heights, ...selects);
+}
+
 /** Makes a preview as tall as its example, so that nothing is cut off or scrolls. */
 function fitIframeHeight(iframe: HTMLIFrameElement) {
   const frame = iframe.parentElement;
@@ -130,7 +166,11 @@ function fitIframeHeight(iframe: HTMLIFrameElement) {
   // A horizontal scrollbar takes room from the example.
   const scrollbar = height - html.clientHeight;
   const wanted = Math.min(
-    Math.max(html.scrollHeight + scrollbar, fillsScreen ? SCREEN_HEIGHT : 0),
+    Math.max(
+      html.scrollHeight + scrollbar,
+      openMenuHeight(html, height),
+      fillsScreen ? SCREEN_HEIGHT : 0
+    ),
     MAX_HEIGHT
   );
   const missing = wanted - height;
@@ -153,8 +193,11 @@ function watchIframeHeight(iframe: HTMLIFrameElement) {
 
   const fit = () => fitIframeHeight(iframe);
   new ResizeObserver(fit).observe(root);
-  // Menus and dialogs are added to the end of the body.
-  new MutationObserver(() => window.setTimeout(fit, 50)).observe(body, { childList: true });
+  // Menus and dialogs are added to the end of the body, and a submenu to its menu.
+  new MutationObserver(() => window.setTimeout(fit, 50)).observe(body, {
+    childList: true,
+    subtree: true
+  });
 }
 
 const IFRAME_POLL_INTERVAL_MS = 300;

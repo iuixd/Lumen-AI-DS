@@ -66,6 +66,10 @@ the first item below a component.
 An example uses the full width of its card and becomes as tall as it needs to be
 (`.storybook/PreviewThemeSync.tsx`). Do not set a height for it on the page.
 
+Every example has the page background of a product (`--color-background-app`) in both
+themes. Do not set a background on a story to imitate a page. The color comes from
+`packages/storybook/.storybook/tailwind.css`; pages with text stay white.
+
 The filter beside the search shows the stories of one kind in every component,
 such as Error, Empty, or Disabled. A story gets these tags from its name
 (`packages/storybook/.storybook/filter-tags.ts`), so name a new story after the
