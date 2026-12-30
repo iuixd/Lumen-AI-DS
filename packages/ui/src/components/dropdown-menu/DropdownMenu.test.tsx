@@ -1,10 +1,12 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
   DropdownMenuTrigger
 } from "./DropdownMenu";
 import * as PublicExports from "../../index";
@@ -84,5 +86,38 @@ describe("DropdownMenu", () => {
     expect(screen.getByText("Profile")).toBeInTheDocument();
     await userEvent.keyboard("{Escape}");
     expect(screen.queryByText("Profile")).not.toBeInTheDocument();
+  });
+
+  it("starts at the same edge as its trigger, unless told otherwise", async () => {
+    const menu = (align?: "center") => (
+      <DropdownMenu open>
+        <DropdownMenuTrigger>Open</DropdownMenuTrigger>
+        <DropdownMenuContent align={align}>
+          <DropdownMenuItem>Profile</DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    );
+    const { rerender } = render(menu());
+    expect(screen.getByRole("menu")).toHaveAttribute("data-align", "start");
+    rerender(menu("center"));
+    await waitFor(() => expect(screen.getByRole("menu")).toHaveAttribute("data-align", "center"));
+  });
+
+  it("shows a filled dot in Radio's size beside the selected radio item only", () => {
+    render(
+      <DropdownMenu defaultOpen>
+        <DropdownMenuTrigger>Open</DropdownMenuTrigger>
+        <DropdownMenuContent>
+          <DropdownMenuRadioGroup value="bottom">
+            <DropdownMenuRadioItem value="top">Top</DropdownMenuRadioItem>
+            <DropdownMenuRadioItem value="bottom">Bottom</DropdownMenuRadioItem>
+          </DropdownMenuRadioGroup>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    );
+    const dot = screen.getByRole("menuitemradio", { name: "Bottom" }).querySelector("svg");
+    expect(dot).toHaveClass("size-[var(--input-radio-dot-size-md)]");
+    expect(dot?.querySelector("circle")).toHaveAttribute("fill", "currentColor");
+    expect(screen.getByRole("menuitemradio", { name: "Top" }).querySelector("svg")).toBeNull();
   });
 });

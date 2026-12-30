@@ -4,16 +4,18 @@ import * as React from "react"
 import * as DropdownMenuPrimitive from "@radix-ui/react-dropdown-menu"
 import { CheckIcon } from "../../icons/generated/CheckIcon"
 import { ChevronRightIcon } from "../../icons/generated/ChevronRightIcon"
-import { DotIcon } from "../../icons/generated/DotIcon"
 
 import { cn } from "../../lib/cn"
+import { MenuRadioDot } from "./menu-radio-dot"
 
 /**
  * Adapted from shadcn/ui's DropdownMenu (new-york style) — internal to
  * @lumen/ui. Changes from the generated source:
  * - imports resolve via this repo's existing relative-import convention
  * - lucide-react's `Check`/`ChevronRight`/`Circle` replaced with Lumen's
- *   own generated `CheckIcon`/`ChevronRightIcon`/`DotIcon`
+ *   own generated `CheckIcon`/`ChevronRightIcon`, and `MenuRadioDot`
+ * - `align` defaults to `start`, not Radix's `center`, so a menu wider than
+ *   its button does not stick out on both sides
  * - body text uses Lumen's `body-sm` type scale, labels use `label-sm`,
  *   instead of bare `text-sm`/`text-xs`
  * - `shadow-lg`/`shadow-md` replaced with the bridged `--shadow-menu-default`
@@ -79,10 +81,11 @@ DropdownMenuSubContent.displayName = DropdownMenuPrimitive.SubContent.displayNam
 const DropdownMenuContent = React.forwardRef<
   React.ElementRef<typeof DropdownMenuPrimitive.Content>,
   React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Content>
->(({ className, sideOffset = 4, ...props }, ref) => (
+>(({ className, align = "start", sideOffset = 4, ...props }, ref) => (
   <DropdownMenuPrimitive.Portal>
     <DropdownMenuPrimitive.Content
       ref={ref}
+      align={align}
       sideOffset={sideOffset}
       className={cn(
         "z-50 max-h-[var(--radix-dropdown-menu-content-available-height)] min-w-[8rem] overflow-y-auto overflow-x-hidden rounded-md border bg-popover p-1 text-popover-foreground shadow-[shadow:var(--shadow-menu-default)]",
@@ -149,7 +152,7 @@ const DropdownMenuRadioItem = React.forwardRef<
   >
     <span className="absolute left-3 flex h-3.5 w-3.5 items-center justify-center">
       <DropdownMenuPrimitive.ItemIndicator>
-        <DotIcon className="h-2 w-2" />
+        <MenuRadioDot />
       </DropdownMenuPrimitive.ItemIndicator>
     </span>
     {children}

@@ -2,15 +2,15 @@ import * as React from "react"
 import * as ContextMenuPrimitive from "@radix-ui/react-context-menu"
 import { CheckIcon } from "../../icons/generated/CheckIcon"
 import { ChevronRightIcon } from "../../icons/generated/ChevronRightIcon"
-import { DotIcon } from "../../icons/generated/DotIcon"
 
 import { cn } from "../../lib/cn"
+import { MenuRadioDot } from "./menu-radio-dot"
 
 /**
  * Adapted from shadcn/ui's ContextMenu (new-york style) — internal to
  * @lumen/ui. Same adaptations as `dropdown-menu.tsx` (structurally
  * near-identical, both Radix menu primitives): relative imports, Lumen's
- * `CheckIcon`/`ChevronRightIcon`/`DotIcon` instead of lucide-react,
+ * `CheckIcon`/`ChevronRightIcon`/`MenuRadioDot` instead of lucide-react,
  * `body-sm`/`label-sm` type scale instead of bare `text-sm`/`text-xs`,
  * `--shadow-menu-default` instead of `shadow-lg`/`shadow-md`, dropped
  * `animate-in`/`fade-in-0`/`zoom-in-95`/`slide-in-from-*` classes (deferred
@@ -158,7 +158,7 @@ const ContextMenuRadioItem = React.forwardRef<
   >
     <span className="absolute left-3 flex h-3.5 w-3.5 items-center justify-center">
       <ContextMenuPrimitive.ItemIndicator>
-        <DotIcon className="h-2 w-2" />
+        <MenuRadioDot />
       </ContextMenuPrimitive.ItemIndicator>
     </span>
     {children}
