@@ -1,5 +1,11 @@
 # @lumen/tokens
 
+## 1.4.0
+
+### Minor Changes
+
+- d174b72: `Accordion` sections open with a short spring and close smoothly. With reduced motion they still open and close at once. The animation is in the CSS of `@lumen/tokens` (`.lumen-expand`), so update both packages together.
+
 ## 1.3.0
 
 ### Minor Changes

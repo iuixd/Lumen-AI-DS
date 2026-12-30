@@ -1,5 +1,17 @@
 # @lumen/ui
 
+## 1.4.0
+
+### Minor Changes
+
+- d174b72: `Accordion` sections open with a short spring and close smoothly. With reduced motion they still open and close at once. The animation is in the CSS of `@lumen/tokens` (`.lumen-expand`), so update both packages together.
+
+### Patch Changes
+
+- d607abc: The text of an unselected `ChoiceChip` or `FilterChip` is easier to read in the dark theme: 6.86:1 on the page background, before 4.46:1. The light theme does not change.
+- d174b72: The items of `Menubar`, `DropdownMenu`, and `ContextMenu` have more space around them (8px and 12px, before 6px and 8px). The text in a `Menubar` menu now lines up with its button.
+- b081dd5: Shadows that never appeared are now drawn: `Card`, the active tab of `Tabs`, `Menubar`, `DropdownMenu`, `ContextMenu`, `NavigationMenu`, `Popover`, `HoverCard`, `Select`, `Sheet`, the `Chart` tooltip, and `EnterpriseLoginPage`. To remove one, pass `shadow-none`.
+
 ## 1.3.3
 
 ### Patch Changes
