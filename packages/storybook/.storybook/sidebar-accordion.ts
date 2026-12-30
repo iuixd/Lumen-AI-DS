@@ -18,6 +18,8 @@ import { motion } from "@lumen/tokens";
  * - a click on an open component closes it without opening a page
  * - Storybook opens the parents of a page by itself when the page changes, and
  *   when a sidebar filter is set
+ * - a press on a row's button highlights the row that has its `data-item-id`, and
+ *   the tree has the highlighted row in `data-highlighted-item-id`
  * - the filter button has the title "Tag filters", and a dot beside it while a
  *   filter is on
  */
@@ -229,12 +231,19 @@ export function startSidebarAccordion(api: API): () => void {
     const entry = closing.get(id);
     if (!entry) return;
     closing.delete(id);
-    const buttons = entry.ids.map(
-      (item) => readRows().find((row) => row.id === item)?.button ?? null
-    );
+    const pressed = entry.ids.map((item) => readRows().find((row) => row.id === item));
+    // Storybook highlights the row whose button is pressed, as if a person chose it.
+    // It finds that row by this attribute, so hide it, unless the highlighted row is
+    // about to leave: then the highlight must move, or the arrow keys lose their place.
+    const highlighted = tree?.dataset.highlightedItemId;
+    const leaves = entry.rows.some((row) => row.dataset.itemId === highlighted);
     pressing = true;
     // The rows inside come first, while they are still on the page.
-    buttons.reverse().forEach((button) => button?.click());
+    for (const row of pressed.reverse()) {
+      if (!leaves) row?.element.removeAttribute("data-item-id");
+      row?.button?.click();
+      if (!leaves) row?.element.setAttribute("data-item-id", row.id);
+    }
     pressing = false;
     entry.rows.forEach((row) => row.removeAttribute("inert"));
   };

@@ -247,6 +247,19 @@ const tests = {
     assert.equal(await page.evaluate(() => window.moved), false);
   },
 
+  "highlights the open page, not the component that closes": async ({ open }) => {
+    const page = await open(BUTTON_VARIANTS);
+    await expectSidebar(page, inButton);
+    const highlighted = () => page.locator(TREE).getAttribute("data-highlighted-item-id");
+    await heading(page, "ButtonGroup").click();
+    await expectSidebar(page, { ...inButton, components: ["ButtonGroup"], selected: ["Docs"] });
+    assert.match(await highlighted(), /buttongroup--docs$/);
+    // The arrow keys go on from the open page.
+    await page.keyboard.press("ArrowDown");
+    await page.waitForTimeout(100);
+    assert.match(await highlighted(), /buttongroup--(?!docs)/);
+  },
+
   "filters by tag, shows every match, and goes back to the page's branch": async ({ open }) => {
     const page = await open(BUTTON_VARIANTS);
     await expectSidebar(page, inButton);

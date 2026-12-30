@@ -35,25 +35,18 @@ body {
   color: var(--color-text-body);
 }
 
-/* Storybook-preview-only override of the light-mode page background —
-   does not touch @lumen/tokens' light.background.default (neutral.white),
-   which every product consuming @lumen/ui still gets.
-   `:not([data-theme="dark"])` (rather than `[data-theme="light"]`) because
-   the theme decorator only sets data-theme when an actual story renders —
-   prose-only docs pages (e.g. Introduction.mdx) never trigger it, leaving
-   the attribute absent entirely. This still resolves those pages to the
-   light override while leaving dark mode's own background untouched. */
-html:not([data-theme="dark"]) body {
-  background: none;
-}
-
-/* Storybook-preview-only override of the dark-mode page background —
-   does not touch @lumen/tokens' dark.background.default (neutral.800,
-   #262626), which every product consuming @lumen/ui still gets. This is
-   what fills the Canvas/Playground box's own iframe body when the toolbar
-   toggle is set to dark, so keep it in sync with `.sbdocs-preview`. */
+/* Pages with text (docs pages, Foundations, the conformance page) are white in
+   the light theme and use this darker color in the dark theme. Storybook only;
+   no token changes. */
 [data-theme="dark"] body {
   background: var(--lumen-storybook-dark-background);
+}
+
+/* Every example has the page background of a Lumen product, in both themes, so
+   cards and fields stand out as they do in a product. Examples have their own
+   frame; a docs page has `data-lumen-docs` (preview-head.html). */
+html:not([data-lumen-docs]) body:not(:has(.lumen-page-title)) {
+  background: var(--color-background-app);
 }
 
 /* The docs pages. They look the same as the Foundations pages
@@ -318,8 +311,21 @@ html[data-lumen-docs][data-theme="dark"] body {
   width: 100% !important;
 }
 
+/* An example fills its card from edge to edge, so the overlay of a dialog or the
+   background of a page reaches the sides. The space around a small example is
+   inside its frame. Storybook adds a clear border for its zoom buttons. */
+.sbdocs-preview .docs-story > div:first-child .innerZoomElementWrapper > * {
+  border: 0 !important;
+}
+
+html[data-lumen-example] body.sb-main-padded {
+  padding: var(--spacing-40) !important;
+}
+
 .sbdocs-preview .docs-story > div:first-child {
   margin: 0 !important;
+  padding: 0 !important;
+  background: var(--color-background-app);
   border-bottom: 1px solid var(--color-border-default);
 }
 
