@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.4.0",
   "registryVersion": "1.5.0",
-  "generatedAt": "2026-12-29",
+  "generatedAt": "2026-12-30",
   "packages": [
     {
       "name": "@lumen/tokens",
@@ -10000,6 +10000,7 @@
         "dependencies": [
           "--color-background-default",
           "--color-background-subtle",
+          "--color-modal-overlay",
           "--color-text-body",
           "--color-text-muted",
           "--radius-full",
@@ -22806,6 +22807,7 @@
           "--color-background-default",
           "--color-border-focus",
           "--color-button-secondary-bg",
+          "--color-modal-overlay",
           "--color-text-body",
           "--color-text-muted",
           "--radius-lg",

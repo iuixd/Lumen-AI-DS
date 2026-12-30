@@ -38,6 +38,15 @@ Use the following headings for every release:
 
 ### Added
 
+- Gave `Sheet` and `Drawer` the same overlay as `Modal`.
+  - Source: direct user request on 2026-12-30, after before and after pictures. Uses Modal's Figma source ("Modal Mask" `1737:4154`); Sheet and Drawer have none of their own.
+  - Previous: `bg-black/40` in both themes, without a blur.
+  - Current: `--color-modal-overlay` with a 5px blur. The page behind looks lighter and slightly purple in the light theme, darker in the dark theme, and is blurred in both. No token changed.
+  - Affects: `packages/ui/src/components/internal/{sheet,drawer,dialog}.tsx` (only comments in `dialog.tsx`), `scripts/lint-baseline.json` (two values removed), the generated registry, and `docs/{figma-sync,changelog}.md`.
+  - Migration: none. To keep a page readable behind an open Sheet or Drawer, there is no option yet.
+  - Validation: `pnpm verify`; the picture check does not see this change, because every Sheet and Drawer story starts closed. The user approved separate before and after pictures of both, open, in both themes.
+  - Changeset: `.changeset/sheet-drawer-overlay.md` (`@lumen/ui` patch).
+
 - Recorded the values that components use and no token covers.
   - Source: direct user request on 2026-12-30, from the findings of the lint rule below. Not a Figma-sourced change.
   - Previous: the gaps were visible only as entries in the lint baseline, without a decision to make.

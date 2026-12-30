@@ -69,11 +69,6 @@
         "duration-200": 1
       }
     },
-    "packages/ui/src/components/internal/drawer.tsx": {
-      "color": {
-        "bg-black/40": 1
-      }
-    },
     "packages/ui/src/components/internal/input-group.tsx": {
       "radius": {
         "calc(var(--radius)-5px)": 3
@@ -105,11 +100,6 @@
     "packages/ui/src/components/internal/scroll-area.tsx": {
       "spacing": {
         "1px": 2
-      }
-    },
-    "packages/ui/src/components/internal/sheet.tsx": {
-      "color": {
-        "bg-black/40": 1
       }
     },
     "packages/ui/src/components/internal/slider.tsx": {
