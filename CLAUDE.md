@@ -112,7 +112,9 @@ Minimum required behavior when synchronizing a Figma change:
    value must come from `@lumen/tokens` (a CSS variable, or the generated
    Tailwind theme key). If a value you need doesn't exist as a token, add it
    to the appropriate `packages/tokens/src/*.json` file and regenerate
-   (`pnpm --filter @lumen/tokens build`) — don't inline it.
+   (`pnpm --filter @lumen/tokens build`) — don't inline it. `pnpm lint`
+   (`@lumen/no-hardcoded-values`) fails on a new hardcoded value and names the
+   exact token; see `docs/development-guidelines.md` §6.6.
 2. **Never add a component that duplicates an existing one.** Before adding
    anything to `packages/ui/src`, search `packages/ui/src/{primitives,composite,layout}`
    and `packages/patterns/src`. Extend an existing component with a new

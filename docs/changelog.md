@@ -38,6 +38,15 @@ Use the following headings for every release:
 
 ### Added
 
+- Added a lint rule that reports hardcoded design values and names the matching token (P2.07, first step).
+  - Source: direct user request on 2026-12-30. Not a Figma-sourced change.
+  - Previous: nothing failed when hard rule 1 in `CLAUDE.md` was broken. The conformance check only found variables that do not exist.
+  - Current: `pnpm lint` fails on a new hardcoded color, font size, line height, letter spacing, spacing, inset, radius, shadow, duration, or easing, in classes, class helpers, and style objects. The message names the tokens with exactly the same value from `token-map.json`, or says that there is none. The 69 existing values are in a baseline that can only shrink. A disable needs a reason. No component, token, or style changed.
+  - Affects: `packages/eslint-plugin/` (new, private), `scripts/{lint,lint-baseline}.mjs` and `scripts/lint-baseline.json` (new), `scripts/conformance/lint-baseline.test.mjs` (new), `.eslintrc.cjs`, root `package.json`, `pnpm-lock.yaml`, `CLAUDE.md`, and `docs/{development-guidelines,remediation-tracker,changelog}.md`.
+  - Migration: none. `eslint` on its own does not know the baseline; use `pnpm lint`.
+  - Validation: see `docs/remediation-tracker.md` P2.07.
+  - Changeset: none; no published package changes.
+
 - Extended the automated accessibility check to the last 34 components, and wrote the requirements of every component (P1.09).
   - Source: direct user request on 2026-12-29; steps 3 and 4 of the plan below. Not a Figma-sourced change.
   - Previous: 45 of 79 components had an automated pass, and 34 had written requirements.
