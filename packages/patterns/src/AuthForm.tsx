@@ -9,7 +9,7 @@ export function AuthForm({
   onSubmit?: (e: React.FormEvent<HTMLFormElement>) => void;
 }) {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[var(--color-background-subtle)] p-6">
+    <div className="flex min-h-screen items-center justify-center bg-[var(--color-background-app)] p-6">
       <Card className="w-full max-w-sm">
         <CardContent className="p-6 sm:p-8">
           <form onSubmit={onSubmit}>
