@@ -88,7 +88,10 @@ describe("InputGroup", () => {
     );
     const textarea = screen.getByPlaceholderText("Message");
     expect(textarea).toHaveClass("border-0", "aria-invalid:ring-0");
-    expect(textarea).toHaveClass("aria-invalid:focus-visible:outline-transparent");
+    expect(textarea).toHaveClass(
+      "focus-visible:outline-0",
+      "aria-invalid:focus-visible:outline-0"
+    );
     expect(textarea).not.toHaveClass("aria-invalid:ring-1");
   });
 
