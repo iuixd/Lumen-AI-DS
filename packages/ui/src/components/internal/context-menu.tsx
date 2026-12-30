@@ -59,7 +59,7 @@ const ContextMenuSubTrigger = React.forwardRef<
   <ContextMenuPrimitive.SubTrigger
     ref={ref}
     className={cn(
-      "flex cursor-default select-none items-center rounded-sm px-3 py-2 text-body-sm outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring focus:bg-accent focus:text-accent-foreground data-[state=open]:bg-accent data-[state=open]:text-accent-foreground",
+      "flex cursor-default select-none items-center rounded-sm px-3 py-2 text-body-sm focus:outline-none focus:-outline-offset-2 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring focus:bg-accent focus:text-accent-foreground data-[state=open]:bg-accent data-[state=open]:text-accent-foreground",
       inset && "pl-9",
       className
     )}
@@ -112,7 +112,7 @@ const ContextMenuItem = React.forwardRef<
   <ContextMenuPrimitive.Item
     ref={ref}
     className={cn(
-      "relative flex cursor-default select-none items-center rounded-sm px-3 py-2 text-body-sm outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
+      "relative flex cursor-default select-none items-center rounded-sm px-3 py-2 text-body-sm focus:outline-none focus:-outline-offset-2 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
       inset && "pl-9",
       className
     )}
@@ -128,7 +128,7 @@ const ContextMenuCheckboxItem = React.forwardRef<
   <ContextMenuPrimitive.CheckboxItem
     ref={ref}
     className={cn(
-      "relative flex cursor-default select-none items-center rounded-sm py-2 pl-9 pr-3 text-body-sm outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
+      "relative flex cursor-default select-none items-center rounded-sm py-2 pl-9 pr-3 text-body-sm focus:outline-none focus:-outline-offset-2 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
       className
     )}
     checked={checked}
@@ -151,7 +151,7 @@ const ContextMenuRadioItem = React.forwardRef<
   <ContextMenuPrimitive.RadioItem
     ref={ref}
     className={cn(
-      "relative flex cursor-default select-none items-center rounded-sm py-2 pl-9 pr-3 text-body-sm outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
+      "relative flex cursor-default select-none items-center rounded-sm py-2 pl-9 pr-3 text-body-sm focus:outline-none focus:-outline-offset-2 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
       className
     )}
     {...props}

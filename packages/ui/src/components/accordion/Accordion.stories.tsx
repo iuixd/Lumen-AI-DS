@@ -11,7 +11,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Expand/collapse disclosure list, sourced from shadcn/ui (Radix Accordion) and adapted to Lumen's token system — see docs/shadcn-integration.md. Colors, radius, and typography resolve through packages/ui/src/styles/shadcn-lumen-bridge.css onto existing Lumen semantic tokens. Expand/collapse is instant (no entrance/exit animation) pending Lumen defining its own motion/duration tokens; dark mode follows the same global `data-theme` toolbar toggle every other story in this system uses, not a separate story."
+          "Expand/collapse disclosure list, sourced from shadcn/ui (Radix Accordion) and adapted to Lumen's token system — see docs/shadcn-integration.md. Colors, radius, and typography resolve through packages/ui/src/styles/shadcn-lumen-bridge.css onto existing Lumen semantic tokens. A section opens with a short spring and closes without one; with reduced motion, both happen at once. Dark mode follows the same global `data-theme` toolbar toggle every other story in this system uses, not a separate story."
       }
     }
   },

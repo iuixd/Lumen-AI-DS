@@ -12,7 +12,7 @@ import { cn } from "../../lib/cn"
  * - dropped the `animate-in`/`fade-in-0`/`zoom-in-95`/`slide-in-from-*`
  *   classes: they require the `tailwindcss-animate` plugin and have no
  *   Lumen motion-token backing — open/close is instant, the same
- *   deferred-motion decision already made for Command/Accordion
+ *   deferred-motion decision already made for Command
  */
 const Popover = PopoverPrimitive.Root
 
