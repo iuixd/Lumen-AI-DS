@@ -1,0 +1,114 @@
+{
+  "$schema": "./schema/definitions.v1.schema.json",
+  "schemaVersion": "1.0.0",
+  "kpis": [
+    {
+      "id": "automated-accessibility-violations",
+      "version": 1,
+      "name": "Automated accessibility problems",
+      "meaning": "Known problems that the axe checker finds in Lumen's stories, in the light and dark themes.",
+      "calculation": "The number of violations in the accessibility baseline. One story, theme, and rule is one violation.",
+      "source": "packages/storybook/a11y-baseline.json, which CI checks on every change",
+      "limits": "An automatic checker finds only some problems. Read it together with manual-accessibility.",
+      "better": "lower",
+      "target": 0,
+      "owner": null
+    },
+    {
+      "id": "manual-accessibility",
+      "version": 1,
+      "name": "Components fully tested by a person",
+      "meaning": "Components that a person tested with a keyboard and a screen reader, with every required result recorded.",
+      "calculation": "Components whose conformance status is \"verified\", of all components in the registry.",
+      "source": "packages/ui/component-registry.json, from the test records in registry/accessibility/",
+      "limits": "A component with only some of its test runs does not count.",
+      "better": "higher",
+      "target": null,
+      "owner": null
+    },
+    {
+      "id": "stable-components",
+      "version": 1,
+      "name": "Components declared stable",
+      "meaning": "Components whose design and code are promised not to change without warning.",
+      "calculation": "Components whose lifecycle is \"stable\", of all components in the registry.",
+      "source": "packages/ui/component-registry.json",
+      "limits": "The status is a decision that people make; it does not change on its own.",
+      "better": "higher",
+      "target": null,
+      "owner": null
+    },
+    {
+      "id": "components-with-tests",
+      "version": 1,
+      "name": "Components with their own tests",
+      "meaning": "Components with automated tests that can catch a break before a release.",
+      "calculation": "Components whose test evidence is \"verified\", of all components in the registry.",
+      "source": "packages/ui/component-registry.json",
+      "limits": "It shows that tests exist, not how much they cover.",
+      "better": "higher",
+      "target": null,
+      "owner": null
+    },
+    {
+      "id": "written-guidance",
+      "version": 1,
+      "name": "Components with written guidance",
+      "meaning": "Components that explain when to use them.",
+      "calculation": "Components with at least one \"use when\" text that is not the generated placeholder, of all components in the registry.",
+      "source": "packages/ui/component-registry.json",
+      "limits": "It shows that guidance exists, not that it is good.",
+      "better": "higher",
+      "target": null,
+      "owner": null
+    },
+    {
+      "id": "figma-mapping",
+      "version": 1,
+      "name": "Components linked to their Figma design",
+      "meaning": "Components with a recorded link to the design they come from.",
+      "calculation": "Components with at least one Figma node, of all components in the registry.",
+      "source": "packages/ui/component-registry.json",
+      "limits": "It shows that a link exists, not that the design and the code match.",
+      "better": "higher",
+      "target": null,
+      "owner": null
+    },
+    {
+      "id": "hardcoded-values",
+      "version": 1,
+      "name": "Fixed values that bypass the system",
+      "meaning": "Places where a color, size, or other design value is typed in by hand, so a token change does not reach it.",
+      "calculation": "The sum of all values in the lint baseline.",
+      "source": "scripts/lint-baseline.json; pnpm lint blocks new values",
+      "limits": "Widths, heights, and border widths are allowed and not counted.",
+      "better": "lower",
+      "target": null,
+      "owner": null
+    },
+    {
+      "id": "ci-pass-rate",
+      "version": 1,
+      "name": "Automatic checks passed",
+      "meaning": "How often the main checks on GitHub pass.",
+      "calculation": "Runs of the CI workflow that passed, of those that passed, failed, or timed out, in the last complete week (Monday to Sunday, UTC). Cancelled and waiting runs do not count.",
+      "source": "GitHub Actions, workflow ci.yml",
+      "limits": "A failure can mean that the checks did their job. A run that was repeated counts once, with its last result.",
+      "better": "higher",
+      "target": null,
+      "owner": null
+    },
+    {
+      "id": "agent-reading",
+      "version": 1,
+      "name": "Tokens an AI assistant reads for component work",
+      "meaning": "How much documentation an AI coding assistant must read before it can work on a component.",
+      "calculation": "Characters in the reading list for component work, divided by 4. Of docs/component-specifications.md, only the part before chapter 5 and one component chapter of median length count.",
+      "source": "The files that docs/project-governance.md lists under \"Component work\"",
+      "limits": "An estimate; a real tokenizer gives another number. The changelog grows until a release is archived, and this number grows with it.",
+      "better": "lower",
+      "target": 40000,
+      "owner": null
+    }
+  ]
+}

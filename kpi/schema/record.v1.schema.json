@@ -1,0 +1,40 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Lumen weekly KPI record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "week", "collectedAt", "commit", "packages", "values"],
+  "properties": {
+    "schemaVersion": { "const": "1.0.0" },
+    "week": { "type": "string", "pattern": "^\\d{4}-W\\d{2}$" },
+    "collectedAt": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T[\\d:.]+Z$" },
+    "commit": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+    "packages": { "type": "object", "additionalProperties": { "type": "string" } },
+    "values": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["definitionVersion", "status", "value"],
+        "properties": {
+          "definitionVersion": { "type": "integer", "minimum": 1 },
+          "status": { "enum": ["automatic", "estimated", "missing"] },
+          "value": { "type": ["number", "null"] },
+          "of": { "type": "number", "exclusiveMinimum": 0 },
+          "scope": { "type": "string" },
+          "period": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["from", "to"],
+            "properties": { "from": { "type": "string" }, "to": { "type": "string" } }
+          },
+          "reason": { "type": "string", "minLength": 1 }
+        },
+        "if": { "properties": { "status": { "const": "missing" } } },
+        "then": { "required": ["reason"], "properties": { "value": { "type": "null" } } },
+        "else": { "properties": { "value": { "type": "number" } } }
+      }
+    }
+  }
+}

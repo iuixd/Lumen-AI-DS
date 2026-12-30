@@ -199,6 +199,7 @@ packages/ui/             React components (primitives, composite, layout) + colo
 packages/patterns/       composed enterprise screen patterns + colocated *.stories.tsx / *.mdx
 packages/storybook/      the showcase app — Storybook config only, no component source
 registry/                component catalog + schema; generates the AI-ready registry and llms.txt
+kpi/                     KPI definitions + weekly records, written by `pnpm kpi --record`; never edit a record
 docs/               governance system: figma sync, tokens, components,
                     accessibility, Storybook, release process, doc style —
                     see "Documentation system" above for the full index

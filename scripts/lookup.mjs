@@ -82,7 +82,7 @@ const allTokens = (tokens) =>
     : [];
 
 /** Generated placeholder text says nothing about the component, so leave it out. */
-const isWritten = (text) =>
+export const isWritten = (text) =>
   !/^Use according to the human-readable|^Do not use when a documented Lumen component already/.test(
     text
   );
