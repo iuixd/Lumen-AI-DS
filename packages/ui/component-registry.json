@@ -1522,13 +1522,17 @@
       "kind": "component",
       "lifecycle": "experimental",
       "contractVersion": "1.0.0",
-      "description": "Alert component family. Written usage guidance is pending; its props, token dependencies, and Storybook reference below are generated from source.",
+      "description": "A message that stays in the page, next to what it is about.",
       "guidance": {
         "useWhen": [
-          "Use according to the human-readable component specification and Storybook examples."
+          "The user must know about a problem or condition that lasts, such as a failed payment.",
+          "The message must stay until the condition changes."
         ],
         "avoidWhen": [
-          "Do not use when a documented Lumen component already models the required interaction more specifically."
+          "The message only confirms an action: use Toast.",
+          "One field has an error: use FormField, which shows it at the field.",
+          "A whole area failed to load or has no data: use ContentState.",
+          "The user must decide before going on: use Modal."
         ]
       },
       "anatomy": [],
@@ -9292,13 +9296,16 @@
       "kind": "component",
       "lifecycle": "experimental",
       "contractVersion": "1.0.0",
-      "description": "Dialog component family. Written usage guidance is pending; its props, token dependencies, and Storybook reference below are generated from source.",
+      "description": "The parts for a centered box over the page, for content that Modal cannot hold.",
       "guidance": {
         "useWhen": [
-          "Use according to the human-readable component specification and Storybook examples."
+          "A short task needs its own content, such as a form with a few fields, and the user should finish or cancel it before going on."
         ],
         "avoidWhen": [
-          "Do not use when a documented Lumen component already models the required interaction more specifically."
+          "A title, a description, and actions are enough: use Modal.",
+          "The user looks at details next to a list, or needs more height: use Sheet.",
+          "The content belongs to one control and need not stop the user: use Popover.",
+          "The task is long or has several steps: use a page."
         ]
       },
       "anatomy": [],
@@ -9775,13 +9782,15 @@
       "kind": "component",
       "lifecycle": "experimental",
       "contractVersion": "1.0.0",
-      "description": "Drawer component family. Written usage guidance is pending; its props, token dependencies, and Storybook reference below are generated from source.",
+      "description": "A panel from the bottom of the window that can be dragged closed.",
       "guidance": {
         "useWhen": [
-          "Use according to the human-readable component specification and Storybook examples."
+          "A short task or a few choices on a phone or other touch screen."
         ],
         "avoidWhen": [
-          "Do not use when a documented Lumen component already models the required interaction more specifically."
+          "The panel opens from the side, or mainly on a desktop: use Sheet.",
+          "The user must answer one question: use Modal.",
+          "Dragging would be the only way to close it: add a DrawerClose button too."
         ]
       },
       "anatomy": [],
@@ -10586,13 +10595,18 @@
       "kind": "component",
       "lifecycle": "experimental",
       "contractVersion": "1.0.0",
-      "description": "DropdownMenu component family. Written usage guidance is pending; its props, token dependencies, and Storybook reference below are generated from source.",
+      "description": "A list of actions or view options that opens from a button.",
       "guidance": {
         "useWhen": [
-          "Use according to the human-readable component specification and Storybook examples."
+          "Several actions belong to one object, such as Edit, Copy, and Delete in a table row.",
+          "The user turns view options on or off, with checkbox or radio items."
         ],
         "avoidWhen": [
-          "Do not use when a documented Lumen component already models the required interaction more specifically."
+          "The user picks a value for a form: use Select.",
+          "There is only one action: use Button.",
+          "One action is the main one and the others are related to it: use SplitButton.",
+          "The list leads to the main pages of the product: use NavigationMenu or SideNav.",
+          "The box needs fields or text: use Popover."
         ]
       },
       "anatomy": [],
@@ -18227,13 +18241,15 @@
       "kind": "composite",
       "lifecycle": "experimental",
       "contractVersion": "1.0.0",
-      "description": "Modal component family. Written usage guidance is pending; its props, token dependencies, and Storybook reference below are generated from source.",
+      "description": "Asks for one decision or shows one short message in a centered box over the page.",
       "guidance": {
         "useWhen": [
-          "Use according to the human-readable component specification and Storybook examples."
+          "The user must confirm or cancel before going on, such as deleting a file.",
+          "A title, a description, and a row of actions say everything."
         ],
         "avoidWhen": [
-          "Do not use when a documented Lumen component already models the required interaction more specifically."
+          "The box needs fields, a list, or other content: use Dialog, because Modal has no place for it.",
+          "The message needs no answer: use Toast after an action, or Alert in the page."
         ]
       },
       "anatomy": [],
@@ -19591,13 +19607,17 @@
       "kind": "component",
       "lifecycle": "experimental",
       "contractVersion": "1.0.0",
-      "description": "Popover component family. Written usage guidance is pending; its props, token dependencies, and Storybook reference below are generated from source.",
+      "description": "A small box beside the control that opens it, for content the user can act on.",
       "guidance": {
         "useWhen": [
-          "Use according to the human-readable component specification and Storybook examples."
+          "A few fields or settings belong to one control, such as a date or a filter.",
+          "Extra information contains a link or a button."
         ],
         "avoidWhen": [
-          "Do not use when a documented Lumen component already models the required interaction more specifically."
+          "The content is a list of actions: use DropdownMenu.",
+          "The user picks one value for a form: use Select.",
+          "The content is only a short hint: use Tooltip.",
+          "The user must answer before going on: use Modal."
         ]
       },
       "anatomy": [],
@@ -21857,13 +21877,17 @@
       "kind": "component",
       "lifecycle": "experimental",
       "contractVersion": "1.0.0",
-      "description": "Select component family. Written usage guidance is pending; its props, token dependencies, and Storybook reference below are generated from source.",
+      "description": "Chooses one value from a closed list and shows the chosen value.",
       "guidance": {
         "useWhen": [
-          "Use according to the human-readable component specification and Storybook examples."
+          "The user picks one value in a form or filter, and the options are known and too many to show at once."
         ],
         "avoidWhen": [
-          "Do not use when a documented Lumen component already models the required interaction more specifically."
+          "There are only a few options and room to show them: use RadioGroup.",
+          "The user can pick more than one: use Checkbox.",
+          "The setting is on or off and changes at once: use Switch.",
+          "The list is long enough to need a search: use Command in a Popover.",
+          "The items are actions: use DropdownMenu."
         ]
       },
       "anatomy": [],
@@ -22751,13 +22775,16 @@
       "kind": "component",
       "lifecycle": "experimental",
       "contractVersion": "1.0.0",
-      "description": "Sheet component family. Written usage guidance is pending; its props, token dependencies, and Storybook reference below are generated from source.",
+      "description": "A panel from the edge of the window, over the page. It opens on the right unless side says otherwise.",
       "guidance": {
         "useWhen": [
-          "Use according to the human-readable component specification and Storybook examples."
+          "The user opens details, filters, or a longer form and then returns to the same place in the page.",
+          "Navigation needs a panel on a small screen."
         ],
         "avoidWhen": [
-          "Do not use when a documented Lumen component already models the required interaction more specifically."
+          "The user must keep working in the page while the panel is open: put the panel in the page, because Sheet blocks what is behind it.",
+          "The user must answer one question: use Modal.",
+          "A phone user should be able to drag the panel closed: use Drawer."
         ]
       },
       "anatomy": [],
@@ -26141,13 +26168,15 @@
       "kind": "composite",
       "lifecycle": "experimental",
       "contractVersion": "1.0.0",
-      "description": "Toast component family. Written usage guidance is pending; its props, token dependencies, and Storybook reference below are generated from source.",
+      "description": "A short message over the page after an action. It closes by itself after 6 seconds.",
       "guidance": {
         "useWhen": [
-          "Use according to the human-readable component specification and Storybook examples."
+          "The user should know that an action worked or failed, and can go on without an answer."
         ],
         "avoidWhen": [
-          "Do not use when a documented Lumen component already models the required interaction more specifically."
+          "The user needs the message later or must act on it: use Alert, because a toast disappears and has no action button.",
+          "One field has an error: use FormField.",
+          "A whole area failed to load: use ContentState."
         ]
       },
       "anatomy": [],
@@ -27034,13 +27063,15 @@
       "kind": "component",
       "lifecycle": "experimental",
       "contractVersion": "1.0.0",
-      "description": "Tooltip component family. Written usage guidance is pending; its props, token dependencies, and Storybook reference below are generated from source.",
+      "description": "A short hint that shows when its control has the pointer or keyboard focus.",
       "guidance": {
         "useWhen": [
-          "Use according to the human-readable component specification and Storybook examples."
+          "A few words help with a control, such as the name of an icon button or its keyboard shortcut."
         ],
         "avoidWhen": [
-          "Do not use when a documented Lumen component already models the required interaction more specifically."
+          "The user needs the text to finish the task: show it in the page, because touch screens may never show a tooltip.",
+          "The content has a link or a button: use Popover.",
+          "An icon button has no other name: give it an aria-label as well."
         ]
       },
       "anatomy": [],
