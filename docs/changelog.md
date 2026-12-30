@@ -88,6 +88,14 @@ Example:
 
 ### Added
 
+- Added the size of each document to the KPI "Tokens an AI assistant reads for component work" (P2.08).
+  - Source: direct user request on 2026-12-31. Not a Figma-sourced change.
+  - Previous: a weekly record had only the total, so nobody could see which document to shorten.
+  - Current: new records list each document with its tokens. The KPI's details on the `Maturity and conformance` page show them largest first, with their share and the change since the previous record, and name documents that are new or no longer counted. `pnpm kpi` prints them too. The first record has no breakdown, and the page says so; records are never changed. The calculation is the same, so totals stay comparable.
+  - Affects: `scripts/kpi.mjs`, `kpi/{definitions.json,README.md}`, both KPI schemas (definitions 1.2.0 with `breakdown`, records 1.1.0 with `parts`), `packages/storybook/src/{kpi-dashboard.ts,kpi-dashboard.test.mjs,ConformanceDashboard.stories.tsx}`, `packages/storybook/src/conformance/KpiSection.tsx`, `scripts/conformance/kpi.test.mjs`, and `docs/changelog.md`. No component or token changed.
+  - Migration: none.
+  - Changeset: none, because no published package changed.
+
 - Shortened `docs/design-tokens.md`, corrected it, and archived released changelog entries (P2.08).
   - Source: direct user request on 2026-12-31. No Figma source.
   - Previous: an agent read about 9,600 tokens in that document before component work. Much of it was Figma history or lists of tokens that Lumen does not have. Its examples used a `--lumen-` prefix that does not exist, and it gave `Radius/Xl` as 12px; the correct value is 10px.

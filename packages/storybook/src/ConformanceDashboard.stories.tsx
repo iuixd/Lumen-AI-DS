@@ -135,7 +135,10 @@ const sampleRecord = (day: string, week: string, values: Record<string, Partial<
 });
 const noData = { status: "missing", value: null, of: undefined, reason: "GitHub did not answer." };
 
-/** Four weeks: better and worse values, a gap, a changed calculation, and an old last record. */
+/**
+ * Four weeks: better and worse values, a gap, a changed calculation, an old last
+ * record, and a breakdown with a new and a removed document.
+ */
 export const KpiHistory: Story = {
   args: {
     kpis: {
@@ -152,13 +155,33 @@ export const KpiHistory: Story = {
         }),
         sampleRecord("2027-01-18", "2027-W03", {
           "components-with-tests": { value: 77 },
-          "agent-reading": { value: 41200 },
+          "agent-reading": {
+            value: 41200,
+            parts: [
+              { file: "docs/component-architecture.md", value: 9100 },
+              { file: "docs/design-tokens.md", value: 9600 },
+              { file: "docs/accessibility.md", value: 8700 },
+              { file: "docs/changelog.md", value: 5200 },
+              { file: "docs/project-governance.md", value: 4300 },
+              { file: "docs/example-removed.md", value: 4300 }
+            ]
+          },
           "ci-pass-rate": { value: 120, of: 150 }
         }),
         sampleRecord("2027-01-25", "2027-W04", {
           "automated-accessibility-violations": { value: 2 },
           "components-with-tests": { value: 79 },
-          "agent-reading": { value: 39400 },
+          "agent-reading": {
+            value: 39400,
+            parts: [
+              { file: "docs/component-architecture.md", value: 9100 },
+              { file: "docs/design-tokens.md", value: 7100 },
+              { file: "docs/accessibility.md", value: 8700 },
+              { file: "docs/changelog.md", value: 7400 },
+              { file: "docs/project-governance.md", value: 4300 },
+              { file: "docs/example-new.md", value: 2800 }
+            ]
+          },
           "ci-pass-rate": { value: 100, of: 140 },
           "figma-mapping": noData as Partial<KpiResult>
         })
@@ -170,7 +193,8 @@ export const KpiHistory: Story = {
   decorators: sampleData
 };
 
-export const KpiDetails: Story = { args: { initialKpis: ["ci-pass-rate"] } };
+/** The first record has no breakdown, and the details say so. */
+export const KpiDetails: Story = { args: { initialKpis: ["ci-pass-rate", "agent-reading"] } };
 
 export const NoKpiRecord: Story = {
   args: { kpis: { definitions, records: [] } },

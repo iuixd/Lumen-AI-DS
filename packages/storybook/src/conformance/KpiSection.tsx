@@ -17,6 +17,7 @@ import {
   TriangleAlertIcon
 } from "@lumen/ui";
 import {
+  breakdownOf,
   checkKpis,
   evidenceUrl,
   kpiOverview,
@@ -252,6 +253,103 @@ function History({ row, format }: { row: KpiRow; format: Formats }) {
   );
 }
 
+/** A long path wraps after a slash or a hyphen, not inside a word. */
+function FileName({ children }: { children: string }) {
+  return (
+    <span>
+      {children.split(/(?<=[/-])/).map((part, index) => (
+        <Fragment key={index}>
+          {index > 0 && <wbr />}
+          {part}
+        </Fragment>
+      ))}
+    </span>
+  );
+}
+
+function BreakdownTable({
+  row,
+  record,
+  format
+}: {
+  row: KpiRow;
+  record: KpiRecord;
+  format: Formats;
+}) {
+  const { breakdown, name } = row.definition;
+  if (!breakdown || row.latest.status === "missing") return null;
+  const found = breakdownOf(row);
+  const unit = breakdown.unit.toLowerCase();
+  const cell = "py-[var(--spacing-4)] ps-[var(--spacing-16)] text-end";
+  return (
+    <div className="flex flex-col gap-[var(--spacing-8)]">
+      <h3 className="text-label-md">
+        {breakdown.unit} by {breakdown.part.toLowerCase()}
+      </h3>
+      {found ? (
+        <>
+          <table className="w-fit max-w-full text-body-sm tabular-nums">
+            <caption className="sr-only">{name}, largest first</caption>
+            <thead className={MUTED}>
+              <tr>
+                <th scope="col" className="text-start font-normal">
+                  {breakdown.part}
+                </th>
+                <th scope="col" className={cn(cell, "font-normal")}>
+                  {breakdown.unit}
+                </th>
+                <th scope="col" className={cn(cell, "font-normal", WIDE)}>
+                  Share
+                </th>
+                {found.since && (
+                  <th scope="col" className={cn(cell, "font-normal")}>
+                    Since {found.since.record.week}
+                  </th>
+                )}
+              </tr>
+            </thead>
+            <tbody>
+              {found.parts.map(({ file, value, share, difference }) => (
+                <tr key={file}>
+                  <th scope="row" className="text-start font-normal">
+                    <ExternalLink href={evidenceUrl({ file }, record, row.latest)}>
+                      <FileName>{file}</FileName>
+                    </ExternalLink>
+                  </th>
+                  <td className={cn(cell, "font-semibold")}>{format.number(value)}</td>
+                  <td className={cn(cell, WIDE)}>{format.percent(share)}</td>
+                  {found.since && (
+                    <td className={cell}>
+                      {difference == null
+                        ? "New"
+                        : difference === 0
+                          ? "No change"
+                          : format.signed(difference)}
+                    </td>
+                  )}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          {found.since && found.removed.length > 0 && (
+            <p className={MUTED}>
+              No longer counted since {found.since.record.week}:{" "}
+              {found.removed
+                .map(({ file, value }) => `${file} (${format.number(value)} ${unit})`)
+                .join(", ")}
+              .
+            </p>
+          )}
+        </>
+      ) : (
+        <p className={MUTED}>
+          No breakdown recorded in {record.week}. The next record will have one.
+        </p>
+      )}
+    </div>
+  );
+}
+
 function KpiDetail({ row, record, format }: { row: KpiRow; record: KpiRecord; format: Formats }) {
   const { definition, latest, baseline, previous } = row;
   const earlier = (entry: HistoryEntry | null, none: string) =>
@@ -314,6 +412,7 @@ function KpiDetail({ row, record, format }: { row: KpiRow; record: KpiRecord; fo
           </div>
         ))}
       </dl>
+      <BreakdownTable row={row} record={record} format={format} />
       <History row={row} format={format} />
     </div>
   );
