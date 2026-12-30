@@ -35,6 +35,7 @@ const preview: Preview = {
 
         const groups = [
           "Introduction",
+          "Use fewer AI tokens",
           "Maturity and conformance",
           "Foundations",
           "Actions",

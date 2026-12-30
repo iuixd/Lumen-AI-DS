@@ -9,8 +9,10 @@
 //      package versions and names only exports that exist and are components;
 //   3. every registry component family, and every @lumen/patterns page,
 //      server-renders (see fixtures.tsx for the fixture rules).
+//   4. the lookup command that llms.txt names works there.
 // It writes contract-result.json ({ checks: [{ label, passed, detail }] }) and
 // prints one line per check. Usage: node contract-check.mjs (cwd = the app).
+import { spawnSync } from "node:child_process";
 import { existsSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { join } from "node:path";
@@ -222,6 +224,18 @@ try {
           );
     check(`pattern registry matches @lumen/patterns (${listed.length} pages)`, registryProblems);
   }
+
+  // 4. The lookup command, as llms.txt tells agents to run it.
+  const names = ["Button", "--color-text-muted"];
+  if (installed.includes("@lumen/patterns")) names.push("DashboardPage");
+  const lookup = join("node_modules", "@lumen", "ui", "bin", "lookup.mjs");
+  const answer = spawnSync(process.execPath, [lookup, ...names], { cwd: root, encoding: "utf8" });
+  check(
+    `lookup command finds ${names.join(", ")}`,
+    answer.status === 0 && answer.stdout.includes('import { Button } from "@lumen/ui"')
+      ? []
+      : [`exit code ${answer.status}`, answer.stderr.trim()]
+  );
 } catch (error) {
   check("contract check ran", [String(error.stack ?? error.message)]);
 } finally {

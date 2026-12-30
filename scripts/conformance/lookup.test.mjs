@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
+import { cpSync, mkdtempSync, rmSync, symlinkSync } from "node:fs";
+import { tmpdir } from "node:os";
 import path from "node:path";
 import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
@@ -63,6 +65,43 @@ describe("pnpm lookup", () => {
     assert.deepEqual(specificationLines(text, "IconButton"), { from: 3, to: 8 });
     assert.deepEqual(specificationLines(text, "Link"), { from: 9, to: 10 });
     assert.equal(specificationLines(text, "Sheet"), null);
+  });
+
+  // A product has no Lumen repository around the packages, and pnpm links them.
+  it("works from the packages that a product installed", () => {
+    const app = mkdtempSync(path.join(tmpdir(), "lumen-lookup-"));
+    try {
+      const put = (to, ...from) => {
+        for (const file of from)
+          cpSync(path.join(root, "packages", file), path.join(app, to, file), { recursive: true });
+      };
+      const store = "store/node_modules/@lumen";
+      put(store, "ui/bin", "ui/package.json", "ui/component-registry.json");
+      put(store, "tokens/package.json", "tokens/dist/token-map.json");
+      put("node_modules/@lumen", "patterns/package.json", "patterns/pattern-registry.json");
+      symlinkSync(
+        path.join(app, store, "ui"),
+        path.join(app, "node_modules/@lumen/ui"),
+        "junction"
+      );
+      const run = (...args) =>
+        spawnSync(process.execPath, ["node_modules/@lumen/ui/bin/lookup.mjs", ...args], {
+          cwd: app,
+          encoding: "utf8"
+        });
+      const found = run("Modal", "--color-modal-overlay", "DashboardPage");
+      assert.equal(found.status, 0, found.stderr);
+      assert.match(found.stdout, /Source: node_modules\/@lumen\/ui\/src\/composite\/Modal\.tsx/);
+      assert.match(found.stdout, /#1b0e334d light/);
+      assert.match(found.stdout, /from "@lumen\/patterns"/);
+      assert.doesNotMatch(found.stdout, /docs\/component-specifications/);
+
+      rmSync(path.join(app, "node_modules/@lumen/patterns"), { recursive: true });
+      assert.match(run().stdout, /@lumen\/patterns is not installed/);
+      assert.equal(run("Button").status, 0);
+    } finally {
+      rmSync(app, { recursive: true, force: true });
+    }
   });
 
   it("suggests names, and fails, when nothing matches", () => {
