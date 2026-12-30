@@ -37,7 +37,7 @@ This tracker records the incremental P0-P3 remediation program. A task is not
 
 | Task | Status | Dependencies | Evidence |
 | --- | --- | --- | --- |
-| P2.07 — Checks on AI-generated code | In Progress | P1.05 | First step, in this repository: `@lumen/no-hardcoded-values` runs in `pnpm lint` and names the exact token for each new hardcoded value. User decisions on 2026-12-30: durations and core Tailwind text sizes and shadows are errors; widths, heights, and border widths are allowed; stories are included. Baseline: 69 values (16 colors, 12 durations and easings, 10 font sizes, 7 line heights, 7 spacing, 7 radii, 5 shadows, 3 insets, 2 letter spacings). Tests: 125 for the rule, including every class in the token map, and 11 for the baseline. A temporary hex color, `text-[14px]`, and literal shadow in KPICard each failed. Open: ship the rule to product repositories, and check code that an agent wrote there |
+| P2.07 — Checks on AI-generated code | In Progress | P1.05 | First step, in this repository: `@lumen/no-hardcoded-values` runs in `pnpm lint` and names the exact token for each new hardcoded value. User decisions on 2026-12-30: durations and core Tailwind text sizes and shadows are errors; widths, heights, and border widths are allowed; stories are included. Baseline: 69 values (16 colors, 12 durations and easings, 10 font sizes, 7 line heights, 7 spacing, 7 radii, 5 shadows, 3 insets, 2 letter spacings). Tests: 138 for the rule, including every class in the token map and very long input, and 11 for the baseline. A temporary hex color, `text-[14px]`, and literal shadow in KPICard each failed. Open: ship the rule to product repositories, and check code that an agent wrote there |
 
 ## Scope decisions
 

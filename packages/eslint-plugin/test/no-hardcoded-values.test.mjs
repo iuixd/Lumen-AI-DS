@@ -226,6 +226,47 @@ describe("style objects and SVG attributes", () => {
   ]);
 });
 
+describe("unusual input", () => {
+  // A pattern that reads the same text again and again needs minutes for these.
+  const long = 100_000;
+  for (const part of [
+    "url(",
+    "var(",
+    "rgb(",
+    "rgb(var(",
+    "cubic-bezier(",
+    "9",
+    ".9",
+    ",",
+    "-",
+    "[",
+    "a-",
+    "#f"
+  ]) {
+    it(`stays fast when "${part}" repeats`, () => {
+      const text = part.repeat(long / part.length);
+      const start = performance.now();
+      for (const name of [
+        `bg-[${text}]`,
+        `p-[${text}]`,
+        `shadow-[1px${text}]`,
+        `ease-[${text}]`,
+        text
+      ])
+        found(
+          `<A className=${JSON.stringify(name)} style={{ padding: ${JSON.stringify(text)} }} />`
+        );
+      const time = performance.now() - start;
+      assert.ok(time < 2000, `${Math.round(time)} ms`);
+    });
+  }
+  it("stays fast with many spaces", () => {
+    const start = performance.now();
+    found(`<A style={{ boxShadow: "1px${" ".repeat(long)}#123456" }} />`);
+    assert.ok(performance.now() - start < 2000);
+  });
+});
+
 describe("the token map", () => {
   const { tokens } = JSON.parse(readFileSync(tokenMap, "utf8"));
 
