@@ -88,6 +88,14 @@ Example:
 
 ### Added
 
+- Raised the minimum `@lumen/tokens` version of `@lumen/ui` to 1.4.0.
+  - Source: direct user request on 2026-12-30, following `docs/versioning-and-releases.md` ("Keep the peer ranges current").
+  - Previous: `^1.2.0`. With older tokens the package installed without a warning, but `Accordion` sections opened and closed at once.
+  - Current: `^1.4.0`, the release that added the Accordion animation. `@lumen/patterns` does not change, because it uses nothing newer than 1.2.0 itself.
+  - Affects: `packages/ui/package.json` and `docs/changelog.md`. No component or token changed.
+  - Migration: update `@lumen/tokens` and `@lumen/ui` together.
+  - Changeset: `.changeset/tokens-minimum.md` (`@lumen/ui` patch).
+
 - Added KPI definitions, a command that collects them, and the first weekly record (P2.08b).
   - Source: direct user request on 2026-12-30. Not a Figma-sourced change.
   - Previous: the values were spread over the registry, two baselines, and GitHub, with no history.
