@@ -8,7 +8,7 @@
   "componentRegistry": {
     "package": "@lumen/ui",
     "path": "@lumen/ui/component-registry.json",
-    "version": "1.4.0",
+    "version": "1.5.0",
     "registryVersion": "1.5.0"
   },
   "peerDependencies": {
