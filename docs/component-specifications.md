@@ -1567,6 +1567,8 @@ Label
 - Disabled items remain perceivable but not actionable.
 - Do not use menu semantics for ordinary navigation lists without menu behavior.
 - An item has 8px above and below its text and 12px beside it, the same in `Menubar`, `DropdownMenu`, and `ContextMenu`. This is a design decision by the repository owner on 2026-12-30; the menus have no Figma source.
+- The dot beside the selected radio item has the size of `Radio`'s dot (`--input-radio-dot-size-md`), the same in all three menus.
+- A `DropdownMenu` starts at the left edge of its button (`align="start"`). Set `align` to change it.
 
 ---
 

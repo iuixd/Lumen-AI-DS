@@ -88,6 +88,14 @@ Example:
 
 ### Added
 
+- Made the selected item of a radio menu visible, and lined up `DropdownMenu` with its button.
+  - Source: direct user request on 2026-12-30, from the menu pictures. No Figma source for these menus.
+  - Previous: the dot beside the selected radio item was under 2px wide. `DropdownMenu` was centered on its button, so a menu wider than its button stuck out on both sides.
+  - Current: the dot has the size of `Radio`'s dot, `--input-radio-dot-size-md`, in `Menubar`, `DropdownMenu`, and `ContextMenu`. `DropdownMenuContent` has `align="start"` by default.
+  - Affects: `packages/ui/src/components/internal/{menu-radio-dot,menubar,dropdown-menu,context-menu}.tsx`, the AI-ready registry, and `docs/{component-specifications,changelog}.md`. No token changed.
+  - Migration: to center a `DropdownMenu` as before, set `align="center"` on `DropdownMenuContent`.
+  - Changeset: `.changeset/menu-radio-alignment.md` (`@lumen/ui` minor).
+
 - Gave every Storybook example the page background of a product, and fixed how examples show menus and overlays.
   - Source: direct user requests on 2026-12-30, from the light preview of `AuthForm` and four bugs seen while reviewing it. Not a Figma-sourced change.
   - Previous: most examples were on plain white in the light theme and on `#1e2021` in the dark theme. An open menu was cut off, the overlay of a dialog had a margin, and the sidebar highlighted the component that had just closed.
