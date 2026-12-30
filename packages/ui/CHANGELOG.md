@@ -1,5 +1,12 @@
 # @lumen/ui
 
+## 1.5.1
+
+### Patch Changes
+
+- 73f81b4: In high contrast mode, `Popover`, `InputGroup`, `Item`, and `SplitButton` have an outline only when they have focus, and `HoverCard` has none. Before, they had one all the time. `SplitButton` also shows which half has focus.
+- 5bb6b51: In high contrast mode, only the focused item of a `Menubar`, `DropdownMenu`, `ContextMenu`, `Select`, or `AIButton` menu, and only the selected result of a `Command`, has an outline. Before, every item had one, so you could not see which item had focus. The `AIButton` menu no longer runs off the screen when its button is near the left edge of the page.
+
 ## 1.5.0
 
 ### Minor Changes
