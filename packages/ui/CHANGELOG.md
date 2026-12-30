@@ -1,5 +1,11 @@
 # @lumen/ui
 
+## 1.3.3
+
+### Patch Changes
+
+- 15ea336: `Sheet` and `Drawer` now use the same overlay as `Modal`: `--color-modal-overlay` with a 5px blur. Before, it was 40% black without a blur in both themes.
+
 ## 1.3.2
 
 ### Patch Changes
