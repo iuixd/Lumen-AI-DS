@@ -20,7 +20,10 @@ import { MenuRadioDot } from "./menu-radio-dot"
  *   instead of bare `text-sm`/`text-xs`
  * - `shadow-lg`/`shadow-md` replaced with the bridged `--shadow-menu-default`
  * - dropped the `animate-in`/`fade-in-0`/`zoom-in-95`/`slide-in-from-*`
- *   classes — same deferred-motion decision as Command/Accordion/Popover
+ *   classes — same deferred-motion decision as Command/Popover
+ * - `outline-none` only on focus: it is a transparent outline, which Windows
+ *   high contrast draws on every element that has it. Always on, it marks
+ *   every item, and hides which one has focus
  * - `DropdownMenuShortcut`'s `opacity-60` replaced with the bridged
  *   `text-muted-foreground`, matching Command's own `CommandShortcut`
  * - `focus:bg-accent` (not `focus-visible:`) is intentional and kept as-is:
@@ -51,7 +54,7 @@ const DropdownMenuSubTrigger = React.forwardRef<
   <DropdownMenuPrimitive.SubTrigger
     ref={ref}
     className={cn(
-      "flex cursor-default select-none items-center gap-2 rounded-sm px-3 py-2 text-body-sm outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring focus:bg-accent data-[state=open]:bg-accent [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+      "flex cursor-default select-none items-center gap-2 rounded-sm px-3 py-2 text-body-sm focus:outline-none focus:-outline-offset-2 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring focus:bg-accent data-[state=open]:bg-accent [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
       inset && "pl-9",
       className
     )}
@@ -106,7 +109,7 @@ const DropdownMenuItem = React.forwardRef<
   <DropdownMenuPrimitive.Item
     ref={ref}
     className={cn(
-      "relative flex cursor-default select-none items-center gap-2 rounded-sm px-3 py-2 text-body-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50 [&>svg]:size-4 [&>svg]:shrink-0",
+      "relative flex cursor-default select-none items-center gap-2 rounded-sm px-3 py-2 text-body-sm focus:outline-none focus:-outline-offset-2 transition-colors focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50 [&>svg]:size-4 [&>svg]:shrink-0",
       inset && "pl-9",
       className
     )}
@@ -122,7 +125,7 @@ const DropdownMenuCheckboxItem = React.forwardRef<
   <DropdownMenuPrimitive.CheckboxItem
     ref={ref}
     className={cn(
-      "relative flex cursor-default select-none items-center rounded-sm py-2 pl-9 pr-3 text-body-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
+      "relative flex cursor-default select-none items-center rounded-sm py-2 pl-9 pr-3 text-body-sm focus:outline-none focus:-outline-offset-2 transition-colors focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
       className
     )}
     checked={checked}
@@ -145,7 +148,7 @@ const DropdownMenuRadioItem = React.forwardRef<
   <DropdownMenuPrimitive.RadioItem
     ref={ref}
     className={cn(
-      "relative flex cursor-default select-none items-center rounded-sm py-2 pl-9 pr-3 text-body-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
+      "relative flex cursor-default select-none items-center rounded-sm py-2 pl-9 pr-3 text-body-sm focus:outline-none focus:-outline-offset-2 transition-colors focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
       className
     )}
     {...props}

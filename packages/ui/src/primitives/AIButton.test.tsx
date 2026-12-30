@@ -140,6 +140,9 @@ describe("AIButton", () => {
     await userEvent.click(screen.getByRole("button", { name: "More AI actions" }));
     const menu = screen.getByRole("menu");
     expect(screen.getAllByRole("menuitem")).toHaveLength(10);
+    screen
+      .getAllByRole("menuitem")
+      .forEach((item) => expect(item).not.toHaveClass("outline-none"));
     expect(menu).toHaveClass("w-max", "overflow-y-auto");
     expect(menu).not.toHaveClass("w-[var(--spacing-200)]");
     expect(menu).toHaveStyle({

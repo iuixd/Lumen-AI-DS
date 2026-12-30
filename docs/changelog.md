@@ -88,6 +88,14 @@ Example:
 
 ### Added
 
+- Made the focused menu item visible in high contrast mode, and corrected the Accordion page in Storybook.
+  - Source: direct user request on 2026-12-30.
+  - Previous: in high contrast mode every item of a menu had an outline, so the focused one could not be told apart. The Accordion page still said that sections open at once.
+  - Current: only the focused item has an outline. Outside high contrast mode nothing changes. The Accordion page describes its motion.
+  - Affects: `packages/ui/src/components/internal/{menubar,dropdown-menu,context-menu}.tsx`, `packages/ui/src/primitives/AIButton.tsx`, `packages/ui/src/components/accordion/Accordion.stories.tsx`, and `docs/{component-specifications,changelog}.md`. No token changed.
+  - Migration: none.
+  - Changeset: `.changeset/menu-high-contrast.md` (`@lumen/ui` patch).
+
 - Made the selected item of a radio menu visible, and lined up `DropdownMenu` with its button.
   - Source: direct user request on 2026-12-30, from the menu pictures. No Figma source for these menus.
   - Previous: the dot beside the selected radio item was under 2px wide. `DropdownMenu` was centered on its button, so a menu wider than its button stuck out on both sides.
