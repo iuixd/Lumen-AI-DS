@@ -239,6 +239,36 @@ const tests = {
     await expectSidebar(page, inButton);
   },
 
+  // Storybook goes back to the page before when its settings arrive right after a
+  // page change. See .storybook/keep-page.ts.
+  "stays on the new page when Storybook's settings arrive late": async ({ open }) => {
+    const page = await open(CONTEXT_MENU, () => {
+      const push = window.history.pushState;
+      window.history.pushState = function (...change) {
+        push.apply(this, change);
+        window.lateSettings = (window.lateSettings ?? 0) + 1;
+        const settings = { theme: "dark" };
+        const args = [
+          { globals: settings, userGlobals: settings, storyGlobals: {}, initialGlobals: {} }
+        ];
+        queueMicrotask(() =>
+          window.__STORYBOOK_ADDONS_CHANNEL__.handleEvent({
+            type: "globalsUpdated",
+            source: window.location.origin,
+            args
+          })
+        );
+      };
+    });
+    await expectSidebar(page, inMenus);
+    await goTo(page, "primitives-button--variants");
+    await expectSidebar(page, inButton);
+    assert.ok(await page.evaluate(() => window.lateSettings), "the settings did not arrive late");
+    // Back leads to the page before, so the guard adds nothing to the history.
+    await page.goBack();
+    await expectSidebar(page, inMenus);
+  },
+
   "only moves the highlight inside the open branch": async ({ open }) => {
     const page = await open(BUTTON_VARIANTS);
     await expectSidebar(page, inButton);
