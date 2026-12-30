@@ -280,6 +280,40 @@ are committed, and CI fails if they differ from a fresh build. See
 }
 ```
 
+## 6.6 The hardcoded-value check
+
+`pnpm lint` fails on a new hardcoded color, font size, line height, letter
+spacing, spacing, inset, radius, shadow, duration, or easing in a `.ts` or
+`.tsx` file, including stories. It names the tokens with exactly the same value.
+Use `pnpm lint <file>` to check one file. The rule is
+`@lumen/no-hardcoded-values` in `packages/eslint-plugin`.
+
+It allows tokens, `0`, `auto`, `100%`, `inherit`, `currentColor`, `transparent`,
+percentages, widths and heights, border and ring widths, `translate`, core
+spacing such as `p-4`, and `leading-*` and `tracking-*` names. It does not read
+CSS, MDX, or the `.storybook` folder, and it cannot see a value that exists only
+at runtime.
+
+**When no token matches exactly:**
+
+1. Check whether the design can use an existing token. This changes how the
+   component looks, so ask the designer.
+2. Otherwise raise a token gap: record it in the source manifest
+   (`docs/figma-sync.md` §18) and ask for the token in Figma. Add the token after
+   Figma has it. Do not choose a near value and call it equal.
+3. If the value must stay, for example in another company's logo, disable the
+   rule for that line and give the reason. A disable without a reason fails:
+
+   ```tsx
+   // eslint-disable-next-line @lumen/no-hardcoded-values -- Google's brand color
+   ```
+
+**The baseline.** `scripts/lint-baseline.json` lists the values from before the
+check. It only shrinks: after you fix one, run `pnpm lint --update-baseline` to
+remove it. `--allow-new` also adds values, so use it only when a reviewer agrees.
+`eslint` on its own, and ESLint in an editor, do not know the baseline and also
+show these old values.
+
 ---
 
 # 7. CSS custom-property standards
