@@ -61,7 +61,10 @@ const preview: Preview = {
         ];
         const [groupA, nameA = ""] = a.title.split("/");
         const [groupB, nameB = ""] = b.title.split("/");
-        if (groupA !== groupB) return groups.indexOf(groupA) - groups.indexOf(groupB);
+        // A group that is not in the list goes last. Storybook opens the first page
+        // at the home address, and counts pages that the sidebar does not show.
+        const order = [...groups, ...[groupA, groupB].sort()];
+        if (groupA !== groupB) return order.indexOf(groupA) - order.indexOf(groupB);
         if (groupA === "Foundations")
           return foundations.indexOf(nameA) - foundations.indexOf(nameB);
         return nameA.localeCompare(nameB, undefined, { numeric: true, sensitivity: "accent" });

@@ -26,7 +26,8 @@ const MIME = {
 
 export function serve(dir) {
   const server = createServer((req, res) => {
-    const file = path.join(dir, decodeURIComponent(new URL(req.url, "http://localhost").pathname));
+    const { pathname } = new URL(req.url, "http://localhost");
+    const file = path.join(dir, pathname === "/" ? "index.html" : decodeURIComponent(pathname));
     if (!file.startsWith(dir) || !existsSync(file) || !statSync(file).isFile()) {
       res.writeHead(404).end();
       return;

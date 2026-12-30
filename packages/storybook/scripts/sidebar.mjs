@@ -29,6 +29,7 @@ const staticDir = path.resolve(args.static ?? path.join(root, "storybook-static"
 const CONTEXT_MENU = "/docs/composite-contextmenu--docs";
 const BUTTON_VARIANTS = "/story/primitives-button--variants";
 const INTRODUCTION = "/docs/introduction--docs";
+const HIDDEN_PAGE = "/story/governance-conformance-dashboard--overview";
 const TREE = "#storybook-explorer-tree";
 const NOTE = "Contains current page";
 
@@ -74,6 +75,26 @@ const heading = (page, name) =>
 const inMenus = { groups: ["Menus and overlays"], components: ["ContextMenu"], selected: ["Docs"] };
 const inButton = { groups: ["Actions"], components: ["Button"], selected: ["Variants"] };
 const onIntroduction = { groups: [], components: [], selected: ["Introduction"] };
+/** Opens groups one after another. Each open one closes, and each one animates. */
+async function expectAccordion(page, closed) {
+  await expectSidebar(page, closed);
+  for (const name of ["Actions", "Layout", "Patterns"]) {
+    const animated = await heading(page, name).evaluate(async (button) => {
+      button.click();
+      const began = performance.now();
+      while (performance.now() - began < 1000) {
+        await new Promise(requestAnimationFrame);
+        if (document.getAnimations().some(({ id }) => id === "lumen-sidebar")) return true;
+      }
+      return false;
+    });
+    assert.ok(animated, `${name} opened without an animation`);
+    await expectSidebar(page, { ...closed, groups: [name] });
+  }
+  await heading(page, "Patterns").click();
+  await expectSidebar(page, closed);
+}
+
 /** Changes the page from inside it, as a link in a docs page does. */
 async function goTo(page, id) {
   const preview = page.frame({ name: "storybook-preview-iframe" });
@@ -136,6 +157,43 @@ const tests = {
     await expectSidebar(page, inButton);
     await goTo(page, "introduction--docs");
     await expectSidebar(page, onIntroduction);
+  },
+
+  "opens Introduction at the home address": async ({ open }) => {
+    const page = await open("/");
+    await expectSidebar(page, onIntroduction);
+    const preview = page.frameLocator("#storybook-preview-iframe");
+    await preview.getByRole("heading", { level: 1, name: "Lumen AI Design System" }).waitFor();
+    assert.match(page.url(), /path=\/docs\/introduction--docs/);
+    await expectAccordion(page, onIntroduction);
+  },
+
+  "opens one group at a time, with an animation, on a page that is not in the sidebar": async ({
+    open
+  }) => {
+    const page = await open(HIDDEN_PAGE);
+    await expectAccordion(page, { groups: [], components: [], selected: [] });
+  },
+
+  "opens past the full height and settles, and closes without a bounce": async ({ open }) => {
+    const page = await open(INTRODUCTION);
+    await expectSidebar(page, onIntroduction);
+    const heights = () =>
+      heading(page, "Actions").evaluate(async (button, selector) => {
+        button.click();
+        const seen = [];
+        const began = performance.now();
+        while (performance.now() - began < 800) {
+          await new Promise(requestAnimationFrame);
+          const row = document.querySelector(`${selector} [data-parent-id="actions"]`);
+          if (row) seen.push(row.getBoundingClientRect().height);
+        }
+        return seen;
+      }, TREE);
+    const opening = await heights();
+    const full = opening.at(-1);
+    assert.ok(Math.max(...opening) > full + 1, `no bounce above ${full}px`);
+    assert.ok(Math.max(...(await heights())) <= full + 0.5, "the closing rows bounced");
   },
 
   "closes the open group and component when they are clicked": async ({ open }) => {
@@ -349,7 +407,7 @@ const tests = {
 };
 
 const server = args.url ? undefined : await serve(staticDir);
-const base = args.url ?? `http://127.0.0.1:${server.address().port}/index.html`;
+const base = args.url ?? `http://127.0.0.1:${server.address().port}/`;
 const browser = await chromium.launch();
 const failures = [];
 const queue = Object.entries(tests);

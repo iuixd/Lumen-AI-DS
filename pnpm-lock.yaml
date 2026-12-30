@@ -158,9 +158,6 @@ importers:
       '@storybook/addon-essentials':
         specifier: ^8.3.5
         version: 8.6.14(@types/react@18.3.31)(storybook@8.6.20(prettier@3.9.4)(supports-color@8.1.1))
-      '@storybook/addon-links':
-        specifier: ^8.3.5
-        version: 8.6.20(react@18.3.1)(storybook@8.6.20(prettier@3.9.4)(supports-color@8.1.1))
       '@storybook/addon-themes':
         specifier: ^8.3.5
         version: 8.6.20(storybook@8.6.20(prettier@3.9.4)(supports-color@8.1.1))
@@ -2348,15 +2345,6 @@ packages:
     resolution: {integrity: sha512-u7nuoT1UoSA/zBMs9DPmih4+LRIzTSyVNhmyU0J4oXRuM/jbDKbhUYGupHA39Ck4k775XWp+O6n2NdhovGPofg==}
     peerDependencies:
       storybook: ^8.6.20
-
-  '@storybook/addon-links@8.6.20':
-    resolution: {integrity: sha512-p6RQfHDqf568pv9c3CV8iOi2z1PxRZOmb0A960lV2A7sOxOoO52EcXBx+kyKoevDhvQiUIVorIvUzZ9mWzFNbA==}
-    peerDependencies:
-      react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0-beta
-      storybook: ^8.6.20
-    peerDependenciesMeta:
-      react:
-        optional: true
 
   '@storybook/addon-measure@8.6.14':
     resolution: {integrity: sha512-1Tlyb72NX8aAqm6I6OICsUuGOP6hgnXcuFlXucyhKomPa6j3Eu2vKu561t/f0oGtAK2nO93Z70kVaEh5X+vaGw==}
@@ -8295,14 +8283,6 @@ snapshots:
     dependencies:
       '@storybook/global': 5.0.0
       storybook: 8.6.20(prettier@3.9.4)(supports-color@8.1.1)
-
-  '@storybook/addon-links@8.6.20(react@18.3.1)(storybook@8.6.20(prettier@3.9.4)(supports-color@8.1.1))':
-    dependencies:
-      '@storybook/global': 5.0.0
-      storybook: 8.6.20(prettier@3.9.4)(supports-color@8.1.1)
-      ts-dedent: 2.3.0
-    optionalDependencies:
-      react: 18.3.1
 
   '@storybook/addon-measure@8.6.14(storybook@8.6.20(prettier@3.9.4)(supports-color@8.1.1))':
     dependencies:
