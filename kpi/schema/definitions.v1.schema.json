@@ -6,7 +6,7 @@
   "required": ["schemaVersion", "kpis"],
   "properties": {
     "$schema": { "type": "string" },
-    "schemaVersion": { "const": "1.0.0" },
+    "schemaVersion": { "const": "1.1.0" },
     "kpis": {
       "type": "array",
       "minItems": 1,
@@ -20,6 +20,7 @@
           "meaning",
           "calculation",
           "source",
+          "evidence",
           "limits",
           "better",
           "target",
@@ -36,9 +37,29 @@
           "meaning": { "type": "string", "minLength": 1 },
           "calculation": { "type": "string", "minLength": 1 },
           "source": { "type": "string", "minLength": 1 },
+          "evidence": {
+            "description": "Where the value can be checked: a file at the record's commit, or a GitHub workflow.",
+            "oneOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["file"],
+                "properties": { "file": { "type": "string", "minLength": 1 } }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["workflow"],
+                "properties": { "workflow": { "type": "string", "pattern": "^[\\w-]+\\.yml$" } }
+              }
+            ]
+          },
           "limits": { "type": "string", "minLength": 1 },
           "better": { "enum": ["higher", "lower"] },
-          "target": { "type": ["number", "null"], "description": "null means not set." },
+          "target": {
+            "type": ["number", "null"],
+            "description": "A percentage for a KPI with a total, otherwise a count. null means not set."
+          },
           "owner": {
             "type": ["string", "null"],
             "description": "A role or GitHub name. null means not set."

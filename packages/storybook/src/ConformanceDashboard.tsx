@@ -31,6 +31,8 @@ import {
   type SortKey
 } from "./conformance-dashboard";
 import { EvidenceTable, rowButtonId } from "./conformance/EvidenceTable";
+import { kpiData } from "./conformance/kpi-data";
+import { KpiSection } from "./conformance/KpiSection";
 import { NeedsAttention } from "./conformance/NeedsAttention";
 import { ReadinessPanel } from "./conformance/ReadinessPanel";
 import { humanize } from "./conformance/status";
@@ -60,10 +62,16 @@ const CONTROL =
 export interface ConformanceDashboardProps {
   /** Defaults to Lumen's component registry. Checked before use. */
   registry?: unknown;
+  /** Defaults to the files in kpi/. Checked before use. */
+  kpis?: unknown;
+  /** Decides whether the last KPI record is out of date. Defaults to the current time. */
+  now?: string;
   loading?: boolean;
   initialFilters?: Partial<DashboardFilters>;
   /** IDs of the components whose details start open. */
   initialExpanded?: string[];
+  /** IDs of the KPIs whose details start open. */
+  initialKpis?: string[];
   /** BCP 47 tag for dates, numbers, and sorting. Defaults to the browser's language. */
   locale?: string;
 }
@@ -161,8 +169,11 @@ function ErrorPage({ problems }: { problems: string[] }) {
 
 function Dashboard({
   registry,
+  kpis = kpiData,
+  now,
   initialFilters,
   initialExpanded = [],
+  initialKpis,
   locale
 }: { registry: ComponentRegistry } & Omit<ConformanceDashboardProps, "registry" | "loading">) {
   const [filters, setFilters] = useState<DashboardFilters>({ ...NO_FILTERS, ...initialFilters });
@@ -173,6 +184,7 @@ function Dashboard({
   const searchRef = useRef<HTMLInputElement>(null);
   const tableRef = useRef<HTMLDivElement>(null);
   const storyLinks = useStoryLinks();
+  const today = useMemo(() => (now ? new Date(now) : new Date()), [now]);
 
   const summary = useMemo(() => summarizeRegistry(registry), [registry]);
   const attention = useMemo(() => attentionItems(registry.components), [registry]);
@@ -261,6 +273,10 @@ function Dashboard({
           onShowAwaiting={() => showInTable("awaiting-manual")}
           onShowAll={() => showInTable("needs-attention")}
         />
+      </Section>
+
+      <Section id="weekly-kpis" title="Weekly KPIs">
+        <KpiSection data={kpis} now={today} initialExpanded={initialKpis} locale={locale} />
       </Section>
 
       <Section id="component-evidence" title="Component evidence">
