@@ -97,7 +97,7 @@ const dividerVariants = cva("h-full w-px shrink-0", {
 });
 
 const mainVariants = cva(
-  "inline-flex flex-1 items-center justify-center gap-[var(--spacing-8)] whitespace-nowrap outline-none disabled:cursor-not-allowed",
+  "inline-flex flex-1 items-center justify-center gap-[var(--spacing-8)] whitespace-nowrap focus-visible:outline-none focus-visible:-outline-offset-2 disabled:cursor-not-allowed",
   {
     variants: {
       size: {
@@ -111,7 +111,7 @@ const mainVariants = cva(
 );
 
 const dropdownVariants = cva(
-  "inline-flex shrink-0 items-center justify-center outline-none disabled:cursor-not-allowed",
+  "inline-flex shrink-0 items-center justify-center focus-visible:outline-none focus-visible:-outline-offset-2 disabled:cursor-not-allowed",
   {
     variants: {
       size: {
