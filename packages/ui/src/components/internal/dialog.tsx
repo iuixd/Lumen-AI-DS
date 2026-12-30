@@ -23,12 +23,9 @@ const DialogOverlay = React.forwardRef<
       // Corrected 2026-08-05 against Figma's canonical "Modal Mask" (node
       // 1737:4154): bg/modal-mask is a dark purple-tinted scrim
       // (--color-modal-overlay, deep-purple.900 @ 30%), not the generic
-      // black/40 this overlay previously shared with Drawer/Sheet/the
-      // retired Modal composite (see this file's prior comment on that
-      // "standardization" — now scoped to Dialog only, since only Dialog
-      // has real Figma evidence for a different value; Drawer/Sheet were
-      // not re-audited and still use black/40). Blur widened 4px->5px to
-      // match the same node's exact backdrop-blur value.
+      // black/40 used before. Blur widened 4px->5px to match the same
+      // node's exact backdrop-blur value. Sheet and Drawer use the same
+      // overlay since 2026-12-30; change all three together.
       "fixed inset-0 z-50 bg-[var(--color-modal-overlay)] backdrop-blur-[5px] data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
       className
     )}

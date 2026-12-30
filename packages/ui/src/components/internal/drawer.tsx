@@ -7,9 +7,7 @@ import { cn } from "../../lib/cn"
  * Adapted from shadcn/ui's Drawer (built on `vaul`, not Radix — this repo's
  * only non-Radix overlay dependency) — internal to @lumen/ui. Changes:
  * - imports resolve via this repo's existing relative-import convention
- * - `bg-black/80` overlay replaced with `bg-black/40`, matching the (now
- *   retired) `Modal` composite's own scrim value at the time (no Lumen
- *   scrim token existed yet)
+ * - `bg-black/80` overlay replaced with Modal's overlay (see below)
  * - `rounded-t-[10px]` replaced with the bridged `--radius-lg` (8px, the
  *   same raised-surface radius Card/Command use)
  * - `text-lg font-semibold`/`text-sm` replaced with `title-sm`/`body-sm`,
@@ -18,12 +16,9 @@ import { cn } from "../../lib/cn"
  * - `autoFocus` is on by default: `vaul` leaves focus on the opener, behind
  *   the open drawer, where Tab moves through the hidden page
  *
- * Not re-audited 2026-08-05 when `Dialog`'s own overlay was corrected to a
- * Figma-sourced purple-tinted scrim (`--color-modal-overlay`) and the
- * unused `Modal` composite was retired — this component's overlay remains
- * `black/40`, since no Drawer-specific Figma source was supplied in that
- * pass. Flagged as a real, known divergence from `Dialog`, not an
- * oversight.
+ * The overlay is the same as Modal's (`--color-modal-overlay` and a 5px
+ * blur, Figma "Modal Mask" `1737:4154`), by user decision on 2026-12-30.
+ * Drawer has no Figma source of its own.
  */
 
 const Drawer = ({
@@ -46,7 +41,7 @@ const DrawerOverlay = React.forwardRef<
   React.ElementRef<typeof DrawerPrimitive.Overlay>,
   React.ComponentPropsWithoutRef<typeof DrawerPrimitive.Overlay>
 >(({ className, ...props }, ref) => (
-  <DrawerPrimitive.Overlay ref={ref} className={cn("fixed inset-0 z-50 bg-black/40", className)} {...props} />
+  <DrawerPrimitive.Overlay ref={ref} className={cn("fixed inset-0 z-50 bg-[var(--color-modal-overlay)] backdrop-blur-[5px]", className)} {...props} />
 ))
 DrawerOverlay.displayName = DrawerPrimitive.Overlay.displayName
 

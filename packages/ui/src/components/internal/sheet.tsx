@@ -10,18 +10,16 @@ import { OpenerCapture, useReturnFocus } from "../../lib/returnFocus"
  * Adapted from shadcn/ui's Sheet (new-york style) — internal to @lumen/ui.
  * Same adaptation pattern as Command's internal `dialog.tsx` (built on the
  * same `@radix-ui/react-dialog`, already a dependency): relative imports,
- * Lumen's `XIcon` instead of `lucide-react`, `bg-black/40` overlay matching
- * the (now retired) `Modal` composite's scrim value at the time,
+ * Lumen's `XIcon` instead of `lucide-react`, Modal's overlay (see below),
  * `--shadow-menu-default` instead of `shadow-lg`, `title-sm`/`body-sm` type
  * scale instead of bare `text-lg`/`text-sm`, `focus-visible:` instead of
  * `focus:` on the close button, and the `animate-in`/`slide-in-from-*`/
  * duration classes dropped (no Lumen motion tokens yet — same
  * deferred-motion decision as Command's dialog).
  *
- * Not re-audited 2026-08-05 when `Dialog`'s own overlay was corrected to a
- * Figma-sourced purple-tinted scrim (`--color-modal-overlay`) — this
- * component's overlay remains `black/40`, a known, flagged divergence, not
- * an oversight (no Sheet-specific Figma source was supplied in that pass).
+ * The overlay is the same as Modal's (`--color-modal-overlay` and a 5px
+ * blur, Figma "Modal Mask" `1737:4154`), by user decision on 2026-12-30.
+ * Sheet has no Figma source of its own.
  */
 
 const Sheet = SheetPrimitive.Root
@@ -36,7 +34,7 @@ const SheetOverlay = React.forwardRef<
   React.ElementRef<typeof SheetPrimitive.Overlay>,
   React.ComponentPropsWithoutRef<typeof SheetPrimitive.Overlay>
 >(({ className, ...props }, ref) => (
-  <SheetPrimitive.Overlay className={cn("fixed inset-0 z-50 bg-black/40", className)} {...props} ref={ref} />
+  <SheetPrimitive.Overlay className={cn("fixed inset-0 z-50 bg-[var(--color-modal-overlay)] backdrop-blur-[5px]", className)} {...props} ref={ref} />
 ))
 SheetOverlay.displayName = SheetPrimitive.Overlay.displayName
 
