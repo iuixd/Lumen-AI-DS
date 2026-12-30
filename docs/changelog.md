@@ -88,6 +88,14 @@ Example:
 
 ### Added
 
+- Showed focus correctly in high contrast mode in `Popover`, `HoverCard`, `InputGroup`, `Item`, and `SplitButton`.
+  - Source: direct user request on 2026-12-30.
+  - Previous: in high contrast mode these had an outline all the time, as if they had focus.
+  - Current: the outline appears only with focus. `HoverCard` never takes focus, so it has none. `SplitButton` also shows which half has focus. Outside high contrast mode nothing changes. A test fails when a component uses `outline-none` without a focus variant.
+  - Affects: `packages/ui/src/components/internal/{popover,hover-card,input-group,item}.tsx`, `packages/ui/src/composite/{SplitButton,SplitButton.stories}.tsx`, `packages/ui/src/focus-outline.test.ts`, and `docs/{accessibility,changelog}.md`. No token changed.
+  - Migration: none.
+  - Changeset: `.changeset/focus-high-contrast.md` (`@lumen/ui` patch).
+
 - Made the focused item visible in high contrast mode in menus, `Select`, and `Command`, kept the `AIButton` menu on the screen, and corrected the Accordion page in Storybook.
   - Source: direct user request on 2026-12-30.
   - Previous: in high contrast mode every item had an outline, so the focused one could not be told apart. The `AIButton` menu ran off the screen when its button was near the left edge of the page. The Accordion page still said that sections open at once.

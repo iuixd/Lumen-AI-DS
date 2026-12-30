@@ -267,7 +267,7 @@ function AiCapabilityMenu({
                 type="button"
                 role="menuitem"
                 tabIndex={-1}
-                className="flex w-full items-center gap-[var(--spacing-8)] px-[var(--spacing-16)] py-[var(--spacing-8)] text-left text-button-md text-[var(--color-text-body)] outline-none hover:bg-[var(--color-background-subtle)] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--color-border-focus)] focus:bg-[var(--color-background-subtle)]"
+                className="flex w-full items-center gap-[var(--spacing-8)] px-[var(--spacing-16)] py-[var(--spacing-8)] text-left text-button-md text-[var(--color-text-body)] focus:outline-none focus:-outline-offset-2 hover:bg-[var(--color-background-subtle)] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--color-border-focus)] focus:bg-[var(--color-background-subtle)]"
                 onClick={() => close(true)}
                 onMouseEnter={(e) => e.currentTarget.focus()}
                 onKeyDown={(e) => handleItemKeyDown(e, index)}

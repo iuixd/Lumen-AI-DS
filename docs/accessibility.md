@@ -457,6 +457,8 @@ Avoid positive `tabindex` values.
 
 Use `:focus-visible` behavior where supported so keyboard users receive a clear indicator without unnecessarily showing it for every pointer interaction.
 
+Use Tailwind's `outline-none` only with a focus variant, such as `focus-visible:outline-none`. It is a transparent outline, which high contrast mode draws, so without a variant an element looks focused there all the time. `packages/ui/src/focus-outline.test.ts` checks this.
+
 ## Overlays
 
 ### Dialog

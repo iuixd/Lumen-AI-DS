@@ -82,7 +82,7 @@ const HoverCardContent = React.forwardRef<
         if (escaped && !event.defaultPrevented) escaped.current = true
       }}
       className={cn(
-        "z-50 w-64 rounded-md border bg-popover p-4 text-popover-foreground shadow-[shadow:var(--shadow-menu-default)] outline-none",
+        "z-50 w-64 rounded-md border bg-popover p-4 text-popover-foreground shadow-[shadow:var(--shadow-menu-default)]",
         className
       )}
       {...props}

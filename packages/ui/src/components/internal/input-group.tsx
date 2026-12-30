@@ -58,7 +58,7 @@ function InputGroup({ className, ...props }: React.ComponentProps<"div">) {
       data-slot="input-group"
       role="group"
       className={cn(
-        "group/input-group border-input relative flex w-full items-center rounded-md border bg-transparent outline-none transition-[color,box-shadow]",
+        "group/input-group border-input relative flex w-full items-center rounded-md border bg-transparent transition-[color,box-shadow]",
         "h-9 has-[>textarea]:h-auto",
 
         // Variants based on alignment.
@@ -68,6 +68,10 @@ function InputGroup({ className, ...props }: React.ComponentProps<"div">) {
         "has-[>[data-align=block-end]]:h-auto has-[>[data-align=block-end]]:flex-col has-[>[data-align=block-end]]:[&>input]:pt-3",
 
         "hover:border-[var(--color-input-primary-hover-border)]",
+
+        // Transparent, for high contrast mode. Also the style and offset of the
+        // outline that focus adds with an error, below.
+        "has-[[data-slot=input-group-control]:focus-visible]:outline-none",
 
         // Focus state.
         "has-[[data-slot=input-group-control]:not([aria-invalid=true]):focus-visible]:border-[var(--color-input-primary-focused-border)] has-[[data-slot=input-group-control]:not([aria-invalid=true]):focus-visible]:ring-[length:var(--input-field-border-width-md)] has-[[data-slot=input-group-control]:not([aria-invalid=true]):focus-visible]:ring-[color:var(--color-input-primary-focused-border)]",
