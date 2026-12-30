@@ -137,6 +137,7 @@ docs/project-governance.md
 docs/figma-source.md
 docs/figma-sync.md
 docs/design-tokens.md
+docs/design-tokens-figma.md
 docs/accessibility.md
 docs/changelog.md
 ```

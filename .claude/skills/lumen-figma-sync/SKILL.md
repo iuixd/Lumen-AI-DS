@@ -40,7 +40,8 @@ Read, in this order, before forming any recommendation:
 1. `CLAUDE.md` and `AGENTS.md`
 2. `docs/project-governance.md` (esp. §4, §5, §14, §17)
 3. `docs/figma-source.md` and `docs/figma-sync.md` (esp. §2, §7-11, §23-25)
-4. `docs/design-tokens.md`, `docs/component-architecture.md` (esp. §0 on
+4. `docs/design-tokens.md`, `docs/design-tokens-figma.md`,
+   `docs/component-architecture.md` (esp. §0 on
    React not being canonical), `docs/component-specifications.md`
 5. `docs/accessibility.md`
 6. `docs/storybook-guidelines.md`, `docs/development-guidelines.md`
