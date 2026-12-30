@@ -15,11 +15,12 @@ import { cn } from "../../lib/cn"
  * (unprompted, as a registryDependency of `toggle-group`) during batch 4.
  */
 const toggleVariants = cva(
-  "inline-flex items-center justify-center gap-2 rounded-md text-label-md font-medium transition-colors hover:bg-muted hover:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 data-[state=on]:bg-accent data-[state=on]:text-accent-foreground [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+  // High contrast mode removes the fill of a pressed toggle, so a border marks it.
+  "inline-flex items-center justify-center gap-2 rounded-md text-label-md font-medium transition-colors hover:bg-muted hover:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 data-[state=on]:bg-accent data-[state=on]:text-accent-foreground forced-colors:border-2 forced-colors:focus-visible:relative forced-colors:focus-visible:z-10 forced-colors:data-[state=on]:border-[color:Highlight] [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
-        default: "bg-transparent",
+        default: "bg-transparent forced-colors:border-[color:Canvas]",
         outline: "border border-input bg-transparent hover:bg-accent hover:text-accent-foreground"
       },
       size: {

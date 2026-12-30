@@ -56,10 +56,11 @@ const containerVariants = cva(
   {
     variants: {
       variant: {
+        // High contrast mode removes the fill, so filled variants get a border there.
         primary:
-          "bg-[var(--color-button-primary-bg)] text-[var(--color-button-primary-on-action)] hover:bg-[var(--color-button-primary-hover-bg)] active:bg-[var(--color-brand-pressed)] active:text-[var(--color-text-inverse)] aria-disabled:bg-[var(--color-button-disabled-background)] aria-disabled:text-[var(--color-button-disabled-text)]",
+          "bg-[var(--color-button-primary-bg)] text-[var(--color-button-primary-on-action)] hover:bg-[var(--color-button-primary-hover-bg)] active:bg-[var(--color-brand-pressed)] active:text-[var(--color-text-inverse)] aria-disabled:bg-[var(--color-button-disabled-background)] aria-disabled:text-[var(--color-button-disabled-text)] forced-colors:border",
         raised:
-          "bg-[var(--color-button-primary-bg)] text-[var(--color-button-primary-on-action)] [box-shadow:var(--shadow-button-default)] hover:bg-[var(--color-button-primary-hover-bg)] hover:[box-shadow:var(--shadow-button-hover)] active:bg-[var(--color-brand-pressed)] active:text-[var(--color-text-inverse)] active:[box-shadow:var(--shadow-button-active)] aria-disabled:bg-[var(--color-button-disabled-background)] aria-disabled:text-[var(--color-button-disabled-text)] aria-disabled:[box-shadow:var(--shadow-button-disabled)]",
+          "bg-[var(--color-button-primary-bg)] text-[var(--color-button-primary-on-action)] [box-shadow:var(--shadow-button-default)] hover:bg-[var(--color-button-primary-hover-bg)] hover:[box-shadow:var(--shadow-button-hover)] active:bg-[var(--color-brand-pressed)] active:text-[var(--color-text-inverse)] active:[box-shadow:var(--shadow-button-active)] aria-disabled:bg-[var(--color-button-disabled-background)] aria-disabled:text-[var(--color-button-disabled-text)] aria-disabled:[box-shadow:var(--shadow-button-disabled)] forced-colors:border",
         secondary:
           "border-[1.5px] border-[var(--color-brand-border)] bg-[var(--color-background-default)] text-[var(--color-button-secondary-on-action)] hover:border-[var(--color-brand-default)] hover:bg-[var(--color-brand-subtle)] active:border-[var(--color-brand-default)] active:bg-[var(--color-brand-subtle-pressed)] aria-disabled:border aria-disabled:border-[var(--color-button-disabled-border)] aria-disabled:bg-[var(--color-button-disabled-background)] aria-disabled:text-[var(--color-button-disabled-text)]",
         outline:
@@ -84,7 +85,7 @@ const containerVariants = cva(
 // dedicated pre-blended rgba tokens from divider.json instead. The container
 // binds the shared disabled surface/text/border roles directly;
 // its separator switches to the existing disabled divider token independently.
-const dividerVariants = cva("h-full w-px shrink-0", {
+const dividerVariants = cva("h-full w-px shrink-0 forced-colors:bg-[color:ButtonText]", {
   variants: {
     variant: {
       primary: "[background-color:var(--divider-button-primary)]",

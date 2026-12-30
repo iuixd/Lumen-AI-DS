@@ -59,7 +59,8 @@ const RadioGroupItem = React.forwardRef<
     >
       <RadioGroupPrimitive.Indicator
         className={cn(
-          "pointer-events-none rounded-full bg-[var(--color-input-radio-checkbox-selected)]",
+          // High contrast mode removes background colors, but keeps system colors.
+          "pointer-events-none rounded-full bg-[var(--color-input-radio-checkbox-selected)] forced-colors:bg-[color:Highlight]",
           "size-[var(--input-radio-dot-size-md)]"
         )}
       />

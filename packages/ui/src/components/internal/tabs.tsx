@@ -35,7 +35,8 @@ const TabsTrigger = React.forwardRef<
   <TabsPrimitive.Trigger
     ref={ref}
     className={cn(
-      "inline-flex items-center justify-center whitespace-nowrap rounded-md px-3 py-1 text-label-md font-medium ring-offset-background transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-[shadow:var(--shadow-elevation-sm)]",
+      // High contrast mode removes the fill of the active tab, so a border marks it.
+      "inline-flex items-center justify-center whitespace-nowrap rounded-md px-3 py-1 text-label-md font-medium ring-offset-background transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-[shadow:var(--shadow-elevation-sm)] forced-colors:border-2 forced-colors:border-[color:Canvas] forced-colors:focus-visible:relative forced-colors:focus-visible:z-10 forced-colors:data-[state=active]:border-[color:Highlight]",
       className
     )}
     {...props}

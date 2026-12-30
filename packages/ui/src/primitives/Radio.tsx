@@ -60,7 +60,8 @@ export const Radio = forwardRef<HTMLInputElement, RadioProps>(
           <span
             aria-hidden="true"
             className={cn(
-              "pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 scale-0 rounded-full bg-[var(--color-input-radio-checkbox-selected)] transition-transform peer-checked:scale-100",
+              // High contrast mode removes background colors, but keeps system colors.
+              "pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 scale-0 rounded-full bg-[var(--color-input-radio-checkbox-selected)] transition-transform peer-checked:scale-100 forced-colors:bg-[color:Highlight]",
               visualSize === "sm" && "size-[var(--input-radio-dot-size-sm)]",
               visualSize === "md" && "size-[var(--input-radio-dot-size-md)]",
               visualSize === "lg" && "size-[var(--input-radio-dot-size-lg)]"
