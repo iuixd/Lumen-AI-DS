@@ -90,11 +90,11 @@ Example:
 
 - Showed what is selected, and the edge of filled buttons, in high contrast mode.
   - Source: direct user request on 2026-12-30, after a check of the Storybook examples in high contrast mode. No Figma source.
-  - Previous: that mode removes background colors, so an on and an off `Switch` looked the same, and nothing marked the selected item of `Radio`, `RadioGroup`, `SegmentedControl`, `Tabs`, `Toggle`, `ToggleGroup`, `Calendar`, and `SideNav`. Filled `Button` and `SplitButton` styles looked like plain text.
-  - Current: knobs and dots use a system color, selected items have a 2px border in the system's highlight color, and filled buttons have a border. `Calendar` also underlines today, and `SplitButton` shows the line between its halves. Nothing changes outside high contrast mode.
-  - Affects: `packages/ui/src/components/internal/{button,calendar,radio-group,switch,tabs,toggle}.tsx`, `packages/ui/src/primitives/{Radio,SegmentedControl}.tsx`, `packages/ui/src/layout/SideNav.tsx`, `packages/ui/src/composite/{AIPanel,SplitButton}.tsx`, `packages/ui/src/high-contrast.test.tsx` (new), and `docs/{accessibility,changelog}.md`. No token changed.
+  - Previous: that mode removes background colors, so an on and an off `Switch` looked the same, and nothing marked the selected item of `Radio`, `RadioGroup`, `SegmentedControl`, `Tabs`, `Toggle`, `ToggleGroup`, `Calendar`, `SideNav`, and `TableRow`, or the first recent workspace of `EnterpriseLoginPage`. The bars of `Progress`, `Slider`, and `FileUploadProgressList` were not visible. Filled `Button` and `SplitButton` styles looked like plain text.
+  - Current: knobs and dots use a system color, selected items have a 2px border in the system's highlight color, and filled buttons have a border. Bars use the highlight color. `Calendar` also underlines today, and `SplitButton` shows the line between its halves. Nothing changes outside high contrast mode.
+  - Affects: `packages/ui/src/components/internal/{button,calendar,progress,radio-group,slider,switch,table,tabs,toggle}.tsx`, `packages/ui/src/primitives/{Radio,SegmentedControl}.tsx`, `packages/ui/src/layout/SideNav.tsx`, `packages/ui/src/composite/{AIPanel,FileUploadProgressList,SplitButton}.tsx`, `packages/patterns/src/EnterpriseLoginPage.tsx`, `packages/ui/src/high-contrast.test.tsx` (new), and `docs/{accessibility,changelog}.md`. No token changed.
   - Migration: none.
-  - Changeset: `.changeset/high-contrast-selection.md` (`@lumen/ui` patch).
+  - Changeset: `.changeset/high-contrast-selection.md` (`@lumen/ui` and `@lumen/patterns` patch).
 
 - Raised the minimum `@lumen/tokens` version of `@lumen/ui` to 1.4.0.
   - Source: direct user request on 2026-12-30, following `docs/versioning-and-releases.md` ("Keep the peer ranges current").

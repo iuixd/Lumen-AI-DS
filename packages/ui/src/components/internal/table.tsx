@@ -40,7 +40,16 @@ const TableFooter = React.forwardRef<HTMLTableSectionElement, React.HTMLAttribut
 TableFooter.displayName = "TableFooter"
 
 const TableRow = React.forwardRef<HTMLTableRowElement, React.HTMLAttributes<HTMLTableRowElement>>(({ className, ...props }, ref) => (
-  <tr ref={ref} className={cn("border-b transition-colors hover:bg-muted data-[state=selected]:bg-muted", className)} {...props} />
+  <tr
+    ref={ref}
+    className={cn(
+      "border-b transition-colors hover:bg-muted data-[state=selected]:bg-muted",
+      // High contrast mode removes the fill. An outline, because it does not change the size of the row.
+      "forced-colors:data-[state=selected]:outline forced-colors:data-[state=selected]:outline-2 forced-colors:data-[state=selected]:-outline-offset-2 forced-colors:data-[state=selected]:outline-[color:Highlight]",
+      className
+    )}
+    {...props}
+  />
 ))
 TableRow.displayName = "TableRow"
 

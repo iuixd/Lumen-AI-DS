@@ -3,8 +3,11 @@ import type { ReactNode } from "react";
 import { describe, expect, it } from "vitest";
 import { Button, buttonVariants } from "./components/button/Button";
 import { Calendar } from "./components/calendar/Calendar";
+import { Progress } from "./components/progress/Progress";
 import { RadioGroup, RadioGroupItem } from "./components/radio-group/RadioGroup";
+import { Slider } from "./components/slider/Slider";
 import { Switch } from "./components/switch/Switch";
+import { Table, TableBody, TableRow } from "./components/table/Table";
 import { Tabs, TabsList, TabsTrigger } from "./components/tabs/Tabs";
 import { Toggle } from "./components/toggle/Toggle";
 import { SplitButton } from "./composite/SplitButton";
@@ -86,6 +89,19 @@ describe("what is selected, in high contrast mode", () => {
     }
   });
 
+  it("has an outline around a selected row in Table", () => {
+    show(
+      <Table>
+        <TableBody>
+          <TableRow data-state="selected" />
+        </TableBody>
+      </Table>
+    );
+    expect(classes(screen.getByRole("row"))).toContain(
+      "forced-colors:data-[state=selected]:outline-[color:Highlight]"
+    );
+  });
+
   it("has a dot or knob in a system color in Radio, RadioGroup, and Switch", () => {
     const parts = [
       show(<Radio label="A" defaultChecked />).querySelector(".peer-checked\\:scale-100"),
@@ -97,6 +113,23 @@ describe("what is selected, in high contrast mode", () => {
       show(<Switch aria-label="A" defaultChecked />).querySelector('[role="switch"] > span')
     ];
     for (const part of parts) expect(classes(part).join(" ")).toContain("bg-[color:Highlight]");
+  });
+});
+
+describe("a bar, in high contrast mode", () => {
+  it("has a system color inside a border in Progress", () => {
+    show(<Progress value={40} aria-label="Upload" />);
+    const progress = screen.getByRole("progressbar");
+    expect(classes(progress)).toContain("forced-colors:border");
+    expect(classes(progress.firstElementChild)).toContain("forced-colors:bg-[color:Highlight]");
+  });
+
+  it("has a system color inside a border in Slider", () => {
+    const track = show(<Slider defaultValue={[40]} aria-label="Volume" />).querySelector(
+      ".bg-muted"
+    )!;
+    expect(classes(track)).toContain("forced-colors:border");
+    expect(classes(track.firstElementChild)).toContain("forced-colors:bg-[color:Highlight]");
   });
 });
 

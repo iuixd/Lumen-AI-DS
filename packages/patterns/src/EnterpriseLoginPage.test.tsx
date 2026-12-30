@@ -125,6 +125,18 @@ describe("EnterpriseLoginPage", () => {
     expect(screen.queryByText("Recent workspaces")).not.toBeInTheDocument();
   });
 
+  it("marks the first recent workspace with a border in high contrast mode", () => {
+    const workspaces = [
+      { id: "n", name: "Northwind Group", initial: "N" },
+      { id: "a", name: "Acme Corp", initial: "A" }
+    ];
+    render(<EnterpriseLoginPage recentWorkspaces={workspaces} />);
+    expect(screen.getByRole("button", { name: /Northwind Group/ }).className).toContain(
+      "forced-colors:!border-[color:Highlight]"
+    );
+    expect(screen.getByRole("button", { name: /Acme Corp/ }).className).not.toContain("Highlight");
+  });
+
   it("calls onSsoSignIn with the provider id", async () => {
     const user = userEvent.setup();
     const onSsoSignIn = vi.fn();

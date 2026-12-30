@@ -57,8 +57,9 @@ const Slider = React.forwardRef<
       aria-labelledby={isSingle ? undefined : ariaLabelledby}
       {...props}
     >
-      <SliderPrimitive.Track className="relative h-1.5 w-full grow overflow-hidden rounded-full bg-muted">
-        <SliderPrimitive.Range className="absolute h-full bg-primary" />
+      <SliderPrimitive.Track className="relative h-1.5 w-full grow overflow-hidden rounded-full bg-muted forced-colors:border">
+        {/* High contrast mode removes background colors, but keeps system colors. */}
+        <SliderPrimitive.Range className="absolute h-full bg-primary forced-colors:bg-[color:Highlight]" />
       </SliderPrimitive.Track>
       {values.map((_, index) => (
         <SliderPrimitive.Thumb
