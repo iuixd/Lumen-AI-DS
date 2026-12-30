@@ -459,6 +459,16 @@ Use `:focus-visible` behavior where supported so keyboard users receive a clear 
 
 Use Tailwind's `outline-none` only with a focus variant, such as `focus-visible:outline-none`. It is a transparent outline, which high contrast mode draws, so without a variant an element looks focused there all the time. `packages/ui/src/focus-outline.test.ts` checks this.
 
+## High contrast mode
+
+High contrast mode removes background colors and shadows. Whatever only a fill shows, such as a selected item or the edge of a button, disappears there.
+
+- Mark a selected item with a 2px border: `forced-colors:border-[color:Highlight]`. Give the other items the same border in `Canvas`, the page's color, so nothing moves. `transparent` does not work, because this mode draws it.
+- Give a dot or knob a system color, such as `forced-colors:bg-[color:Highlight]`. System colors stay visible.
+- Give a filled button an edge with `forced-colors:border`.
+
+`packages/ui/src/high-contrast.test.tsx` checks the existing components. Add a new component that shows a state with a fill to it, and look at the component with forced colors turned on in the browser.
+
 ## Overlays
 
 ### Dialog

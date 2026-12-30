@@ -160,9 +160,11 @@ export function SegmentedControlOption({ value: optionValue, disabled: optionDis
       onKeyDown={handleKeyDown}
       className={cn(
         "inline-flex h-full shrink-0 items-center justify-center gap-[var(--spacing-6)] whitespace-nowrap rounded-[var(--radius-lg)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-4 focus-visible:ring-[var(--color-border-focus)] disabled:pointer-events-none disabled:opacity-60",
+        // High contrast mode removes the fill of the selected option, so only its border shows there.
+        "forced-colors:border-2 forced-colors:border-[color:Canvas] forced-colors:focus-visible:relative forced-colors:focus-visible:z-10",
         optionStyleBySize[size],
         selected
-          ? "bg-[var(--color-segment-surface-selected)] text-[var(--color-segment-text-selected)] shadow-[0px_2px_2px_rgba(0,0,0,0.04)] border border-[var(--color-segment-border-selected)]"
+          ? "bg-[var(--color-segment-surface-selected)] text-[var(--color-segment-text-selected)] shadow-[0px_2px_2px_rgba(0,0,0,0.04)] border border-[var(--color-segment-border-selected)] forced-colors:border-[color:Highlight]"
           : "border border-transparent text-[var(--color-segment-text)] hover:text-[var(--color-segment-text-selected)]"
       )}
     >

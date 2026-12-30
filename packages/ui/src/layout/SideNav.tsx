@@ -38,8 +38,10 @@ export interface SideNavProps {
   className?: string;
 }
 
+// High contrast mode removes the fill of the current page, so a border marks it.
+// Every item has one, in the page's color, and 2px less padding, so nothing moves.
 const navItemBase =
-  "flex w-full items-center gap-[var(--spacing-10)] rounded-lg px-[var(--spacing-12)] py-[var(--spacing-8)] font-interface text-app-nav transition-colors focus-visible:relative focus-visible:z-10";
+  "flex w-full items-center gap-[var(--spacing-10)] rounded-lg px-[var(--spacing-12)] py-[var(--spacing-8)] font-interface text-app-nav transition-colors focus-visible:relative focus-visible:z-10 forced-colors:border-2 forced-colors:border-[color:Canvas] forced-colors:px-[var(--spacing-10)] forced-colors:py-[var(--spacing-6)]";
 
 // Same box model as navItemBase's expanded row (px-12 py-8 gap-10, h-40 fixed
 // instead of auto) — exact per a dedicated single-state get_design_context
@@ -47,7 +49,7 @@ const navItemBase =
 // padding was an artifact. The label's absence (not a `justify-center`
 // override) is what visually centers the icon here.
 const railItemBase =
-  "flex h-[var(--spacing-40)] w-full items-center gap-[var(--spacing-10)] rounded-lg px-[var(--spacing-12)] py-[var(--spacing-8)] transition-colors focus-visible:relative focus-visible:z-10";
+  "flex h-[var(--spacing-40)] w-full items-center gap-[var(--spacing-10)] rounded-lg px-[var(--spacing-12)] py-[var(--spacing-8)] transition-colors focus-visible:relative focus-visible:z-10 forced-colors:border-2 forced-colors:border-[color:Canvas] forced-colors:px-[var(--spacing-10)] forced-colors:py-[var(--spacing-6)]";
 
 function WorkspaceMark({ workspace, expanded }: { workspace?: WorkspaceInfo; expanded: boolean }) {
   if (workspace?.logo) return <>{workspace.logo}</>;
@@ -199,7 +201,7 @@ export function SideNav({
                   className={cn(
                     navItemBase,
                     item.active
-                      ? "bg-[var(--color-app-shell-nav-active)] text-[var(--color-app-shell-nav-selected-on-action)]"
+                      ? "bg-[var(--color-app-shell-nav-active)] text-[var(--color-app-shell-nav-selected-on-action)] forced-colors:border-[color:Highlight]"
                       : "text-[var(--color-app-shell-nav-on-action)] hover:bg-[var(--color-app-shell-nav-hover)] hover:text-[var(--color-app-shell-nav-selected-on-action)]"
                   )}
                 >
@@ -226,7 +228,7 @@ export function SideNav({
                       className={cn(
                         railItemBase,
                         item.active
-                          ? "bg-[var(--color-app-shell-nav-active)] text-[var(--color-app-shell-nav-selected-on-action)]"
+                          ? "bg-[var(--color-app-shell-nav-active)] text-[var(--color-app-shell-nav-selected-on-action)] forced-colors:border-[color:Highlight]"
                           : "text-[var(--color-app-shell-icon-secondary)] hover:bg-[var(--color-app-shell-nav-hover)] hover:text-[var(--color-app-shell-nav-on-action)]"
                       )}
                     >

@@ -334,7 +334,7 @@ export function AIPanel({
           <button
             type="button"
             onClick={onNewThread}
-            className="rounded-md bg-[var(--color-badge-default-bg)] px-[var(--spacing-8)] py-[var(--spacing-4)] text-app-label text-[var(--color-badge-default-text)]"
+            className="rounded-md bg-[var(--color-badge-default-bg)] px-[var(--spacing-8)] py-[var(--spacing-4)] text-app-label text-[var(--color-badge-default-text)] forced-colors:border"
           >
             + Thread
           </button>

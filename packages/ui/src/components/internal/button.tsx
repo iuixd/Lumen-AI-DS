@@ -134,6 +134,9 @@ import { cn } from "../../lib/cn";
  * too and hides its border, because in the dark theme its border has the same
  * color as the ring. The other variants have the ring on their edge, over
  * their own border. No variant shows two lines.
+ *
+ * High contrast: that mode removes the fill, so filled variants get a border
+ * there (`forced-colors:border`). Otherwise they look like plain text.
  */
 const buttonVariants = cva(
   "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-[var(--radius-button)] font-interface text-body-sm-w500 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--color-button-focus-ring)] disabled:pointer-events-none disabled:border-transparent disabled:bg-[var(--color-button-disabled-bg)] disabled:text-[var(--color-button-disabled-on-action)] [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
@@ -141,13 +144,13 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "bg-[var(--color-button-primary-bg)] text-[var(--color-button-primary-on-action)] hover:bg-[var(--color-button-primary-hover-bg)]",
+          "bg-[var(--color-button-primary-bg)] text-[var(--color-button-primary-on-action)] hover:bg-[var(--color-button-primary-hover-bg)] forced-colors:border",
         primary:
-          "bg-[var(--color-button-primary-bg)] text-[var(--color-button-primary-on-action)] hover:bg-[var(--color-button-primary-hover-bg)]",
+          "bg-[var(--color-button-primary-bg)] text-[var(--color-button-primary-on-action)] hover:bg-[var(--color-button-primary-hover-bg)] forced-colors:border",
         accent:
-          "bg-[var(--color-button-accent-bg)] text-[var(--color-button-accent-on-action)] hover:bg-[var(--color-button-accent-hover-bg)] hover:text-[var(--color-button-accent-hover-on-action)]",
+          "bg-[var(--color-button-accent-bg)] text-[var(--color-button-accent-on-action)] hover:bg-[var(--color-button-accent-hover-bg)] hover:text-[var(--color-button-accent-hover-on-action)] forced-colors:border",
         destructive:
-          "bg-[var(--color-button-destructive-bg)] text-[var(--color-button-destructive-on-action)] hover:bg-[var(--color-button-destructive-hover-bg)]",
+          "bg-[var(--color-button-destructive-bg)] text-[var(--color-button-destructive-on-action)] hover:bg-[var(--color-button-destructive-hover-bg)] forced-colors:border",
         outline:
           "border-[1.5px] border-[var(--color-button-outline-border)] bg-[var(--color-button-outline-bg)] text-[var(--color-button-outline-on-action)] hover:border-[var(--color-button-outline-hover-border)] hover:bg-[var(--color-button-outline-hover-bg)] hover:text-[var(--color-button-outline-hover-on-action)] focus-visible:border-transparent",
         secondary:
@@ -158,7 +161,7 @@ const buttonVariants = cva(
         neutral:
           "border border-[var(--color-button-neutral-border)] bg-[var(--color-button-neutral-bg)] text-[var(--color-button-neutral-on-action)] hover:bg-[var(--color-button-neutral-hover-bg)] hover:text-[var(--color-button-neutral-hover-on-action)] focus-visible:border-[var(--color-button-focus-ring)] focus-visible:-outline-offset-1 disabled:border-[var(--color-button-neutral-disabled-border)]",
         "neutral-solid":
-          "bg-[var(--color-button-neutral-solid-bg)] text-[var(--color-button-neutral-solid-on-action)] hover:bg-[var(--color-button-neutral-solid-hover-bg)]"
+          "bg-[var(--color-button-neutral-solid-bg)] text-[var(--color-button-neutral-solid-on-action)] hover:bg-[var(--color-button-neutral-solid-hover-bg)] forced-colors:border"
       },
       size: {
         default: "h-[var(--spacing-34)] px-4 py-2",

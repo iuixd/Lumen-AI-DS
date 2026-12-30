@@ -150,6 +150,8 @@ function CalendarDayButton({ className, day, modifiers, ...props }: React.Compon
       data-range-middle={modifiers.range_middle}
       className={cn(
         "data-[selected-single=true]:bg-[var(--color-button-primary-bg)] data-[selected-single=true]:text-[var(--color-button-primary-on-action)] data-[range-middle=true]:bg-accent data-[range-middle=true]:text-accent-foreground data-[range-start=true]:bg-[var(--color-button-primary-bg)] data-[range-start=true]:text-[var(--color-button-primary-on-action)] data-[range-end=true]:bg-[var(--color-button-primary-bg)] data-[range-end=true]:text-[var(--color-button-primary-on-action)] flex aspect-square h-auto w-full min-w-[--cell-size] flex-col gap-1 font-normal leading-none data-[range-end=true]:rounded-md data-[range-middle=true]:rounded-none data-[range-start=true]:rounded-md group-data-[focused=true]/day:relative group-data-[focused=true]/day:z-10 [&>span]:text-label-sm [&>span]:opacity-70",
+        // High contrast mode removes the fills: a border marks the selection, an underline today.
+        "forced-colors:border-[color:Highlight] forced-colors:data-[selected-single=true]:border-2 forced-colors:data-[range-start=true]:border-2 forced-colors:data-[range-middle=true]:border-y-2 forced-colors:data-[range-end=true]:border-2 forced-colors:group-data-[today=true]/day:underline",
         // A day can have a fill that is too close to the ring's color, so the ring needs a gap.
         "focus-visible:outline-offset-2",
         defaultClassNames.day,
