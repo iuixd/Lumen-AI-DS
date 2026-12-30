@@ -88,6 +88,14 @@ Example:
 
 ### Added
 
+- Added KPI definitions, a command that collects them, and the first weekly record (P2.08b).
+  - Source: direct user request on 2026-12-30. Not a Figma-sourced change.
+  - Previous: the values were spread over the registry, two baselines, and GitHub, with no history.
+  - Current: `kpi/definitions.json` defines nine KPIs. `pnpm kpi` prints them, and `pnpm kpi --record` saves one record a week that is never changed. A value that cannot be read is saved as missing, never as zero. Targets and owners are not set, except two targets that Lumen already had.
+  - Affects: `kpi/` (new), `scripts/kpi.mjs` and `scripts/conformance/kpi.test.mjs` (new), `scripts/lookup.mjs` (one more export), root `package.json`, `CLAUDE.md`, and `docs/{remediation-tracker,changelog}.md`. Component registry evidence did not change, so the Conformance Dashboard did not either.
+  - Migration: none.
+  - Changeset: none; no published package changes.
+
 - Showed focus correctly in high contrast mode in `Popover`, `HoverCard`, `InputGroup`, `Item`, and `SplitButton`.
   - Source: direct user request on 2026-12-30.
   - Previous: in high contrast mode these had an outline all the time, as if they had focus.

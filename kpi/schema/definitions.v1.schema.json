@@ -1,0 +1,50 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Lumen KPI definitions",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "kpis"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "schemaVersion": { "const": "1.0.0" },
+    "kpis": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "version",
+          "name",
+          "meaning",
+          "calculation",
+          "source",
+          "limits",
+          "better",
+          "target",
+          "owner"
+        ],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z]+(-[a-z]+)*$" },
+          "version": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Goes up when the calculation or source changes. Values with different versions are not comparable."
+          },
+          "name": { "type": "string", "minLength": 1 },
+          "meaning": { "type": "string", "minLength": 1 },
+          "calculation": { "type": "string", "minLength": 1 },
+          "source": { "type": "string", "minLength": 1 },
+          "limits": { "type": "string", "minLength": 1 },
+          "better": { "enum": ["higher", "lower"] },
+          "target": { "type": ["number", "null"], "description": "null means not set." },
+          "owner": {
+            "type": ["string", "null"],
+            "description": "A role or GitHub name. null means not set."
+          }
+        }
+      }
+    }
+  }
+}

@@ -27,6 +27,7 @@
     "registry:validate": "node scripts/validate-component-registry.mjs",
     "lookup": "node scripts/lookup.mjs",
     "changelog:archive": "node scripts/archive-changelog.mjs",
+    "kpi": "node scripts/kpi.mjs",
     "conformance": "node scripts/conformance/run.mjs",
     "conformance:test": "node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=./scripts/github-test-reporter.mjs --test-reporter-destination=stdout \"scripts/conformance/*.test.mjs\"",
     "toolchain:verify": "node scripts/verify-toolchain.mjs",
