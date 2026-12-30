@@ -44,6 +44,9 @@ import { CheckIcon } from "../icons/generated";
  * The selected fill binds Button's primary tokens rather than
  * `brand.default`: same value in the light theme, but `brand.default` turns
  * light pink in the dark theme, where white text on it is only 3.39:1.
+ *
+ * Unselected text uses `button.outline.on-action` for the same reason: in the
+ * dark theme `brand.default` is only 4.46:1 on the page background.
  */
 const choiceChipVariants = cva(
   "inline-flex items-center justify-center whitespace-nowrap rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-4 focus-visible:ring-[var(--color-border-focus)] aria-disabled:pointer-events-none aria-disabled:border-[var(--color-chip-disabled-border)] aria-disabled:bg-[var(--color-chip-disabled-bg)] aria-disabled:text-[var(--color-chip-disabled-on-action)]",
@@ -60,7 +63,7 @@ const choiceChipVariants = cva(
         tone: "solid",
         selected: false,
         class:
-          "border-[var(--color-brand-border-strong)] bg-transparent text-[var(--color-brand-default)] hover:border-[var(--color-brand-subtle)] hover:bg-[var(--color-brand-subtle)]"
+          "border-[var(--color-brand-border-strong)] bg-transparent text-[var(--color-button-outline-on-action)] hover:border-[var(--color-brand-subtle)] hover:bg-[var(--color-brand-subtle)]"
       },
       {
         tone: "solid",
