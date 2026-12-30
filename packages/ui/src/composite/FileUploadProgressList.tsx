@@ -194,7 +194,7 @@ function FileRow({
         {file.status === "uploading" && (
           <span className="h-[2px] w-[200px] max-w-full overflow-hidden rounded-[var(--radius-sm)] bg-[var(--color-deep-purple-200)] bg-opacity-60">
             <span
-              className="block h-full rounded-[var(--radius-sm)] bg-[var(--color-deep-purple-600)] transition-[width] duration-[var(--duration-moderate)] ease-[var(--easing-standard)]"
+              className="block h-full rounded-[var(--radius-sm)] bg-[var(--color-deep-purple-600)] transition-[width] duration-[var(--duration-moderate)] ease-[var(--easing-standard)] forced-colors:bg-[color:Highlight]"
               style={{ width: `${file.progress ?? 0}%` }}
             />
           </span>

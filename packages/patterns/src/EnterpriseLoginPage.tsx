@@ -938,7 +938,10 @@ function RecentWorkspaces({ workspaces }: { workspaces: EnterpriseLoginWorkspace
             key={workspace.id}
             type="button"
             className={`inline-flex h-[var(--spacing-34)] items-center gap-[var(--spacing-8)] rounded-[var(--radius-pill)] py-0 pl-[var(--spacing-8)] pr-[var(--spacing-14)] text-body-sm font-medium transition-colors ${
-              i === 0 ? "" : "hover:bg-[var(--color-background-subtle)]"
+              // High contrast mode removes the fill of the first chip. "!" because the border is an inline style.
+              i === 0
+                ? "forced-colors:!border-2 forced-colors:!border-[color:Highlight]"
+                : "hover:bg-[var(--color-background-subtle)]"
             }`}
             style={
               i === 0
