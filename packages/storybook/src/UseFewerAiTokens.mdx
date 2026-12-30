@@ -1,0 +1,64 @@
+import { Meta } from "@storybook/blocks";
+
+<Meta title="Use fewer AI tokens" />
+
+# Use fewer AI tokens
+
+You pay for what an AI assistant reads and writes. These habits cut what it reads without taking
+away anything it needs to build a good screen.
+
+## Look up one name at a time
+
+This is the biggest saving. Lumen's component file alone is about 229,000 tokens, and one answer is
+usually under 300. Run this in your product's folder, or let your assistant run it:
+
+```bash
+node node_modules/@lumen/ui/bin/lookup.mjs DataTable          # a component
+node node_modules/@lumen/ui/bin/lookup.mjs DashboardPage      # a whole screen
+node node_modules/@lumen/ui/bin/lookup.mjs --color-text-muted # a design token
+node node_modules/@lumen/ui/bin/lookup.mjs                    # every name
+```
+
+The command is in `@lumen/ui` 1.6.0 and later. To make your assistant use it every time, copy the
+[Claude Code snippet](https://github.com/iuixd/Lumen-AI-DS/blob/main/docs/claude-code-integration.md#3-paste-this-block-into-your-product-repos-claudemd)
+into your product's `CLAUDE.md`.
+
+| Tokens read to look up the parts of | Entries read from the files | Lookup command |
+| ----------------------------------- | --------------------------- | -------------- |
+| A settings form                     | 12,400                      | 1,800          |
+| A ticket table with a details panel | 11,400                      | 1,700          |
+| A dashboard with an AI summary      | 10,800                      | 1,500          |
+
+Six names for each screen, measured on 31 December 2026 at 4 characters per token. These are
+estimates of the text that is read, not of a whole session with an assistant.
+
+## Ask in a way that needs less searching
+
+- **Name the part you want.** "Use DataTable with a Sheet for the details" saves a search.
+- **Start from a ready-made screen.** Adapting `SettingsPage` or `CrudListPage` takes less code than
+  building the same screen from parts.
+- **Point to the file to change.** The assistant then does not have to look for it.
+
+## Keep the conversation small
+
+- **Do one screen or task in each conversation.** An assistant reads the earlier messages again with
+  every step.
+- **Keep `CLAUDE.md` short.** It is read in every conversation. Link to details instead of pasting
+  them.
+- **Paste the error, not the whole log.**
+
+## Let cheaper tools do the checking
+
+- **Run the type check, lint and build** after each change. They find a wrong prop at no token cost.
+- **Use a smaller model for small edits,** such as a text or a prop. Use a stronger one for a new
+  screen.
+
+## Do not save on these
+
+Leaving these out costs more, because the assistant guesses and you pay again to correct it:
+
+- the props of each component it uses
+- the "Use when" and "Avoid when" lines
+- states such as loading, empty and error
+- keyboard and screen reader needs
+- the checks after a change

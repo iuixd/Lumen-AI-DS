@@ -19,7 +19,7 @@ These links track the `main` branch. In a product repository, read `node_modules
 ## Rules
 
 1. Use an existing Lumen component before writing markup. Search the registry by name and by `kind`. Never rebuild a button, input, card, dialog, table, badge, tab, tooltip, or form field.
-2. Pass only props the registry lists for that export, using the listed values. Do not pass a prop marked `"deprecated": true`; it has a replacement.
+2. Pass only props listed for that export, using the listed values. Do not pass a prop marked as deprecated; it has a replacement.
 3. Never hardcode a color, font size, spacing, radius, or shadow. Use a component variant, or for custom layout a token from the token map.
 4. Spacing classes are mixed: core Tailwind keys keep Tailwind's meaning (`p-4` is 16px, `p-16` is 64px). Only the keys the token map lists are Lumen tokens. For any other Lumen spacing token write `p-[var(--spacing-16)]`.
 5. Do not restyle a Lumen component with classes that override its colors or spacing. Use a documented variant, or report the missing variant.

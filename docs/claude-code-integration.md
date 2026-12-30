@@ -58,13 +58,13 @@ This product is built on the Lumen AI Design System (`@lumen/tokens`,
 `@lumen/ui`, `@lumen/patterns`). When generating or editing any UI:
 
 0. First read `node_modules/@lumen/ui/llms.txt`. Before using a component,
-   look it up in `node_modules/@lumen/ui/component-registry.json` and pass
-   only the props listed for that export, with the listed values; skip
-   props marked `"deprecated": true`. For a full screen, check
-   `node_modules/@lumen/patterns/pattern-registry.json` for a page pattern
-   first. Look up tokens in
-   `node_modules/@lumen/tokens/dist/token-map.json`. These files match the
-   installed version.
+   page pattern, or token, look it up by name:
+   `node node_modules/@lumen/ui/bin/lookup.mjs DataTable --color-text-muted`.
+   Pass only the props it lists for that export, with the listed values;
+   skip props marked as deprecated. For a full screen, look for a page
+   pattern first. Without a name, the command lists everything. Do not open
+   `component-registry.json`, `pattern-registry.json`, or `token-map.json`
+   to find one thing: they are far larger than the answer.
 1. Do not create a new button, input, card, modal, table, badge, avatar,
    tab, tooltip, or form field component. Import it from `@lumen/ui`.
 2. Do not hardcode colors, font sizes, spacing, radii, or shadows. Use
@@ -85,6 +85,13 @@ This product is built on the Lumen AI Design System (`@lumen/tokens`,
    token-based colors/spacing — pass a documented variant/prop instead, or
    flag that the variant is missing.
 ```
+
+The command is in `@lumen/ui` 1.6.0 and later. With an older version, tell the
+agent to search `node_modules/@lumen/ui/component-registry.json` and
+`node_modules/@lumen/tokens/dist/token-map.json` for one name, and not to open
+them whole. More ways to spend less are on the
+[Use fewer AI tokens](https://iuixd.github.io/Lumen-AI-DS/?path=/docs/use-fewer-ai-tokens--docs)
+page.
 
 ## 4. Keep it current
 

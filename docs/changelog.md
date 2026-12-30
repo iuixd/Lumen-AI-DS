@@ -88,6 +88,14 @@ Example:
 
 ### Added
 
+- Added a lookup command for products, and a page about using fewer AI tokens (P2.08).
+  - Source: direct user request on 2026-12-31. Not a Figma-sourced change.
+  - Previous: `pnpm lookup` worked only in this repository. Products were told to look in the component registry and the token map, about 229,000 and 95,000 tokens.
+  - Current: `node node_modules/@lumen/ui/bin/lookup.mjs <name>` prints one component, page pattern, or token from the installed packages. `llms.txt` and the Claude Code snippet point to it. `pnpm lookup` uses the same code. For three example screens with six names each, the answers are 1,500 to 1,800 tokens, against 10,800 to 12,400 for the same entries in the files. These are estimates of text size; no session with an agent was measured. The Storybook page `Use fewer AI tokens` has the command and other habits that save tokens.
+  - Affects: `packages/ui/{bin/lookup.mjs,package.json,README.md,llms.txt}`, `scripts/{lookup.mjs,registry/llms.mjs}`, `scripts/conformance/lookup.test.mjs`, `scripts/consumer-contract/contract-check.mjs`, `packages/storybook/{src/UseFewerAiTokens.mdx,public/llms.txt,.storybook/preview.tsx}`, and `docs/{ai-ready,claude-code-integration,usage-guidelines,remediation-tracker,changelog}.md`. No component or token changed.
+  - Migration: none. Products can copy the new snippet from `docs/claude-code-integration.md`.
+  - Changeset: `@lumen/ui` minor.
+
 - Added written guidance for ten components that are easy to confuse.
   - Source: direct user request on 2026-12-31. No Figma source; written from the code and `docs/component-specifications.md`.
   - Previous: only `Button` had guidance. The registry and `pnpm lookup` had placeholder text for the other 79.
