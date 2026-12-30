@@ -49,7 +49,8 @@ function implementation(component, framework) {
       resolve(root, `packages/ui/src/${component.module}.tsx`),
       resolve(root, `packages/ui/src/${component.module}.ts`)
     );
-    const api = (reactApi.get(component.module)?.exports ?? []).map(({ accepted, ...item }) => item);
+    const module = reactApi.get(component.module);
+    const api = (module?.exports ?? []).map(({ accepted, ...item }) => item);
     const names = [component.export ?? component.name, ...api.map((item) => item.export)];
     return {
       package: "@lumen/ui",
@@ -57,6 +58,8 @@ function implementation(component, framework) {
       source: source && asRepoPath(source),
       import: `import { ${[...new Set(names)].join(", ")} } from "@lumen/ui";`,
       api,
+      helpers: module?.helpers ?? [],
+      types: module?.types ?? [],
       parity: "conformant",
       notes: "Lumen's only framework implementation."
     };

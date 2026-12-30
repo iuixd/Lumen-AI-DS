@@ -22,6 +22,13 @@ describe("Alert", () => {
     expect(screen.getByText("Something to know.")).toBeInTheDocument();
   });
 
+  it("has a level 5 title, or the level that fits the page", () => {
+    const { rerender } = render(<AlertTitle>Heads up!</AlertTitle>);
+    expect(screen.getByRole("heading", { level: 5, name: "Heads up!" })).toBeInTheDocument();
+    rerender(<AlertTitle headingLevel={2}>Heads up!</AlertTitle>);
+    expect(screen.getByRole("heading", { level: 2, name: "Heads up!" })).toBeInTheDocument();
+  });
+
   it("defaults to the default variant and supports destructive", () => {
     const { rerender } = render(<Alert data-testid="alert">Default</Alert>);
     expect(screen.getByTestId("alert").className).toContain("bg-background");

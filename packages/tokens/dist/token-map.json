@@ -10457,7 +10457,7 @@
       "cssVariable": "--color-text-danger",
       "category": "color",
       "values": {
-        "light": "#DA1E28",
+        "light": "#AE1820",
         "dark": "#F0A5A9"
       },
       "tailwind": [

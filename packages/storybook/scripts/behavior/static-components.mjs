@@ -185,7 +185,10 @@ export const staticComponents = [
     id: "grid",
     prefix: "layout-grid--",
     notApplicable: { ...notInteractive("Grid"), ...noState("Grid") },
-    stories: { playground: text("Cell 1", "Cell 2", "Cell 3", "Cell 4", "Cell 5", "Cell 6") }
+    stories: {
+      playground: text("Cell 1", "Cell 2", "Cell 3", "Cell 4", "Cell 5", "Cell 6"),
+      "responsive-columns": text("Cell 1", "Cell 2", "Cell 3", "Cell 4", "Cell 5", "Cell 6")
+    }
   },
   {
     id: "icon",

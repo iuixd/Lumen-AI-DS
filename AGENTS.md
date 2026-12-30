@@ -16,8 +16,8 @@ file and how `pnpm conformance` checks them.
 
 ## Looking things up
 
-Run `pnpm lookup <name>` for one component, page pattern, or token instead of
-opening the registries or the token map.
+Run `pnpm lookup <name>` for one component, hook, type, icon, page pattern, or
+token instead of opening the registries or the token map.
 
 ## Maintaining the changelog
 

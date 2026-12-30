@@ -67,7 +67,7 @@ Lumen targets **WCAG 2.2 Level AA**. This report publishes the evidence behind e
 | Footer | Clean (2 stories) | Pass | Not tested | Not tested | Not tested | documented |
 | Form | Clean (2 stories) | Pass | Not tested | Not tested | Not tested | documented |
 | FormField | Clean (2 stories) | Pass | Not tested | Not tested | Not tested | documented |
-| Grid | Clean (1 stories) | Pass | Not tested | Not tested | Not tested | documented |
+| Grid | Clean (2 stories) | Pass | Not tested | Not tested | Not tested | documented |
 | HoverCard | Clean (3 stories) | Pass | Not tested | Not tested | Not tested | documented |
 | Icon | Clean (2 stories) | Pass | Not tested | Not tested | Not tested | documented |
 | IconButton | Clean (5 stories) | Pass | Not tested | Not tested | Not tested | documented |

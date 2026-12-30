@@ -196,14 +196,19 @@ export function AppShell({
               maxSize={32}
               className="h-full"
             >
-              {assistant}
+              <aside aria-label="Assistant" className="h-full">
+                {assistant}
+              </aside>
             </ResizablePanel>
           </ResizablePanelGroup>
         ) : (
           <>
             <div className="flex min-w-0 flex-1 flex-col overflow-hidden">{mainContent}</div>
             {assistant && (
-              <aside className="hidden w-[var(--size-ai-panel-w)] shrink-0 desktop:block">
+              <aside
+                aria-label="Assistant"
+                className="hidden w-[var(--size-ai-panel-w)] shrink-0 desktop:block"
+              >
                 {assistant}
               </aside>
             )}

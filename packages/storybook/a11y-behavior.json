@@ -987,7 +987,7 @@
       }
     },
     "grid": {
-      "stories": 1,
+      "stories": 2,
       "checks": {
         "kbd-focus-return": {
           "result": "not-applicable",

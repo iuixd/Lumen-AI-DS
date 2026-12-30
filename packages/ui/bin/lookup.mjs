@@ -5,6 +5,8 @@
  * Run it from the product's folder:
  *
  *   node node_modules/@lumen/ui/bin/lookup.mjs Button            a component, one of its exports, or its id
+ *   node node_modules/@lumen/ui/bin/lookup.mjs useToast NavSection    a hook, a list of values, or a type
+ *   node node_modules/@lumen/ui/bin/lookup.mjs InboxIcon         an icon; a part such as "inbox" lists the icons that have it
  *   node node_modules/@lumen/ui/bin/lookup.mjs DashboardPage     a page pattern
  *   node node_modules/@lumen/ui/bin/lookup.mjs --color-modal-overlay   a token, by CSS variable
  *   node node_modules/@lumen/ui/bin/lookup.mjs bg-primary "#BE003C"    a token, by Tailwind class or value
@@ -17,13 +19,14 @@
  *
  * In the Lumen repository, `pnpm lookup` uses the same code (scripts/lookup.mjs).
  */
-import { readFileSync, realpathSync } from "node:fs";
+import { existsSync, readFileSync, realpathSync } from "node:fs";
 import { createRequire } from "node:module";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const self = fileURLToPath(import.meta.url);
 const MAX_TOKENS_LISTED = 12;
+const MAX_TYPE_SHOWN = 160;
 
 /** Reads a file of another installed package. Null when the package is not installed. */
 function readInstalled(specifier) {
@@ -40,12 +43,24 @@ function readInstalled(specifier) {
   return null;
 }
 
+/** The icons of this package, from the file that exports them. */
+export function icons() {
+  const dir = path.join(path.dirname(self), "../src/icons/generated");
+  const index = path.join(dir, "index.ts");
+  if (!existsSync(index)) return [];
+  return [...readFileSync(index, "utf8").matchAll(/export \{ (\w+) \}/g)].map(([, name]) => ({
+    name,
+    file: path.join(dir, `${name}.tsx`)
+  }));
+}
+
 function load() {
   const ui = JSON.parse(
     readFileSync(path.join(path.dirname(self), "../component-registry.json"), "utf8")
   );
   return {
     components: ui.components,
+    icons: icons(),
     aliases: ui.tokenAliases,
     patterns: readInstalled("@lumen/patterns/pattern-registry.json")?.patterns ?? [],
     tokens: readInstalled("@lumen/tokens/token-map.json")?.tokens ?? [],
@@ -86,6 +101,65 @@ function apiLines(api, full) {
   });
 }
 
+const bareName = (type) => type.name.replace(/<.*/, "");
+const shorten = (text, full) =>
+  full || text.length <= MAX_TYPE_SHOWN ? text : `${text.slice(0, MAX_TYPE_SHOWN)}...`;
+
+/** One line for a type: `NavSection: { items: NavItem[]; label?: string }`. */
+function typeLine(type) {
+  const body = type.members
+    ? `{ ${type.members.map((item) => `${item.name}${item.required ? "" : "?"}: ${item.type}`).join("; ")} }`
+    : type.type;
+  return `  ${type.name}: ${body}`;
+}
+const typeLines = (types = []) => (types.length ? ["Types:", ...types.map(typeLine)] : []);
+const helperLines = (helpers = [], full) =>
+  helpers.length
+    ? ["Also exports:", ...helpers.map((item) => `  ${item.name}: ${shorten(item.type, full)}`)]
+    : [];
+
+/** The types that a text names, and the types those name. */
+function typesIn(text, types, found = new Set()) {
+  for (const type of types) {
+    if (found.has(type) || !new RegExp(`\\b${bareName(type)}\\b`).test(text)) continue;
+    found.add(type);
+    typesIn(typeLine(type), types, found);
+  }
+  return [...found];
+}
+
+function describeHelper(helper, component, data) {
+  const used = typesIn(helper.type, component.implementations.react.types ?? []);
+  return [
+    `${helper.name} (exported with ${component.name})${helper.description ? ` - ${helper.description}` : ""}`,
+    `import { ${helper.name} } from "@lumen/ui";`,
+    `  ${helper.name}: ${helper.type}`,
+    ...typeLines(used),
+    `Source: ${data.sourcePath(component.implementations.react.source)}`
+  ];
+}
+
+function describeType(type, owner, from, types) {
+  const text = type.members?.map((item) => item.type).join(" ") ?? type.type;
+  const used = typesIn(text, types).filter((item) => item !== type);
+  return [
+    `${type.name} (type, used by ${owner})${type.description ? ` - ${type.description}` : ""}`,
+    ...(type.public ? [`import type { ${bareName(type)} } from "${type.origin ?? from}";`] : []),
+    ...(type.members ? type.members.map((item) => propLine(item, true)) : [`  ${type.type}`]),
+    ...typeLines(used)
+  ];
+}
+
+function describeIcon(icon) {
+  const source = existsSync(icon.file) ? readFileSync(icon.file, "utf8") : "";
+  const deprecated = /@deprecated (.+)/.exec(source)?.[1];
+  return [
+    `${icon.name} (icon)${deprecated ? ` DEPRECATED - ${deprecated}` : ""}`,
+    `import { ${icon.name} } from "@lumen/ui";`,
+    "  Takes SVG props. It is hidden from screen readers, so give the control around it a name."
+  ];
+}
+
 const tokenLine = (tokens) => {
   const names = tokens?.dependencies ?? [];
   if (names.length === 0) return [];
@@ -115,6 +189,8 @@ function describeComponent(component, data, full) {
     ...use.map((text) => `Use when: ${text}`),
     ...avoid.map((text) => `Avoid when: ${text}`),
     ...apiLines(react.api ?? [], full),
+    ...typeLines(react.types),
+    ...helperLines(react.helpers, full),
     ...(full ? allTokens(component.tokens) : tokenLine(component.tokens)),
     `Accessibility evidence: ${component.conformance?.status ?? component.accessibility?.status ?? "unknown"}`,
     `Source: ${data.sourcePath(react.source)}`,
@@ -130,6 +206,7 @@ function describePattern(pattern, data, full) {
     ...(pattern.guidance?.useWhen ?? []).map((text) => `Use when: ${text}`),
     ...(pattern.guidance?.avoidWhen ?? []).map((text) => `Avoid when: ${text}`),
     ...apiLines(pattern.api ?? [], full),
+    ...typeLines(pattern.types),
     ...(components.length ? [`Built from: ${[...components, ...patterns].join(", ")}`] : []),
     ...(full ? allTokens(pattern.tokens) : tokenLine(pattern.tokens)),
     `Source: ${data.sourcePath(pattern.source)}`
@@ -169,8 +246,17 @@ export function lookup(name, data, { full = false } = {}) {
   const aliases = data.aliases.filter(
     (item) => same(item.cssVariable, name) || classesOf(item).includes(name)
   );
+  const helpers = data.components.flatMap((component) =>
+    (component.implementations.react.helpers ?? [])
+      .filter((helper) => same(helper.name, name))
+      .map((helper) => describeHelper(helper, component, data))
+  );
+  const icon = data.icons.find((item) => same(item.name, name));
   return [
     ...components.map((item) => describeComponent(item, data, full)),
+    ...helpers.slice(0, 1),
+    ...findType(name, data),
+    ...(icon ? [describeIcon(icon)] : []),
     ...patterns.map((item) => describePattern(item, data, full)),
     ...(tokens.length ? [tokens.flatMap(describeToken)] : []),
     ...(aliases.length
@@ -179,16 +265,45 @@ export function lookup(name, data, { full = false } = {}) {
   ].map((lines) => lines.join("\n"));
 }
 
+/** A type, once, with everything that uses it. */
+function findType(name, data) {
+  const uses = [
+    ...data.components.map((item) => [item.name, item.implementations.react.types, "@lumen/ui"]),
+    ...data.patterns.map((item) => [item.name, item.types, "@lumen/patterns"])
+  ].flatMap(([owner, types = [], from]) =>
+    types.filter((type) => same(bareName(type), name)).map((type) => ({ type, owner, from, types }))
+  );
+  if (uses.length === 0) return [];
+  return [
+    describeType(uses[0].type, uses.map((use) => use.owner).join(", "), uses[0].from, uses[0].types)
+  ];
+}
+
 /** Names that contain the text, for a name that matched nothing. */
 export function suggest(name, data, limit = 12) {
   const text = plain(name);
   if (text === "") return [];
   const names = [
-    ...data.components.flatMap((item) => [item.name, ...exportsOf(item)]),
+    ...data.components.flatMap((item) => [
+      item.name,
+      ...exportsOf(item),
+      ...(item.implementations.react.helpers ?? []).map((helper) => helper.name),
+      ...(item.implementations.react.types ?? []).map(bareName)
+    ]),
     ...data.patterns.map((item) => item.name),
     ...data.tokens.map((item) => item.cssVariable)
   ];
-  return [...new Set(names)].filter((item) => plain(item).includes(text)).slice(0, limit);
+  const matches = (list, count) =>
+    [...new Set(list)].filter((item) => plain(item).includes(text)).slice(0, count);
+  // Icons have places of their own, because one word can match many tokens and many icons.
+  return [
+    ...matches(names, limit),
+    ...matches(
+      // The plain icon before its variants: SearchIcon, then SearchAlertIcon.
+      data.icons.map((item) => item.name).sort((a, b) => a.length - b.length),
+      limit
+    )
+  ];
 }
 
 export function names(data) {
@@ -202,7 +317,8 @@ export function names(data) {
       : "Page patterns: none found, because @lumen/patterns is not installed.",
     data.tokens.length
       ? `Tokens: ${[...categories].map(([name, count]) => `${name} ${count}`).join(", ")}. Look one up by CSS variable, Tailwind class, or value.`
-      : "Tokens: none found, because @lumen/tokens is not installed."
+      : "Tokens: none found, because @lumen/tokens is not installed.",
+    `Icons: ${data.icons.length}. Look for one by a part of its name, for example "inbox".`
   ].join("\n");
 }
 

@@ -24,6 +24,41 @@ describe("pnpm lookup", () => {
     assert.equal(one("DrawerTitle"), one("drawer"));
   });
 
+  it("finds hooks, value lists, and types, and shows what a type holds", () => {
+    assert.match(one("useToast"), /import \{ useToast \}[\s\S]*ToastItem: \{[^}]*title: /);
+    assert.match(one("chartCategoricalColors"), /light: string; dark: string/);
+    assert.match(one("NavSection"), /used by AppShell, SideNav[\s\S]*items: NavItem\[\]/);
+    assert.match(one("Column"), /import type \{ Column \} from "@lumen\/ui"/);
+    assert.match(one("MetricCard"), /import type \{ MetricCard \} from "@lumen\/patterns"/);
+    assert.match(one("AppShell"), /NavItem: \{[^}]*href: string/);
+  });
+
+  it("explains every Lumen type that a prop names", () => {
+    const known = new Set(
+      data.components.flatMap((item) =>
+        item.implementations.react.types.map((type) => type.name.replace(/<.*/, ""))
+      )
+    );
+    for (const name of [
+      "NavSection",
+      "WorkspaceInfo",
+      "AIPanelMessage",
+      "AIResponseCardSection",
+      "ChartConfig"
+    ])
+      assert.ok(known.has(name), name);
+    for (const { name, implementations } of data.components)
+      for (const type of implementations.react.types)
+        assert.ok(type.members?.length || type.type, `${name}: ${type.name} is empty`);
+  });
+
+  it("finds icons, and says when a name is misleading", () => {
+    assert.match(one("InboxIcon"), /import \{ InboxIcon \} from "@lumen\/ui"/);
+    assert.match(one("LmAiIcon"), /DEPRECATED.*LmAiOutlineIcon/);
+    assert.ok(suggest("ticket", data).includes("TicketIcon"));
+    assert.ok(suggest("search", data).includes("SearchIcon"));
+  });
+
   it("finds a page pattern", () => {
     assert.match(one("DashboardPage"), /from "@lumen\/patterns"/);
   });
@@ -76,7 +111,13 @@ describe("pnpm lookup", () => {
           cpSync(path.join(root, "packages", file), path.join(app, to, file), { recursive: true });
       };
       const store = "store/node_modules/@lumen";
-      put(store, "ui/bin", "ui/package.json", "ui/component-registry.json");
+      put(
+        store,
+        "ui/bin",
+        "ui/package.json",
+        "ui/component-registry.json",
+        "ui/src/icons/generated/index.ts"
+      );
       put(store, "tokens/package.json", "tokens/dist/token-map.json");
       put("node_modules/@lumen", "patterns/package.json", "patterns/pattern-registry.json");
       symlinkSync(
@@ -89,7 +130,7 @@ describe("pnpm lookup", () => {
           cwd: app,
           encoding: "utf8"
         });
-      const found = run("Modal", "--color-modal-overlay", "DashboardPage");
+      const found = run("Modal", "--color-modal-overlay", "DashboardPage", "InboxIcon");
       assert.equal(found.status, 0, found.stderr);
       assert.match(found.stdout, /Source: node_modules\/@lumen\/ui\/src\/composite\/Modal\.tsx/);
       assert.match(found.stdout, /#1b0e334d light/);

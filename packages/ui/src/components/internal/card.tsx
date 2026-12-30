@@ -1,6 +1,7 @@
 import * as React from "react"
 
 import { cn } from "../../lib/cn"
+import { headingTag, type HeadingLevelProps } from "../../lib/headingTag"
 
 /**
  * Adapted from shadcn/ui's Card (new-york style) — internal to @lumen/ui,
@@ -14,6 +15,8 @@ import { cn } from "../../lib/cn"
  *   general-purpose resting-surface elevation tier (distinct from
  *   `--shadow-menu-default`, reserved for floating overlays/menus)
  * - `text-sm` replaced with Lumen's `body-sm` type scale
+ * - `CardTitle` is plain text, as in the source, and a heading when
+ *   `headingLevel` is set
  * Re-fixed a second time 2026-07-24 (as a registryDependency of `chart`).
  */
 const Card = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(({ className, ...props }, ref) => (
@@ -26,9 +29,12 @@ const CardHeader = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDiv
 ))
 CardHeader.displayName = "CardHeader"
 
-const CardTitle = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(({ className, ...props }, ref) => (
-  <div ref={ref} className={cn("font-semibold leading-none tracking-tight", className)} {...props} />
-))
+const CardTitle = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement> & HeadingLevelProps>(
+  ({ className, headingLevel, ...props }, ref) => {
+    const Title = headingTag(headingLevel)
+    return <Title ref={ref} className={cn("font-semibold leading-none tracking-tight", className)} {...props} />
+  }
+)
 CardTitle.displayName = "CardTitle"
 
 const CardDescription = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(({ className, ...props }, ref) => (

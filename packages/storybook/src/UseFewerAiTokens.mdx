@@ -9,17 +9,19 @@ away anything it needs to build a good screen.
 
 ## Look up one name at a time
 
-This is the biggest saving. Lumen's component file alone is about 229,000 tokens, and one answer is
+This is the biggest saving. Lumen's component file alone is about 243,000 tokens, and one answer is
 usually under 300. Run this in your product's folder, or let your assistant run it:
 
 ```bash
 node node_modules/@lumen/ui/bin/lookup.mjs DataTable          # a component
 node node_modules/@lumen/ui/bin/lookup.mjs DashboardPage      # a whole screen
+node node_modules/@lumen/ui/bin/lookup.mjs useToast NavItem   # a hook or a type
+node node_modules/@lumen/ui/bin/lookup.mjs inbox              # icons with "inbox" in the name
 node node_modules/@lumen/ui/bin/lookup.mjs --color-text-muted # a design token
 node node_modules/@lumen/ui/bin/lookup.mjs                    # every name
 ```
 
-The command is in `@lumen/ui` 1.6.0 and later. To make your assistant use it every time, copy the
+The command is in `@lumen/ui` 1.6.0 and later; hooks, types, and icons in 1.7.0 and later. To make your assistant use it every time, copy the
 [Claude Code snippet](https://github.com/iuixd/Lumen-AI-DS/blob/main/docs/claude-code-integration.md#3-paste-this-block-into-your-product-repos-claudemd)
 into your product's `CLAUDE.md`.
 

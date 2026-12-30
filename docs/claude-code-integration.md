@@ -58,7 +58,7 @@ This product is built on the Lumen AI Design System (`@lumen/tokens`,
 `@lumen/ui`, `@lumen/patterns`). When generating or editing any UI:
 
 0. First read `node_modules/@lumen/ui/llms.txt`. Before using a component,
-   page pattern, or token, look it up by name:
+   hook, type, icon, page pattern, or token, look it up by name:
    `node node_modules/@lumen/ui/bin/lookup.mjs DataTable --color-text-muted`.
    Pass only the props it lists for that export, with the listed values;
    skip props marked as deprecated. For a full screen, look for a page
