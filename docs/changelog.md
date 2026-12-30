@@ -88,6 +88,14 @@ Example:
 
 ### Added
 
+- Made the sidebar check wait for what it reads, so it no longer fails at random on a slow computer.
+  - Source: direct user request on 2026-12-30, after two failures on GitHub that did not come from the change under test.
+  - Previous: four steps depended on timing. The tag filter step read the list while Storybook still showed every story. The step that changes the page looked for the preview before it was there. The search step could match a hidden row. The home address step did not wait for the preview, which chooses the page.
+  - Current: each step waits for the right moment and checks the same things as before. When a page does not change, the message now says whether Storybook or the sidebar did not follow. The failure on `main`, where the sidebar stayed on the old page, could not be repeated, so its cause is not proven.
+  - Affects: `packages/storybook/scripts/sidebar.mjs` and `docs/changelog.md`. The sidebar itself did not change.
+  - Migration: none.
+  - Changeset: none, because no published package changed.
+
 - Added weekly KPIs to the `Maturity and conformance` page (P2.08c).
   - Source: direct user request on 2026-12-30. Not a Figma-sourced change.
   - Previous: the KPIs were only in `kpi/` and the output of `pnpm kpi`. A definition named its source in a sentence, so nothing could link to it.
