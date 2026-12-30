@@ -342,15 +342,8 @@ function ToastCard({
         background: isSolid ? accent : undefined,
         borderLeftColor: isSolid ? undefined : accent,
         borderLeftWidth: isSolid ? undefined : "var(--toast-accent-width)",
-        // Tailwind's `shadow-[var(--shadow-toast-default)]` arbitrary-value
-        // utility misparses a bare var() as a shadow *color* hint
-        // (--tw-shadow-color) rather than the full shadow value, so
-        // --tw-shadow itself never gets set and nothing renders. The same
-        // broken pattern is already used elsewhere in this codebase
-        // (Card, Popover, DropdownMenu, Command, etc. all reference
-        // --shadow-elevation-sm/--shadow-menu-default the same way) — a
-        // pre-existing, repo-wide issue out of this sync's scope. Setting
-        // boxShadow directly here sidesteps it for Toast.
+        // Set directly because Tailwind reads a bare variable in
+        // `shadow-[...]` as a color. Classes use `shadow-[shadow:var(...)]`.
         boxShadow: "var(--shadow-toast-default)"
       }}
     >

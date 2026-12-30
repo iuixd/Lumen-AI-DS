@@ -17,7 +17,7 @@ import { cn } from "../../lib/cn"
  * Re-fixed a second time 2026-07-24 (as a registryDependency of `chart`).
  */
 const Card = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(({ className, ...props }, ref) => (
-  <div ref={ref} className={cn("rounded-lg border bg-card text-card-foreground shadow-[var(--shadow-elevation-sm)]", className)} {...props} />
+  <div ref={ref} className={cn("rounded-lg border bg-card text-card-foreground shadow-[shadow:var(--shadow-elevation-sm)]", className)} {...props} />
 ))
 Card.displayName = "Card"
 

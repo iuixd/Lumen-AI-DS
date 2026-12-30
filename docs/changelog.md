@@ -88,6 +88,14 @@ Example:
 
 ### Added
 
+- Made the shadows of 11 components and `EnterpriseLoginPage` visible.
+  - Source: direct user request on 2026-12-30, after before and after pictures. The shadow tokens did not change.
+  - Previous: `shadow-[var(--shadow-...)]` drew nothing in either theme, because Tailwind reads the bare variable as a color. Only `Toast` had been corrected. The advice of the hardcoded-value rule also named this form.
+  - Current: they use `shadow-[shadow:var(--shadow-...)]`, which also keeps the focus ring of `Tabs`. The change is clear in the light theme and hardly visible in the dark theme. `cn` lets a later `shadow-none` remove these shadows. The new lint rule `@lumen/no-invisible-shadow` reports and fixes the old form.
+  - Affects: `packages/ui/src/components/internal/{card,chart,context-menu,dropdown-menu,hover-card,menubar,navigation-menu,popover,select,sheet,tabs}.tsx`, `packages/ui/src/components/command/Command.stories.tsx`, `packages/ui/src/lib/cn.ts`, `packages/ui/src/composite/Toast.tsx` (comment), `packages/patterns/src/EnterpriseLoginPage.tsx`, `packages/eslint-plugin/`, `.eslintrc.cjs`, and `docs/{component-specifications,development-guidelines,figma-sync,shadcn-integration,changelog}.md`.
+  - Migration: none. Pass `shadow-none` to a component that should stay flat.
+  - Changeset: `.changeset/visible-shadows.md` (`@lumen/ui` and `@lumen/patterns` patch).
+
 - Added a lookup command for agents, and an archive for released changelog entries (P2.08a).
   - Source: direct user request on 2026-12-30. Not a Figma-sourced change.
   - Previous: agents had to open a registry of about 228,000 tokens to find one component. `[Unreleased]` held every change since July, about 164,000 tokens. Newer entries were inside the template's code block, so there were two `[Unreleased]` sections.
