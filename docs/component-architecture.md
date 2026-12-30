@@ -46,7 +46,7 @@ React Implementation       (@lumen/ui, @lumen/patterns — the only framework pa
 
 `@lumen/web-components` and `@lumen/angular` shipped nine-component proofs of
 concept from 2026-07-12 until 2026-12-23, when both were removed because no
-product consumed them. Their history remains in git and `docs/changelog.md`.
+product consumed them. Their history remains in git and `docs/changelog-archive.md`.
 
 The shared layers (tokens through component specifications) define the design language and the component contract once. `@lumen/ui` implements that contract with React idioms — a `variant` or `loading` property is a typed prop. A future framework package would implement the same contract with its own idioms rather than redefine it.
 

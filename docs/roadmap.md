@@ -87,8 +87,8 @@ release ships, not from guesses. Status on 2026-12-23: generated component
 registry (props for 79 of 80 families, token dependencies for all 80),
 `llms.txt`, token map, and DTCG 2025.10 token export shipped in the packages
 (P1.05 Phase 1, P1.04). Open: written usage guidance and examples per
-component (P2.06), and checks on AI-generated product code (P2.07). See
-`docs/remediation-tracker.md`.
+component (P2.06), checks on AI-generated product code (P2.07), and
+token-efficient context for agents (P2.08). See `docs/remediation-tracker.md`.
 
 ---
 

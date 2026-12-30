@@ -62,6 +62,13 @@ system in one repository. See `docs/roadmap.md` Phase 14 and the
 `apps/*` are gitignored scaffolds, not part of the design system itself —
 don't treat them as a place to add or change `@lumen/*` package source.
 
+## Looking things up
+
+Run `pnpm lookup <name>` for one component, export, page pattern, token,
+Tailwind class, or value. It prints the import, props, tokens, and where the
+specification is. Do not open the registries or the token map to find one
+thing: they are far larger than the answer.
+
 ## Documentation system
 
 `docs/` implements a governance system that keeps Figma, tokens, components,
@@ -78,6 +85,7 @@ open every file to find the right one:
 | ---------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `docs/project-governance.md`       | **Start here for how to operate**, not just what's true: the authority order when docs conflict, which files to read for a given task type (§4), and when to recommend-and-confirm vs. implement directly (§5). |
 | `docs/changelog.md`                | Its `[Unreleased]` section is the scope gate — implement only what's listed there; report anything else as out of scope instead of doing it silently.                                                           |
+| `docs/changelog-archive.md`        | Released changes, moved there by `pnpm changelog:archive`. Search it; do not read it whole.                                                                                                                     |
 | `docs/figma-source.md`             | Which Figma file/node is canonical, and the source-of-truth hierarchy (Figma → tokens → code → Storybook).                                                                                                      |
 | `docs/figma-sync.md`               | Step-by-step procedure for turning an approved Figma delta into a code change.                                                                                                                                  |
 | `docs/design-tokens.md`            | Token architecture, naming, and layering (primitive → semantic → component).                                                                                                                                    |

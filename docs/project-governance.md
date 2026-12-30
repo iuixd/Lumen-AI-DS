@@ -119,6 +119,15 @@ Claude Code should determine which documents are relevant to the current task an
 
 It does not need to reread every document for every minor request, but it should read all documents that materially govern the task.
 
+Read long files in part:
+
+- For one component, pattern, or token, run `pnpm lookup <name>` instead of
+  opening a registry or the token map. It also gives the lines of the
+  component's chapter in `docs/component-specifications.md`; read that chapter
+  and sections 1 to 4, not the whole file.
+- `docs/changelog.md` holds only unreleased changes. Search
+  `docs/changelog-archive.md` for history; do not read it from start to end.
+
 ## Foundation and token work
 
 Read:
