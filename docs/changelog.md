@@ -88,6 +88,14 @@ Example:
 
 ### Added
 
+- Made the card of `AuthForm` visible in the dark theme.
+  - Source: direct user request on 2026-12-30, after a review of the Sign Up story. No Figma source.
+  - Previous: the page used `--color-background-subtle`, which is `#393939` in the dark theme, the same as the card.
+  - Current: the page uses `--color-background-app`, like `EnterpriseLoginPage`. In the light theme the page is slightly paler (`#F6F8F8`, was `#EFEFEF`).
+  - Affects: `packages/patterns/src/AuthForm.tsx`, the generated pattern registry, and `docs/changelog.md`.
+  - Migration: none.
+  - Changeset: `.changeset/auth-form-background.md` (`@lumen/patterns` patch).
+
 - Made the shadows of 11 components and `EnterpriseLoginPage` visible.
   - Source: direct user request on 2026-12-30, after before and after pictures. The shadow tokens did not change.
   - Previous: `shadow-[var(--shadow-...)]` drew nothing in either theme, because Tailwind reads the bare variable as a color. Only `Toast` had been corrected. The advice of the hardcoded-value rule also named this form.

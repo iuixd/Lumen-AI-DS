@@ -246,7 +246,7 @@
       },
       "tokens": {
         "dependencies": [
-          "--color-background-subtle",
+          "--color-background-app",
           "--color-text-muted",
           "--color-text-title",
           "--text-body-sm-line-height",
