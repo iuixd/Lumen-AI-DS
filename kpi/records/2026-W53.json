@@ -1,0 +1,70 @@
+{
+  "schemaVersion": "1.0.0",
+  "week": "2026-W53",
+  "collectedAt": "2026-12-30T13:54:04.589Z",
+  "commit": "9392c3c26691744d182062b09f50e6093e6b695a",
+  "packages": {
+    "@lumen/tokens": "1.4.0",
+    "@lumen/ui": "1.5.1",
+    "@lumen/patterns": "0.3.5"
+  },
+  "values": {
+    "automated-accessibility-violations": {
+      "definitionVersion": 1,
+      "status": "automatic",
+      "value": 0,
+      "scope": "303 stories"
+    },
+    "manual-accessibility": {
+      "definitionVersion": 1,
+      "status": "automatic",
+      "value": 0,
+      "of": 80
+    },
+    "stable-components": {
+      "definitionVersion": 1,
+      "status": "automatic",
+      "value": 0,
+      "of": 80
+    },
+    "components-with-tests": {
+      "definitionVersion": 1,
+      "status": "automatic",
+      "value": 76,
+      "of": 80
+    },
+    "written-guidance": {
+      "definitionVersion": 1,
+      "status": "automatic",
+      "value": 1,
+      "of": 80
+    },
+    "figma-mapping": {
+      "definitionVersion": 1,
+      "status": "automatic",
+      "value": 7,
+      "of": 80
+    },
+    "hardcoded-values": {
+      "definitionVersion": 1,
+      "status": "automatic",
+      "value": 67,
+      "scope": "18 files"
+    },
+    "ci-pass-rate": {
+      "definitionVersion": 1,
+      "status": "automatic",
+      "value": 139,
+      "of": 153,
+      "period": {
+        "from": "2026-12-21",
+        "to": "2026-12-27"
+      }
+    },
+    "agent-reading": {
+      "definitionVersion": 1,
+      "status": "estimated",
+      "value": 43285
+    }
+  }
+}
