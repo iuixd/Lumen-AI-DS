@@ -1,5 +1,12 @@
 # @lumen/patterns
 
+## 0.3.5
+
+### Patch Changes
+
+- dd5bfe1: `AuthForm` now uses the app background color behind its card. Before, the page and the card had the same color in the dark theme, so the card could not be seen.
+- b081dd5: Shadows that never appeared are now drawn: `Card`, the active tab of `Tabs`, `Menubar`, `DropdownMenu`, `ContextMenu`, `NavigationMenu`, `Popover`, `HoverCard`, `Select`, `Sheet`, the `Chart` tooltip, and `EnterpriseLoginPage`. To remove one, pass `shadow-none`.
+
 ## 0.3.4
 
 ### Patch Changes
