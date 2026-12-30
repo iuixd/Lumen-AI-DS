@@ -3,12 +3,12 @@
   "generatedAt": "2026-12-30",
   "package": {
     "name": "@lumen/patterns",
-    "version": "0.3.5"
+    "version": "0.3.6"
   },
   "componentRegistry": {
     "package": "@lumen/ui",
     "path": "@lumen/ui/component-registry.json",
-    "version": "1.5.2",
+    "version": "1.5.3",
     "registryVersion": "1.5.0"
   },
   "peerDependencies": {
