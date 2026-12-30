@@ -43,12 +43,20 @@ When the registry contract changes, update the dashboard's typed projection and
 aggregation tests in the same change. Validate the dashboard in light and dark
 themes and at desktop and mobile viewport widths.
 
+Its "Weekly KPIs" section reads `kpi/definitions.json` and every file in
+`kpi/records/`, so a new record appears without a change to the page. It never
+shows a missing value as zero, draws a line over a gap, or compares values with
+different definition versions. Its stories use the first record and a fixed day,
+so a new record does not change them. The picture check skips this page, because
+its numbers change without a design change; look at it yourself after an edit.
+
 The page is a Docs page and not a story, because it reports on Lumen and is not
 part of it. It has no addon panel. Its test states are stories that the sidebar
 does not show and the accessibility scan covers. To open one, use
 `?path=/story/governance-conformance-dashboard--<state>` with `overview`,
 `expanded-row`, `filtered`, `no-results`, `loading`, `registry-error`,
-`missing-data`, `failing-evidence`, `all-clear`, or `right-to-left`.
+`missing-data`, `failing-evidence`, `all-clear`, `kpi-details`, `kpi-history`,
+`no-kpi-record`, `kpi-error`, or `right-to-left`.
 
 Foundations works the same way: each token view is a page in
 `packages/storybook/src/foundations/`, and its story is not in the sidebar.

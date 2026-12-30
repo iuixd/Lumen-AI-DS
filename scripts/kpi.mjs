@@ -205,7 +205,8 @@ export function format({ definitions, record, previous }) {
     lines.push(`${name}: ${describeValue(result)}`);
     if (result.period) lines.push(`  Week: ${result.period.from} to ${result.period.to}`);
     if (result.reason) lines.push(`  Reason: ${result.reason}`);
-    lines.push(`  Target: ${target === null ? "not set" : number(target)}`);
+    const percent = result.of === undefined ? "" : "%";
+    lines.push(`  Target: ${target === null ? "not set" : `${number(target)}${percent}`}`);
     if (before)
       lines.push(
         before.definitionVersion === result.definitionVersion

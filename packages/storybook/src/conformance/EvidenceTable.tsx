@@ -2,13 +2,11 @@ import { Fragment, forwardRef } from "react";
 import {
   Button,
   ChevronDownIcon,
-  ChevronRightIcon,
   ChevronUpIcon,
   ChevronsUpDownIcon,
   cn,
   EmptyState,
   TableBody,
-  TableCell,
   TableHead,
   TableHeader,
   TableRow
@@ -23,15 +21,8 @@ import {
 } from "../conformance-dashboard";
 import { EvidenceDetail } from "./EvidenceDetail";
 import { humanize, Status } from "./status";
+import { Cell, DetailRow, FOCUS, LINE, NARROW, RowHeader, SURFACE, WIDE } from "./table-parts";
 import type { StoryLinks } from "./use-story-links";
-
-const FOCUS =
-  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--color-border-focus)]";
-const LINE = "border-b border-[var(--color-border-default)]";
-const SURFACE = "bg-[var(--color-background-default)]";
-/** The evidence columns merge into one "Evidence" column in a narrow pane. */
-const WIDE = "hidden pane-tablet:table-cell";
-const NARROW = "pane-tablet:hidden";
 
 export const rowButtonId = (id: string) => `evidence-${id}`;
 
@@ -165,42 +156,16 @@ export const EvidenceTable = forwardRef<
             return (
               <Fragment key={component.id}>
                 <TableRow className="group hover:bg-transparent">
-                  <th
-                    scope="row"
-                    className={cn(
-                      "sticky start-0 z-[5] p-0 text-start font-normal group-hover:bg-[var(--color-background-subtle)]",
-                      LINE,
-                      SURFACE
-                    )}
-                  >
-                    <button
-                      type="button"
-                      id={buttonId}
-                      aria-expanded={open}
-                      aria-controls={open ? `${buttonId}-detail` : undefined}
-                      onClick={() => onToggle(component.id)}
-                      className={cn(
-                        "flex min-h-[var(--spacing-48)] w-full items-center gap-[var(--spacing-8)] px-[var(--spacing-8)] py-[var(--spacing-2)] text-start pane-desktop:px-[var(--spacing-12)]",
-                        FOCUS
-                      )}
-                    >
-                      <ChevronRightIcon
-                        aria-hidden
-                        className={cn(
-                          "size-[var(--size-icon-sm)] shrink-0 text-[var(--color-icon-secondary)] transition-transform duration-[var(--duration-moderate)] motion-reduce:transition-none",
-                          open ? "rotate-90" : "rtl:rotate-180"
-                        )}
-                      />
-                      <span className="min-w-0">
-                        <span className="block text-body-sm-w500 text-[var(--color-text-primary)]">
-                          {component.name}
-                        </span>
-                        <span className="block font-mono text-body-xs text-[var(--color-text-muted)]">
-                          {component.id}
-                        </span>
+                  <RowHeader id={buttonId} open={open} onToggle={() => onToggle(component.id)}>
+                    <span className="min-w-0">
+                      <span className="block text-body-sm-w500 text-[var(--color-text-primary)]">
+                        {component.name}
                       </span>
-                    </button>
-                  </th>
+                      <span className="block font-mono text-body-xs text-[var(--color-text-muted)]">
+                        {component.id}
+                      </span>
+                    </span>
+                  </RowHeader>
                   {showLifecycle && (
                     <Cell className={WIDE}>
                       <span className="text-[var(--color-text-muted)]">
@@ -218,17 +183,9 @@ export const EvidenceTable = forwardRef<
                   </Cell>
                 </TableRow>
                 {open && (
-                  <TableRow id={`${buttonId}-detail`} className="hover:bg-transparent">
-                    <TableCell
-                      colSpan={columnCount}
-                      className={cn(
-                        "bg-[var(--color-background-app)] py-[var(--spacing-16)] pe-[var(--spacing-16)] ps-[var(--spacing-36)]",
-                        LINE
-                      )}
-                    >
-                      <EvidenceDetail component={component} storyLinks={storyLinks} />
-                    </TableCell>
-                  </TableRow>
+                  <DetailRow id={buttonId} columns={columnCount}>
+                    <EvidenceDetail component={component} storyLinks={storyLinks} />
+                  </DetailRow>
                 )}
               </Fragment>
             );
@@ -238,17 +195,3 @@ export const EvidenceTable = forwardRef<
     </div>
   );
 });
-
-function Cell({ className, children }: { className?: string; children: React.ReactNode }) {
-  return (
-    <TableCell
-      className={cn(
-        "whitespace-nowrap px-[var(--spacing-8)] py-0 pane-desktop:px-[var(--spacing-12)] group-hover:bg-[var(--color-background-subtle)]",
-        LINE,
-        className
-      )}
-    >
-      {children}
-    </TableCell>
-  );
-}

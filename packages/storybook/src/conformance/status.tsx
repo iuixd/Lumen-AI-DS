@@ -51,7 +51,10 @@ export function Status({ value, label }: { value: string; label?: string }) {
   return (
     <span className="inline-flex items-center gap-[var(--spacing-6)] text-body-sm text-[var(--color-text-muted)]">
       {tone === "good" && (
-        <CheckIcon aria-hidden className={`${ICON} text-[var(--color-text-success)]`} />
+        <CheckIcon
+          aria-hidden
+          className={`${ICON} text-[var(--color-text-success)] forced-colors:text-[color:CanvasText]`}
+        />
       )}
       {tone === "recorded" && <FileTextIcon aria-hidden className={ICON} />}
       {tone === "not-applicable" && <MinusIcon aria-hidden className={ICON} />}

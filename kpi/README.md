@@ -3,9 +3,14 @@
 What Lumen measures about itself, and one record of the values for each week.
 
 - `definitions.json`: what each KPI means, how it is calculated, its source,
-  its limits, its target, and its owner. `null` means "not set".
+  its evidence, its limits, its target, and its owner. `null` means "not set".
+  A target is a percentage for a KPI with a total, such as 76 of 80, because
+  the total changes. Otherwise it is a count.
 - `records/<year>-W<week>.json`: the values of one week (ISO week, UTC).
 - `schema/`: the shape of both.
+
+Storybook shows them on the `Maturity and conformance` page, under "Weekly
+KPIs", with the trend, a link to the evidence, and CSV and JSON downloads.
 
 ## Commands
 

@@ -88,6 +88,14 @@ Example:
 
 ### Added
 
+- Added weekly KPIs to the `Maturity and conformance` page (P2.08c).
+  - Source: direct user request on 2026-12-30. Not a Figma-sourced change.
+  - Previous: the KPIs were only in `kpi/` and the output of `pnpm kpi`. A definition named its source in a sentence, so nothing could link to it.
+  - Current: the page lists each KPI with its latest value, change, and target. The details add the calculation, limits, first and previous values, owner, trend, and a link to the evidence at the commit that was measured. Everything can be downloaded as CSV or JSON. Missing data is never zero, a gap in the trend stays open, and values with different definition versions are not compared. The page says when the last record is more than 7 days old. With one record, there is no change or trend yet. In high contrast mode, the check marks and the focus outline of the evidence table are now fully visible too.
+  - Affects: `packages/storybook/src/{kpi-dashboard.ts,kpi-dashboard.test.mjs}` and `packages/storybook/src/conformance/{KpiSection,table-parts}.tsx` and `kpi-data.ts` (new), `packages/storybook/src/ConformanceDashboard.tsx` and its stories, `packages/storybook/src/conformance/EvidenceTable.tsx` (its row parts moved), `packages/storybook/src/conformance/status.tsx`, `packages/storybook/a11y-baseline.json`, `kpi/{definitions.json,README.md}` and the definitions schema (1.1.0: `evidence` is new, and a target for a KPI with a total is a percentage), `scripts/kpi.mjs`, and `docs/{storybook-guidelines,remediation-tracker,changelog}.md`. No component or token changed. Component registry evidence did not change.
+  - Migration: none.
+  - Changeset: none, because no published package changed.
+
 - Showed what is selected, and the edge of filled buttons, in high contrast mode.
   - Source: direct user request on 2026-12-30, after a check of the Storybook examples in high contrast mode. No Figma source.
   - Previous: that mode removes background colors, so an on and an off `Switch` looked the same, and nothing marked the selected item of `Radio`, `RadioGroup`, `SegmentedControl`, `Tabs`, `Toggle`, `ToggleGroup`, `Calendar`, `SideNav`, and `TableRow`, or the first recent workspace of `EnterpriseLoginPage`. The bars of `Progress`, `Slider`, and `FileUploadProgressList` were not visible. Filled `Button` and `SplitButton` styles looked like plain text.
