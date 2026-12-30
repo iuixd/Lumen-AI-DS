@@ -36,7 +36,7 @@ describe("pnpm lookup", () => {
   it("explains every Lumen type that a prop names", () => {
     const known = new Set(
       data.components.flatMap((item) =>
-        item.implementations.react.types.map((type) => type.name.replace(/<.*/, ""))
+        item.implementations.react.types.map((type) => type.name.split("<")[0])
       )
     );
     for (const name of [

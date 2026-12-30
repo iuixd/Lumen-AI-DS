@@ -101,7 +101,7 @@ function apiLines(api, full) {
   });
 }
 
-const bareName = (type) => type.name.replace(/<.*/, "");
+const bareName = (type) => type.name.split("<")[0];
 const shorten = (text, full) =>
   full || text.length <= MAX_TYPE_SHOWN ? text : `${text.slice(0, MAX_TYPE_SHOWN)}...`;
 
