@@ -127,6 +127,8 @@
         "status": "documented",
         "dependencies": [
           "--color-text-muted",
+          "--duration-slow",
+          "--easing-spring",
           "--text-body-md-line-height",
           "--text-body-md-size",
           "--text-body-md-weight"
@@ -6237,6 +6239,7 @@
           "--color-brand-border-strong",
           "--color-brand-default",
           "--color-brand-subtle",
+          "--color-button-outline-on-action",
           "--color-button-primary-bg",
           "--color-button-primary-hover-bg",
           "--color-button-primary-on-action",
@@ -12906,8 +12909,8 @@
         "dependencies": [
           "--color-border-focus",
           "--color-brand-border-strong",
-          "--color-brand-default",
           "--color-brand-subtle",
+          "--color-button-outline-on-action",
           "--color-button-primary-bg",
           "--color-button-primary-hover-bg",
           "--color-button-primary-on-action",

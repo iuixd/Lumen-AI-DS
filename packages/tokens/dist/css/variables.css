@@ -1467,6 +1467,34 @@
   }
 }
 
+/* Opening and closing a section, such as an Accordion item. Direct user request
+   on 2026-12-30, no Figma motion source; the duration and easing are Figma's.
+   The spring goes a little past the full height and settles. Closing does not
+   bounce. Radix measures the height and waits for the closing animation. */
+@keyframes lumen-expand {
+  from { height: 0; opacity: 0; }
+  to { height: var(--radix-accordion-content-height); opacity: 1; }
+}
+
+@keyframes lumen-collapse {
+  from { height: var(--radix-accordion-content-height); opacity: 1; }
+  to { height: 0; opacity: 0; }
+}
+
+.lumen-expand[data-state="open"] {
+  animation: lumen-expand var(--duration-slow) var(--easing-spring);
+}
+
+.lumen-expand[data-state="closed"] {
+  animation: lumen-collapse var(--duration-moderate) var(--easing-standard);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lumen-expand[data-state] {
+    animation: none;
+  }
+}
+
 /* EnterpriseLoginPage hero illustration ambient motion — direct user request,
    no Figma motion source (see motion.json's hero-rotate/hero-glimmer). A
    full, smooth, constant-speed clockwise rotation (linear timing, not an
