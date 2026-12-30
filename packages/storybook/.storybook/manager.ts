@@ -1,5 +1,6 @@
 import { addons } from "@storybook/manager-api";
 import { create } from "@storybook/theming";
+import "./keep-page";
 import "./sidebar-accordion";
 
 // Storybook's own app chrome (sidebar/toolbar) — not the Lumen design

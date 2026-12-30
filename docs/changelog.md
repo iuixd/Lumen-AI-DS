@@ -88,6 +88,14 @@ Example:
 
 ### Added
 
+- Stopped Storybook from going back to the page before when its settings arrive late.
+  - Source: direct user request on 2026-12-31, after CI run 596 failed. Not a Figma-sourced change.
+  - Previous: when the preview announced its toolbar settings just after a link in a page opened another page, Storybook wrote the old page to the address and showed it again. It was rare, and very likely why `pnpm test:sidebar` failed now and then in CI. That exact failure was not caught in the act.
+  - Current: a guard keeps the page that was opened, and the settings. A new sidebar test forces the timing; it fails without the guard.
+  - Affects: `packages/storybook/.storybook/{keep-page.ts,manager.ts}`, `packages/storybook/scripts/sidebar.mjs`, and `docs/{storybook-guidelines,changelog}.md`.
+  - Migration: none.
+  - Changeset: none, because no published package changed.
+
 - Added a lookup command for products, and a page about using fewer AI tokens (P2.08).
   - Source: direct user request on 2026-12-31. Not a Figma-sourced change.
   - Previous: `pnpm lookup` worked only in this repository. Products were told to look in the component registry and the token map, about 229,000 and 95,000 tokens.

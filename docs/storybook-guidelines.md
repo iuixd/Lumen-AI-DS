@@ -91,6 +91,9 @@ and presses Storybook's own sidebar rows. A Storybook upgrade can break it: run
 `pnpm test:sidebar` after every upgrade. To turn it off, remove its import from
 `packages/storybook/.storybook/manager.ts`.
 
+`keep-page.ts`, in the same folder, stops Storybook from going back to the page
+before when a link in a page is followed and its settings arrive late.
+
 The home address opens Introduction, because Storybook opens the first page in
 the list, including pages that the sidebar does not show. Add a new sidebar group
 to the list in `packages/storybook/.storybook/preview.tsx`; a group that is not
