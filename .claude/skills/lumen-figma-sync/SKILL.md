@@ -19,14 +19,14 @@ acting; this file only sequences them and pins the two confirmation gates.
   `https://www.figma.com/design/GJBYRm6ySR7XIECFcHMgy2/Lumen-AI-Design-System?node-id=466-4365&m=dev`
 
 **Before doing anything else, verify that node ID is still live.** `466:4365`
-is the old Button node ID — `docs/changelog.md` (search `466:4365`) records
+is the old Button node ID — `docs/changelog-archive.md` (search `466:4365`) records
 that it was renumbered to `475:7210` during the Button spec correction. Call
 `mcp__claude_ai_Figma__get_metadata` (or `get_design_context`) on `466:4365`
 first:
 - If it resolves to a real, current node, proceed with it.
 - If it 404s, has been renumbered, or is a stale/detached duplicate, resolve
   the current node yourself (check `docs/figma-sync.md` §18's source
-  manifest and `docs/changelog.md` for the renumbering) and tell the user
+  manifest and `docs/changelog-archive.md` for the renumbering) and tell the user
   which node you're actually using instead, before doing any further work.
 
 Never treat `@lumen/ui` (React) as the canonical design source. Figma
