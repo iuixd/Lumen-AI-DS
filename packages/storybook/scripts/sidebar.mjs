@@ -97,12 +97,19 @@ async function expectAccordion(page, closed) {
 
 /** Changes the page from inside it, as a link in a docs page does. */
 async function goTo(page, id) {
-  const preview = page.frame({ name: "storybook-preview-iframe" });
+  // The sidebar can be ready before the preview is on the page.
+  const iframe = await page.waitForSelector("#storybook-preview-iframe", { state: "attached" });
+  const preview = await iframe.contentFrame();
   await preview.waitForFunction(() => window.__STORYBOOK_PREVIEW__?.currentRender);
   await preview.evaluate(
     (storyId) => window.__STORYBOOK_ADDONS_CHANNEL__.emit("selectStory", { storyId }),
     id
   );
+  // Fails here when Storybook did not change the page, and later when the page
+  // changed but the sidebar did not follow it.
+  await page
+    .waitForURL((url) => url.searchParams.get("path")?.endsWith(`/${id}`), { timeout: 15_000 })
+    .catch(() => assert.fail(`Storybook did not open ${id}. The address is still ${page.url()}`));
 }
 
 const tests = {
@@ -161,9 +168,10 @@ const tests = {
 
   "opens Introduction at the home address": async ({ open }) => {
     const page = await open("/");
-    await expectSidebar(page, onIntroduction);
+    // Here the preview chooses the page, so the sidebar knows it only after that.
     const preview = page.frameLocator("#storybook-preview-iframe");
     await preview.getByRole("heading", { level: 1, name: "Lumen AI Design System" }).waitFor();
+    await expectSidebar(page, onIntroduction);
     assert.match(page.url(), /path=\/docs\/introduction--docs/);
     await expectAccordion(page, onIntroduction);
   },
@@ -267,9 +275,17 @@ const tests = {
     await page.locator("#tag-Error").click();
     const stories = page.locator(`${TREE} [data-nodetype="story"]`);
     await page.locator(TREE).getByText("Sign In Error").waitFor();
-    const names = await stories.allTextContents();
+    // Storybook lists every story for a moment before the filter applies.
+    let names;
+    let others;
+    for (let tries = 0; tries < 100; tries += 1) {
+      names = await stories.allTextContents();
+      others = names.filter((name) => !/error|fail|invalid/i.test(name));
+      if (others.length === 0) break;
+      await page.waitForTimeout(50);
+    }
+    assert.deepEqual(others, [], "stories without the tag are still in the list");
     assert.ok(names.length > 5, `only ${names.length} stories`);
-    for (const name of names) assert.match(name, /error|fail|invalid/i);
 
     await page.locator("#tag-Error").click();
     await expectSidebar(page, inButton);
@@ -282,12 +298,15 @@ const tests = {
     await heading(page, "Actions").click();
     const search = page.locator("#storybook-explorer-searchfield");
     await search.fill("tooltip");
-    await page.locator("#storybook-explorer-menu").getByText("Tooltip").first().waitFor();
+    // The tree is still on the page, hidden, and has rows with the same names.
+    const found = (name) =>
+      page.locator("#storybook-explorer-menu").getByText(name).filter({ visible: true }).first();
+    await found("Tooltip").waitFor();
     await search.fill("");
     await search.press("Escape");
     await expectSidebar(page, inMenus);
     await search.fill("IconButton");
-    await page.locator("#storybook-explorer-menu").getByText("IconButton").first().click();
+    await found("IconButton").click();
     await expectSidebar(page, {
       groups: ["Actions"],
       components: ["IconButton"],
