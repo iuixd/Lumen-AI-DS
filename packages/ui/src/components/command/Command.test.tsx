@@ -189,4 +189,15 @@ describe("Command", () => {
     const dialog = screen.getByRole("dialog", { name: "Find a record" });
     expect(within(dialog).getByRole("combobox", { name: "Find a record" })).toBeInTheDocument();
   });
+
+  it("has an outline in high contrast mode only on the selected result", () => {
+    render(<BasicCommand />);
+    const options = screen.getAllByRole("option");
+    expect(options).toHaveLength(3);
+    options.forEach((option) => {
+      expect(option).toHaveClass("data-[selected=true]:outline-none");
+      expect(option).not.toHaveClass("outline-none");
+    });
+    expect(screen.getByPlaceholderText("Search...")).not.toHaveClass("outline-none");
+  });
 });

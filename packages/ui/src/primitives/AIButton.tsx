@@ -118,6 +118,19 @@ export interface AIButtonProps
   onDropdownOptionSelect?: (capability: AICapability) => void;
 }
 
+/**
+ * The menu opens to the left from the button's right edge. Near the left edge
+ * of the page it would run off the screen, so move it right until it fits. Its
+ * maximum width leaves the same margin on both sides.
+ */
+const keepMenuOnScreen = (menu: HTMLElement | null) => {
+  if (!menu) return;
+  const root = getComputedStyle(document.documentElement);
+  const margin = parseFloat(root.getPropertyValue("--spacing-16")) || 0;
+  const overflow = margin - menu.getBoundingClientRect().left;
+  if (overflow > 0) menu.style.right = `${-overflow}px`;
+};
+
 export const AIButton = forwardRef<HTMLButtonElement, AIButtonProps>(
   (
     {
@@ -329,6 +342,7 @@ export const AIButton = forwardRef<HTMLButtonElement, AIButtonProps>(
           </span>
           {menuOpen && (
             <span
+              ref={keepMenuOnScreen}
               id={menuId}
               role="menu"
               aria-label={dropdownLabel}

@@ -177,4 +177,22 @@ describe("AIButton", () => {
     expect(onSelect).toHaveBeenCalledTimes(1);
     expect(trigger).toHaveFocus();
   });
+
+  it.each([
+    ["moves the menu right when it would run off the screen", -50, "-66px"],
+    ["leaves the menu at the right edge of the button when it fits", 200, ""]
+  ])("%s", async (_name, left, right) => {
+    document.documentElement.style.setProperty("--spacing-16", "16px");
+    const rect = vi
+      .spyOn(HTMLElement.prototype, "getBoundingClientRect")
+      .mockReturnValue({ left } as DOMRect);
+    try {
+      render(<AIButton split>AI Draft</AIButton>);
+      await userEvent.click(screen.getByRole("button", { name: "More AI actions" }));
+      expect(screen.getByRole("menu").style.right).toBe(right);
+    } finally {
+      rect.mockRestore();
+      document.documentElement.style.removeProperty("--spacing-16");
+    }
+  });
 });

@@ -107,7 +107,7 @@ const CommandInput = React.forwardRef<
     <CommandPrimitive.Input
       ref={useFirstOption(ref)}
       className={cn(
-        "flex h-10 w-full rounded-md bg-transparent py-3 text-input-md outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50",
+        "flex h-10 w-full rounded-md bg-transparent py-3 text-input-md focus:outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50",
         className
       )}
       {...props}
@@ -196,7 +196,7 @@ const CommandItem = React.forwardRef<
   <CommandPrimitive.Item
     ref={ref}
     className={cn(
-      "relative flex cursor-default gap-2 select-none items-center rounded-sm px-2 py-1.5 text-body-sm outline-none data-[disabled=true]:pointer-events-none data-[selected=true]:bg-accent [[cmdk-root]:has([cmdk-input]:focus-visible)_&[data-selected=true]]:ring-2 [[cmdk-root]:has([cmdk-input]:focus-visible)_&[data-selected=true]]:ring-inset [[cmdk-root]:has([cmdk-input]:focus-visible)_&[data-selected=true]]:ring-ring data-[selected=true]:text-accent-foreground data-[disabled=true]:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+      "relative flex cursor-default gap-2 select-none items-center rounded-sm px-2 py-1.5 text-body-sm data-[selected=true]:outline-none data-[selected=true]:-outline-offset-2 data-[disabled=true]:pointer-events-none data-[selected=true]:bg-accent [[cmdk-root]:has([cmdk-input]:focus-visible)_&[data-selected=true]]:ring-2 [[cmdk-root]:has([cmdk-input]:focus-visible)_&[data-selected=true]]:ring-inset [[cmdk-root]:has([cmdk-input]:focus-visible)_&[data-selected=true]]:ring-ring data-[selected=true]:text-accent-foreground data-[disabled=true]:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
       className
     )}
     {...props}
