@@ -25,8 +25,8 @@ that it was renumbered to `475:7210` during the Button spec correction. Call
 first:
 - If it resolves to a real, current node, proceed with it.
 - If it 404s, has been renumbered, or is a stale/detached duplicate, resolve
-  the current node yourself (check `docs/figma-sync.md` §18's source
-  manifest and `docs/changelog-archive.md` for the renumbering) and tell the user
+  the current node yourself (check
+  `docs/figma-sync-manifest.md` and `docs/changelog-archive.md` for the renumbering) and tell the user
   which node you're actually using instead, before doing any further work.
 
 Never treat `@lumen/ui` (React) as the canonical design source. Figma
@@ -50,6 +50,8 @@ Read, in this order, before forming any recommendation:
    §29)
 8. `docs/changelog.md` `[Unreleased]` — this is the scope gate; do not
    implement anything not listed there without asking first
+9. The section of each affected component or foundation in
+   `docs/figma-sync-manifest.md`, not the whole file
 
 ## Workflow (run in this exact order)
 
@@ -106,8 +108,8 @@ variant, not the whole system).
 14. **Push** to GitHub. Never force-push. Never push without this explicit
     step having been separately confirmed, even if step 12 was approved.
 15. **Report status**: CI checks triggered (`docs/github-workflow.md` §11),
-    Storybook deployment status, and update the sync manifest
-    (`docs/figma-sync.md` §18) and `docs/changelog.md` with the sync record
+    Storybook deployment status, and update
+    `docs/figma-sync-manifest.md` and `docs/changelog.md` with the sync record
     and resulting status (`Synced` / `Partially Synced` / `Blocked`).
 
 ## Hard constraints throughout

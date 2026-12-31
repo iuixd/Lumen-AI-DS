@@ -1065,7 +1065,8 @@ Full Screen
 ## Current implementation (corrected 2026-08-05)
 
 This section predates any Figma source for Dialog and described an aspirational
-API broader than what's built — see `docs/figma-sync.md`'s Modal row (Figma
+API broader than what's built — see the Modal section of
+`docs/figma-sync-manifest.md` (Figma
 nodes `1737:4152`/`1737:4154`) for the sync record. What actually ships:
 
 - **`Dialog`** (`packages/ui/src/components/dialog/Dialog.tsx`, Radix-backed):

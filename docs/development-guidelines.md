@@ -298,7 +298,7 @@ at runtime.
 
 1. Check whether the design can use an existing token. This changes how the
    component looks, so ask the designer.
-2. Otherwise raise a token gap: record it in the source manifest
+2. Otherwise raise a token gap: record it under "Token gaps"
    (`docs/figma-sync.md` §18) and ask for the token in Figma. Add the token after
    Figma has it. Do not choose a near value and call it equal.
 3. If the value must stay, for example in another company's logo, disable the

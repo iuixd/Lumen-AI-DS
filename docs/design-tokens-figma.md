@@ -3,8 +3,8 @@
 > Where the values of `@lumen/tokens` come from in Figma, and how to handle Figma Variables. Read it for Figma and token work. For using tokens, `docs/design-tokens.md` is enough.
 
 The sections below were moved word for word from `docs/design-tokens.md` on
-2026-12-31. `docs/figma-sync.md` has the sync procedure and the source node of
-each area. The comments in `packages/tokens/src/*.json` have the history of
+2026-12-31. `docs/figma-sync.md` has the sync procedure, and
+`docs/figma-sync-manifest.md` has the source node of each area. The comments in `packages/tokens/src/*.json` have the history of
 each value.
 
 # 1. Component collections
