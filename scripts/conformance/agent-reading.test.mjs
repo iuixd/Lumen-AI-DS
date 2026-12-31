@@ -85,12 +85,14 @@ describe("The measurement", () => {
   it("reads this commit, and changes no record", () => {
     const records = () => readdirSync(path.join(root, "kpi/records")).join();
     const before = records();
-    const { commit, result, savings, product } = measure();
+    const { commit, result, savings, products } = measure();
     assert.match(commit, /^[0-9a-f]{40}$/);
     assert.equal(result.status, "estimated");
     assert.ok(result.value > 0 && result.parts.length > 0);
     assert.ok(savings.every(({ value }) => value > 0));
-    assert.ok(product.lookup < product.files);
+    // Every example is there: a renamed component must be renamed in the list too.
+    assert.equal(products.length, data.productExamples.length);
+    assert.ok(products.every(({ lookup, files }) => lookup < files));
     assert.equal(records(), before);
   });
   it("has no comparison when a name is gone", () => {

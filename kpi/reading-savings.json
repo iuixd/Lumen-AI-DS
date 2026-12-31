@@ -31,8 +31,18 @@
       "reason": "Sections 4, 24, and 26 and the weekly NVDA check are needed only for work in Figma or on that check."
     }
   ],
-  "productExample": {
-    "screen": "the parts of a settings form",
-    "names": ["SettingsPage", "FormField", "Input", "Select", "Switch", "Button"]
-  }
+  "productExamples": [
+    {
+      "screen": "a settings form",
+      "names": ["SettingsPage", "FormField", "Input", "Select", "Switch", "Button"]
+    },
+    {
+      "screen": "a ticket table with a details panel",
+      "names": ["CrudListPage", "DataTable", "Badge", "Sheet", "Tabs", "Button"]
+    },
+    {
+      "screen": "a dashboard with an AI summary",
+      "names": ["DashboardPage", "KPICard", "Card", "Grid", "AIResponseCard", "Button"]
+    }
+  ]
 }

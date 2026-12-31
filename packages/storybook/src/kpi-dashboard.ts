@@ -66,7 +66,15 @@ export interface CurrentReading {
   commit: string;
   result: KpiResult;
   savings: Saving[];
-  product: { screen: string; names: string[]; files: number; lookup: number } | null;
+  products: ProductExample[];
+}
+
+/** The tokens to look up the parts of one screen, from the files and with the command. */
+export interface ProductExample {
+  screen: string;
+  names: string[];
+  files: number;
+  lookup: number;
 }
 
 export interface KpiData {
@@ -97,7 +105,8 @@ function checkCurrent(
     typeof current.commit === "string" &&
     !Number.isNaN(Date.parse(current.measuredAt)) &&
     typeof current.result?.value === "number" &&
-    Array.isArray(current.savings);
+    Array.isArray(current.savings) &&
+    Array.isArray(current.products);
   return complete
     ? { current, currentProblem: null }
     : { current: null, currentProblem: "The measurement is not complete." };

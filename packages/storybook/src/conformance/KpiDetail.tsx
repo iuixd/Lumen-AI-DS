@@ -30,6 +30,7 @@ import {
   type HistoryEntry,
   type KpiRecord,
   type KpiRow,
+  type ProductExample,
   type Saving
 } from "../kpi-dashboard";
 import { CopyCommand } from "./CopyCommand";
@@ -136,7 +137,7 @@ function KpiDetail({ row, record, reading, problem, format }: DetailProps) {
         <SavingsPart savings={savings} commit={reading.commit} format={format} />
       )}
       <HistoryPart row={row} format={format} />
-      {reading?.product && <ProductPart product={reading.product} format={format} />}
+      {reading?.products[0] && <ProductPart product={reading.products[0]} format={format} />}
       <MeasuringPart row={row} record={record} reading={reading} format={format} />
     </div>
   );
@@ -425,13 +426,7 @@ function HistoryPart({ row, format }: { row: KpiRow; format: Formats }) {
   );
 }
 
-function ProductPart({
-  product,
-  format
-}: {
-  product: NonNullable<CurrentReading["product"]>;
-  format: Formats;
-}) {
+function ProductPart({ product, format }: { product: ProductExample; format: Formats }) {
   const bars: [string, number][] = [
     ["Reading the files", product.files],
     ["Lookup command", product.lookup]
@@ -476,7 +471,7 @@ function ProductPart({
           <PageLink id="use-fewer-ai-tokens--docs">More ways to save tokens</PageLink>
         </div>
         <p className={MUTED}>
-          Example: {product.screen} ({product.names.join(", ")}). Estimated tokens.
+          Example: the parts of {product.screen} ({product.names.join(", ")}). Estimated tokens.
         </p>
       </div>
     </Part>

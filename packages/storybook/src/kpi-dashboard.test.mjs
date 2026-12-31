@@ -265,7 +265,7 @@ describe("the value measured for the page", () => {
     commit: "b".repeat(40),
     result: result(36000),
     savings: [{ id: "s", file: "docs/a.md", action: "", reason: "", value: 6000 }],
-    product: null
+    products: []
   };
   const rowWith = (value, more) =>
     kpiOverview([reading], [saved(43000)], new Date(START), value && { ...current, ...more })

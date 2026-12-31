@@ -242,12 +242,14 @@ const currentReading: CurrentReading = {
       value: 978
     }
   ],
-  product: {
-    screen: "the parts of a settings form",
-    names: ["SettingsPage", "FormField", "Input", "Select", "Switch", "Button"],
-    files: 14478,
-    lookup: 1646
-  }
+  products: [
+    {
+      screen: "a settings form",
+      names: ["SettingsPage", "FormField", "Input", "Select", "Switch", "Button"],
+      files: 14478,
+      lookup: 1646
+    }
+  ]
 };
 const reading = (
   current: CurrentReading | { problem: string },
@@ -316,7 +318,7 @@ export const KpiReadingGoalNotMet: Story = {
 
 /** Without a goal, without anything to skip, and without the example for products. */
 export const KpiReadingNoGoal: Story = {
-  args: reading({ ...currentReading, savings: [], product: null }, null),
+  args: reading({ ...currentReading, savings: [], products: [] }, null),
   decorators: sampleData
 };
 

@@ -92,7 +92,7 @@ function releasedChangelog(commit) {
 
 export function measure(now = new Date()) {
   const { kpis } = JSON.parse(readFileSync(path.join(root, "kpi/definitions.json"), "utf8"));
-  const { savings, productExample } = JSON.parse(
+  const { savings, productExamples } = JSON.parse(
     readFileSync(path.join(root, "kpi/reading-savings.json"), "utf8")
   );
   const source = repositorySource("HEAD");
@@ -102,6 +102,16 @@ export function measure(now = new Date()) {
     ...collectors[KPI](source)
   };
   const ui = json("packages/ui/component-registry.json");
+  // As in a product: without the lines that point to this repository's specifications.
+  const data = {
+    components: ui.components,
+    aliases: ui.tokenAliases,
+    patterns: json("packages/patterns/pattern-registry.json").patterns,
+    tokens: json("packages/tokens/dist/token-map.json").tokens,
+    icons: icons(),
+    sourcePath: (file) => file,
+    more: () => []
+  };
   return {
     measuredAt: now.toISOString(),
     commit: source.commit,
@@ -112,16 +122,7 @@ export function measure(now = new Date()) {
       read: source.read,
       released: releasedChangelog(source.commit)
     }),
-    // As in a product: without the lines that point to this repository's specifications.
-    product: productComparison(productExample, {
-      components: ui.components,
-      aliases: ui.tokenAliases,
-      patterns: json("packages/patterns/pattern-registry.json").patterns,
-      tokens: json("packages/tokens/dist/token-map.json").tokens,
-      icons: icons(),
-      sourcePath: (file) => file,
-      more: () => []
-    })
+    products: productExamples.flatMap((example) => productComparison(example, data) ?? [])
   };
 }
 
