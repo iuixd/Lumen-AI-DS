@@ -40,7 +40,7 @@ import {
   closeFirst,
   interactions
 } from "./behavior/interactions.mjs";
-import { openStory, SCALE, slowTimers, tree } from "./behavior/page.mjs";
+import { openStory, SCALE, slowTimers, tree, waitForPictures } from "./behavior/page.mjs";
 import { coverageProblems, missingChecks, summarize, untestedProblems } from "./behavior/rules.mjs";
 import { serve } from "./visual/capture.mjs";
 
@@ -85,6 +85,13 @@ async function testStory({ browser, base, helper }, component, story, expected, 
     const enabled = expected.controls.filter(({ disabled }) => !disabled);
     const names = enabled.map(({ name }) => name);
     if (expected.after) await session.page.getByText(expected.after).waitFor();
+    const pictures = (expected.content ?? []).filter(({ role }) => role === "image").length;
+    if (pictures > 0)
+      check(
+        "sr-role",
+        await waitForPictures(session, pictures),
+        `waited 10 seconds for ${pictures} picture(s) to load`
+      );
     if (expected.startsOpen) await closeFirst(session, expected, check);
     const nodes = await tree(session.cdp);
     checkTree(nodes, expected.controls, check);
