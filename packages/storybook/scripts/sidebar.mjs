@@ -75,21 +75,46 @@ const heading = (page, name) =>
 const inMenus = { groups: ["Menus and overlays"], components: ["ContextMenu"], selected: ["Docs"] };
 const inButton = { groups: ["Actions"], components: ["Button"], selected: ["Variants"] };
 const onIntroduction = { groups: [], components: [], selected: ["Introduction"] };
+/**
+ * Runs in the page before Storybook. It keeps every sidebar animation from its start.
+ * Looking for them later is not enough: on a slow computer a short one can end before
+ * the next frame. Rows that leave again before they are drawn do not count. With
+ * `holdAnimations`, each animation stops at its start.
+ */
+function recordAnimations() {
+  window.sidebarAnimations = [];
+  const animate = Element.prototype.animate;
+  Element.prototype.animate = function (...options) {
+    const animation = animate.apply(this, options);
+    if (animation.id === "lumen-sidebar") {
+      let checked = false;
+      const check = () => {
+        if (checked) return;
+        checked = true;
+        if (this.isConnected) window.sidebarAnimations.push(animation);
+      };
+      // Whichever comes first after the current task. The animation can end before both
+      // others, and the sidebar removes the rows right after that.
+      setTimeout(check);
+      requestAnimationFrame(check);
+      animation.finished.then(check, () => {});
+      if (window.holdAnimations) animation.pause();
+    }
+    return animation;
+  };
+}
+
 /** Opens groups one after another. Each open one closes, and each one animates. */
 async function expectAccordion(page, closed) {
   await expectSidebar(page, closed);
   for (const name of ["Actions", "Layout", "Patterns"]) {
-    const animated = await heading(page, name).evaluate(async (button) => {
+    await heading(page, name).evaluate((button) => {
+      window.sidebarAnimations = [];
       button.click();
-      const began = performance.now();
-      while (performance.now() - began < 1000) {
-        await new Promise(requestAnimationFrame);
-        if (document.getAnimations().some(({ id }) => id === "lumen-sidebar")) return true;
-      }
-      return false;
     });
-    assert.ok(animated, `${name} opened without an animation`);
     await expectSidebar(page, { ...closed, groups: [name] });
+    const animations = await page.evaluate(() => window.sidebarAnimations.length);
+    assert.ok(animations > 0, `${name} opened without an animation`);
   }
   await heading(page, "Patterns").click();
   await expectSidebar(page, closed);
@@ -137,20 +162,18 @@ const tests = {
   "never shows another open group while it loads": async ({ open }) => {
     const page = await open(CONTEXT_MENU, () => {
       window.seenGroups = new Set();
-      window.sawAnimation = false;
       const look = () => {
         for (const row of document.querySelectorAll('[data-nodetype="root"]')) {
           if (row.querySelector('[aria-expanded="true"]'))
             window.seenGroups.add(row.dataset.itemId);
         }
-        window.sawAnimation ||= document.getAnimations().some(({ id }) => id === "lumen-sidebar");
         requestAnimationFrame(look);
       };
       requestAnimationFrame(look);
     });
     await expectSidebar(page, inMenus);
     assert.deepEqual(await page.evaluate(() => [...window.seenGroups]), ["menus-and-overlays"]);
-    assert.equal(await page.evaluate(() => window.sawAnimation), false);
+    assert.equal(await page.evaluate(() => window.sidebarAnimations.length), 0);
   },
 
   "opens another group without changing the page, then follows the next page": async ({ open }) => {
@@ -186,20 +209,32 @@ const tests = {
   "opens past the full height and settles, and closes without a bounce": async ({ open }) => {
     const page = await open(INTRODUCTION);
     await expectSidebar(page, onIntroduction);
-    const heights = () =>
-      heading(page, "Actions").evaluate(async (button, selector) => {
+    // Steps through the animation instead of watching it, so slow frames change nothing.
+    const heights = async () => {
+      await heading(page, "Actions").evaluate((button) => {
+        window.sidebarAnimations = [];
+        window.holdAnimations = true;
         button.click();
+      });
+      await page.waitForFunction(() => window.sidebarAnimations.length > 0);
+      return page.evaluate((selector) => {
+        const row = document.querySelector(`${selector} [data-parent-id="actions"]`);
+        const animation = window.sidebarAnimations.find(({ effect }) => effect.target === row);
+        const { duration } = animation.effect.getTiming();
         const seen = [];
-        const began = performance.now();
-        while (performance.now() - began < 800) {
-          await new Promise(requestAnimationFrame);
-          const row = document.querySelector(`${selector} [data-parent-id="actions"]`);
-          if (row) seen.push(row.getBoundingClientRect().height);
+        for (let step = 0; step < 100; step += 1) {
+          animation.currentTime = (duration * step) / 100;
+          seen.push(row.getBoundingClientRect().height);
         }
+        window.holdAnimations = false;
+        window.sidebarAnimations.forEach((held) => held.finish());
         return seen;
       }, TREE);
+    };
     const opening = await heights();
-    const full = opening.at(-1);
+    await expectSidebar(page, { ...onIntroduction, groups: ["Actions"] });
+    const row = page.locator(`${TREE} [data-parent-id="actions"]`).first();
+    const { height: full } = await row.boundingBox();
     assert.ok(Math.max(...opening) > full + 1, `no bounce above ${full}px`);
     assert.ok(Math.max(...(await heights())) <= full + 0.5, "the closing rows bounced");
   },
@@ -272,30 +307,30 @@ const tests = {
   "only moves the highlight inside the open branch": async ({ open }) => {
     const page = await open(BUTTON_VARIANTS);
     await expectSidebar(page, inButton);
-    await page.evaluate(() => {
-      window.moved = false;
-      const look = () => {
-        window.moved ||= document.getAnimations().some(({ id }) => id === "lumen-sidebar");
-        requestAnimationFrame(look);
-      };
-      look();
-    });
+    await page.evaluate(() => (window.sidebarAnimations = []));
     await page.locator(TREE).getByRole("link", { name: "Sizes" }).click();
     await expectSidebar(page, { ...inButton, selected: ["Sizes"] });
-    assert.equal(await page.evaluate(() => window.moved), false);
+    assert.equal(await page.evaluate(() => window.sidebarAnimations.length), 0);
   },
 
   "highlights the open page, not the component that closes": async ({ open }) => {
     const page = await open(BUTTON_VARIANTS);
     await expectSidebar(page, inButton);
-    const highlighted = () => page.locator(TREE).getAttribute("data-highlighted-item-id");
+    const expectHighlight = (id) =>
+      page
+        .waitForFunction(
+          ([selector, pattern]) =>
+            new RegExp(pattern).test(document.querySelector(selector).dataset.highlightedItemId),
+          [TREE, id.source],
+          { timeout: 5000 }
+        )
+        .catch(() => assert.fail(`the highlight is not on ${id}`));
     await heading(page, "ButtonGroup").click();
     await expectSidebar(page, { ...inButton, components: ["ButtonGroup"], selected: ["Docs"] });
-    assert.match(await highlighted(), /buttongroup--docs$/);
+    await expectHighlight(/buttongroup--docs$/);
     // The arrow keys go on from the open page.
     await page.keyboard.press("ArrowDown");
-    await page.waitForTimeout(100);
-    assert.match(await highlighted(), /buttongroup--(?!docs)/);
+    await expectHighlight(/buttongroup--(?!docs)/);
   },
 
   "filters by tag, shows every match, and goes back to the page's branch": async ({ open }) => {
@@ -382,20 +417,22 @@ const tests = {
       button.scrollIntoView({ block: "center" });
       await new Promise(requestAnimationFrame);
       const top = button.getBoundingClientRect().top;
-      button.click();
       let jump = 0;
-      const starts = {};
+      window.sidebarAnimations = [];
+      button.click();
       const began = performance.now();
-      while (performance.now() - began < 400) {
+      const moving = () =>
+        !window.sidebarAnimations.length ||
+        window.sidebarAnimations.some(({ playState }) => playState !== "finished");
+      while (moving() && performance.now() - began < 10_000) {
         await new Promise(requestAnimationFrame);
         // After every other callback of this frame, so this is what a person sees.
         await new Promise((resolve) => setTimeout(resolve));
         jump = Math.max(jump, Math.abs(button.getBoundingClientRect().top - top));
-        for (const { id, effect, startTime } of document.getAnimations()) {
-          if (id === "lumen-sidebar" && startTime !== null) {
-            (starts[effect.getTiming().duration] ??= new Set()).add(startTime);
-          }
-        }
+      }
+      const starts = {};
+      for (const { effect, startTime } of window.sidebarAnimations) {
+        (starts[effect.getTiming().duration] ??= new Set()).add(startTime);
       }
       return { starts: Object.values(starts).map((times) => [...times]), jump };
     }, TREE);
@@ -448,9 +485,23 @@ const tests = {
     const page = await open(INTRODUCTION, undefined, { viewport: { width: 1280, height: 420 } });
     await expectSidebar(page, onIntroduction);
     await goTo(page, "patterns-settingspage--docs");
-    await page.waitForTimeout(900);
-    const row = await page.locator(`${TREE} [data-selected="true"]`).boundingBox();
-    assert.ok(row && row.y >= 0 && row.y + row.height <= 420, JSON.stringify(row));
+    await expectSidebar(page, {
+      groups: ["Patterns"],
+      components: ["SettingsPage"],
+      selected: ["Docs"]
+    });
+    // The sidebar scrolls in the frame after the last animation.
+    await page
+      .waitForFunction(
+        (selector) => {
+          const row = document.querySelector(`${selector} [data-selected="true"]`);
+          const { top, bottom } = row.getBoundingClientRect();
+          return top >= 0 && bottom <= window.innerHeight;
+        },
+        TREE,
+        { timeout: 5000 }
+      )
+      .catch(() => assert.fail("the open page's row is not in view"));
   },
 
   "works in the phone menu": async ({ open }) => {
@@ -486,6 +537,7 @@ async function run([name, test]) {
     const page = await context.newPage();
     page.on("pageerror", (error) => errors.push(String(error)));
     page.on("console", (message) => message.type() === "error" && errors.push(message.text()));
+    await page.addInitScript(recordAnimations);
     if (init) await page.addInitScript(init);
     await page.goto(`${base}?path=${address}`);
     return page;

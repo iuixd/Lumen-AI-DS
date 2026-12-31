@@ -88,6 +88,14 @@ Example:
 
 ### Added
 
+- Made the sidebar check independent of the speed of the computer.
+  - Source: direct user request on 2026-12-31, after the check failed once on `main` on a change that did not touch the sidebar.
+  - Previous: the check looked for animations once in each frame. A closing group animates for 150 ms, so on a slow computer it could end between two frames, and the check reported that it was missing. Two steps also waited a fixed time.
+  - Current: the check records each animation when it is created, steps through the opening bounce instead of watching it, and waits for a result instead of a fixed time. It checks the same things as before, and also passes with the processor slowed down 4 times.
+  - Affects: `packages/storybook/scripts/sidebar.mjs` and `docs/changelog.md`. The sidebar, components, and tokens did not change.
+  - Migration: none.
+  - Changeset: none, because no published package changed.
+
 - Moved the Figma mapping, the Figma accessibility checks, and the weekly NVDA check out of the reading list for component work (P2.08).
   - Source: direct user request on 2026-12-31. Not a Figma-sourced change.
   - Previous: every component change also read `docs/component-architecture.md` §13 and `docs/accessibility.md` §4, §24, §26, and "Weekly NVDA check", which are needed only for work in Figma or on that check.
