@@ -1,4 +1,5 @@
 /// <reference types="vite/client" />
+import current from "virtual:agent-reading";
 import definitions from "../../../../kpi/definitions.json";
 import type { KpiData, KpiRecord } from "../kpi-dashboard";
 
@@ -8,4 +9,4 @@ const records = import.meta.glob<KpiRecord>("../../../../kpi/records/*.json", {
   import: "default"
 });
 
-export const kpiData = { definitions, records: Object.values(records) } as KpiData;
+export const kpiData = { definitions, records: Object.values(records), current } as KpiData;

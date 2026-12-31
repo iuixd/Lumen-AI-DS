@@ -45,17 +45,67 @@ export interface KpiRecord {
   values: Record<string, KpiResult>;
 }
 
+/** The KPI that is measured when Storybook is built, and not only once a week. */
+export const READING_KPI = "agent-reading";
+
+/** Something an assistant could skip. The list is in kpi/reading-savings.json. */
+export interface Saving {
+  id: string;
+  file: string;
+  action: string;
+  reason: string;
+  value: number;
+  /** Runs the change. Without it, the page links to the first section. */
+  command?: string;
+  sections?: string[];
+}
+
+/** What scripts/agent-reading.mjs prints. It is not a weekly record. */
+export interface CurrentReading {
+  measuredAt: string;
+  commit: string;
+  result: KpiResult;
+  savings: Saving[];
+  product: { screen: string; names: string[]; files: number; lookup: number } | null;
+}
+
 export interface KpiData {
   definitions: { schemaVersion: string; kpis: KpiDefinition[] };
   records: KpiRecord[];
+  /** Left out when nothing was measured, for example in most stories. */
+  current?: CurrentReading | { problem: string };
 }
 
 export type KpiCheck =
-  { ok: true; definitions: KpiDefinition[]; records: KpiRecord[] } | { ok: false; problem: string };
+  | {
+      ok: true;
+      definitions: KpiDefinition[];
+      records: KpiRecord[];
+      current: CurrentReading | null;
+      /** Why there is no current value, when there should be one. */
+      currentProblem: string | null;
+    }
+  | { ok: false; problem: string };
+
+/** A broken measurement must not hide the records, so it becomes a problem to show. */
+function checkCurrent(
+  current: KpiData["current"]
+): Pick<KpiCheck & { ok: true }, "current" | "currentProblem"> {
+  if (!current) return { current: null, currentProblem: null };
+  if ("problem" in current) return { current: null, currentProblem: current.problem };
+  const complete =
+    typeof current.commit === "string" &&
+    !Number.isNaN(Date.parse(current.measuredAt)) &&
+    typeof current.result?.value === "number" &&
+    Array.isArray(current.savings);
+  return complete
+    ? { current, currentProblem: null }
+    : { current: null, currentProblem: "The measurement is not complete." };
+}
 
 /** Checks only what the page needs to render, and puts the oldest record first. */
 export function checkKpis(data: unknown): KpiCheck {
-  const { definitions, records } = (data ?? {}) as Partial<KpiData>;
+  const { definitions, records, current } = (data ?? {}) as Partial<KpiData>;
   if (!Array.isArray(definitions?.kpis) || definitions.kpis.length === 0)
     return { ok: false, problem: "kpi/definitions.json lists no KPIs." };
   if (!Array.isArray(records)) return { ok: false, problem: "The weekly records are not a list." };
@@ -75,7 +125,8 @@ export function checkKpis(data: unknown): KpiCheck {
   return {
     ok: true,
     definitions: definitions.kpis,
-    records: [...records].sort((a, b) => a.week.localeCompare(b.week))
+    records: [...records].sort((a, b) => a.week.localeCompare(b.week)),
+    ...checkCurrent(current)
   };
 }
 
@@ -110,6 +161,10 @@ export interface KpiChange {
 export interface KpiRow {
   definition: KpiDefinition;
   latest: KpiResult;
+  /** When and at which commit the latest value was measured. */
+  measured: { at: string; commit: string };
+  /** The latest value was measured for this page and is in no weekly record. */
+  isCurrent: boolean;
   isShare: boolean;
   target: TargetState;
   /** The latest value was measured before the definition changed. */
@@ -118,19 +173,24 @@ export interface KpiRow {
   history: HistoryEntry[];
   /** The first comparable value. */
   baseline: HistoryEntry | null;
-  /** The last comparable value before the latest record. */
+  /** The last comparable value before the latest one. */
   previous: HistoryEntry | null;
   change: KpiChange | null;
 }
 
-function kpiRow(definition: KpiDefinition, records: KpiRecord[]): KpiRow {
+function kpiRow(
+  definition: KpiDefinition,
+  records: KpiRecord[],
+  current: CurrentReading | null
+): KpiRow {
   const last = records[records.length - 1];
-  const latest: KpiResult = last.values[definition.id] ?? {
-    definitionVersion: definition.version,
-    status: "missing",
-    value: null,
-    reason: "The latest record was saved before this KPI was added."
-  };
+  const latest: KpiResult = current?.result ??
+    last.values[definition.id] ?? {
+      definitionVersion: definition.version,
+      status: "missing",
+      value: null,
+      reason: "The latest record was saved before this KPI was added."
+    };
   const history = records.flatMap((record): HistoryEntry[] => {
     const result = record.values[definition.id];
     if (!result) return [];
@@ -138,7 +198,7 @@ function kpiRow(definition: KpiDefinition, records: KpiRecord[]): KpiRow {
     return [{ record, result, comparable, measure: comparable ? measureOf(result) : null }];
   });
   const measured = history.filter(({ measure }) => measure !== null);
-  const earlier = measured.filter(({ record }) => record !== last);
+  const earlier = current ? measured : measured.filter(({ record }) => record !== last);
   const previous = earlier[earlier.length - 1] ?? null;
   const measure = measureOf(latest);
   const isShare = (measured[measured.length - 1]?.result ?? latest).of !== undefined;
@@ -164,6 +224,10 @@ function kpiRow(definition: KpiDefinition, records: KpiRecord[]): KpiRow {
   return {
     definition,
     latest,
+    measured: current
+      ? { at: current.measuredAt, commit: current.commit }
+      : { at: last.collectedAt, commit: last.commit },
+    isCurrent: current !== null,
     isShare,
     outdatedDefinition,
     target:
@@ -221,6 +285,89 @@ export function breakdownOf({ latest, previous }: KpiRow): Breakdown | null {
   };
 }
 
+export type GoalPointKind = "possible" | "now" | "goal" | "last";
+
+export interface GoalView {
+  /** Distance between the latest value and the target. Null when it cannot be told. */
+  distance: { amount: number; side: "below" | "above" | "at" } | null;
+  /** Lowest first. `at` is the place on the bar and `label` that of its label, in percent. */
+  points: { kind: GoalPointKind; measure: number; at: number; label: number }[];
+  /** The bar up to what is needed, and the part that could be skipped, in percent. */
+  needed: number;
+  skippable: number;
+}
+
+/** Labels closer than this share of the bar would touch. */
+const LABEL_GAP = 7.2;
+const LABEL_EDGE = 3;
+
+/** Moves labels apart, keeps their order, and keeps them beside the bar. */
+export function spreadLabels(places: number[]): number[] {
+  const spread: number[] = [];
+  for (const place of places)
+    spread.push(Math.max(place, LABEL_EDGE, (spread[spread.length - 1] ?? -Infinity) + LABEL_GAP));
+  let limit = 100 - LABEL_EDGE;
+  for (let index = spread.length - 1; index >= 0; index--) {
+    spread[index] = Math.min(spread[index], limit);
+    limit = spread[index] - LABEL_GAP;
+  }
+  return spread;
+}
+
+export const totalSaving = (savings: Saving[]) =>
+  savings.reduce((sum, { value }) => sum + value, 0);
+
+/** Where the latest value, the target, and the previous value are on one bar. */
+export function goalView(row: KpiRow, savings: Saving[] = []): GoalView {
+  const { definition, latest, previous, isShare, outdatedDefinition } = row;
+  const now = measureOf(latest);
+  const { target } = definition;
+  const skip = now === null ? 0 : Math.min(totalSaving(savings), now);
+  const found: [GoalPointKind, number | null | undefined][] = [
+    ["possible", skip > 0 && now !== null ? now - skip : null],
+    ["now", now],
+    ["goal", target],
+    ["last", previous?.measure]
+  ];
+  const points = found
+    .flatMap(([kind, measure]) => (measure == null ? [] : [{ kind, measure }]))
+    .sort((a, b) => a.measure - b.measure);
+  // A percentage ends at 100. A count ends a little after its highest point.
+  const end = isShare ? 100 : Math.max(0, ...points.map(({ measure }) => measure)) * 1.026 || 1;
+  const place = (measure: number) => Math.min((measure / end) * 100, 100);
+  const labels = spreadLabels(points.map(({ measure }) => place(measure)));
+  const difference = now === null || target === null || outdatedDefinition ? null : now - target;
+  return {
+    distance:
+      difference === null
+        ? null
+        : {
+            amount: Math.abs(difference),
+            side: difference === 0 ? "at" : difference < 0 ? "below" : "above"
+          },
+    points: points.map((point, index) => ({
+      ...point,
+      at: place(point.measure),
+      label: labels[index]
+    })),
+    needed: now === null ? 0 : place(now - skip),
+    skippable: place(skip)
+  };
+}
+
+/** The address of a heading on GitHub. */
+const anchor = (heading: string) =>
+  heading
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}\s_-]/gu, "")
+    .trim()
+    .replace(/\s/g, "-");
+
+export const fileUrl = (commit: string, file: string, heading?: string) =>
+  `${REPOSITORY}/blob/${commit}/${file}${heading ? `#${anchor(heading)}` : ""}`;
+
+export const commitUrl = (commit: string) => `${REPOSITORY}/commit/${commit}`;
+
 export interface KpiOverview {
   latest: KpiRecord;
   rows: KpiRow[];
@@ -237,13 +384,16 @@ export interface KpiOverview {
 export function kpiOverview(
   definitions: KpiDefinition[],
   records: KpiRecord[],
-  now: Date
+  now: Date,
+  current: CurrentReading | null = null
 ): KpiOverview | null {
   const latest = records[records.length - 1];
   if (!latest) return null;
   const collected = new Date(latest.collectedAt);
   const ageInDays = Math.floor((now.getTime() - collected.getTime()) / DAY);
-  const rows = definitions.map((definition) => kpiRow(definition, records));
+  const rows = definitions.map((definition) =>
+    kpiRow(definition, records, definition.id === READING_KPI ? current : null)
+  );
   return {
     latest,
     rows,
@@ -266,8 +416,12 @@ export const recordUrl = ({ week }: KpiRecord) =>
   `${REPOSITORY}/blob/main/kpi/records/${week}.json`;
 
 /** The evidence as it was when the value was measured, not as it is now. */
-export function evidenceUrl(evidence: KpiEvidence, record: KpiRecord, result: KpiResult) {
-  if ("file" in evidence) return `${REPOSITORY}/blob/${record.commit}/${evidence.file}`;
+export function evidenceUrl(
+  evidence: KpiEvidence,
+  { commit }: { commit: string },
+  result: KpiResult
+) {
+  if ("file" in evidence) return fileUrl(commit, evidence.file);
   const created = result.period && `created:${result.period.from}..${result.period.to}`;
   return `${REPOSITORY}/actions/workflows/${evidence.workflow}${created ? `?query=${encodeURIComponent(created)}` : ""}`;
 }
@@ -368,4 +522,11 @@ export function trendOf(history: HistoryEntry[], target: number | null): Trend |
     line.push({ x: (times[index] - start) / duration, y: height(measure) });
   });
   return { lines, target: target === null ? null : height(target) };
+}
+
+/** "docs/design-tokens.md" is "Design tokens", and "registry/README.md" is "Registry guide". */
+export function documentName(file: string) {
+  const [name, folder] = file.replace(/\.md$/, "").split("/").reverse();
+  const text = name === "README" && folder ? `${folder} guide` : name.replace(/-/g, " ");
+  return `${text.charAt(0).toUpperCase()}${text.slice(1)}`;
 }

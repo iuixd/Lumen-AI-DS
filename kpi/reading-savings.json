@@ -1,0 +1,38 @@
+{
+  "$schema": "./schema/reading-savings.v1.schema.json",
+  "savings": [
+    {
+      "id": "archive-released",
+      "file": "docs/changelog.md",
+      "from": "released-entries",
+      "action": "Archive released changes",
+      "reason": "Entries stay in the reading list until their release is archived.",
+      "command": "pnpm changelog:archive"
+    },
+    {
+      "id": "figma-mapping",
+      "file": "docs/component-architecture.md",
+      "from": "sections",
+      "sections": ["13. Figma-to-code mapping"],
+      "action": "Move the Figma mapping",
+      "reason": "Section 13 is needed only when syncing from Figma."
+    },
+    {
+      "id": "figma-and-nvda-checks",
+      "file": "docs/accessibility.md",
+      "from": "sections",
+      "sections": [
+        "4. Figma accessibility requirements",
+        "Weekly NVDA check",
+        "24. Figma accessibility review checklist",
+        "26. Current Figma verification status"
+      ],
+      "action": "Separate the Figma and NVDA checks",
+      "reason": "Sections 4, 24, and 26 and the weekly NVDA check are needed only for work in Figma or on that check."
+    }
+  ],
+  "productExample": {
+    "screen": "the parts of a settings form",
+    "names": ["SettingsPage", "FormField", "Input", "Select", "Switch", "Button"]
+  }
+}
