@@ -88,6 +88,14 @@ Example:
 
 ### Added
 
+- Made the keyboard check wait for pictures, so it no longer fails at random on a busy computer.
+  - Source: direct user request on 2026-12-31, after `pnpm verify` failed once on a change that did not touch Avatar.
+  - Previous: Avatar shows its initials until its picture has loaded. The check could read the page before that, and then reported that the picture was missing.
+  - Current: for a story that should expose pictures, the check waits up to 10 seconds until the browser exposes them. It checks the same things as before, and a picture that never loads still fails. With a picture that came 1.5 seconds late, the check failed before this change and passes now.
+  - Affects: `packages/storybook/scripts/{a11y-behavior.mjs,behavior/page.mjs}`, `packages/storybook/src/behavior-rules.test.mjs`, and `docs/changelog.md`. Avatar did not change.
+  - Migration: none.
+  - Changeset: none, because no published package changed.
+
 - Archived the released changelog entries, and corrected the figures on the `Use fewer AI tokens` page (P2.08).
   - Source: direct user request on 2026-12-31. Not a Figma-sourced change.
   - Previous: nine released entries were still in the reading list for component work. The page said that looking up a settings form takes 12,400 tokens from the files and 1,800 with the command. The six names behind each example were not recorded, so nobody could repeat the numbers, and the conformance page showed others.

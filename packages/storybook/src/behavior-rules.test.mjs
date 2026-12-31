@@ -9,7 +9,7 @@ import {
   untestedProblems
 } from "../scripts/behavior/rules.mjs";
 import { checkContent } from "../scripts/behavior/interactions.mjs";
-import { readingOrder } from "../scripts/behavior/page.mjs";
+import { readingOrder, waitForPictures } from "../scripts/behavior/page.mjs";
 import { githubError } from "../../../scripts/github.mjs";
 
 const components = [{ id: "button", prefix: "button--", stories: { default: {}, disabled: {} } }];
@@ -106,4 +106,22 @@ test("a check fails for the component when it fails in any story or theme", () =
   });
   assert.deepEqual(missingChecks(record, ["kbd-reach", "sr-state"]), []);
   assert.match(missingChecks(record, ["kbd-trap"])[0], /button: kbd-trap was not checked/);
+});
+
+test("a picture that loads late is waited for, and one that never loads is reported", async () => {
+  /** Exposes one picture from the given reading on. */
+  const session = (from) => {
+    let readings = 0;
+    return {
+      page: { evaluate: () => new Promise((resolve) => setTimeout(resolve, 1)) },
+      cdp: {
+        send: async () => ({
+          nodes: ++readings < from ? [] : [{ nodeId: "1", role: { value: "image" } }]
+        })
+      }
+    };
+  };
+  assert.equal(await waitForPictures(session(3), 1), true);
+  assert.equal(await waitForPictures(session(Infinity), 1, 20), false);
+  assert.equal(await waitForPictures(session(1), 2, 20), false);
 });

@@ -100,6 +100,21 @@ export const settle = (page) =>
   );
 
 /**
+ * Waits until the browser exposes this many pictures. Avatar shows its initials,
+ * and adds the picture only when it has loaded, so the page has nothing to wait
+ * for before that. Returns false when the pictures do not come in time.
+ */
+export async function waitForPictures({ page, cdp }, count, limit = 10_000) {
+  const end = Date.now() + limit;
+  for (;;) {
+    const nodes = await tree(cdp);
+    if (nodes.filter(({ role }) => role === "image").length >= count) return true;
+    if (Date.now() >= end) return false;
+    await settle(page);
+  }
+}
+
+/**
  * Holds the key until the page has reacted, as a person does. RadioGroup selects
  * only while an arrow key is down, so an instant release can come too early.
  */
