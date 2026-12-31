@@ -8,7 +8,7 @@ What Lumen measures about itself, and one record of the values for each week.
   the total changes. Otherwise it is a count.
 - `records/<year>-W<week>.json`: the values of one week (ISO week, UTC).
 - `reading-savings.json`: what an assistant could skip in the reading list for
-  component work, and the example that compares the lookup command with the files.
+  component work, and the examples that compare the lookup command with the files.
 - `schema/`: the shape of each.
 
 Storybook shows them on the `Maturity and conformance` page, under "Weekly

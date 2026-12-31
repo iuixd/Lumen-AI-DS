@@ -88,6 +88,14 @@ Example:
 
 ### Added
 
+- Archived the released changelog entries, and corrected the figures on the `Use fewer AI tokens` page (P2.08).
+  - Source: direct user request on 2026-12-31. Not a Figma-sourced change.
+  - Previous: nine released entries were still in the reading list for component work. The page said that looking up a settings form takes 12,400 tokens from the files and 1,800 with the command. The six names behind each example were not recorded, so nobody could repeat the numbers, and the conformance page showed others.
+  - Current: `pnpm changelog:archive` moved the nine entries to `docs/changelog-archive.md`, word for word. The names of the three examples are in `kpi/reading-savings.json`, and both pages calculate the numbers when Storybook is built.
+  - Affects: `docs/{changelog,changelog-archive}.md`, `kpi/{README.md,reading-savings.json}` and its schema, `scripts/agent-reading.mjs` and its test, `packages/storybook/src/{TokenExamples.tsx,UseFewerAiTokens.mdx,ConformanceDashboard.stories.tsx,kpi-dashboard.ts,kpi-dashboard.test.mjs}`, and `packages/storybook/src/conformance/KpiDetail.tsx`. No component or token changed.
+  - Migration: none.
+  - Changeset: none, because no published package changed.
+
 - Redesigned the details of the weekly KPIs on the `Maturity and conformance` page (P2.08).
   - Source: direct user request on 2026-12-31, with a mockup in both themes. Not a Figma-sourced change.
   - Previous: the details were a list of facts with small tables. The KPI "Tokens an AI assistant reads for component work" showed only the last weekly record, and nothing said what to do about it.
@@ -104,79 +112,6 @@ Example:
   - Affects: `pnpm-workspace.yaml`, `pnpm-lock.yaml`, and `docs/changelog.md`.
   - Migration: none.
   - Changeset: none; no published package changes.
-
-- Fixed five component gaps that a design trial found.
-  - Source: direct user request on 2026-12-31, after three versions of a support dashboard were built from the released packages. Not a Figma-sourced change.
-  - Previous: `DashboardPage` kept its metrics side by side on a phone, too narrow for their numbers, and `Grid` could not change its columns. The `AppShell` assistant panel was outside every landmark. `AlertTitle` was always a level 5 heading and `CardTitle` could not be one. `text.danger` had 4.35:1 contrast on `background.subtle` in the light theme. `LmAiIcon` shows a shield.
-  - Current: `Grid` takes columns for each screen width, and `DashboardPage` uses it. The assistant is in a landmark named "Assistant". Both titles take `headingLevel`; the defaults did not change. `light.text.danger` is `red.600` (was `red.500`), an intentional difference from Figma like the corrections of 2026-12-24; `status.error` for icons and borders did not change. `LmAiIcon` is deprecated and still works.
-  - Still open: the handle that resizes the assistant is outside every landmark, because the library needs it directly between the panels. It has a name and works with a keyboard.
-  - Affects: `packages/tokens/src/semantic/color.json`, `packages/ui/src/{layout/{AppShell,Grid}.tsx,components/internal/{alert,card}.tsx,lib/headingTag.ts,icons/generated/LmAiIcon.tsx}`, `packages/ui/scripts/icons-import.mjs`, `packages/patterns/{package.json,src/DashboardPage.tsx}`, their tests and stories, and `docs/{component-specifications,changelog}.md`.
-  - Migration: products that wrapped the `assistant` panel in their own `aside` should remove it. Replace `LmAiIcon`.
-  - Changeset: `@lumen/ui` and `@lumen/patterns` minor, `@lumen/tokens` patch.
-
-- Made the lookup command find hooks, types, and icons (P2.08).
-  - Source: direct user request on 2026-12-31, after the same trial. Not a Figma-sourced change.
-  - Previous: an agent had to open the source to learn what a `NavSection` holds, that `useToast` exists, or what an icon is called.
-  - Current: the registries list the public exports that are not components (`helpers`) and the Lumen types that props name (`types`). `lookup.mjs` prints them with the component and finds them by name. It also finds icons by name or by a part of the name, and says when an icon is deprecated.
-  - Affects: `packages/ui/{bin/lookup.mjs,README.md}`, `scripts/{lookup.mjs,build-component-registry.mjs,registry/*.mjs}`, both registry schemas (component 1.5.0, pattern 1.1.0), the generated registries and `llms.txt`, `scripts/{conformance/lookup.test.mjs,consumer-contract/contract-check.mjs}`, `packages/storybook/src/UseFewerAiTokens.mdx`, `registry/README.md`, `CLAUDE.md`, `AGENTS.md`, and `docs/{ai-ready,claude-code-integration,usage-guidelines,changelog}.md`. The new fields are not evidence, so the conformance dashboard did not change.
-  - Migration: none.
-  - Changeset: `@lumen/ui` minor, `@lumen/patterns` patch.
-
-- Stopped Storybook from going back to the page before when its settings arrive late.
-  - Source: direct user request on 2026-12-31, after CI run 596 failed. Not a Figma-sourced change.
-  - Previous: when the preview announced its toolbar settings just after a link in a page opened another page, Storybook wrote the old page to the address and showed it again. It was rare, and very likely why `pnpm test:sidebar` failed now and then in CI. That exact failure was not caught in the act.
-  - Current: a guard keeps the page that was opened, and the settings. A new sidebar test forces the timing; it fails without the guard.
-  - Affects: `packages/storybook/.storybook/{keep-page.ts,manager.ts}`, `packages/storybook/scripts/sidebar.mjs`, and `docs/{storybook-guidelines,changelog}.md`.
-  - Migration: none.
-  - Changeset: none, because no published package changed.
-
-- Added a lookup command for products, and a page about using fewer AI tokens (P2.08).
-  - Source: direct user request on 2026-12-31. Not a Figma-sourced change.
-  - Previous: `pnpm lookup` worked only in this repository. Products were told to look in the component registry and the token map, about 229,000 and 95,000 tokens.
-  - Current: `node node_modules/@lumen/ui/bin/lookup.mjs <name>` prints one component, page pattern, or token from the installed packages. `llms.txt` and the Claude Code snippet point to it. `pnpm lookup` uses the same code. For three example screens with six names each, the answers are 1,500 to 1,800 tokens, against 10,800 to 12,400 for the same entries in the files. These are estimates of text size; no session with an agent was measured. The Storybook page `Use fewer AI tokens` has the command and other habits that save tokens.
-  - Affects: `packages/ui/{bin/lookup.mjs,package.json,README.md,llms.txt}`, `scripts/{lookup.mjs,registry/llms.mjs}`, `scripts/conformance/lookup.test.mjs`, `scripts/consumer-contract/contract-check.mjs`, `packages/storybook/{src/UseFewerAiTokens.mdx,public/llms.txt,.storybook/preview.tsx}`, and `docs/{ai-ready,claude-code-integration,usage-guidelines,remediation-tracker,changelog}.md`. No component or token changed.
-  - Migration: none. Products can copy the new snippet from `docs/claude-code-integration.md`.
-  - Changeset: `@lumen/ui` minor.
-
-- Added written guidance for ten components that are easy to confuse.
-  - Source: direct user request on 2026-12-31. No Figma source; written from the code and `docs/component-specifications.md`.
-  - Previous: only `Button` had guidance. The registry and `pnpm lookup` had placeholder text for the other 79.
-  - Current: `Modal`, `Dialog`, `Sheet`, `Drawer`, `Popover`, `Tooltip`, `DropdownMenu`, `Select`, `Alert`, and `Toast` have a description, when to use them, when not to, and which component to use instead. It describes what the components do today: `Modal` has no place for a form, `Drawer` opens only from the bottom, and `Toast` has no action button. The other 69 are open.
-  - Affects: `registry/components/catalog.json`, the generated `packages/ui/component-registry.json`, and `docs/changelog.md`. No component or token changed.
-  - Migration: none.
-  - Changeset: `@lumen/ui` patch, because the registry ships in the package.
-
-- Added the size of each document to the KPI "Tokens an AI assistant reads for component work" (P2.08).
-  - Source: direct user request on 2026-12-31. Not a Figma-sourced change.
-  - Previous: a weekly record had only the total, so nobody could see which document to shorten.
-  - Current: new records list each document with its tokens. The KPI's details on the `Maturity and conformance` page show them largest first, with their share and the change since the previous record, and name documents that are new or no longer counted. `pnpm kpi` prints them too. The first record has no breakdown, and the page says so; records are never changed. The calculation is the same, so totals stay comparable.
-  - Affects: `scripts/kpi.mjs`, `kpi/{definitions.json,README.md}`, both KPI schemas (definitions 1.2.0 with `breakdown`, records 1.1.0 with `parts`), `packages/storybook/src/{kpi-dashboard.ts,kpi-dashboard.test.mjs,ConformanceDashboard.stories.tsx}`, `packages/storybook/src/conformance/KpiSection.tsx`, `scripts/conformance/kpi.test.mjs`, and `docs/changelog.md`. No component or token changed.
-  - Migration: none.
-  - Changeset: none, because no published package changed.
-
-- Shortened `docs/design-tokens.md`, corrected it, and archived released changelog entries (P2.08).
-  - Source: direct user request on 2026-12-31. No Figma source.
-  - Previous: an agent read about 9,600 tokens in that document before component work. Much of it was Figma history or lists of tokens that Lumen does not have. Its examples used a `--lumen-` prefix that does not exist, and it gave `Radius/Xl` as 12px; the correct value is 10px.
-  - Current: the document has the rules for using tokens, with names that exist, and points to `pnpm lookup` for values. The Figma history and the rules for Figma Variables are in `docs/design-tokens-figma.md`, which only Figma and token work needs.
-  - Affects: `docs/{design-tokens,design-tokens-figma,project-governance,remediation-tracker,changelog,changelog-archive}.md`, `CLAUDE.md`, and `.claude/skills/lumen-figma-sync/SKILL.md`. No token, component, or value changed.
-  - Migration: none.
-  - Changeset: none, because no published package changed.
-
-- Made the sidebar check wait for what it reads, so it no longer fails at random on a slow computer.
-  - Source: direct user request on 2026-12-30, after two failures on GitHub that did not come from the change under test.
-  - Previous: four steps depended on timing. The tag filter step read the list while Storybook still showed every story. The step that changes the page looked for the preview before it was there. The search step could match a hidden row. The home address step did not wait for the preview, which chooses the page.
-  - Current: each step waits for the right moment and checks the same things as before. When a page does not change, the message now says whether Storybook or the sidebar did not follow. The failure on `main`, where the sidebar stayed on the old page, could not be repeated, so its cause is not proven.
-  - Affects: `packages/storybook/scripts/sidebar.mjs` and `docs/changelog.md`. The sidebar itself did not change.
-  - Migration: none.
-  - Changeset: none, because no published package changed.
-
-- Added weekly KPIs to the `Maturity and conformance` page (P2.08c).
-  - Source: direct user request on 2026-12-30. Not a Figma-sourced change.
-  - Previous: the KPIs were only in `kpi/` and the output of `pnpm kpi`. A definition named its source in a sentence, so nothing could link to it.
-  - Current: the page lists each KPI with its latest value, change, and target. The details add the calculation, limits, first and previous values, owner, trend, and a link to the evidence at the commit that was measured. Everything can be downloaded as CSV or JSON. Missing data is never zero, a gap in the trend stays open, and values with different definition versions are not compared. The page says when the last record is more than 7 days old. With one record, there is no change or trend yet. In high contrast mode, the check marks and the focus outline of the evidence table are now fully visible too.
-  - Affects: `packages/storybook/src/{kpi-dashboard.ts,kpi-dashboard.test.mjs}` and `packages/storybook/src/conformance/{KpiSection,table-parts}.tsx` and `kpi-data.ts` (new), `packages/storybook/src/ConformanceDashboard.tsx` and its stories, `packages/storybook/src/conformance/EvidenceTable.tsx` (its row parts moved), `packages/storybook/src/conformance/status.tsx`, `packages/storybook/a11y-baseline.json`, `kpi/{definitions.json,README.md}` and the definitions schema (1.1.0: `evidence` is new, and a target for a KPI with a total is a percentage), `scripts/kpi.mjs`, and `docs/{storybook-guidelines,remediation-tracker,changelog}.md`. No component or token changed. Component registry evidence did not change.
-  - Migration: none.
-  - Changeset: none, because no published package changed.
 
 ---
 

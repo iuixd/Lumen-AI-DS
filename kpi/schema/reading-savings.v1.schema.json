@@ -3,7 +3,7 @@
   "title": "What an assistant could skip in the reading list for component work",
   "type": "object",
   "additionalProperties": false,
-  "required": ["savings", "productExample"],
+  "required": ["savings", "productExamples"],
   "properties": {
     "$schema": { "type": "string" },
     "savings": {
@@ -32,13 +32,18 @@
         "else": { "required": ["command"] }
       }
     },
-    "productExample": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": ["screen", "names"],
-      "properties": {
-        "screen": { "type": "string" },
-        "names": { "type": "array", "minItems": 1, "items": { "type": "string" } }
+    "productExamples": {
+      "description": "The first one is on the Maturity and conformance page. All are on the Use fewer AI tokens page.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["screen", "names"],
+        "properties": {
+          "screen": { "type": "string" },
+          "names": { "type": "array", "minItems": 1, "items": { "type": "string" } }
+        }
       }
     }
   }

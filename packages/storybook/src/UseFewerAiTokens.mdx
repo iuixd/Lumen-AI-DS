@@ -1,4 +1,5 @@
 import { Meta } from "@storybook/blocks";
+import { TokenExamples } from "./TokenExamples";
 
 <Meta title="Use fewer AI tokens" />
 
@@ -25,14 +26,7 @@ The command is in `@lumen/ui` 1.6.0 and later; hooks, types, and icons in 1.7.0 
 [Claude Code snippet](https://github.com/iuixd/Lumen-AI-DS/blob/main/docs/claude-code-integration.md#3-paste-this-block-into-your-product-repos-claudemd)
 into your product's `CLAUDE.md`.
 
-| Tokens read to look up the parts of | Entries read from the files | Lookup command |
-| ----------------------------------- | --------------------------- | -------------- |
-| A settings form                     | 12,400                      | 1,800          |
-| A ticket table with a details panel | 11,400                      | 1,700          |
-| A dashboard with an AI summary      | 10,800                      | 1,500          |
-
-Six names for each screen, measured on 31 December 2026 at 4 characters per token. These are
-estimates of the text that is read, not of a whole session with an assistant.
+<TokenExamples />
 
 ## Ask in a way that needs less searching
 
