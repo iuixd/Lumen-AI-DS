@@ -47,7 +47,11 @@ Its "Weekly KPIs" section reads `kpi/definitions.json` and every file in
 `kpi/records/`, so a new record appears without a change to the page. It never
 shows a missing value as zero, draws a line over a gap, or compares values with
 different definition versions. Its stories use the first record and a fixed day,
-so a new record does not change them. The picture check skips this page, because
+so a new record does not change them. A KPI's details open and close with
+the same motion as Lumen's Accordion. The value of `agent-reading` is measured
+when Storybook starts or is built (`.storybook/agent-reading.ts`), so restart
+Storybook to see it change. Stripes mean "could be skipped" and nothing else.
+The picture check skips this page, because
 its numbers change without a design change; look at it yourself after an edit.
 
 The page is a Docs page and not a story, because it reports on Lumen and is not
@@ -56,6 +60,8 @@ does not show and the accessibility scan covers. To open one, use
 `?path=/story/governance-conformance-dashboard--<state>` with `overview`,
 `expanded-row`, `filtered`, `no-results`, `loading`, `registry-error`,
 `missing-data`, `failing-evidence`, `all-clear`, `kpi-details`, `kpi-history`,
+`kpi-reading-goal-met`, `kpi-reading-open-and-close`, `kpi-reading-goal-not-met`,
+`kpi-reading-no-goal`, `kpi-reading-unavailable`, `kpi-reading-right-to-left`,
 `no-kpi-record`, `kpi-error`, or `right-to-left`.
 
 Foundations works the same way: each token view is a page in

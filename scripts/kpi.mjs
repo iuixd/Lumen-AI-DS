@@ -231,7 +231,7 @@ export function format({ definitions, record, previous }) {
 }
 
 /** Reads files from one commit, and CI runs from GitHub. */
-function repositorySource(ref) {
+export function repositorySource(ref) {
   const run = (command, args) =>
     execFileSync(command, args, {
       cwd: root,

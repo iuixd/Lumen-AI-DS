@@ -1,5 +1,6 @@
 import type { StorybookConfig } from "@storybook/react-vite";
 import remarkGfm from "remark-gfm";
+import { agentReading } from "./agent-reading";
 import { filterTags } from "./filter-tags";
 
 const config: StorybookConfig = {
@@ -36,6 +37,7 @@ const config: StorybookConfig = {
     name: "@storybook/react-vite",
     options: {}
   },
+  viteFinal: (config) => ({ ...config, plugins: [...(config.plugins ?? []), agentReading()] }),
   docs: {
     autodocs: "tag"
   },

@@ -3,7 +3,7 @@ import { CheckIcon, CopyIcon, IconButton } from "@lumen/ui";
 import { addons } from "storybook/internal/preview-api";
 
 // @lumen/ui does not load Space Mono, so only these pages do.
-const SPACE_MONO = "https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap";
+export const SPACE_MONO = "https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap";
 
 export const MUTED = "text-[var(--color-text-secondary)]";
 export const ACCENT = "text-[color:var(--color-text-link)]";

@@ -88,6 +88,15 @@ Example:
 
 ### Added
 
+- Redesigned the details of the weekly KPIs on the `Maturity and conformance` page (P2.08).
+  - Source: direct user request on 2026-12-31, with a mockup in both themes. Not a Figma-sourced change.
+  - Previous: the details were a list of facts with small tables. The KPI "Tokens an AI assistant reads for component work" showed only the last weekly record, and nothing said what to do about it.
+  - Current: every KPI has two columns: the distance from its goal, the change over time, and "How this is measured", which is closed at first and keeps every earlier detail. Details open with the spring of Lumen's Accordion and close without a bounce; reduced motion turns this off. The AI reading KPI also shows its value when Storybook was built, with date and commit, where the tokens go, what could be skipped, and the lookup command for products. Records and downloads do not change. The recommendations are data, and each is hidden when it no longer applies. Section 21 of `docs/accessibility.md` is not recommended for skipping, because component work needs it.
+  - Known gaps: Lumen has no color roles for charts or for accent text that is not a link. The bars use `icon.secondary`, the stripes `brand.default` and `brand.subtle`, and the accent numbers `text.link`.
+  - Affects: `kpi/{README.md,reading-savings.json}` and its schema (new), `scripts/{agent-reading,kpi}.mjs`, `scripts/conformance/agent-reading.test.mjs`, `packages/storybook/.storybook/{agent-reading,main}.ts`, `packages/storybook/src/{kpi-dashboard.ts,kpi-dashboard.test.mjs,ConformanceDashboard.stories.tsx}`, `packages/storybook/src/conformance/`, `packages/storybook/src/foundations/FoundationPage.tsx`, `packages/storybook/a11y-baseline.json`, `.github/workflows/{ci,deploy-storybook}.yml` (full Git history, to know what is released), and `docs/{storybook-guidelines,changelog}.md`. No component or token changed.
+  - Migration: none.
+  - Changeset: none, because no published package changed.
+
 - Updated `glob`, a development package with a known security problem.
   - Source: direct user request on 2026-12-31, after GitHub reported one moderate security alert (GHSA-ph72-6qx5-m2gq). Not a Figma-sourced change.
   - Previous: the Storybook plugin that reads component props used `glob` 14.0.9. The packages that products install were not affected, and the plugin does not use the option that has the problem.

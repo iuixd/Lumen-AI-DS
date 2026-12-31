@@ -6,8 +6,12 @@ import { format, readRecords } from "../../../scripts/kpi.mjs";
 import {
   breakdownOf,
   checkKpis,
+  documentName,
   evidenceUrl,
+  fileUrl,
+  goalView,
   kpiOverview,
+  spreadLabels,
   toCsv,
   toJson,
   trendOf
@@ -250,5 +254,123 @@ describe("evidence and export", () => {
       definitions: definitions.kpis,
       records
     });
+  });
+});
+
+describe("the value measured for the page", () => {
+  const reading = definition({ id: "agent-reading", target: 40000, better: "lower" });
+  const saved = (value) => ({ ...record(1), values: { "agent-reading": result(value) } });
+  const current = {
+    measuredAt: "2027-01-06T09:00:00.000Z",
+    commit: "b".repeat(40),
+    result: result(36000),
+    savings: [{ id: "s", file: "docs/a.md", action: "", reason: "", value: 6000 }],
+    product: null
+  };
+  const rowWith = (value, more) =>
+    kpiOverview([reading], [saved(43000)], new Date(START), value && { ...current, ...more })
+      .rows[0];
+
+  it("replaces the last record only as the latest value, and is in no history or export", () => {
+    const now = rowWith(current);
+    assert.equal(now.latest.value, 36000);
+    assert.equal(now.previous.measure, 43000);
+    assert.equal(now.change.direction, "better");
+    assert.equal(now.target, "met");
+    assert.equal(now.measured.commit, current.commit);
+    assert.equal(now.history.length, 1);
+    assert.equal(rowWith(null).latest.value, 43000);
+    assert.equal(rowWith(null).target, "not-met");
+  });
+
+  it("changes no other KPI", () => {
+    const { rows } = kpiOverview(
+      [definition(), reading],
+      [record(1, result(3))],
+      new Date(START),
+      current
+    );
+    assert.equal(rows[0].latest.value, 3);
+    assert.ok(!rows[0].isCurrent && rows[1].isCurrent);
+  });
+
+  it("becomes a problem to show when it failed or is broken, and the records stay", () => {
+    const check = (value) => checkKpis({ definitions, records: [record(1)], current: value });
+    assert.deepEqual(check(undefined).currentProblem, null);
+    assert.equal(check({ problem: "no Git" }).currentProblem, "no Git");
+    for (const broken of [
+      {},
+      { ...current, measuredAt: "soon" },
+      { ...current, result: missing }
+    ]) {
+      assert.ok(check(broken).ok);
+      assert.equal(check(broken).current, null);
+      assert.ok(check(broken).currentProblem);
+    }
+  });
+
+  it("is placed on the bar with the goal, the last record, and what is possible", () => {
+    const view = goalView(rowWith(current), current.savings);
+    assert.deepEqual(view.distance, { amount: 4000, side: "below" });
+    assert.deepEqual(
+      view.points.map(({ kind, measure }) => [kind, measure]),
+      [
+        ["possible", 30000],
+        ["now", 36000],
+        ["goal", 40000],
+        ["last", 43000]
+      ]
+    );
+    const at = Object.fromEntries(view.points.map((point) => [point.kind, point.at]));
+    assert.ok(Math.abs(view.needed - at.possible) < 1e-9);
+    assert.ok(Math.abs(view.needed + view.skippable - at.now) < 1e-9);
+    assert.ok(at.last < 100);
+  });
+});
+
+describe("the distance from the goal", () => {
+  const distance = (more, ...values) => goalView(row(more, ...values)).distance;
+
+  it("says on which side of the goal the value is", () => {
+    assert.deepEqual(distance({ target: 5 }, result(8)), { amount: 3, side: "above" });
+    assert.deepEqual(distance({ target: 0 }, result(0)), { amount: 0, side: "at" });
+    assert.deepEqual(distance({ target: 80 }, result(3, { of: 4 })), { amount: 5, side: "below" });
+  });
+
+  it("is not told without a goal, without data, or with another calculation", () => {
+    assert.equal(distance({}, result(8)), null);
+    assert.equal(distance({ target: 5 }, missing), null);
+    assert.equal(distance({ target: 5, version: 2 }, result(8)), null);
+  });
+
+  it("shows only the points that exist, and a percentage out of 100", () => {
+    const kinds = (view) => view.points.map(({ kind }) => kind);
+    assert.deepEqual(kinds(goalView(row({}, result(8)))), ["now"]);
+    assert.deepEqual(kinds(goalView(row({}, result(8), missing))), ["last"]);
+    assert.equal(goalView(row({}, result(3, { of: 4 }))).points[0].at, 75);
+    assert.equal(goalView(row({ target: 0 }, result(0))).needed, 0);
+  });
+
+  it("keeps labels apart, in order, and beside the bar", () => {
+    for (const places of [[0, 0, 0, 0], [97, 98, 99, 100], [40, 41, 80], [50]]) {
+      const labels = spreadLabels(places);
+      labels.forEach((label, index) => {
+        assert.ok(label >= 0 && label <= 100);
+        if (index > 0) assert.ok(label - labels[index - 1] > 7);
+      });
+    }
+    assert.deepEqual(spreadLabels([20, 60]), [20, 60]);
+  });
+});
+
+describe("documents", () => {
+  it("have a readable name and an address with the heading", () => {
+    assert.equal(documentName("docs/design-tokens.md"), "Design tokens");
+    assert.equal(documentName("registry/README.md"), "Registry guide");
+    assert.ok(
+      fileUrl("abc", "docs/a.md", "13. Figma-to-code mapping").endsWith(
+        "/blob/abc/docs/a.md#13-figma-to-code-mapping"
+      )
+    );
   });
 });
