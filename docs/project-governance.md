@@ -127,6 +127,8 @@ Read long files in part:
   and sections 1 to 4, not the whole file.
 - `docs/changelog.md` holds only unreleased changes. Search
   `docs/changelog-archive.md` for history; do not read it from start to end.
+- `docs/figma-sync-manifest.md` has one section for each foundation and component.
+  Find the heading, and read only that section.
 
 ## Foundation and token work
 

@@ -4,8 +4,8 @@
 
 The section below was moved word for word from `docs/component-architecture.md`
 §13 on 2026-12-31. A section number without a file name (§1.3) refers to that
-file. `docs/figma-sync.md` has the sync procedure and the current list of source
-nodes.
+file. `docs/figma-sync.md` has the sync procedure, and `docs/figma-sync-manifest.md`
+has the current source nodes.
 
 # 1. Figma-to-code mapping
 
@@ -143,8 +143,8 @@ components — the reason `onCollapse`/`onExpand` never animated anything)
 was replaced by one new, independently exported `SideNav` component
 (`packages/ui/src/layout/SideNav.tsx`) with a real animated width
 transition between the same two states. See
-`docs/component-specifications.md` §57 and `docs/figma-sync.md`'s
-manifest for the full sync record.
+`docs/component-specifications.md` §57 and `docs/figma-sync-manifest.md`
+for the full sync record.
 
 ```text
 Figma: AI Panel                Node: 1007:3700 (1079:3141)

@@ -88,6 +88,14 @@ Example:
 
 ### Added
 
+- Split the Figma sync document into its procedure and its records (P2.08).
+  - Source: direct user request on 2027-01-01. Not a Figma-sourced change.
+  - Previous: `docs/figma-sync.md` was about 91,000 tokens (at 4 characters per token). One table in §18 had 37 records, and about 70,500 of those tokens were spaces and dashes that align tables. Token work and design reviews read all of it.
+  - Current: `docs/figma-sync.md` has the procedure and the open differences, about 7,200 tokens. `docs/figma-sync-manifest.md` (new) has one section for each foundation and component, with the same words, and a task reads only the sections it needs (about 270 tokens for a typical one). The reading list for design reviews is about 35,000 tokens, below the goal of 40,000. The list for token work is about 42,500, still above it. These are estimates: a model counts a long run of spaces as fewer tokens, so the real saving is smaller.
+  - Affects: `docs/{figma-sync,figma-sync-manifest,figma-source,design-tokens-figma,component-architecture-figma,component-specifications,development-guidelines,project-governance,remediation-tracker,changelog}.md`, `CLAUDE.md`, and `.claude/skills/lumen-figma-sync/SKILL.md`. No component or token changed.
+  - Migration: none.
+  - Changeset: none, because no published package changed.
+
 - Made the sidebar check independent of the speed of the computer.
   - Source: direct user request on 2026-12-31, after the check failed once on `main` on a change that did not touch the sidebar.
   - Previous: the check looked for animations once in each frame. A closing group animates for 150 ms, so on a slow computer it could end between two frames, and the check reported that it was missing. Two steps also waited a fixed time.
