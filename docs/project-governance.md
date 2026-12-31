@@ -138,7 +138,9 @@ docs/figma-source.md
 docs/figma-sync.md
 docs/design-tokens.md
 docs/design-tokens-figma.md
+docs/component-architecture-figma.md
 docs/accessibility.md
+docs/accessibility-figma.md
 docs/changelog.md
 ```
 
@@ -195,6 +197,7 @@ docs/project-governance.md
 docs/design-review.md
 docs/quality-checklist.md
 docs/accessibility.md
+docs/accessibility-figma.md
 docs/figma-sync.md
 docs/changelog.md
 ```

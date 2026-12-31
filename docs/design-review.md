@@ -20,6 +20,7 @@ docs/design-tokens.md
 docs/component-architecture.md
 docs/component-specifications.md
 docs/accessibility.md
+docs/accessibility-figma.md
 docs/storybook-guidelines.md
 docs/development-guidelines.md
 docs/quality-checklist.md
@@ -1024,6 +1025,7 @@ docs/design-tokens.md
 docs/component-architecture.md
 docs/component-specifications.md
 docs/accessibility.md
+docs/accessibility-figma.md
 docs/storybook-guidelines.md
 docs/development-guidelines.md
 docs/quality-checklist.md

@@ -117,6 +117,27 @@ announcements). The `registry` check refuses `verified` accessibility without
 verified conformance evidence, and refuses the Stable lifecycle without
 `verified` accessibility.
 
+## Weekly NVDA check
+
+`.github/workflows/nvda.yml` runs every Monday on the published Storybook
+(P1.09). A temporary Windows machine on GitHub starts NVDA and Chrome, presses
+keys, and compares the key words that NVDA says for Button, a disabled Button,
+Checkbox, Dialog, and Toast. It also plants three faults (no name, a state that
+does not change, no announcement) and fails if NVDA's words do not reveal them.
+
+- It never runs on pull requests, so it cannot block a merge. To run it at
+  another time, open **Actions → Weekly NVDA check → Run workflow** on GitHub.
+- It repeats everything three times and fails when a check is right in fewer
+  than two rounds. The run page shows what NVDA said.
+- It does not change the registry, the automated pass, or `verified`. It reads
+  NVDA's text, not its sound, and does not cover reading order or VoiceOver.
+- GitHub turns off a weekly run after 60 days without activity in the
+  repository. Turn it on again on the same page.
+
+The expected words are in `scripts/nvda/scenarios.mjs`. That folder has its own
+packages, because Guidepup, which controls NVDA, needs a newer Node than Lumen.
+Do not run it on your own computer: it takes over the keyboard.
+
 ## Changing the protocol
 
 The protocol lives in `scripts/registry/accessibility.mjs`. Changing what a

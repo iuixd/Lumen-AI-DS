@@ -1,7 +1,7 @@
 name: Weekly NVDA check
 
 # P1.09. Runs once a week on the published Storybook, never on pull requests,
-# so it cannot block a merge. See docs/accessibility.md.
+# so it cannot block a merge. See docs/accessibility-testing.md.
 on:
   schedule:
     - cron: "23 4 * * 1"

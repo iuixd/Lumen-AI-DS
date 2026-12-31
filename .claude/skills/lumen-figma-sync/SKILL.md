@@ -42,8 +42,9 @@ Read, in this order, before forming any recommendation:
 3. `docs/figma-source.md` and `docs/figma-sync.md` (esp. §2, §7-11, §23-25)
 4. `docs/design-tokens.md`, `docs/design-tokens-figma.md`,
    `docs/component-architecture.md` (esp. §0 on
-   React not being canonical), `docs/component-specifications.md`
-5. `docs/accessibility.md`
+   React not being canonical), `docs/component-architecture-figma.md`,
+   `docs/component-specifications.md`
+5. `docs/accessibility.md`, `docs/accessibility-figma.md`
 6. `docs/storybook-guidelines.md`, `docs/development-guidelines.md`
 7. `docs/quality-checklist.md` (esp. §22), `docs/github-workflow.md` (esp.
    §29)

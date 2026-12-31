@@ -1243,7 +1243,7 @@ Since then, both packages grew well past "Button only": AIButton, SplitButton,
 FilterChip, and ChoiceChip shipped in all three frameworks 2026-07-14;
 SegmentedControl shipped 2026-07-16; KPICard, ThemeToggle, and Footer shipped
 2026-07-20. `@lumen/web-components` and `@lumen/angular` each now ship 9
-components — see `docs/component-architecture.md` §13 for the full
+components — see `docs/component-architecture-figma.md` for the full
 Figma/React/WC/Angular mapping. This expansion was never recorded on this
 roadmap page at the time (corrected here during an August 2026
 documentation-accuracy audit; no code changed by that audit).
