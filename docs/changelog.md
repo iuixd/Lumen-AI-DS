@@ -88,6 +88,14 @@ Example:
 
 ### Added
 
+- Updated `glob`, a development package with a known security problem.
+  - Source: direct user request on 2026-12-31, after GitHub reported one moderate security alert (GHSA-ph72-6qx5-m2gq). Not a Figma-sourced change.
+  - Previous: the Storybook plugin that reads component props used `glob` 14.0.9. The packages that products install were not affected, and the plugin does not use the option that has the problem.
+  - Current: `pnpm-workspace.yaml` asks for `glob` 15.0.5 or later, and the lockfile has 15.0.20. It finds the same component files as before.
+  - Affects: `pnpm-workspace.yaml`, `pnpm-lock.yaml`, and `docs/changelog.md`.
+  - Migration: none.
+  - Changeset: none; no published package changes.
+
 - Fixed five component gaps that a design trial found.
   - Source: direct user request on 2026-12-31, after three versions of a support dashboard were built from the released packages. Not a Figma-sourced change.
   - Previous: `DashboardPage` kept its metrics side by side on a phone, too narrow for their numbers, and `Grid` could not change its columns. The `AppShell` assistant panel was outside every landmark. `AlertTitle` was always a level 5 heading and `CardTitle` could not be one. `text.danger` had 4.35:1 contrast on `background.subtle` in the light theme. `LmAiIcon` shows a shield.
