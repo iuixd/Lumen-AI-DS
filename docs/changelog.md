@@ -88,6 +88,15 @@ Example:
 
 ### Added
 
+- Moved the status table and the resolved findings out of the Figma source document (P2.08).
+  - Source: direct user request on 2027-01-01. Not a Figma-sourced change.
+  - Previous: `docs/figma-source.md` was about 10,600 tokens (at 4 characters per token). More than half was a status table that repeated the sync records and a list of limitations that were mostly resolved.
+  - Current: `docs/figma-source.md` is about 5,000 tokens. §15 points to `docs/figma-sync-manifest.md`, and §18 lists only what is still open. The table and the findings moved there with the same words. The reading list for token work is about 37,000 tokens, below the goal of 40,000.
+  - Corrected: §2.3 had the node IDs of the Radius and Typography frames swapped, and §2.5 had old radius values (`xl` 12px, now 10px; `pill` 9999px, now 999px; `xxl` and `xxxl` were missing). The tokens were already right.
+  - Affects: `docs/{figma-source,figma-sync-manifest,remediation-tracker,changelog}.md`. No component or token changed.
+  - Migration: none.
+  - Changeset: none, because no published package changed.
+
 - Split the Figma sync document into its procedure and its records (P2.08).
   - Source: direct user request on 2027-01-01. Not a Figma-sourced change.
   - Previous: `docs/figma-sync.md` was about 91,000 tokens (at 4 characters per token). One table in §18 had 37 records, and about 70,500 of those tokens were spaces and dashes that align tables. Token work and design reviews read all of it.
