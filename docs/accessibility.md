@@ -312,82 +312,7 @@ Accessibility requirements:
 
 # 4. Figma accessibility requirements
 
-Every stable Figma component must document accessibility behavior.
-
-## Required annotations
-
-Each component should include:
-
-```text
-Semantic role
-Accessible name source
-Keyboard interaction
-Focus entry and exit
-Focus order
-ARIA state or property
-Status announcement
-Error relationship
-Target size
-Reduced-motion behavior
-Known limitations
-```
-
-## Layer order
-
-Figma layer order should reflect intended reading order whenever practical.
-
-Avoid using visual placement that implies a different reading order from the semantic structure.
-
-## Component descriptions
-
-Published components should describe:
-
-- when to use
-- when not to use
-- required labels
-- prohibited content
-- keyboard model
-- focus behavior
-- screen-reader expectations
-- accessibility dependencies
-
-## Variants and states
-
-Figma component sets should include applicable states:
-
-```text
-Default
-Hover
-Pressed
-Focus
-Disabled
-Loading
-Selected
-Checked
-Indeterminate
-Expanded
-Read Only
-Invalid
-Success
-Warning
-Error
-```
-
-Unsupported combinations should not be published.
-
-## Figma limitations
-
-Figma can document but cannot fully validate:
-
-- semantic HTML
-- actual tab order
-- screen-reader announcements
-- keyboard behavior
-- DOM relationships
-- browser zoom and reflow
-- runtime focus management
-
-These must be validated in Storybook and code.
+Moved to `docs/accessibility-figma.md`.
 
 ---
 
@@ -1075,26 +1000,8 @@ does not cover announcements or reading order. An entry with no user interface,
 such as the AI capabilities data, has `noInterface` in the catalog and is
 **not applicable**.
 
-### Weekly NVDA check
-
-`.github/workflows/nvda.yml` runs every Monday on the published Storybook
-(P1.09). A temporary Windows machine on GitHub starts NVDA and Chrome, presses
-keys, and compares the key words that NVDA says for Button, a disabled Button,
-Checkbox, Dialog, and Toast. It also plants three faults (no name, a state that
-does not change, no announcement) and fails if NVDA's words do not reveal them.
-
-- It never runs on pull requests, so it cannot block a merge. To run it at
-  another time, open **Actions → Weekly NVDA check → Run workflow** on GitHub.
-- It repeats everything three times and fails when a check is right in fewer
-  than two rounds. The run page shows what NVDA said.
-- It does not change the registry, the automated pass, or `verified`. It reads
-  NVDA's text, not its sound, and does not cover reading order or VoiceOver.
-- GitHub turns off a weekly run after 60 days without activity in the
-  repository. Turn it on again on the same page.
-
-The expected words are in `scripts/nvda/scenarios.mjs`. That folder has its own
-packages, because Guidepup, which controls NVDA, needs a newer Node than Lumen.
-Do not run it on your own computer: it takes over the keyboard.
+A weekly NVDA check also runs on GitHub: see "Weekly NVDA check" in
+`docs/accessibility-testing.md`.
 
 ## Manual keyboard
 
@@ -1222,20 +1129,7 @@ Critical and High issues block release.
 
 # 24. Figma accessibility review checklist
 
-Before publishing a component:
-
-- [ ] Component has visible focus state.
-- [ ] Text and icons use semantic tokens.
-- [ ] Contrast has been checked in all modes.
-- [ ] States do not rely on color alone.
-- [ ] Target sizes are documented.
-- [ ] Reading order is logical.
-- [ ] Keyboard behavior is annotated.
-- [ ] Accessible name source is documented.
-- [ ] Error and status behavior is documented.
-- [ ] Reduced-motion behavior is documented.
-- [ ] Long text and localization are demonstrated.
-- [ ] Component-specific accessibility limitations are listed.
+Moved to `docs/accessibility-figma.md`.
 
 ---
 
@@ -1303,28 +1197,4 @@ Report:
 
 # 26. Current Figma verification status
 
-Verified from the supplied Figma node:
-
-- Colors section exists
-- Typography section exists
-- Scale section exists
-- Spacing section exists
-- Radius section exists
-- visible typography sizes and line heights
-- documented spacing scale
-- documented radius scale
-
-Not verified from this foundation node:
-
-- exact color contrast pairs
-- semantic color aliases
-- focus-ring values
-- target sizes for components
-- component keyboard behavior
-- accessible names
-- ARIA mappings
-- component-specific states
-- reduced-motion values
-- complete Light and Dark mode mappings
-
-These items require direct inspection of Figma Variables and component-specific Dev Mode nodes, followed by validation in code and Storybook.
+Moved to `docs/accessibility-figma.md`.

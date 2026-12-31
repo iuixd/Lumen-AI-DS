@@ -88,6 +88,14 @@ Example:
 
 ### Added
 
+- Moved the Figma mapping, the Figma accessibility checks, and the weekly NVDA check out of the reading list for component work (P2.08).
+  - Source: direct user request on 2026-12-31. Not a Figma-sourced change.
+  - Previous: every component change also read `docs/component-architecture.md` §13 and `docs/accessibility.md` §4, §24, §26, and "Weekly NVDA check", which are needed only for work in Figma or on that check.
+  - Current: the text moved word for word to `docs/component-architecture-figma.md` (new), `docs/accessibility-figma.md` (new), and `docs/accessibility-testing.md`. The old section numbers stay and point there. The reading lists for token work and design reviews, and the Figma sync skill, include the new files. The reading list for component work is about 2,700 tokens shorter. The two finished recommendations are gone from `kpi/reading-savings.json`.
+  - Affects: `docs/{component-architecture,component-architecture-figma,accessibility,accessibility-figma,accessibility-testing,project-governance,design-review,roadmap,remediation-tracker,changelog}.md`, `CLAUDE.md`, `.claude/skills/lumen-figma-sync/SKILL.md`, `kpi/reading-savings.json`, and a comment in `.github/workflows/nvda.yml`. No component or token changed.
+  - Migration: none.
+  - Changeset: none, because no published package changed.
+
 - Made the keyboard check wait for pictures, so it no longer fails at random on a busy computer.
   - Source: direct user request on 2026-12-31, after `pnpm verify` failed once on a change that did not touch Avatar.
   - Previous: Avatar shows its initials until its picture has loaded. The check could read the page before that, and then reported that the picture was missing.
